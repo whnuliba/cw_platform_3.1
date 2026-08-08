@@ -1,0 +1,144 @@
+<div>
+    <input type="hidden" class="layui-input id"  id="id" >
+    <form class="layui-form" lay-filter="DCIR-form-data-role" id="DCIR-form-data-role">
+        <div class="DCIR-bottom" ><!--Upper and lower 上下限-->
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电压下限(mV)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input voltageLow"  name="voltageLow" id="voltageLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电压上限(mV)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input voltageUp"  name="voltageUp" id="voltageUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电流线电压差(mV)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input lineVoltDiffLow"  name="lineVoltDiffLow" id="lineVoltDiffLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电流线电压上限(mV)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="1000"
+                               oninput="checkNum($(this))" class="layui-input lineVoltUp"  name="lineVoltUp" id="lineVoltUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR1下限(mΩ)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="0"
+                               oninput="checkNum($(this))" class="layui-input DCIRLow01"  name="DCIRLow01" id="DCIRLow01" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR1上限(mΩ)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="10"
+                               oninput="checkNum($(this))" class="layui-input DCIRUp01"  name="DCIRUp01" id="DCIRUp01" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR2下限(mΩ)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="0"
+                               oninput="checkNum($(this))" class="layui-input DCIRLow02"  name="DCIRLow02" id="DCIRLow02" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR2上限(mΩ)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="10"
+                               oninput="checkNum($(this))" class="layui-input DCIRUp02"  name="DCIRUp02" id="DCIRUp02" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR1步次</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="0"
+                               oninput="checkNum($(this))" class="layui-input OCStepNo"  name="OCStepNo" id="OCStepNo" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                    <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR1时间(s)</label>-->
+                    <!--<div class="layui-input-block">-->
+                        <!--<input type="number"-->
+                               <!--value="0"-->
+                               <!--oninput="checkNum($(this))" class="layui-input OCStepTime"  name="OCStepTime" id="OCStepTime" lay-verify="required" placeholder="">-->
+                    <!--</div>-->
+                <!--</div>-->
+            </div>
+
+            <!--<div class="layui-row" style="">-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                    <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR2步次</label>-->
+                    <!--<div class="layui-input-block">-->
+                        <!--<input type="number"-->
+                               <!--value="0"-->
+                               <!--oninput="checkNum($(this))" class="layui-input DCStepNo"  name="DCStepNo" id="DCStepNo" lay-verify="required" placeholder="">-->
+                    <!--</div>-->
+                <!--</div>-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                    <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">IR2时间(s)</label>-->
+                    <!--<div class="layui-input-block">-->
+                        <!--<input type="number"-->
+                               <!--value="0"-->
+                               <!--oninput="checkNum($(this))" class="layui-input DCStepTime"  name="DCStepTime" id="DCStepTime" lay-verify="required" placeholder="">-->
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</div>-->
+
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">过流(mA)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               value="250000"
+                               oninput="checkNum($(this))" class="layui-input currentUp"  name="currentUp" id="currentUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div style="overflow-y: scroll;margin-top: 10px;overflow:visible">
+                <div style="min-height: 300px;max-height: 800px;width: auto;overflow:visible">
+                    <table class="layui-table" style="z-index: 999" lay-size="sm" id="chargeModelList"
+                           lay-filter="chargeModelList">
+                    </table>
+                </div>
+            </div>
+            <div class="layui-row  process-flow-save">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <button class="layui-btn layui-btn-sm" lay-submit="" lay-filter="addDCIRStepAndParam">立即添加</button>
+                    <button type="reset" class="layui-btn layui-btn-sm layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

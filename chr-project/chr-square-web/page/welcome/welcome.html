@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html class="x-admin-sm">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎页面-X-admin2.2</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+          content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=0.8,target-densitydpi=low-dpi"/>
+    <link rel="stylesheet" href="../../css/font.css">
+    <link rel="stylesheet" href="../../css/welcome.css">
+    <script src="../../layui/layui.js" charset="utf-8"></script>
+    <script type="text/javascript" src="../../js/welcome.js"></script>
+    <script type="text/javascript" src="echarts.js" charset='utf-8'></script>
+    <script type="text/javascript" src="pieEchar.js" charset='utf-8'></script>
+    <script type="text/javascript" src="dashBoardEchars.js" charset='utf-8'></script>
+    <script type="text/javascript" src="barEcharsTwo.js" charset='utf-8'></script>
+
+</head>
+<body>
+<div class="layui-fluid">
+    <div class="layui-row layui-col-space15">
+
+        <div class="layui-col-md12">
+            <div class="layui-card">
+                <div class="layui-card-header">数据统计</div>
+                <div class="layui-card-body ">
+                    <ul class="layui-row layui-col-space10 layui-this x-admin-carousel x-admin-backlog">
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body" >
+                                <h3>上线[A21]</h3>
+                                <p>
+                                    <cite id="A21Output"></cite></p>
+                            </a>
+                        </li>
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body">
+                                <h3>下线[A21]</h3>
+                                <p>
+                                    <cite id="A21OkNumber"></cite></p>
+                            </a>
+                        </li>
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body">
+                                <h3>NG[A21]</h3>
+                                <p>
+                                    <cite id="A21NgNumber"></cite></p>
+                            </a>
+                        </li>
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body">
+                                <h3>上线[A22]</h3>
+                                <p>
+                                    <cite id="A22Output"></cite></p>
+                            </a>
+                        </li>
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body">
+                                <h3>下线[A22]</h3>
+                                <p>
+                                    <cite id="A22OkNumber"></cite></p>
+                            </a>
+                        </li>
+                        <li class="layui-col-md2 layui-col-xs6">
+                            <a href="javascript:;" class="x-admin-backlog-body">
+                                <h3>NG[A22]</h3>
+                                <p>
+                                    <cite id="A22NgNumber"></cite></p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="layui-col-md12">
+            <div class="layui-card">
+                <div class="layui-card-body ">
+                    <ul class="layui-row layui-col-space10 layui-this x-admin-carousel x-admin-backlog"
+                        style="height: 300px">
+                        <li class="layui-col-md6 layui-col-xs6">
+
+                            <div style="height: 270px;" id="myEchars">
+                            </div>
+                        </li>
+                        <li class="layui-col-md3 layui-col-xs6">
+
+                            <div style="height: 270px;" id="myEcharsBar">
+                            </div>
+                        </li>
+                        <li class="layui-col-md3 layui-col-xs6">
+                            <div style="height: 270px;" id="myEcharsBar1">
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="layui-col-md12">
+            <div class="layui-card">
+                <div class="layui-card-body ">
+                    <ul class="layui-row layui-col-space10 layui-this x-admin-carousel x-admin-backlog"
+                        style="height: 300px">
+                     <!--   <li class="layui-col-md3 layui-col-xs6">
+                            <div style="height: 270px;" id="myEchars1">
+                            </div>
+                        </li>-->
+                        <li class="layui-col-md6 layui-col-xs6">
+                            <div style="height: 270px;" id="myEchars11">
+                            </div>
+                        </li>
+                        <li class="layui-col-md3 layui-col-xs6">
+                            <div style="height: 270px;" id="myEcharsBar2">
+                            </div>
+                        </li>
+                        <li class="layui-col-md3 layui-col-xs6">
+                            <div style="height: 270px;" id="myEcharsBar3">
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <style id="welcome_style"></style>
+    </div>
+</div>
+</div>
+<script type="text/javascript">
+
+
+    /* var option = {
+         tooltip: {
+             trigger: 'item',
+             axisPointer: { // 坐标轴指示器，坐标轴触发有效
+                 type: 'shadow' // 默认为直线，可选为：'line' | 'shadow'
+             }
+         },
+         grid: {
+             left: '2%',
+             right: '4%',
+             bottom: '5%',
+             top: '16%',
+             containLabel: true
+         },
+         legend: {
+             data: ['生产数量', 'NG数量','生产数量1', 'NG数量1'],
+             left: '7%',
+             top: '0%',
+             textStyle: {
+                 fontWeight: 'bold',
+                 color: "#666666"
+             },
+             itemWidth: 15,
+             itemHeight: 10,
+             itemGap: 25
+         },
+         xAxis: {
+             type: 'category',
+             data: ['二注', '化成', '分容', '包膜', '焊接', '氦检', 'OCV1', 'OCV2', 'OCV3'],
+             axisLine: {
+                 lineStyle: {
+                     color: '#cdd5e2'
+                 }
+             },
+             axisLabel: {
+                 textStyle: {
+                     fontWeight: 'bold',
+                     color: "#666666"
+                 }
+             },
+         },
+         yAxis: [{
+             nameLocation: 'end' ,
+             type: 'value',
+             axisLine: {
+                 show: false,
+                 lineStyle: {
+                     color: '#cdd5e2'
+                 }
+             },
+             splitLine: {
+                 show: false,
+             },
+             axisLabel: {
+                 textStyle: {
+                     fontWeight: 'bold',
+                     color: "#666666"
+                 }
+             },
+             axisLine: {
+                 lineStyle: {
+                     color: '#cdd5e2'
+                 }
+             },
+         }/!*,
+             {
+                 type: "value",
+                 name: "百分比",
+                 nameTextStyle: {
+                     color: "#666666"
+                 },
+                 position: "right",
+                 axisLine: {
+                     lineStyle: {
+                         color: '#cdd5e2'
+                     }
+                 },
+                 splitLine: {
+                     show: false,
+                 },
+                 axisLabel: {
+                     show: true,
+                     formatter: "{value} %", //右侧Y轴文字显示
+                     textStyle: {
+                         color: "#666666"
+                     }
+                 }
+             }*!/
+         ],
+         series: [{
+             name: 'NG数量',
+             type: 'bar',
+             barWidth: '20px',
+             itemStyle: {
+                 normal: {
+                     label:{
+                         show:true,
+                         position: 'inside'
+                     },
+                     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                         offset: 0,
+                         color: '#ff0003'
+                     }, {
+                         offset: 1,
+                         color: '#ff473d'
+                     }]),
+                     // barBorderRadius: 6,
+                 },
+             },
+             data: [400, 400, 300, 300, 300, 400, 400, 400, 399]
+         }, {
+             name: '生产数量',
+             type: 'bar',
+             "barGap": "-100%",
+             barWidth: '20px',
+             itemStyle: {
+                 normal: {
+                     label:{
+                       show:true,
+                       position: 'top',
+
+                     },
+                     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                         offset: 0,
+                         color: '#01c871'
+                     }, {
+                         offset: 1,
+                         color: '#55f49c'
+                     }]),
+                     // barBorderRadius: 6,
+                 }
+             },
+             "zlevel": -1,
+             data: [450, 600, 700, 700, 1000, 400, 400, 600, 900]
+         },
+         ]
+     };*/
+    option = {
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'shadow'
+            }
+        },
+        legend: {
+            data: ['A22-OK', 'A22-NG', 'A21-OK', 'A21-NG'],
+        },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                data: ['二注', '化成', '分容', '包膜', '焊接', '氦检', 'OCV1', 'OCV2', 'OCV3'],
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value'
+            }
+        ],
+        series: [
+            {
+                name: 'A22-NG',
+                type: 'bar',
+                stack: 'A22',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#FFC600'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [120, 132, 101, 134, 90, 230, 210, 230, 210]
+            },
+            {
+                name: 'A22-OK',
+                type: 'bar',
+                stack: 'A22',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#0B95FF'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [220, 182, 191, 234, 290, 330, 310, 330, 310]
+            },
+            {
+                name: 'A21-NG',
+                type: 'bar',
+                stack: 'A21',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#FFC600'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+
+                    }
+                },
+                data: [150, 232, 201, 154, 190, 330, 410, 330, 410]
+            },
+            {
+                name: 'A21-OK',
+                type: 'bar',
+                // barWidth: 5,
+                stack: 'A21',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#0B95FF'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [620, 732, 701, 734, 1090, 1130, 1120, 1130, 1120]
+            }
+        ]
+    };
+
+
+
+
+
+    /*  var objString =  Object.assign({}, option);
+      console.log(objString)
+      objString.series[0].name = "空闲";
+      objString.series[1].name = "使用";
+      objString.series[0].data = [10,20,30,40,50];
+      objString.series[1].data = [100,200,300,400,500];
+      objString.xAxis.data = ["一库","二库","三库","四库","五库"];
+      objString.legend.data = ["空闲","使用"];
+      var myChartBar = echarts.init(document.getElementById('myEcharsBar'));
+      myChartBar.setOption(objString);*/
+
+
+    optionA22 = {
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'shadow'
+            }
+        },
+        legend: {
+            data: ['A22-OK', 'A22-NG'],
+        },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                data: ['二注', '化成', '分容', '包膜', '焊接', '氦检', 'OCV1', 'OCV2', 'OCV3'],
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value'
+            }
+        ],
+        series: [
+            {
+                name: 'A22-OK',
+                type: 'bar',
+                stack: 'A22',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#0B95FF'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [220, 182, 191, 234, 290, 330, 310, 330, 310]
+            },
+            {
+                name: 'A22-NG',
+                type: 'bar',
+                stack: 'A22',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                            position:'top',
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{
+                            offset: 1,
+                            color: '#FFC600'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [120, 132, 101, 134, 90, 230, 210, 230, 210]
+            },
+        ]
+    };
+
+
+    optionA21 = {
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'shadow'
+            }
+        },
+        legend: {
+            data: ['A21-OK', 'A21-NG'],
+        },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                // data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                data: ['二注', '化成', '分容', '包膜', '焊接', '氦检', 'OCV1', 'OCV2', 'OCV3'],
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value'
+            }
+        ],
+        series: [
+            {
+                name: 'A21-OK',
+                type: 'bar',
+                stack: 'A21',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#0B95FF'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+
+                    }
+                },
+                data: [120, 132, 101, 134, 90, 230, 210, 230, 210]
+            },
+            {
+                name: 'A21-NG',
+                type: 'bar',
+                stack: 'A21',
+                emphasis: {
+                    focus: 'series'
+                },
+                itemStyle: {
+                    normal: {
+                        label: {
+                            show:true,
+                            position:'top',
+                        },
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                            offset: 1,
+                            color: '#FFC600'
+                        }, {
+                            offset: 1,
+                            color: '#30D27C'
+                        }]),
+                    }
+                },
+                data: [220, 182, 191, 234, 290, 330, 310, 330, 310]
+            },
+        ]
+    };
+
+
+
+
+
+
+
+
+
+</script>
+<script type="text/javascript" src="../../layui/layui.js"></script>
+<script type="text/javascript" src="../../layui/config.js"></script>
+<script type="text/javascript" src="lineEchars.js"></script>
+<script type="text/javascript" src="welcome.js"></script>
+</body>
+</html>

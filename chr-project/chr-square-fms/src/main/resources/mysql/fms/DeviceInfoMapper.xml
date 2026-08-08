@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DeviceInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DeviceInfo">
+    <id column="DeviceInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="DeviceInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DeviceInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="DeviceInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="DeviceInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="DeviceInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="DeviceInfo_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="DeviceInfo_IP" jdbcType="VARCHAR" property="IP" />
+    <result column="DeviceInfo_Port" jdbcType="INTEGER" property="port" />
+    <result column="DeviceInfo_Protocol" jdbcType="INTEGER" property="protocol" />
+    <result column="DeviceInfo_ProtocolDesc" jdbcType="VARCHAR" property="protocolDesc" />
+    <result column="DeviceInfo_ConnectionStr" jdbcType="VARCHAR" property="connectionStr" />
+    <result column="DeviceInfo_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="DeviceInfo_DeviceName" jdbcType="VARCHAR" property="deviceName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    DeviceInfo.Id as DeviceInfo_Id, DeviceInfo.CreateTime as DeviceInfo_CreateTime, DeviceInfo.`CreateUser` as `DeviceInfo_CreateUser`, 
+    DeviceInfo.LastModifyTime as DeviceInfo_LastModifyTime, DeviceInfo.LastModifyUser as DeviceInfo_LastModifyUser, 
+    DeviceInfo.`Status` as `DeviceInfo_Status`, DeviceInfo.DeviceNo as DeviceInfo_DeviceNo, 
+    DeviceInfo.IP as DeviceInfo_IP, DeviceInfo.Port as DeviceInfo_Port, DeviceInfo.Protocol as DeviceInfo_Protocol,
+    DeviceInfo.ProtocolDesc as DeviceInfo_ProtocolDesc, DeviceInfo.ConnectionStr as DeviceInfo_ConnectionStr, 
+    DeviceInfo.UseState as DeviceInfo_UseState,DeviceInfo.DeviceName as DeviceInfo_DeviceName
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.deviceNo != null and  requestData.deviceNo != ""'>and DeviceNo = #{requestData.deviceNo}</if>
+    </where>
+  </sql>
+  <select id="getDeviceInfo" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from DeviceInfo
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getDeviceInfoTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from DeviceInfo
+    <include refid="Where_page"/>
+  </select>
+  <select id="getAllDeviceInfo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DeviceInfo DeviceInfo
+    order by DeviceName
+  </select>
+  <select id="getDeviceIdByNo" parameterType="java.lang.String" resultType="java.lang.String">
+    select
+    Id
+    from DeviceInfo DeviceInfo
+    where DeviceInfo.DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from DeviceInfo DeviceInfo
+    where DeviceInfo.Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DeviceInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceInfo" useGeneratedKeys="true">
+    insert into DeviceInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, DeviceNo, 
+      IP, Port, Protocol,
+      ProtocolDesc, ConnectionStr, UseState,DeviceName
+      )
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{IP,jdbcType=VARCHAR}, #{port,jdbcType=INTEGER}, #{protocol,jdbcType=INTEGER},
+      #{protocolDesc,jdbcType=VARCHAR}, #{connectionStr,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{deviceName,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceInfo" useGeneratedKeys="true">
+    insert into DeviceInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="IP != null">
+        IP,
+      </if>
+      <if test="port != null">
+        Port,
+      </if>
+      <if test="protocol != null">
+        Protocol,
+      </if>
+      <if test="protocolDesc != null">
+        ProtocolDesc,
+      </if>
+      <if test="connectionStr != null">
+        ConnectionStr,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="deviceName != null">
+        DeviceName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="IP != null">
+        #{IP,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        #{port,jdbcType=INTEGER},
+      </if>
+      <if test="protocol != null">
+        #{protocol,jdbcType=INTEGER},
+      </if>
+      <if test="protocolDesc != null">
+        #{protocolDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="connectionStr != null">
+        #{connectionStr,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="deviceName != null">
+        #{deviceName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DeviceInfo">
+    update DeviceInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="IP != null">
+        IP = #{IP,jdbcType=VARCHAR},
+      </if>
+      <if test="port != null">
+        Port = #{port,jdbcType=INTEGER},
+      </if>
+      <if test="protocol != null">
+        Protocol = #{protocol,jdbcType=INTEGER},
+      </if>
+      <if test="protocolDesc != null">
+        ProtocolDesc = #{protocolDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="connectionStr != null">
+        ConnectionStr = #{connectionStr,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="deviceName != null">
+        DeviceName = #{deviceName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DeviceInfo">
+    update DeviceInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      IP = #{IP,jdbcType=VARCHAR},
+      Port = #{port,jdbcType=INTEGER},
+      Protocol = #{protocol,jdbcType=INTEGER},
+      ProtocolDesc = #{protocolDesc,jdbcType=VARCHAR},
+      ConnectionStr = #{connectionStr,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      DeviceName = #{deviceName,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

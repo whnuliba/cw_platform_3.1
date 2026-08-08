@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<esb type="111">
+  <ticket>
+     12313212
+  </ticket>
+  <properties>
+    <property key="cccc">dddd</property>
+	<property key="ffff">eeee</property>
+  </properties>
+  <receive protocol="http">
+     <tasks>
+	    <task id="cc-11" output="false" sqlType="sqlType" arrArgKey="arrArgKey" idType="123" batch="false" logDir="cc//">
+		   <DBSql sqlType="sqlType" tableName="tableName">
+		     select * from DB where id="1231"
+		   </DBSql>
+		   <arguments>
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">
+			     <arrays>
+				    <array>111</array>
+					<array>222</array>
+					<array>333</array>
+				 </arrays>
+			   </argument>  
+		   </arguments>
+		  <targetArguments>
+			   <targetArgument key="111">2587</targetArgument>  
+			   <targetArgument key="222">3434</targetArgument>  
+			   <targetArgument key="333">
+			   <dictionaries>
+			      <dictionary key="333">2341232 </dictionary>
+				  <dictionary key="33344">2341232 </dictionary>
+			   </dictionaries>
+			    
+			   </targetArgument>  
+		  </targetArguments>
+		  <actuator>
+		     <dictionaries>
+			      <dictionary key="http">
+                     <dictionaries> 
+                         <dictionary key="123">2321312</dictionary>
+					 </dictionaries>
+				  </dictionary>
+				  <dictionary key="33344">2341232 </dictionary>
+			   </dictionaries>
+		  </actuator>
+		  <datasource pool="true" poolKey="key" tableName="231" database="qeqwe">
+		    <url>123123</url>
+			<driver>12313</driver>
+			<user>123123</user>
+			<password>324535</password>
+		  </datasource>
+		  <http id="id" isArray="false" remoteUrl="remoteUrl" async="true" method="method" timeout="2123" arrayKey="qeqwe">
+		     		   <arguments>
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">
+			     <arrays>
+				    <array>111</array>
+					<array>222</array>
+					<array>333</array>
+				 </arrays>
+			   </argument>  
+		   </arguments>
+		   <headers>
+		    <header key="4r34">32432</header>
+		   </headers>
+		  </http>
+		  
+		</task>
+		
+		    <task id="cc-22" output="false" sqlType="sqlType" arrArgKey="arrArgKey" idType="123" batch="false" logDir="cc//">
+		   <DBSql sqlType="sqlType" tableName="tableName">
+		     select * from DB where id="1231"
+		   </DBSql>
+		   <arguments>
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">
+			     <arrays>
+				    <array>111</array>
+					<array>222</array>
+					<array>333</array>
+				 </arrays>
+			   </argument>  
+		   </arguments>
+		  <targetArguments>
+			   <targetArgument key="111">2587</targetArgument>  
+			   <targetArgument key="222">3434</targetArgument>  
+			   <targetArgument key="333">
+			   <dictionaries>
+			      <dictionary key="333">2341232 </dictionary>
+				  <dictionary key="33344">2341232 </dictionary>
+			   </dictionaries>
+			    
+			   </targetArgument>  
+		  </targetArguments>
+		  <actuator>
+		     <dictionaries>
+			      <dictionary key="rdb">
+                     <dictionaries> 
+                         <dictionary key="id">iot1</dictionary>
+						 <dictionary key="tran" valueType="Boolean">true</dictionary>
+						 <dictionary key="enable" valueType="Boolean">true</dictionary>
+						 <dictionary key="time" valueType="Date">2025-12-06 22:28:00</dictionary>
+					     <dictionary key="db_info">
+						   <arrays>
+						     <array>  
+							    <dictionaries> 
+								<dictionary key="batch">true</dictionary>
+									<dictionary key="sql">
+									NSERT INTO TEST_IOT_DATA (ID,CREATE_TIME  ,CREATE_USER,STATUS ,C1,C2 ,C3 ,C4) 
+									VALUES (@{id}  ,@{createTime}  ,'IOT' ,@{status},@{c1}  ,@{c2},@{c3} ,@{c4})
+									</dictionary>
+								    <dictionary key="type">W</dictionary>
+								    <dictionary key="batchArr">@{_esb_request:iot}</dictionary>
+							        <dictionary key="params">
+								     <dictionaries>  
+                                       <dictionary key="c1">@{c1}</dictionary>
+                                       <dictionary key="c2">@{c2}</dictionary>
+                                       <dictionary key="c3">@{c3}</dictionary>
+                                       <dictionary key="c4">@{c4}</dictionary>
+                                       <dictionary key="status">@{status}</dictionary>
+									 </dictionaries> 								 
+								 </dictionary>
+								</dictionaries>
+							 </array>
+						   </arrays>
+						 </dictionary>
+					 </dictionaries>
+				  </dictionary>
+				  <dictionary key="33344">2341232 </dictionary>
+			   </dictionaries>
+		  </actuator>
+		  <datasource pool="true" poolKey="key" tableName="231" database="qeqwe">
+		    <url>123123</url>
+			<driver>12313</driver>
+			<user>123123</user>
+			<password>324535</password>
+		  </datasource>
+		  <http id="id" isArray="false" remoteUrl="remoteUrl" async="true" method="method" timeout="2123" arrayKey="qeqwe">
+		     		   <arguments>
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">
+			     <arrays>
+				    <array>111</array>
+					<array>222</array>
+					<array>333</array>
+				 </arrays>
+			   </argument>  
+		   </arguments>
+		   <headers>
+		    <header key="4r34">32432</header>
+		   </headers>
+		  </http>
+		  
+		</task>
+	 </tasks>
+  </receive>
+  <request remoteUrl="remoteUrl" async="true" method="method" timeout="123" original_args="true">
+  	       <arguments>
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">1111</argument>  
+			   <argument key="eee">
+			     <arrays>
+				    <array>111</array>
+					<array>222</array>
+					<array>333</array>
+				 </arrays>
+			   </argument>  
+		   </arguments>
+		 <headers>
+		    <header key="4r34">32432</header>
+		 </headers>
+  </request>
+  <response receiveKey="receiveKey" isExpression="true">
+    <result>
+	     <dictionaries>
+			      <dictionary key="http">
+                     <dictionaries> 
+                         <dictionary id="123"></dictionary>
+					 </dictionaries>
+				  </dictionary>
+				  <dictionary key="33344">2341232 </dictionary>
+			   </dictionaries>
+	</result>
+	<errorResult>
+	  <arrays>
+	     <array>54345</array>
+		 <array>232232</array>
+	  </arrays>
+	</errorResult>
+  </response>
+</esb>

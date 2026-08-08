@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.OpenPltInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.OpenPltInfo">
+    <id column="OpenPltInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="OpenPltInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="OpenPltInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="OpenPltInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="OpenPltInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="OpenPltInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="OpenPltInfo_TrayNos" jdbcType="VARCHAR" property="trayNos" />
+    <result column="OpenPltInfo_OrderNo" jdbcType="VARCHAR" property="orderNo" />
+    <result column="OpenPltInfo_LotNo" jdbcType="CHAR" property="lotNo" />
+    <result column="OpenPltInfo_LineNo" jdbcType="CHAR" property="lineNo" />
+    <result column="OpenPltInfo_CellType" jdbcType="CHAR" property="cellType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    OpenPltInfo.Id as OpenPltInfo_Id, OpenPltInfo.CreateTime as OpenPltInfo_CreateTime, 
+    OpenPltInfo.`CreateUser` as `OpenPltInfo_CreateUser`, OpenPltInfo.LastModifyTime as OpenPltInfo_LastModifyTime, 
+    OpenPltInfo.LastModifyUser as OpenPltInfo_LastModifyUser, OpenPltInfo.`Status` as `OpenPltInfo_Status`, 
+    OpenPltInfo.TrayNos as OpenPltInfo_TrayNos, OpenPltInfo.OrderNo as OpenPltInfo_OrderNo, 
+    OpenPltInfo.LotNo as OpenPltInfo_LotNo, OpenPltInfo.`LineNo` as `OpenPltInfo_LineNo`, 
+    OpenPltInfo.CellType as OpenPltInfo_CellType
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from OpenPltInfo OpenPltInfo
+    where OpenPltInfo.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from OpenPltInfo
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OpenPltInfo" useGeneratedKeys="true">
+    insert into OpenPltInfo (CreateTime, `CreateUser`, LastModifyTime, 
+      LastModifyUser, `Status`, TrayNos, 
+      OrderNo, LotNo, `LineNo`, CellType
+      )
+    values (#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{trayNos,jdbcType=VARCHAR}, 
+      #{orderNo,jdbcType=VARCHAR}, #{lotNo,jdbcType=CHAR}, #{lineNo,jdbcType=CHAR}, #{cellType,jdbcType=CHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OpenPltInfo" useGeneratedKeys="true">
+    insert into OpenPltInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="trayNos != null">
+        TrayNos,
+      </if>
+      <if test="orderNo != null">
+        OrderNo,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNos != null">
+        #{trayNos,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=CHAR},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=CHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.OpenPltInfo">
+    update OpenPltInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNos != null">
+        TrayNos = #{trayNos,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        OrderNo = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=CHAR},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=CHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.OpenPltInfo">
+    update OpenPltInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      TrayNos = #{trayNos,jdbcType=VARCHAR},
+      OrderNo = #{orderNo,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=CHAR},
+      `LineNo` = #{lineNo,jdbcType=CHAR},
+      CellType = #{cellType,jdbcType=CHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.workflow.mapper.CwWfWorkNodeItemMapper">
+  <resultMap id="BaseResultMap" type="com.cw.workflow.model.CwWfWorkNodeItem">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="NODE_TYPE" jdbcType="VARCHAR" property="nodeType" />
+    <result column="NODE_STATE" jdbcType="VARCHAR" property="nodeState" />
+    <result column="APPROVE_ROLE" jdbcType="VARCHAR" property="approveRole" />
+    <result column="DEPT_NO" jdbcType="VARCHAR" property="deptNo" />
+    <result column="JOB_NO" jdbcType="VARCHAR" property="jobNo" />
+    <result column="APPROVE_USER" jdbcType="VARCHAR" property="approveUser" />
+    <result column="NODE_NO" jdbcType="VARCHAR" property="nodeNo" />
+    <result column="NODE_NAME" jdbcType="VARCHAR" property="nodeName" />
+    <result column="NODE_EXPRESS" jdbcType="VARCHAR" property="nodeExpress" />
+    <result column="WF_ID" jdbcType="VARCHAR" property="wfId" />
+    <result column="GATHER_ID" jdbcType="VARCHAR" property="gatherId" />
+    <result column="CRON_ID" jdbcType="VARCHAR" property="cronId" />
+    <result column="NEXT_NODE_ID" jdbcType="VARCHAR" property="nextNodeId" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="START" jdbcType="VARCHAR" property="start" />
+    <result column="PREVIOUS_NODE_ID" jdbcType="VARCHAR" property="previousNodeId" />
+    <result column="START_NODE_ID" jdbcType="VARCHAR" property="startNodeId" />
+    <result column="GROUP_NAME" jdbcType="VARCHAR" property="groupName" />
+    <result column="GROUP_CODE" jdbcType="VARCHAR" property="groupCode" />
+    <result column="APPROVE_USERNAME" jdbcType="VARCHAR" property="approveUsername" />
+    <result column="JOB_NAME" jdbcType="VARCHAR" property="jobName" />
+    <result column="APPROVE_USER_ID" jdbcType="VARCHAR" property="approveUserId" />
+    <result column="JOB_ID" jdbcType="VARCHAR" property="jobId" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="NEXT_NODE_NO" jdbcType="VARCHAR" property="nextNodeNo" />
+
+
+
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.cw.workflow.model.CwWfWorkNodeItem">
+    <result column="NODE_PARAMS" jdbcType="LONGVARCHAR" property="nodeParams" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, NODE_TYPE, 
+    NODE_STATE, APPROVE_ROLE, DEPT_NO, JOB_NO, APPROVE_USER, NODE_NO, NODE_NAME, NODE_EXPRESS, 
+    WF_ID, GATHER_ID, CRON_ID, NEXT_NODE_ID, UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, UDF7,START,PREVIOUS_NODE_ID,START_NODE_ID,
+        GROUP_NAME,GROUP_CODE,APPROVE_USERNAME,JOB_NAME,APPROVE_USER_ID,JOB_ID,FACTORY_NO,NEXT_NODE_NO
+  </sql>
+  <sql id="Blob_Column_List">
+    NODE_PARAMS
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.createUser != null and  requestData.createUser!=""'>and CREATE_USER = #{requestData.createUser}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    <include refid="Where_page"/>
+    order by NODE_NO ASC
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CW_WF_WORK_NODE_ITEM
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByIds" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where ID IN
+    <foreach collection="list" separator="," item="item" index="index" close=")" open="(">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectStartNode"  parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where WF_ID = #{wfId,jdbcType=CHAR} and START = #{start,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="selectNodeByPreNode"  parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where WF_ID = #{wfId,jdbcType=CHAR} and PREVIOUS_NODE_ID = #{id,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByWfId"  parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where WF_ID = #{wfId,jdbcType=CHAR}
+    order by STATUS ASC
+  </select>
+
+
+  <select id="selectByWfIdAndNode"  parameterType="Object" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_WORK_NODE_ITEM
+    where WF_ID = #{wfId,jdbcType=CHAR} and NODE_NO in
+    <foreach collection="list" separator="," item="item" index="index" close=")" open="(">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+    order by STATUS ASC
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_ITEM
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+
+
+
+  <delete id="deleteByWfId" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_ITEM
+    where WF_ID = #{wfId,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteByIds" parameterType="List">
+    delete from CW_WF_WORK_NODE_ITEM
+    where ID in
+    <foreach collection="list" separator="," item="item" index="index" close=")" open="("    >
+      #{item,jdbcType=CHAR}
+    </foreach>
+
+  </delete>
+
+  <insert id="insert" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    insert into CW_WF_WORK_NODE_ITEM (ID, CREATE_TIME, CREATE_USER,
+                                      LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+                                      NODE_TYPE, NODE_STATE, APPROVE_ROLE,
+                                      DEPT_NO, JOB_NO, APPROVE_USER,
+                                      NODE_NO, NODE_NAME, NODE_EXPRESS,
+                                      WF_ID, GATHER_ID, CRON_ID,
+                                      NEXT_NODE_ID, UDF1, UDF2,
+                                      UDF3, UDF4, UDF5, UDF6,
+                                      UDF7, NODE_PARAMS,START,PREVIOUS_NODE_ID,START_NODE_ID,
+                                      GROUP_NAME,GROUP_CODE,APPROVE_USERNAME,JOB_NAME,APPROVE_USER_ID,JOB_ID,FACTORY_NO,NEXT_NODE_NO)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+            #{nodeType,jdbcType=VARCHAR}, #{nodeState,jdbcType=VARCHAR}, #{approveRole,jdbcType=VARCHAR},
+            #{deptNo,jdbcType=VARCHAR}, #{jobNo,jdbcType=VARCHAR}, #{approveUser,jdbcType=VARCHAR},
+            #{nodeNo,jdbcType=VARCHAR}, #{nodeName,jdbcType=VARCHAR}, #{nodeExpress,jdbcType=VARCHAR},
+            #{wfId,jdbcType=VARCHAR}, #{gatherId,jdbcType=VARCHAR}, #{cronId,jdbcType=VARCHAR},
+            #{nextNodeId,jdbcType=VARCHAR}, #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR},
+            #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR}, #{udf5,jdbcType=VARCHAR}, #{udf6,jdbcType=VARCHAR},
+            #{udf7,jdbcType=VARCHAR}, #{nodeParams,jdbcType=LONGVARCHAR},
+            #{start,jdbcType=VARCHAR},#{previousNodeId,jdbcType=VARCHAR},#{startNodeId,jdbcType=VARCHAR},
+            #{groupName,jdbcType=VARCHAR},#{groupCode,jdbcType=VARCHAR},
+            #{approveUsername,jdbcType=VARCHAR},#{jobName,jdbcType=VARCHAR},
+            #{approveUserId,jdbcType=VARCHAR},#{jobId,jdbcType=VARCHAR},#{factoryNo,jdbcType=VARCHAR},#{nextNodeNo,jdbcType=VARCHAR}
+           )
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    insert into CW_WF_WORK_NODE_ITEM (ID, CREATE_TIME, CREATE_USER,
+    LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+    NODE_TYPE, NODE_STATE, APPROVE_ROLE,
+    DEPT_NO, JOB_NO, APPROVE_USER,
+    NODE_NO, NODE_NAME, NODE_EXPRESS,
+    WF_ID, GATHER_ID, CRON_ID,
+    NEXT_NODE_ID, UDF1, UDF2,
+    UDF3, UDF4, UDF5, UDF6,
+    UDF7, NODE_PARAMS,START,PREVIOUS_NODE_ID,START_NODE_ID,
+    GROUP_NAME,GROUP_CODE,APPROVE_USERNAME,JOB_NAME,APPROVE_USER_ID,JOB_ID,NEXT_NODE_NO)
+    values
+    <foreach collection="list" separator="," index="index" item="item">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.nodeType,jdbcType=VARCHAR}, #{item.nodeState,jdbcType=VARCHAR}, #{item.approveRole,jdbcType=VARCHAR},
+      #{item.deptNo,jdbcType=VARCHAR}, #{item.jobNo,jdbcType=VARCHAR}, #{item.approveUser,jdbcType=VARCHAR},
+      #{item.nodeNo,jdbcType=VARCHAR}, #{item.nodeName,jdbcType=VARCHAR}, #{item.nodeExpress,jdbcType=VARCHAR},
+      #{item.wfId,jdbcType=VARCHAR}, #{item.gatherId,jdbcType=VARCHAR}, #{item.cronId,jdbcType=VARCHAR},
+      #{item.nextNodeId,jdbcType=VARCHAR}, #{item.udf1,jdbcType=VARCHAR}, #{item.udf2,jdbcType=VARCHAR},
+      #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR}, #{item.udf5,jdbcType=VARCHAR}, #{item.udf6,jdbcType=VARCHAR},
+      #{item.udf7,jdbcType=VARCHAR}, #{item.nodeParams,jdbcType=LONGVARCHAR},
+      #{item.start,jdbcType=VARCHAR},#{item.previousNodeId,jdbcType=VARCHAR},#{item.startNodeId,jdbcType=VARCHAR},
+      #{item.groupName,jdbcType=VARCHAR},#{item.groupCode,jdbcType=VARCHAR},
+      #{item.approveUsername,jdbcType=VARCHAR},#{item.jobName,jdbcType=VARCHAR},
+      #{item.approveUserId,jdbcType=VARCHAR},#{item.jobId,jdbcType=VARCHAR},#{item.nextNodeNo,jdbcType=VARCHAR}
+      )
+    </foreach>
+
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    insert into CW_WF_WORK_NODE_ITEM
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="nodeType != null">
+        NODE_TYPE,
+      </if>
+      <if test="nodeState != null">
+        NODE_STATE,
+      </if>
+      <if test="approveRole != null">
+        APPROVE_ROLE,
+      </if>
+      <if test="deptNo != null">
+        DEPT_NO,
+      </if>
+      <if test="jobNo != null">
+        JOB_NO,
+      </if>
+      <if test="approveUser != null">
+        APPROVE_USER,
+      </if>
+      <if test="nodeNo != null">
+        NODE_NO,
+      </if>
+      <if test="nodeName != null">
+        NODE_NAME,
+      </if>
+      <if test="nodeExpress != null">
+        NODE_EXPRESS,
+      </if>
+      <if test="wfId != null">
+        WF_ID,
+      </if>
+      <if test="gatherId != null">
+        GATHER_ID,
+      </if>
+      <if test="cronId != null">
+        CRON_ID,
+      </if>
+      <if test="nextNodeId != null">
+        NEXT_NODE_ID,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+      <if test="nodeParams != null">
+        NODE_PARAMS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeType != null">
+        #{nodeType,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeState != null">
+        #{nodeState,jdbcType=VARCHAR},
+      </if>
+      <if test="approveRole != null">
+        #{approveRole,jdbcType=VARCHAR},
+      </if>
+      <if test="deptNo != null">
+        #{deptNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobNo != null">
+        #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUser != null">
+        #{approveUser,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeNo != null">
+        #{nodeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeName != null">
+        #{nodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeExpress != null">
+        #{nodeExpress,jdbcType=VARCHAR},
+      </if>
+      <if test="wfId != null">
+        #{wfId,jdbcType=VARCHAR},
+      </if>
+      <if test="gatherId != null">
+        #{gatherId,jdbcType=VARCHAR},
+      </if>
+      <if test="cronId != null">
+        #{cronId,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeId != null">
+        #{nextNodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeParams != null">
+        #{nodeParams,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    update CW_WF_WORK_NODE_ITEM
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeType != null">
+        NODE_TYPE = #{nodeType,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeState != null">
+        NODE_STATE = #{nodeState,jdbcType=VARCHAR},
+      </if>
+      <if test="approveRole != null">
+        APPROVE_ROLE = #{approveRole,jdbcType=VARCHAR},
+      </if>
+      <if test="deptNo != null">
+        DEPT_NO = #{deptNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobNo != null">
+        JOB_NO = #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUser != null">
+        APPROVE_USER = #{approveUser,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeNo != null">
+        NODE_NO = #{nodeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeName != null">
+        NODE_NAME = #{nodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeExpress != null">
+        NODE_EXPRESS = #{nodeExpress,jdbcType=VARCHAR},
+      </if>
+      <if test="wfId != null">
+        WF_ID = #{wfId,jdbcType=VARCHAR},
+      </if>
+      <if test="gatherId != null">
+        GATHER_ID = #{gatherId,jdbcType=VARCHAR},
+      </if>
+      <if test="cronId != null">
+        CRON_ID = #{cronId,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeId != null">
+        NEXT_NODE_ID = #{nextNodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeParams != null">
+        NODE_PARAMS = #{nodeParams,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="start != null">
+        START = #{start,jdbcType=VARCHAR},
+      </if>
+      <if test="previousNodeId != null">
+        PREVIOUS_NODE_ID = #{previousNodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        START_NODE_ID = #{startNodeId,jdbcType=VARCHAR},
+      </if>
+
+      <if test="groupName != null">
+        GROUP_NAME = #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="groupCode != null">
+        GROUP_CODE = #{groupCode,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUsername != null">
+        APPROVE_USERNAME = #{approveUsername,jdbcType=VARCHAR},
+      </if>
+      <if test="jobName != null">
+        JOB_NAME = #{jobName,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUserId != null">
+        APPROVE_USER_ID = #{approveUserId,jdbcType=VARCHAR},
+      </if>
+      <if test="jobId != null">
+        JOB_ID = #{jobId,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeNo != null">
+        NEXT_NODE_NO = #{nextNodeNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    update CW_WF_WORK_NODE_ITEM
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+        `STATUS` = #{status,jdbcType=INTEGER},
+        NODE_TYPE = #{nodeType,jdbcType=VARCHAR},
+        NODE_STATE = #{nodeState,jdbcType=VARCHAR},
+        APPROVE_ROLE = #{approveRole,jdbcType=VARCHAR},
+        DEPT_NO = #{deptNo,jdbcType=VARCHAR},
+        JOB_NO = #{jobNo,jdbcType=VARCHAR},
+        APPROVE_USER = #{approveUser,jdbcType=VARCHAR},
+        NODE_NO = #{nodeNo,jdbcType=VARCHAR},
+        NODE_NAME = #{nodeName,jdbcType=VARCHAR},
+        NODE_EXPRESS = #{nodeExpress,jdbcType=VARCHAR},
+        WF_ID = #{wfId,jdbcType=VARCHAR},
+        GATHER_ID = #{gatherId,jdbcType=VARCHAR},
+        CRON_ID = #{cronId,jdbcType=VARCHAR},
+        NEXT_NODE_ID = #{nextNodeId,jdbcType=VARCHAR},
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+        START = #{start,jdbcType=VARCHAR},
+        PREVIOUS_NODE_ID = #{previousNodeId,jdbcType=VARCHAR},
+        START_NODE_ID = #{startNodeId,jdbcType=VARCHAR},
+        GROUP_NAME = #{groupName,jdbcType=VARCHAR},
+        GROUP_CODE = #{groupCode,jdbcType=VARCHAR},
+        APPROVE_USERNAME = #{approveUsername,jdbcType=VARCHAR},
+        JOB_NAME = #{jobName,jdbcType=VARCHAR},
+        APPROVE_USER_ID = #{approveUserId,jdbcType=VARCHAR},
+        JOB_ID = #{jobId,jdbcType=VARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+        NEXT_NODE_NO = #{nextNodeNo,jdbcType=VARCHAR},
+        NODE_PARAMS = #{nodeParams,jdbcType=LONGVARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.workflow.model.CwWfWorkNodeItem">
+    update CW_WF_WORK_NODE_ITEM
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+        `STATUS` = #{status,jdbcType=INTEGER},
+        NODE_TYPE = #{nodeType,jdbcType=VARCHAR},
+        NODE_STATE = #{nodeState,jdbcType=VARCHAR},
+        APPROVE_ROLE = #{approveRole,jdbcType=VARCHAR},
+        DEPT_NO = #{deptNo,jdbcType=VARCHAR},
+        JOB_NO = #{jobNo,jdbcType=VARCHAR},
+        APPROVE_USER = #{approveUser,jdbcType=VARCHAR},
+        NODE_NO = #{nodeNo,jdbcType=VARCHAR},
+        NODE_NAME = #{nodeName,jdbcType=VARCHAR},
+        NODE_EXPRESS = #{nodeExpress,jdbcType=VARCHAR},
+        WF_ID = #{wfId,jdbcType=VARCHAR},
+        GATHER_ID = #{gatherId,jdbcType=VARCHAR},
+        CRON_ID = #{cronId,jdbcType=VARCHAR},
+        NEXT_NODE_ID = #{nextNodeId,jdbcType=VARCHAR},
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+        START = #{start,jdbcType=VARCHAR},
+        PREVIOUS_NODE_ID = #{previousNodeId,jdbcType=VARCHAR},
+        START_NODE_ID = #{startNodeId,jdbcType=VARCHAR},
+        GROUP_NAME = #{groupName,jdbcType=VARCHAR},
+        GROUP_CODE = #{groupCode,jdbcType=VARCHAR},
+        APPROVE_USERNAME = #{approveUsername,jdbcType=VARCHAR},
+        JOB_NAME = #{jobName,jdbcType=VARCHAR},
+        APPROVE_USER_ID = #{approveUserId,jdbcType=VARCHAR},
+        JOB_ID = #{jobId,jdbcType=VARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+        NEXT_NODE_NO = #{nextNodeNo,jdbcType=VARCHAR},
+        UDF7 = #{udf7,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

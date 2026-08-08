@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.UserGroupMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.UserGroup">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="GroupNo" jdbcType="VARCHAR" property="groupNo" />
+    <result column="GroupName" jdbcType="VARCHAR" property="groupName" />
+    <result column="GroupDesc" jdbcType="VARCHAR" property="groupDesc" />
+    <result column="OrgId" jdbcType="CHAR" property="orgId" />
+    <result column="Scope" jdbcType="VARCHAR" property="scope" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateDate, `CreateUser`, LastModifyUser, LastModifyDate, `Status`, GroupNo,
+    GroupName, GroupDesc, OrgId, `Scope`
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test="requestData.orgId != null and requestData.orgId != '' "> and ((UserGroup.Scope='0' and UserGroup.OrgId = #{requestData.orgId}) or UserGroup.Scope='1')</if>
+      <if test='requestData.groupName != null and  requestData.groupName!=""'> and RoleGroup.GroupName = #{requestData.groupName}</if>
+      <if test='requestData.groupNo != null and  requestData.groupNo!=""'> and RoleGroup.GroupNo =#{requestData.groupNo}  </if>
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from UserGroup UserGroup
+    <include refid="whereAll"></include>
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from UserGroup UserGroup
+    <include refid="whereAll"></include>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from UserGroup
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+
+
+  <select id="selectByUserName" parameterType="java.lang.String" resultType="com.chr.security.module.entity.UserGroup">
+    SELECT ug.* FROM `UserGroup` ug
+                       INNER JOIN  `UserGroupUser` ugu ON ug.Id=ugu.`GroupId`
+                       INNER JOIN UserInfo ui ON ui.Id = ugu.`UserId`
+    where ui.UserName = #{userName,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByUserId" parameterType="java.lang.String" resultType="com.chr.security.module.entity.UserGroup">
+    SELECT ug.* FROM `UserGroup` ug
+                       INNER JOIN  `UserGroupUser` ugu ON ug.Id=ugu.`GroupId`
+    where ugu.UserId = #{userId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from UserGroup
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+
+  <select id="queryCountByUserGrpId" parameterType="String" resultType="int">
+    select count(*) from UserGroupRole where GroupId = #{groupId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteJobRoleItemByUserGrpId" parameterType="String">
+    delete from UserGroupRole where groupId = #{groupId,jdbcType=CHAR}
+  </delete>
+  <insert id="batchInsert" parameterType="Object">
+    insert into UserGroupRole(Id,GroupId,RoleId,RoleType) values
+    <foreach collection="list" separator="," index="index" item="item">
+      (
+      #{item.id},#{item.groupId},#{item.roleId},#{item.roleType}
+      )
+    </foreach>
+  </insert>
+
+  <select id="queryUserByUserGrpId" parameterType="String" resultType="com.chr.security.module.entity.UserInfo">
+     select UserInfo.* from UserInfo UserInfo
+     inner join UserGroupUser UserGroupUser on UserGroupUser.UserId = UserInfo.Id
+     where UserGroupUser.GroupId = #{userId,jdbcType=CHAR}
+  </select>
+
+  <select id="queryCountByUserToGrpId" parameterType="String" resultType="int">
+    select count(*) from UserGroupUser where GroupId = #{groupId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteUserToGrpByUserGrpId" parameterType="String">
+    delete from UserGroupUser where groupId = #{groupId,jdbcType=CHAR}
+  </delete>
+  <insert id="batchInsertUserToGrp" parameterType="Object">
+    insert into UserGroupUser(Id,GroupId,UserId) values
+    <foreach collection="list" separator="," index="index" item="item">
+      (
+      #{item.id},#{item.groupId},#{item.userId}
+      )
+    </foreach>
+  </insert>
+
+
+  <insert id="insert" parameterType="com.chr.security.module.entity.UserGroup">
+    insert into UserGroup (Id, CreateDate, `CreateUser`,
+      LastModifyUser, LastModifyDate, `Status`,
+      GroupNo, GroupName, GroupDesc,
+      OrgId, `Scope`)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{groupNo,jdbcType=VARCHAR}, #{groupName,jdbcType=VARCHAR}, #{groupDesc,jdbcType=VARCHAR},
+      #{orgId,jdbcType=CHAR}, #{scope,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.UserGroup">
+    insert into UserGroup
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createDate != null">
+        CreateDate,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="groupNo != null">
+        GroupNo,
+      </if>
+      <if test="groupName != null">
+        GroupName,
+      </if>
+      <if test="groupDesc != null">
+        GroupDesc,
+      </if>
+      <if test="orgId != null">
+        OrgId,
+      </if>
+      <if test="scope != null">
+        `Scope`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="groupNo != null">
+        #{groupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="groupDesc != null">
+        #{groupDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        #{scope,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.UserGroup">
+    update UserGroup
+    <set>
+      <if test="createDate != null">
+        CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="groupNo != null">
+        GroupNo = #{groupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        GroupName = #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="groupDesc != null">
+        GroupDesc = #{groupDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        OrgId = #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        `Scope` = #{scope,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.UserGroup">
+    update UserGroup
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      GroupNo = #{groupNo,jdbcType=VARCHAR},
+      GroupName = #{groupName,jdbcType=VARCHAR},
+      GroupDesc = #{groupDesc,jdbcType=VARCHAR},
+      OrgId = #{orgId,jdbcType=CHAR},
+      `Scope` = #{scope,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

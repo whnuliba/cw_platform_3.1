@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.PalletContainerHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.PalletContainerHis">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="CtnNo" jdbcType="VARCHAR" property="ctnNo" />
+    <result column="ExtCtnNo" jdbcType="VARCHAR" property="extCtnNo" />
+    <result column="CtnType" jdbcType="CHAR" property="ctnType" />
+    <result column="CtnArea" jdbcType="CHAR" property="ctnArea" />
+    <result column="ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="OnTime" jdbcType="TIMESTAMP" property="onTime" />
+    <result column="LoadState" jdbcType="INTEGER" property="loadState" />
+    <result column="LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="UnbindTime" jdbcType="TIMESTAMP" property="unbindTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, CtnNo, ExtCtnNo, 
+    CtnType, CtnArea, ProcessId, OnTime, LoadState, `LineNo`, LotNo, UnbindTime
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from PalletContainerHis
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from PalletContainerHis
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.PalletContainerHis">
+    insert into PalletContainerHis (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      CtnNo, ExtCtnNo, CtnType, 
+      CtnArea, ProcessId, OnTime, 
+      LoadState, `LineNo`, LotNo, 
+      UnbindTime)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{ctnNo,jdbcType=VARCHAR}, #{extCtnNo,jdbcType=VARCHAR}, #{ctnType,jdbcType=CHAR}, 
+      #{ctnArea,jdbcType=CHAR}, #{processId,jdbcType=CHAR}, #{onTime,jdbcType=TIMESTAMP}, 
+      #{loadState,jdbcType=INTEGER}, #{lineNo,jdbcType=VARCHAR}, #{lotNo,jdbcType=VARCHAR}, 
+      #{unbindTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.PalletContainerHis">
+    insert into PalletContainerHis
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="ctnNo != null">
+        CtnNo,
+      </if>
+      <if test="extCtnNo != null">
+        ExtCtnNo,
+      </if>
+      <if test="ctnType != null">
+        CtnType,
+      </if>
+      <if test="ctnArea != null">
+        CtnArea,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="onTime != null">
+        OnTime,
+      </if>
+      <if test="loadState != null">
+        LoadState,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="unbindTime != null">
+        UnbindTime,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ctnNo != null">
+        #{ctnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="extCtnNo != null">
+        #{extCtnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ctnType != null">
+        #{ctnType,jdbcType=CHAR},
+      </if>
+      <if test="ctnArea != null">
+        #{ctnArea,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="onTime != null">
+        #{onTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="loadState != null">
+        #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="unbindTime != null">
+        #{unbindTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.PalletContainerHis">
+    update PalletContainerHis
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ctnNo != null">
+        CtnNo = #{ctnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="extCtnNo != null">
+        ExtCtnNo = #{extCtnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ctnType != null">
+        CtnType = #{ctnType,jdbcType=CHAR},
+      </if>
+      <if test="ctnArea != null">
+        CtnArea = #{ctnArea,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="onTime != null">
+        OnTime = #{onTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="loadState != null">
+        LoadState = #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="unbindTime != null">
+        UnbindTime = #{unbindTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.PalletContainerHis">
+    update PalletContainerHis
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CtnNo = #{ctnNo,jdbcType=VARCHAR},
+      ExtCtnNo = #{extCtnNo,jdbcType=VARCHAR},
+      CtnType = #{ctnType,jdbcType=CHAR},
+      CtnArea = #{ctnArea,jdbcType=CHAR},
+      ProcessId = #{processId,jdbcType=CHAR},
+      OnTime = #{onTime,jdbcType=TIMESTAMP},
+      LoadState = #{loadState,jdbcType=INTEGER},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      UnbindTime = #{unbindTime,jdbcType=TIMESTAMP}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

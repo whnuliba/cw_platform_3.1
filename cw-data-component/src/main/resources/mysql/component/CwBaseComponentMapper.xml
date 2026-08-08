@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwBaseComponentMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwBaseComponent">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="PN" jdbcType="VARCHAR" property="pn" />
+    <result column="PRODUCT_NAME" jdbcType="VARCHAR" property="productName" />
+    <result column="PRODUCT_DSC" jdbcType="VARCHAR" property="productDsc" />
+    <result column="UNIT" jdbcType="VARCHAR" property="unit" />
+    <result column="UNIT1" jdbcType="VARCHAR" property="unit1" />
+    <result column="DRAWING_CODE" jdbcType="VARCHAR" property="drawingCode" />
+    <result column="PM_TYPE" jdbcType="VARCHAR" property="pmType" />
+    <result column="ABC_CATE" jdbcType="VARCHAR" property="abcCate" />
+    <result column="SP_PM_TYPE" jdbcType="VARCHAR" property="spPmType" />
+    <result column="SPEC" jdbcType="VARCHAR" property="spec" />
+    <result column="IS_KEY" jdbcType="INTEGER" property="isKey" />
+    <result column="IS_LOT" jdbcType="INTEGER" property="isLot" />
+    <result column="WH_NO" jdbcType="VARCHAR" property="whNo" />
+    <result column="WH_NAME" jdbcType="VARCHAR" property="whName" />
+    <result column="MIN_PACK" jdbcType="DECIMAL" property="minPack" />
+    <result column="PACK_SPEC" jdbcType="VARCHAR" property="packSpec" />
+    <result column="PULL_TYPE" jdbcType="VARCHAR" property="pullType" />
+    <result column="SUPPLIER_NO" jdbcType="VARCHAR" property="supplierNo" />
+    <result column="LOT_NO" jdbcType="VARCHAR" property="lotNo" />
+    <result column="SEQ_NO" jdbcType="VARCHAR" property="seqNo" />
+    <result column="DIST_TYPE" jdbcType="VARCHAR" property="distType" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="PERMISSION" jdbcType="VARCHAR" property="permission" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, PN, PRODUCT_NAME, 
+    PRODUCT_DSC, UNIT, UNIT1, DRAWING_CODE, PM_TYPE, ABC_CATE, SP_PM_TYPE, SPEC, IS_KEY, 
+    IS_LOT, WH_NO, WH_NAME, MIN_PACK, PACK_SPEC, PULL_TYPE, SUPPLIER_NO, LOT_NO, SEQ_NO, 
+    DIST_TYPE, FACTORY_NO, PERMISSION
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_BASE_COMPONENT
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_BASE_COMPONENT
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwBaseComponent">
+    insert into CW_BASE_COMPONENT (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, 
+      PN, PRODUCT_NAME, PRODUCT_DSC, 
+      UNIT, UNIT1, DRAWING_CODE, 
+      PM_TYPE, ABC_CATE, SP_PM_TYPE, 
+      SPEC, IS_KEY, IS_LOT, 
+      WH_NO, WH_NAME, MIN_PACK, 
+      PACK_SPEC, PULL_TYPE, SUPPLIER_NO, 
+      LOT_NO, SEQ_NO, DIST_TYPE, 
+      FACTORY_NO, PERMISSION)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{pn,jdbcType=VARCHAR}, #{productName,jdbcType=VARCHAR}, #{productDsc,jdbcType=VARCHAR}, 
+      #{unit,jdbcType=VARCHAR}, #{unit1,jdbcType=VARCHAR}, #{drawingCode,jdbcType=VARCHAR}, 
+      #{pmType,jdbcType=VARCHAR}, #{abcCate,jdbcType=VARCHAR}, #{spPmType,jdbcType=VARCHAR}, 
+      #{spec,jdbcType=VARCHAR}, #{isKey,jdbcType=INTEGER}, #{isLot,jdbcType=INTEGER}, 
+      #{whNo,jdbcType=VARCHAR}, #{whName,jdbcType=VARCHAR}, #{minPack,jdbcType=DECIMAL}, 
+      #{packSpec,jdbcType=VARCHAR}, #{pullType,jdbcType=VARCHAR}, #{supplierNo,jdbcType=VARCHAR}, 
+      #{lotNo,jdbcType=VARCHAR}, #{seqNo,jdbcType=VARCHAR}, #{distType,jdbcType=VARCHAR}, 
+      #{factoryNo,jdbcType=VARCHAR}, #{permission,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwBaseComponent">
+    insert into CW_BASE_COMPONENT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="pn != null">
+        PN,
+      </if>
+      <if test="productName != null">
+        PRODUCT_NAME,
+      </if>
+      <if test="productDsc != null">
+        PRODUCT_DSC,
+      </if>
+      <if test="unit != null">
+        UNIT,
+      </if>
+      <if test="unit1 != null">
+        UNIT1,
+      </if>
+      <if test="drawingCode != null">
+        DRAWING_CODE,
+      </if>
+      <if test="pmType != null">
+        PM_TYPE,
+      </if>
+      <if test="abcCate != null">
+        ABC_CATE,
+      </if>
+      <if test="spPmType != null">
+        SP_PM_TYPE,
+      </if>
+      <if test="spec != null">
+        SPEC,
+      </if>
+      <if test="isKey != null">
+        IS_KEY,
+      </if>
+      <if test="isLot != null">
+        IS_LOT,
+      </if>
+      <if test="whNo != null">
+        WH_NO,
+      </if>
+      <if test="whName != null">
+        WH_NAME,
+      </if>
+      <if test="minPack != null">
+        MIN_PACK,
+      </if>
+      <if test="packSpec != null">
+        PACK_SPEC,
+      </if>
+      <if test="pullType != null">
+        PULL_TYPE,
+      </if>
+      <if test="supplierNo != null">
+        SUPPLIER_NO,
+      </if>
+      <if test="lotNo != null">
+        LOT_NO,
+      </if>
+      <if test="seqNo != null">
+        SEQ_NO,
+      </if>
+      <if test="distType != null">
+        DIST_TYPE,
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO,
+      </if>
+      <if test="permission != null">
+        PERMISSION,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="pn != null">
+        #{pn,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productDsc != null">
+        #{productDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="unit1 != null">
+        #{unit1,jdbcType=VARCHAR},
+      </if>
+      <if test="drawingCode != null">
+        #{drawingCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pmType != null">
+        #{pmType,jdbcType=VARCHAR},
+      </if>
+      <if test="abcCate != null">
+        #{abcCate,jdbcType=VARCHAR},
+      </if>
+      <if test="spPmType != null">
+        #{spPmType,jdbcType=VARCHAR},
+      </if>
+      <if test="spec != null">
+        #{spec,jdbcType=VARCHAR},
+      </if>
+      <if test="isKey != null">
+        #{isKey,jdbcType=INTEGER},
+      </if>
+      <if test="isLot != null">
+        #{isLot,jdbcType=INTEGER},
+      </if>
+      <if test="whNo != null">
+        #{whNo,jdbcType=VARCHAR},
+      </if>
+      <if test="whName != null">
+        #{whName,jdbcType=VARCHAR},
+      </if>
+      <if test="minPack != null">
+        #{minPack,jdbcType=DECIMAL},
+      </if>
+      <if test="packSpec != null">
+        #{packSpec,jdbcType=VARCHAR},
+      </if>
+      <if test="pullType != null">
+        #{pullType,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierNo != null">
+        #{supplierNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="seqNo != null">
+        #{seqNo,jdbcType=VARCHAR},
+      </if>
+      <if test="distType != null">
+        #{distType,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        #{permission,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwBaseComponent">
+    update CW_BASE_COMPONENT
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="pn != null">
+        PN = #{pn,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        PRODUCT_NAME = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productDsc != null">
+        PRODUCT_DSC = #{productDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        UNIT = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="unit1 != null">
+        UNIT1 = #{unit1,jdbcType=VARCHAR},
+      </if>
+      <if test="drawingCode != null">
+        DRAWING_CODE = #{drawingCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pmType != null">
+        PM_TYPE = #{pmType,jdbcType=VARCHAR},
+      </if>
+      <if test="abcCate != null">
+        ABC_CATE = #{abcCate,jdbcType=VARCHAR},
+      </if>
+      <if test="spPmType != null">
+        SP_PM_TYPE = #{spPmType,jdbcType=VARCHAR},
+      </if>
+      <if test="spec != null">
+        SPEC = #{spec,jdbcType=VARCHAR},
+      </if>
+      <if test="isKey != null">
+        IS_KEY = #{isKey,jdbcType=INTEGER},
+      </if>
+      <if test="isLot != null">
+        IS_LOT = #{isLot,jdbcType=INTEGER},
+      </if>
+      <if test="whNo != null">
+        WH_NO = #{whNo,jdbcType=VARCHAR},
+      </if>
+      <if test="whName != null">
+        WH_NAME = #{whName,jdbcType=VARCHAR},
+      </if>
+      <if test="minPack != null">
+        MIN_PACK = #{minPack,jdbcType=DECIMAL},
+      </if>
+      <if test="packSpec != null">
+        PACK_SPEC = #{packSpec,jdbcType=VARCHAR},
+      </if>
+      <if test="pullType != null">
+        PULL_TYPE = #{pullType,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierNo != null">
+        SUPPLIER_NO = #{supplierNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LOT_NO = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="seqNo != null">
+        SEQ_NO = #{seqNo,jdbcType=VARCHAR},
+      </if>
+      <if test="distType != null">
+        DIST_TYPE = #{distType,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        PERMISSION = #{permission,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwBaseComponent">
+    update CW_BASE_COMPONENT
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      PN = #{pn,jdbcType=VARCHAR},
+      PRODUCT_NAME = #{productName,jdbcType=VARCHAR},
+      PRODUCT_DSC = #{productDsc,jdbcType=VARCHAR},
+      UNIT = #{unit,jdbcType=VARCHAR},
+      UNIT1 = #{unit1,jdbcType=VARCHAR},
+      DRAWING_CODE = #{drawingCode,jdbcType=VARCHAR},
+      PM_TYPE = #{pmType,jdbcType=VARCHAR},
+      ABC_CATE = #{abcCate,jdbcType=VARCHAR},
+      SP_PM_TYPE = #{spPmType,jdbcType=VARCHAR},
+      SPEC = #{spec,jdbcType=VARCHAR},
+      IS_KEY = #{isKey,jdbcType=INTEGER},
+      IS_LOT = #{isLot,jdbcType=INTEGER},
+      WH_NO = #{whNo,jdbcType=VARCHAR},
+      WH_NAME = #{whName,jdbcType=VARCHAR},
+      MIN_PACK = #{minPack,jdbcType=DECIMAL},
+      PACK_SPEC = #{packSpec,jdbcType=VARCHAR},
+      PULL_TYPE = #{pullType,jdbcType=VARCHAR},
+      SUPPLIER_NO = #{supplierNo,jdbcType=VARCHAR},
+      LOT_NO = #{lotNo,jdbcType=VARCHAR},
+      SEQ_NO = #{seqNo,jdbcType=VARCHAR},
+      DIST_TYPE = #{distType,jdbcType=VARCHAR},
+      FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      PERMISSION = #{permission,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

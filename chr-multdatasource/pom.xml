@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>platform</artifactId>
+        <groupId>com.chr</groupId>
+        <version>3.0.0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>chr-multdatasource</artifactId>
+   <dependencies><!-- https://mvnrepository.com/artifact/org.aspectj/aspectjweaver -->
+       <dependency>
+           <groupId>org.aspectj</groupId>
+           <artifactId>aspectjweaver</artifactId>
+           <version>1.9.6</version>
+       </dependency>
+       <dependency>
+           <groupId>org.yaml</groupId>
+           <artifactId>snakeyaml</artifactId>
+           <version>1.25</version>
+       </dependency>
+       <!-- https://mvnrepository.com/artifact/redis.clients/jedis -->
+       <dependency>
+           <groupId>redis.clients</groupId>
+           <artifactId>jedis</artifactId>
+           <version>4.2.3</version>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-common</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+           <scope>compile</scope>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-data</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+           <scope>compile</scope>
+       </dependency>
+       <dependency>
+           <groupId>com.oracle.database.jdbc</groupId>
+           <artifactId>ojdbc8</artifactId>
+       </dependency>
+   </dependencies>
+
+</project>

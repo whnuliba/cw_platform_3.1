@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CancelCellFilterInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CancelCellFilterInfo">
+    <id column="CancelCellFilterInfo_Id" jdbcType="BIGINT" property="id" />
+    <result column="CancelCellFilterInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CancelCellFilterInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CancelCellFilterInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CancelCellFilterInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CancelCellFilterInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="CancelCellFilterInfo_LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="CancelCellFilterInfo_FactoryNo" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="CancelCellFilterInfo_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CancelCellFilterInfo_Reason" jdbcType="VARCHAR" property="reason" />
+    <result column="CancelCellFilterInfo_WorkType" jdbcType="VARCHAR" property="workType" />
+    <result column="CancelCellFilterInfo_ProcessNo" jdbcType="VARCHAR" property="processNo" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    CancelCellFilterInfo.Id as CancelCellFilterInfo_Id, CancelCellFilterInfo.CreateTime as CancelCellFilterInfo_CreateTime, 
+    CancelCellFilterInfo.`CreateUser` as `CancelCellFilterInfo_CreateUser`, CancelCellFilterInfo.LastModifyTime as CancelCellFilterInfo_LastModifyTime, 
+    CancelCellFilterInfo.LastModifyUser as CancelCellFilterInfo_LastModifyUser, CancelCellFilterInfo.`Status` as `CancelCellFilterInfo_Status`, 
+    CancelCellFilterInfo.`LineNo` as `CancelCellFilterInfo_LineNo`, CancelCellFilterInfo.FactoryNo as CancelCellFilterInfo_FactoryNo, 
+    CancelCellFilterInfo.CellBarCode as CancelCellFilterInfo_CellBarCode, CancelCellFilterInfo.Reason as CancelCellFilterInfo_Reason, CancelCellFilterInfo.WorkType as CancelCellFilterInfo_WorkType,
+     CancelCellFilterInfo.ProcessNo as CancelCellFilterInfo_ProcessNo
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CancelCellFilterInfo CancelCellFilterInfo
+    where CancelCellFilterInfo.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CancelCellFilterInfo
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="batchInsert">
+    insert into CancelCellFilterInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+    LastModifyUser, `Status`, `LineNo`,
+    FactoryNo, CellBarCode, Reason,WorkType,ProcessNo
+    ) values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.lineNo,jdbcType=VARCHAR},
+      #{item.factoryNo,jdbcType=VARCHAR}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.reason,jdbcType=VARCHAR}, #{item.workType,jdbcType=VARCHAR}, #{item.processNo,jdbcType=VARCHAR}
+      )
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CancelCellFilterInfo" useGeneratedKeys="true">
+    insert into CancelCellFilterInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, `LineNo`, 
+      FactoryNo, CellBarCode, Reason,WorkType,ProcessNo
+      )
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{lineNo,jdbcType=VARCHAR}, 
+      #{factoryNo,jdbcType=VARCHAR}, #{cellBarCode,jdbcType=VARCHAR}, #{reason,jdbcType=VARCHAR}, #{item.workType,jdbcType=VARCHAR}, #{item.processNo,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CancelCellFilterInfo" useGeneratedKeys="true">
+    insert into CancelCellFilterInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="factoryNo != null">
+        FactoryNo,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="reason != null">
+        Reason,
+      </if>
+      <if test="workType != null">
+        WorkType,
+      </if>
+      <if  test="processNo != null">
+        ProcessNo
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CAHR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="reason != null">
+        #{reason,jdbcType=VARCHAR},
+      </if>
+      <if test="workType != null">
+        #{workType,jdbcType=VARCHAR},
+      </if>
+      <if  test="processNo != null">
+       #{processNo,jdbcType=VARCHAR}
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CancelCellFilterInfo">
+    update CancelCellFilterInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FactoryNo = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="reason != null">
+        Reason = #{reason,jdbcType=VARCHAR},
+      </if>
+      <if test="workType != null">
+       WorkType= #{workType,jdbcType=VARCHAR},
+      </if>
+      <if  test="processNo != null">
+        ProcessNo= #{processNo,jdbcType=VARCHAR}
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CancelCellFilterInfo">
+    update CancelCellFilterInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      FactoryNo = #{factoryNo,jdbcType=VARCHAR},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      Reason = #{reason,jdbcType=VARCHAR},
+      WorkType =#{workType,jdbcType=VARCHAR},
+      ProcessNo =#{processNo,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

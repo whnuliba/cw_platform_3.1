@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.LaserWeldFmsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.LaserWeldFmsHis">
+    <result column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="LcSpeed" jdbcType="DECIMAL" property="lcSpeed" />
+    <result column="LcFrequency" jdbcType="DECIMAL" property="lcFrequency" />
+    <result column="WashTime" jdbcType="INTEGER" property="washTime" />
+    <result column="PeakPower" jdbcType="DECIMAL" property="peakPower" />
+    <result column="Frequency" jdbcType="DECIMAL" property="frequency" />
+    <result column="WeldSpeed" jdbcType="DECIMAL" property="weldSpeed" />
+    <result column="Defocus" jdbcType="DECIMAL" property="defocus" />
+    <result column="PulseWidth" jdbcType="DECIMAL" property="pulseWidth" />
+    <result column="OffsetTop" jdbcType="DECIMAL" property="offsetTop" />
+    <result column="WeldOffset" jdbcType="DECIMAL" property="weldOffset" />
+    <result column="ProtFlow" jdbcType="DECIMAL" property="protFlow" />
+    <result column="TecStrength" jdbcType="DECIMAL" property="tecStrength" />
+    <result column="MaxPenetration" jdbcType="DECIMAL" property="maxPenetration" />
+    <result column="MaxWidth" jdbcType="DECIMAL" property="maxWidth" />
+    <result column="EffectivePenetration" jdbcType="DECIMAL" property="effectivePenetration" />
+    <result column="WeldStation" jdbcType="VARCHAR" property="weldStation" />
+    <result column="BnNo" jdbcType="VARCHAR" property="bnNo" />
+    <result column="Result" jdbcType="VARCHAR" property="result" />
+    <result column="WeldCheck" jdbcType="VARCHAR" property="weldCheck" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="LaserZAway" jdbcType="DECIMAL" property="laserZAway" />
+    <result column="LaserDefocus" jdbcType="DECIMAL" property="laserDefocus" />
+    <result column="LaserPower" jdbcType="DECIMAL" property="laserPower" />
+    <result column="ProtectPress" jdbcType="DECIMAL" property="protectPress" />
+    <result column="LaserFullPower" jdbcType="DECIMAL" property="laserFullPower" />
+    <result column="LaserFullSpeed" jdbcType="DECIMAL" property="laserFullSpeed" />
+    <result column="LaserFullPulseWidth" jdbcType="DECIMAL" property="laserFullPulseWidth" />
+    <result column="LaserDefocusAmount" jdbcType="DECIMAL" property="laserDefocusAmount" />
+    <result column="LaserProtFlow" jdbcType="DECIMAL" property="laserProtFlow" />
+    <result column="DustWindSpeed" jdbcType="DECIMAL" property="dustWindSpeed" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="TopCover" jdbcType="VARCHAR" property="topCover" />
+    <result column="JigName" jdbcType="VARCHAR" property="jigName" />
+    <result column="CleanCcdResult" jdbcType="VARCHAR" property="cleanCcdResult" />
+    <result column="NailResult" jdbcType="VARCHAR" property="nailResult" />
+    <result column="WeldCcdResult" jdbcType="VARCHAR" property="weldCcdResult" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+  </resultMap>
+
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from LaserWeld
+    <include refid="whereSql"></include>
+    order by id desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="int">
+    select count(1) from LaserWeld
+    <include refid="whereSql"></include>
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.lotNo != null and requestData.lotNo != ""'> and lotNo like concat('%',#{requestData.lotNo},'%') </if>
+      <if test='requestData.cellType != null and requestData.cellType != ""'> and cellType like concat('%',#{requestData.cellType},'%') </if>
+      <if test='requestData.workNo != null and requestData.workNo != ""'> and workNo like concat('%',#{requestData.workNo},'%') </if>
+      <if test='requestData.workShift != null and requestData.workShift != ""'> and workShift like concat('%',#{requestData.workShift},'%') </if>
+      <if test="requestData.deviceState != null "> and deviceState = #{requestData.deviceState} </if>
+      <if test="requestData.inStation != null "> and inStation = #{requestData.inStation} </if>
+      <if test="requestData.outStation != null "> and outStation = #{requestData.outStation} </if>
+      <if test='requestData.cellBarCode != null and requestData.cellBarCode != ""'> and cellBarCode like concat('%',#{requestData.cellBarCode},'%') </if>
+      <if test='requestData.workPeople != null and requestData.workPeople != ""'> and workPeople like concat('%',#{requestData.workPeople},'%') </if>
+      <if test='requestData.deviceNo != null and requestData.deviceNo != ""'> and deviceNo like concat('%',#{requestData.deviceNo},'%') </if>
+      <if test="requestData.cellState != null "> and cellState = #{requestData.cellState} </if>
+      <if test='requestData.processName != null and requestData.processName != ""'> and processName like concat('%',#{requestData.processName},'%') </if>
+      <if test='requestData.lineId != null and requestData.lineId != ""'> and lineId like concat('%',#{requestData.lineId},'%') </if>
+      <if test="requestData.lcSpeed != null "> and lcSpeed = #{requestData.lcSpeed} </if>
+      <if test="requestData.lcFrequency != null "> and lcFrequency = #{requestData.lcFrequency} </if>
+      <if test="requestData.washTime != null "> and washTime = #{requestData.washTime} </if>
+      <if test="requestData.peakPower != null "> and peakPower = #{requestData.peakPower} </if>
+      <if test="requestData.frequency != null "> and frequency = #{requestData.frequency} </if>
+      <if test="requestData.weldSpeed != null "> and weldSpeed = #{requestData.weldSpeed} </if>
+      <if test="requestData.defocus != null "> and defocus = #{requestData.defocus} </if>
+      <if test="requestData.pulseWidth != null "> and pulseWidth = #{requestData.pulseWidth} </if>
+      <if test="requestData.offsetTop != null "> and offsetTop = #{requestData.offsetTop} </if>
+      <if test="requestData.weldOffset != null "> and weldOffset = #{requestData.weldOffset} </if>
+      <if test="requestData.protFlow != null "> and protFlow = #{requestData.protFlow} </if>
+      <if test="requestData.tecStrength != null "> and tecStrength = #{requestData.tecStrength} </if>
+      <if test="requestData.maxPenetration != null "> and maxPenetration = #{requestData.maxPenetration} </if>
+      <if test="requestData.maxWidth != null "> and maxWidth = #{requestData.maxWidth} </if>
+      <if test="requestData.effectivePenetration != null "> and effectivePenetration = #{requestData.effectivePenetration} </if>
+      <if test='requestData.weldStation != null and requestData.weldStation != ""'> and weldStation like concat('%',#{requestData.weldStation},'%') </if>
+      <if test='requestData.bnNo != null and requestData.bnNo != ""'> and bnNo like concat('%',#{requestData.bnNo},'%') </if>
+      <if test='requestData.result != null and requestData.result != ""'> and result like concat('%',#{requestData.result},'%') </if>
+      <if test='requestData.weldCheck != null and requestData.weldCheck != ""'> and weldCheck like concat('%',#{requestData.weldCheck},'%') </if>
+      <if test='requestData.flowVersion != null and requestData.flowVersion != ""'> and flowVersion like concat('%',#{requestData.flowVersion},'%') </if>
+      <if test='requestData.flowCode != null and requestData.flowCode != ""'> and flowCode like concat('%',#{requestData.flowCode},'%') </if>
+      <if test="requestData.laserZAway != null "> and laserZAway = #{requestData.laserZAway} </if>
+      <if test="requestData.laserDefocus != null "> and laserDefocus = #{requestData.laserDefocus} </if>
+      <if test="requestData.laserPower != null "> and laserPower = #{requestData.laserPower} </if>
+      <if test="requestData.protectPress != null "> and protectPress = #{requestData.protectPress} </if>
+      <if test="requestData.laserFullPower != null "> and laserFullPower = #{requestData.laserFullPower} </if>
+      <if test="requestData.laserFullSpeed != null "> and laserFullSpeed = #{requestData.laserFullSpeed} </if>
+      <if test="requestData.laserFullPulseWidth != null "> and laserFullPulseWidth = #{requestData.laserFullPulseWidth} </if>
+      <if test="requestData.laserDefocusAmount != null "> and laserDefocusAmount = #{requestData.laserDefocusAmount} </if>
+      <if test="requestData.laserProtFlow != null "> and laserProtFlow = #{requestData.laserProtFlow} </if>
+      <if test="requestData.dustWindSpeed != null "> and dustWindSpeed = #{requestData.dustWindSpeed} </if>
+      <if test='requestData.remark != null and requestData.remark != ""'> and remark like concat('%',#{requestData.remark},'%') </if>
+      <if test='requestData.topCover != null and requestData.topCover != ""'> and topCover like concat('%',#{requestData.topCover},'%') </if>
+      <if test='requestData.jigName != null and requestData.jigName != ""'> and jigName like concat('%',#{requestData.jigName},'%') </if>
+      <if test='requestData.cleanCcdResult != null and requestData.cleanCcdResult != ""'> and cleanCcdResult like concat('%',#{requestData.cleanCcdResult},'%') </if>
+      <if test='requestData.nailResult != null and requestData.nailResult != ""'> and nailResult like concat('%',#{requestData.nailResult},'%') </if>
+      <if test='requestData.weldCcdResult != null and requestData.weldCcdResult != ""'> and weldCcdResult like concat('%',#{requestData.weldCcdResult},'%') </if>
+      <if test='requestData.errorCode != null and requestData.errorCode != ""'> and errorCode like concat('%',#{requestData.errorCode},'%') </if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+    </where>
+  </sql>
+
+  <sql id="Base_Column_List">
+Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      LotNo, CellType, WorkNo,
+      WorkShift, DeviceState, InStation,
+      OutStation, CellBarCode, WorkPeople,
+      DeviceNo, CellState, ProcessName,
+      LineId, LcSpeed, LcFrequency,
+      WashTime, PeakPower, Frequency,
+      WeldSpeed, Defocus, PulseWidth,
+      OffsetTop, WeldOffset, ProtFlow,
+      TecStrength, MaxPenetration, MaxWidth,
+      EffectivePenetration, WeldStation, BnNo,
+      `Result`, WeldCheck, FlowVersion,
+      FlowCode, LaserZAway, LaserDefocus,
+      LaserPower, ProtectPress, LaserFullPower,
+      LaserFullSpeed, LaserFullPulseWidth, LaserDefocusAmount,
+      LaserProtFlow, DustWindSpeed, Remark,
+      TopCover, JigName, CleanCcdResult,
+      NailResult, WeldCcdResult, ErrorCode
+  </sql>
+
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.LaserWeldFmsHis">
+    insert into LaserWeld (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      LotNo, CellType, WorkNo, 
+      WorkShift, DeviceState, InStation, 
+      OutStation, CellBarCode, WorkPeople, 
+      DeviceNo, CellState, ProcessName, 
+      LineId, LcSpeed, LcFrequency, 
+      WashTime, PeakPower, Frequency, 
+      WeldSpeed, Defocus, PulseWidth, 
+      OffsetTop, WeldOffset, ProtFlow, 
+      TecStrength, MaxPenetration, MaxWidth, 
+      EffectivePenetration, WeldStation, BnNo, 
+      `Result`, WeldCheck, FlowVersion, 
+      FlowCode, LaserZAway, LaserDefocus, 
+      LaserPower, ProtectPress, LaserFullPower, 
+      LaserFullSpeed, LaserFullPulseWidth, LaserDefocusAmount, 
+      LaserProtFlow, DustWindSpeed, Remark, 
+      TopCover, JigName, CleanCcdResult, 
+      NailResult, WeldCcdResult, ErrorCode
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, 
+      #{lineId,jdbcType=CHAR}, #{lcSpeed,jdbcType=DECIMAL}, #{lcFrequency,jdbcType=DECIMAL}, 
+      #{washTime,jdbcType=INTEGER}, #{peakPower,jdbcType=DECIMAL}, #{frequency,jdbcType=DECIMAL}, 
+      #{weldSpeed,jdbcType=DECIMAL}, #{defocus,jdbcType=DECIMAL}, #{pulseWidth,jdbcType=DECIMAL}, 
+      #{offsetTop,jdbcType=DECIMAL}, #{weldOffset,jdbcType=DECIMAL}, #{protFlow,jdbcType=DECIMAL}, 
+      #{tecStrength,jdbcType=DECIMAL}, #{maxPenetration,jdbcType=DECIMAL}, #{maxWidth,jdbcType=DECIMAL}, 
+      #{effectivePenetration,jdbcType=DECIMAL}, #{weldStation,jdbcType=VARCHAR}, #{bnNo,jdbcType=VARCHAR}, 
+      #{result,jdbcType=VARCHAR}, #{weldCheck,jdbcType=VARCHAR}, #{flowVersion,jdbcType=VARCHAR}, 
+      #{flowCode,jdbcType=VARCHAR}, #{laserZAway,jdbcType=DECIMAL}, #{laserDefocus,jdbcType=DECIMAL}, 
+      #{laserPower,jdbcType=DECIMAL}, #{protectPress,jdbcType=DECIMAL}, #{laserFullPower,jdbcType=DECIMAL}, 
+      #{laserFullSpeed,jdbcType=DECIMAL}, #{laserFullPulseWidth,jdbcType=DECIMAL}, #{laserDefocusAmount,jdbcType=DECIMAL}, 
+      #{laserProtFlow,jdbcType=DECIMAL}, #{dustWindSpeed,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR}, 
+      #{topCover,jdbcType=VARCHAR}, #{jigName,jdbcType=VARCHAR}, #{cleanCcdResult,jdbcType=VARCHAR}, 
+      #{nailResult,jdbcType=VARCHAR}, #{weldCcdResult,jdbcType=VARCHAR}, #{errorCode,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.LaserWeldFmsHis">
+    insert into LaserWeld
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="lcSpeed != null">
+        LcSpeed,
+      </if>
+      <if test="lcFrequency != null">
+        LcFrequency,
+      </if>
+      <if test="washTime != null">
+        WashTime,
+      </if>
+      <if test="peakPower != null">
+        PeakPower,
+      </if>
+      <if test="frequency != null">
+        Frequency,
+      </if>
+      <if test="weldSpeed != null">
+        WeldSpeed,
+      </if>
+      <if test="defocus != null">
+        Defocus,
+      </if>
+      <if test="pulseWidth != null">
+        PulseWidth,
+      </if>
+      <if test="offsetTop != null">
+        OffsetTop,
+      </if>
+      <if test="weldOffset != null">
+        WeldOffset,
+      </if>
+      <if test="protFlow != null">
+        ProtFlow,
+      </if>
+      <if test="tecStrength != null">
+        TecStrength,
+      </if>
+      <if test="maxPenetration != null">
+        MaxPenetration,
+      </if>
+      <if test="maxWidth != null">
+        MaxWidth,
+      </if>
+      <if test="effectivePenetration != null">
+        EffectivePenetration,
+      </if>
+      <if test="weldStation != null">
+        WeldStation,
+      </if>
+      <if test="bnNo != null">
+        BnNo,
+      </if>
+      <if test="result != null">
+        `Result`,
+      </if>
+      <if test="weldCheck != null">
+        WeldCheck,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="laserZAway != null">
+        LaserZAway,
+      </if>
+      <if test="laserDefocus != null">
+        LaserDefocus,
+      </if>
+      <if test="laserPower != null">
+        LaserPower,
+      </if>
+      <if test="protectPress != null">
+        ProtectPress,
+      </if>
+      <if test="laserFullPower != null">
+        LaserFullPower,
+      </if>
+      <if test="laserFullSpeed != null">
+        LaserFullSpeed,
+      </if>
+      <if test="laserFullPulseWidth != null">
+        LaserFullPulseWidth,
+      </if>
+      <if test="laserDefocusAmount != null">
+        LaserDefocusAmount,
+      </if>
+      <if test="laserProtFlow != null">
+        LaserProtFlow,
+      </if>
+      <if test="dustWindSpeed != null">
+        DustWindSpeed,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="topCover != null">
+        TopCover,
+      </if>
+      <if test="jigName != null">
+        JigName,
+      </if>
+      <if test="cleanCcdResult != null">
+        CleanCcdResult,
+      </if>
+      <if test="nailResult != null">
+        NailResult,
+      </if>
+      <if test="weldCcdResult != null">
+        WeldCcdResult,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="lcSpeed != null">
+        #{lcSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="lcFrequency != null">
+        #{lcFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="washTime != null">
+        #{washTime,jdbcType=INTEGER},
+      </if>
+      <if test="peakPower != null">
+        #{peakPower,jdbcType=DECIMAL},
+      </if>
+      <if test="frequency != null">
+        #{frequency,jdbcType=DECIMAL},
+      </if>
+      <if test="weldSpeed != null">
+        #{weldSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="defocus != null">
+        #{defocus,jdbcType=DECIMAL},
+      </if>
+      <if test="pulseWidth != null">
+        #{pulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="offsetTop != null">
+        #{offsetTop,jdbcType=DECIMAL},
+      </if>
+      <if test="weldOffset != null">
+        #{weldOffset,jdbcType=DECIMAL},
+      </if>
+      <if test="protFlow != null">
+        #{protFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="tecStrength != null">
+        #{tecStrength,jdbcType=DECIMAL},
+      </if>
+      <if test="maxPenetration != null">
+        #{maxPenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="maxWidth != null">
+        #{maxWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="effectivePenetration != null">
+        #{effectivePenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="weldStation != null">
+        #{weldStation,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="result != null">
+        #{result,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCheck != null">
+        #{weldCheck,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laserZAway != null">
+        #{laserZAway,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocus != null">
+        #{laserDefocus,jdbcType=DECIMAL},
+      </if>
+      <if test="laserPower != null">
+        #{laserPower,jdbcType=DECIMAL},
+      </if>
+      <if test="protectPress != null">
+        #{protectPress,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPower != null">
+        #{laserFullPower,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullSpeed != null">
+        #{laserFullSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPulseWidth != null">
+        #{laserFullPulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocusAmount != null">
+        #{laserDefocusAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="laserProtFlow != null">
+        #{laserProtFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="dustWindSpeed != null">
+        #{dustWindSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="topCover != null">
+        #{topCover,jdbcType=VARCHAR},
+      </if>
+      <if test="jigName != null">
+        #{jigName,jdbcType=VARCHAR},
+      </if>
+      <if test="cleanCcdResult != null">
+        #{cleanCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="nailResult != null">
+        #{nailResult,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCcdResult != null">
+        #{weldCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

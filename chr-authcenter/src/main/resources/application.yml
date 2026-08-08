@@ -1,0 +1,212 @@
+server:
+  port: 8802
+  servlet:
+    context-path: /cw-fms-auth
+  max-http-header-size: 10000000
+  debug: true
+
+mybatis:
+  mapper-locations:
+    #  - classpath*:sqlserver/*/*Mapper.xml
+    - classpath*:mysql/*/*Mapper.xml
+  type-aliases-package: com.chr.**.mapper
+  configuration:
+    map-underscore-to-camel-case: true
+    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+spring:
+  main:
+    allow-circular-references: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    master:
+      password: @c.mes.auth.mysql1.password@
+      #url: jdbc:mysql://10.2.104.84:3306/c-mes-auth?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true&rewriteBatchedStatements=true&useSSL=false
+      url: @c.mes.auth.mysql1.url@
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: @c.mes.auth.mysql1.username@
+      #druid数据源专有配置
+      initialSize: 5
+      minIdle: 5
+      maxActive: 20
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      poolPreparedStatements: true
+      #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+      #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+      #则导入log4j 依赖就行
+      #filters: stat,wall,log4j
+      maxPoolPreparedStatementPerConnectionSize: 20
+      useGlobalDataSourceStat: true
+      connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+    cluster:
+      - key: c-mes-task
+        password: @c.mes.auth.mysql1.password@
+        url: @c.mes.auth.mysql1.url@
+        idle-timeout: 20000
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        type: com.alibaba.druid.pool.DruidDataSource
+        username: @c.mes.auth.mysql1.username@
+        #druid数据源专有配置
+        initialSize: 5
+        minIdle: 5
+        maxActive: 20
+        maxWait: 60000
+        timeBetweenEvictionRunsMillis: 60000
+        minEvictableIdleTimeMillis: 300000
+        validationQuery: SELECT 1
+        testWhileIdle: true
+        testOnBorrow: false
+        testOnReturn: false
+        poolPreparedStatements: true
+        #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+        #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+        #则导入log4j 依赖就行
+        #filters: stat,wall,log4j
+        maxPoolPreparedStatementPerConnectionSize: 20
+        useGlobalDataSourceStat: true
+        connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+
+  thymeleaf:
+    mode: LEGACYHTML5
+    encoding: UTF-8
+    cache: false
+    servlet:
+      content-type: text/html
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  data:
+    mongodb:
+#      host: 10.3.8.129 #指定MongoDB服务地址
+#      port: 27017 #指定端口，默认就为27017
+#      database: admin
+#      authentication-database: admin # 登录认证的逻辑库名
+#      username: root #用户名
+#      password: 123456 #密码
+      uri: mongodb://wanghao:123456@10.3.8.129:27017/chr-db?connectTimeoutMS=5000&socketTimeoutMS=3000&maxPoolSize=30000&minPoolSize=0&maxIdleTimeMS=1000&readPreference=primary&retryWrites=true   #  uri: mongodb://用户名:密码@服务器IP:端口/数据库名
+  redis:
+    host: @c.mes.auth.redis.ip@
+    port: @c.mes.auth.redis.port@
+    database: 2
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+    redisson:
+      file: classpath:redisson.yml
+report:
+  path: @c.mes.auth.log.path@
+logging:
+  config: classpath:log4j2-spring.xml
+  file:
+    path: @c.mes.auth.log.path@
+RSA:
+  privateKey: MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAJM/VGFtMRw1xoGCHB5LaZ+JfNXYhuoUEwLUVoq7Tn01MwtWMqFwd6LmBUyGw5LbNY/oLTvpAsXl1v2iWUSPJKZi2vtTQUvwf7Js1XsgSb4kvSu8xdDqSrTMZ0+a/GC1WcIXOG0o+scJ7o7ZDd7K4GQ5N2N33YrgujSWkxUe8zoPAgMBAAECgYB/aaxVRYvaUjn7tJ8qI6047FpGHL/ZaxdsOlrMXvmy5EbQB312LoCHR6zMJEy1FdQKOyhxD9ZjcdePz1yZM5fMw0z14haxjDV1OOmEf86zNcT2C7EOEmcC3kqcjYB/vv/9UWGiHJgQlexgwTB84q44szO1DVe5pOW3IVzNuWmZ2QJBANxCCq5z0RTMz6oCBsWwSM4ccTl6aGyNMx8r1TsiJrI2hjdqHY0pdfzuIG/oKiuggKAzxhjpaYimTHsAglx0mU0CQQCrJEgDR4CdRVX/8QDKoRnXSK2we2Q2zp1LLPTQiHQ0GcQZjqcoUIqmAjhsBZO+bLbOH2rAi1KIhfkmE9txb1LLAkEAkjPMP0xlZrckySabNDH1wcqjZZHZKuT3ICPKYHwkz3rd0H7Bqufwh7nREjc7dsYNW0nCntqg0LICZktKPPCwqQJBAIWodTFSc2jgULTtlK+rt9HBqhytkWuYW5Htj1kZaJ+UC+nl1jiPBml2THhYtrU+lFpQgP/VD2UeNKH/Wh+yUJcCQH6sMp0BqYAdjUmFzXciXRsMtsi912Con05QZnpfIDE1PycbemZHAzVlS/6FwDJjDjl6b6oT4sGTHCisLF+R8Zc=
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCTP1RhbTEcNcaBghweS2mfiXzV2IbqFBMC1FaKu059NTMLVjKhcHei5gVMhsOS2zWP6C076QLF5db9ollEjySmYtr7U0FL8H+ybNV7IEm+JL0rvMXQ6kq0zGdPmvxgtVnCFzhtKPrHCe6O2Q3eyuBkOTdjd92K4Lo0lpMVHvM6DwIDAQAB
+LOGIN:
+  login: /login
+  logout: c-mes/login
+  not-authority: ROLE_LOGIN
+  au: au
+  un: nu
+  role-name: roleCode
+  #无需认证可访问地址，以逗号隔开
+  antMatchers:
+    - /login.html
+    - /auth
+    - /encrypt-key
+    - /user/is-login
+    - /token
+    #- /login
+    - /**
+    - /authentication/request
+    - /favicon.ico
+    - /code/image
+    - /swagger-ui.html
+    - /v2/**
+    - /swagger-resources/configuration/ui
+    - /swagger-resources
+    - /swagger-resources/configuration/security
+    - /webjars/**
+    - /csrf
+    - /v3/api-docs/**
+    - /springdoc/**
+    - /security/**
+jwt:
+  route:
+    authentication:
+      publicKey: /encrypt-key
+      path: /auth
+  header: Authorization
+  expiration: 604800
+  secret: www.chr-group.net
+  isLoginKey: bak-mes-auth
+  notheaders:
+    - /user/is-login
+    - /mydemo/**
+    - /v3/api-docs/**
+    - /springdoc/**
+    - /*/guest/**
+    - /security/**
+    - /getUser
+    - /article/**
+    - /doc.html
+    - /webjars/**
+    - /v3/**
+  antMatchers:
+    - /webjars/**
+    - /login.html
+    - /auth
+    - /encrypt-key
+    - /token
+    - /validatePathAndToken
+    - /sys/**
+    - /sys-p/**
+    - /sys-params/**
+    #- /login
+    #- /**
+    - /authentication/request
+    - /favicon.ico
+    - /code/image
+    - /swagger-ui.html
+    - /v2/**
+    - /v3/**
+    - /swagger-resources/configuration/ui
+    - /swagger-resources
+    - /swagger-resources/configuration/security
+    - /webjars/**
+    - /csrf
+    - /mydemo/**
+    - /*/guest/**
+    - /v3/api-docs/**
+    - /springdoc/**
+    - /security/**
+    - /getUser
+    - /article/**
+    - /doc.html
+springdoc:
+  swagger-ui:
+    path: /springdoc/docs.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

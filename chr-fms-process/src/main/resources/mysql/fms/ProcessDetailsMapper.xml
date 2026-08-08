@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.fms.process.mapper.ProcessDetailsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.fms.process.entity.ProcessDetails">
+    <id column="ProcessDetails_Id" jdbcType="CHAR" property="id" />
+    <result column="ProcessDetails_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProcessDetails_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProcessDetails_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ProcessDetails_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ProcessDetails_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessDetails_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="ProcessDetails_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="ProcessDetails_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="ProcessDetails_FlowDtId" jdbcType="CHAR" property="flowDtId" />
+    <result column="ProcessDetails_Version" jdbcType="VARCHAR" property="version" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.fms.process.entity.ProcessDetails">
+    <result column="ProcessDetails_ProcessContent" jdbcType="LONGVARCHAR" property="processContent" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ProcessDetails.Id as ProcessDetails_Id, ProcessDetails.CreateTime as ProcessDetails_CreateTime, 
+    ProcessDetails.`CreateUser` as `ProcessDetails_CreateUser`, ProcessDetails.LastModifyTime as ProcessDetails_LastModifyTime, 
+    ProcessDetails.LastModifyUser as ProcessDetails_LastModifyUser, ProcessDetails.`Status` as `ProcessDetails_Status`, 
+    ProcessDetails.ProcessId as ProcessDetails_ProcessId, ProcessDetails.DeviceNo as ProcessDetails_DeviceNo, 
+    ProcessDetails.UseState as ProcessDetails_UseState, ProcessDetails.FlowDtId as ProcessDetails_FlowDtId, ProcessDetails.Version as ProcessDetails_Version
+  </sql>
+  <sql id="Blob_Column_List">
+    ProcessDetails.ProcessContent as ProcessDetails_ProcessContent
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from ProcessDetails ProcessDetails
+    where ProcessDetails.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByFlowDtId" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from ProcessDetails ProcessDetails
+    where ProcessDetails.FlowDtId = #{flowDtId,jdbcType=CHAR}
+  </select>
+  <select id="selectByProcessId" resultMap="BaseResultMap">
+    select <include refid="Blob_Column_List" /> from ProcessDetails
+    where ProcessId = #{processId}
+    and FlowDtId = #{flowDtId}
+  </select>
+  <select id="selectCountByFlowDtId" parameterType="java.lang.String" resultType="int">
+    select
+    count(*)
+    from ProcessDetails ProcessDetails
+    where ProcessDetails.FlowDtId = #{flowDtId,jdbcType=CHAR}
+  </select>
+  <select id="queryProcessDtsByFlowDtsId" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from ProcessDetails ProcessDetails where FlowDtId in
+    <foreach item="item" index="index" collection="list" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+  <delete id="deleteProcessDtsByFlowDtsId" parameterType="List">
+    delete from ProcessDetails where FlowDtId in
+    <foreach item="item" index="index" collection="list" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </delete>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ProcessDetails
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <delete id="deleteByFlowDtId" parameterType="java.lang.String">
+    delete from ProcessDetails
+    where FlowDtId = #{flowDtId,jdbcType=CHAR}
+  </delete>
+
+
+
+  <insert id="insertBatch" parameterType="com.chr.fms.process.entity.ProcessDetails">
+    insert into ProcessDetails (Id,CreateTime, `CreateUser`, LastModifyTime,
+    LastModifyUser, `Status`, ProcessId,
+    DeviceNo, UseState, FlowDtId,
+    ProcessContent)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=CHAR},#{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.processId,jdbcType=CHAR},
+      #{item.deviceNo,jdbcType=VARCHAR}, #{item.useState,jdbcType=INTEGER}, #{item.flowDtId,jdbcType=CHAR},
+      #{item.processContent,jdbcType=LONGVARCHAR})
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessDetails" useGeneratedKeys="true">
+    insert into ProcessDetails (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, ProcessId, 
+      DeviceNo, UseState, FlowDtId, 
+      ProcessContent)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{processId,jdbcType=CHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{flowDtId,jdbcType=CHAR}, 
+      #{processContent,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessDetails" useGeneratedKeys="true">
+    insert into ProcessDetails
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="flowDtId != null">
+        FlowDtId,
+      </if>
+      <if test="processContent != null">
+        ProcessContent,
+      </if>
+      <if test="version != null">
+        Vsersion,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="flowDtId != null">
+        #{flowDtId,jdbcType=CHAR},
+      </if>
+      <if test="processContent != null">
+        #{processContent,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="version != null">
+        #{version,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.fms.process.entity.ProcessDetails">
+    update ProcessDetails
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="flowDtId != null">
+        FlowDtId = #{flowDtId,jdbcType=CHAR},
+      </if>
+      <if test="processContent != null">
+        ProcessContent = #{processContent,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="version != null">
+        Version = #{version,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.fms.process.entity.ProcessDetails">
+    update ProcessDetails
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessId = #{processId,jdbcType=CHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      Version = #{version,jdbcType=CHAR},
+      FlowDtId = #{flowDtId,jdbcType=CHAR},
+      ProcessContent = #{processContent,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.fms.process.entity.ProcessDetails">
+    update ProcessDetails
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessId = #{processId,jdbcType=CHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      FlowDtId = #{flowDtId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

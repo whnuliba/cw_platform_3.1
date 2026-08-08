@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DailyEfficiencyStatisticsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="Day" jdbcType="VARCHAR" property="day" />
+    <result column="LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="Increase" jdbcType="INTEGER" property="increase" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="Retest" jdbcType="INTEGER" property="retest" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, `Day`, `LineNo`, `Status`, ProcessCode, Increase, CellState, DeviceNo,Retest
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DailyEfficiencyStatistics
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByDayAndLineAndProcess" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from DailyEfficiencyStatistics
+    where `Day` = #{day,jdbcType=VARCHAR}
+    AND LineNo = #{lineNo,jdbcType=VARCHAR}
+    AND ProcessCode = #{processCode,jdbcType=VARCHAR}
+    AND DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+    AND CellState = #{cellState,jdbcType=INTEGER}
+    AND Status = #{status,jdbcType=INTEGER}
+    AND Retest = #{retest,jdbcType=INTEGER}
+  </select>
+
+  <update id="IncreaseByDayAndLineAndProcess" parameterType="Object">
+    update DailyEfficiencyStatistics  set Increase =  IFNULL(Increase,0)+#{increase,jdbcType=INTEGER}
+    where `Day` = #{day,jdbcType=VARCHAR}
+    AND LineNo = #{lineNo,jdbcType=VARCHAR}
+    AND ProcessCode = #{processCode,jdbcType=VARCHAR}
+    AND DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+    AND CellState = #{cellState,jdbcType=INTEGER}
+    AND Status = #{status,jdbcType=INTEGER}
+    AND Retest = #{retest,jdbcType=INTEGER}
+  </update>
+
+
+  <update id="onlineNumByDayAndLineAndProcess" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    update DailyEfficiencyStatistics  set OnLineNum =  IFNULL(onLineNum,0)+#{onLineNum}
+    where `Day` = #{day,jdbcType=VARCHAR}
+      AND LineNo = #{lineNo,jdbcType=VARCHAR}
+      AND ProcessCode = #{processCode,jdbcType=VARCHAR}
+      AND DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+      AND CellState = #{cellState,jdbcType=INTEGER}
+      AND Status = #{status,jdbcType=INTEGER}
+      AND Retest = #{retest,jdbcType=INTEGER}
+  </update>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DailyEfficiencyStatistics
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+    <delete id="deleteByStatisticsTime">
+         delete from DailyEfficiencyStatistics WHERE StatisticsTime &lt;= #{time}
+    </delete>
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    insert into DailyEfficiencyStatistics (Id, `Day`, `LineNo`, 
+      `Status`, ProcessCode, Increase, 
+      CellState, DeviceNo,Retest,StatisticsTime)
+    values (#{id,jdbcType=BIGINT}, #{day,jdbcType=VARCHAR}, #{lineNo,jdbcType=VARCHAR}, 
+      #{status,jdbcType=INTEGER}, #{processCode,jdbcType=VARCHAR}, #{increase,jdbcType=INTEGER}, 
+      #{cellState,jdbcType=INTEGER}, #{deviceNo,jdbcType=VARCHAR},#{retest,jdbcType=INTEGER},#{statisticsTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    insert into DailyEfficiencyStatistics
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="day != null">
+        `Day`,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processCode != null">
+        ProcessCode,
+      </if>
+      <if test="increase != null">
+        Increase,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="day != null">
+        #{day,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processCode != null">
+        #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="increase != null">
+        #{increase,jdbcType=INTEGER},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    update DailyEfficiencyStatistics
+    <set>
+      <if test="day != null">
+        `Day` = #{day,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processCode != null">
+        ProcessCode = #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="increase != null">
+        Increase = #{increase,jdbcType=INTEGER},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatistics">
+    update DailyEfficiencyStatistics
+    set `Day` = #{day,jdbcType=VARCHAR},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessCode = #{processCode,jdbcType=VARCHAR},
+      Increase = #{increase,jdbcType=INTEGER},
+      CellState = #{cellState,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByDay" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from DailyEfficiencyStatistics
+    where `Day` = #{day,jdbcType=VARCHAR}
+  </select>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.lineNo != null and  requestData.lineNo != ""'> and LineNo =#{requestData.lineNo} </if>
+      <if test='requestData.deviceNo != null and  requestData.deviceNo != ""'> and DeviceNo =#{requestData.deviceNo} </if>
+      <if test='requestData.bTime != null'>and `Day` <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and `Day` <![CDATA[<=]]>  #{requestData.eTime}</if>
+    </where>
+  </sql>
+
+  <select id="selectByTime" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from DailyEfficiencyStatistics
+    <include refid="Where_page"/>
+    order by 'Day','Status' desc
+    limit #{left},#{right}
+  </select>
+
+
+
+  <select id="getDailyEfficiencyStatisticsTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from DailyEfficiencyStatistics
+    <include refid="Where_page"/>
+  </select>
+</mapper>

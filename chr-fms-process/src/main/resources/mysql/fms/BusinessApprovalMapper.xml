@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.fms.process.mapper.BusinessApprovalMapper">
+  <resultMap id="BaseResultMap" type="com.chr.fms.process.entity.BusinessApproval">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="BizCode" jdbcType="VARCHAR" property="bizCode" />
+    <result column="BizName" jdbcType="VARCHAR" property="bizName" />
+    <result column="Uri" jdbcType="VARCHAR" property="uri" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, BizCode, 
+    BizName, Uri
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.status != null and requestData.status != "" '>and Status =#{requestData.status}</if>
+      <if test='requestData.bizCode != null and requestData.bizCode != ""  '>and BizCode like concat(#{requestData.bizCode},'%')</if>
+      <if test='requestData.bizName != null and requestData.bizName != "" '>and BizName like concat(#{requestData.bizName},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+      SELECT
+       <include refid="Base_Column_List"/>
+     FROM BusinessApproval
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    FROM BusinessApproval
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from BusinessApproval
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByBizCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from BusinessApproval
+    where BizCode = #{bizCode,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from BusinessApproval
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.BusinessApproval" useGeneratedKeys="true">
+    insert into BusinessApproval (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, BizCode, 
+      BizName, Uri)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{bizCode,jdbcType=VARCHAR}, 
+      #{bizName,jdbcType=VARCHAR}, #{uri,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.BusinessApproval" useGeneratedKeys="true">
+    insert into BusinessApproval
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="bizCode != null">
+        BizCode,
+      </if>
+      <if test="bizName != null">
+        BizName,
+      </if>
+      <if test="uri != null">
+        Uri,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="uri != null">
+        #{uri,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.fms.process.entity.BusinessApproval">
+    update BusinessApproval
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizCode != null">
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        BizName = #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="uri != null">
+        Uri = #{uri,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.fms.process.entity.BusinessApproval">
+    update BusinessApproval
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      BizCode = #{bizCode,jdbcType=VARCHAR},
+      BizName = #{bizName,jdbcType=VARCHAR},
+      Uri = #{uri,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.OCV2Mapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.OCV2">
+    <id column="OCV2_Id" jdbcType="BIGINT" property="id" />
+    <result column="OCV2_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="OCV2_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="OCV2_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="OCV2_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="OCV2_Status" jdbcType="INTEGER" property="status" />
+    <result column="OCV2_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="OCV2_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="OCV2_WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="OCV2_WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="OCV2_DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="OCV2_InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OCV2_OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="OCV2_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="OCV2_WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="OCV2_DeviceCode" jdbcType="VARCHAR" property="deviceCode" />
+    <result column="OCV2_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="OCV2_ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="OCV2_PltId" jdbcType="CHAR" property="pltId" />
+    <result column="OCV2_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="OCV2_OCV" jdbcType="DECIMAL" property="OCV" />
+    <result column="OCV2_IMP" jdbcType="DECIMAL" property="IMP" />
+    <result column="OCV2_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="OCV2_ProcessName" jdbcType="CHAR" property="processName" />
+    <result column="OCV2_TrayCode" jdbcType="VARCHAR" property="trayCode" />
+    <result column="OCV2_FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="OCV2_Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="OCV2_ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+    <result column="OCV2_K1" jdbcType="DECIMAL" property="K1" />
+
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    OCV2.Id as OCV2_Id, OCV2.CreateTime as OCV2_CreateTime, OCV2.`CreateUser` as `OCV2_CreateUser`, 
+    OCV2.LastModifyTime as OCV2_LastModifyTime, OCV2.LastModifyUser as OCV2_LastModifyUser, 
+    OCV2.`Status` as `OCV2_Status`, OCV2.LotNo as OCV2_LotNo, OCV2.CellType as OCV2_CellType, 
+    OCV2.WorkNo as OCV2_WorkNo, OCV2.WorkShift as OCV2_WorkShift, OCV2.DeviceState as OCV2_DeviceState, 
+    OCV2.InStation as OCV2_InStation, OCV2.OutStation as OCV2_OutStation, OCV2.CellBarCode as OCV2_CellBarCode, 
+    OCV2.WorkPeople as OCV2_WorkPeople, OCV2.DeviceCode as OCV2_DeviceCode, OCV2.CellState as OCV2_CellState, 
+    OCV2.ChannelNo as OCV2_ChannelNo, OCV2.PltId as OCV2_PltId, OCV2.LineId as OCV2_LineId, 
+    OCV2.OCV as OCV2_OCV, OCV2.IMP as OCV2_IMP, OCV2.DeviceNo as OCV2_DeviceNo, OCV2.ProcessName as OCV2_ProcessName,
+OCV2.TrayCode as OCV2_TrayCode,OCV2.FlowVersion as OCV2_FlowVersion,OCV2.Remark as OCV2_Remark,OCV2.ErrorCode as OCV2_ErrorCode,
+OCV2.K1 as OCV2_K1
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.lotNo != null and  requestData.lotNo != ""'>and LotNo = #{requestData.lotNo}</if>
+      <if test='requestData.lineId != null and  requestData.lineId != ""'>and LineId = #{requestData.lineId}</if>
+      <if test='requestData.workNo != null and  requestData.workNo!=""'>and WorkNo = #{requestData.workNo}</if>
+      <if test='requestData.cellType != null and  requestData.cellType!=""'>and CellType = #{requestData.cellType}</if>
+      <if test='requestData.trayCode != null and  requestData.trayCode!=""'>and TrayCode =#{requestData.trayCode} </if>
+      <if test='requestData.cellBarCode != null and  requestData.cellBarCode!=""'>and CellBarCode = #{requestData.cellBarCode}</if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+      <if test="requestData.cellState != null ">and CellState = #{requestData.cellState}</if>
+    </where>
+  </sql>
+  <select id="getOCV2" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from OCV2
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getOCV2Total" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from OCV2
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from OCV2 OCV2
+    where OCV2.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from OCV2
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insertBatch" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OCV2" useGeneratedKeys="true">
+    insert into OCV2 (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, LotNo,
+      CellType, WorkNo, WorkShift,
+      DeviceState, InStation, OutStation,
+      CellBarCode, WorkPeople, DeviceCode,
+      CellState, ChannelNo, PltId,
+      LineId, OCV, IMP, DeviceNo,
+      ProcessName,TrayCode,FlowVersion,Remark,ErrorCode,K1,Retest)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+    (#{item.id,jdbcType=BIGINT},#{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.lotNo,jdbcType=VARCHAR},
+      #{item.cellType,jdbcType=VARCHAR}, #{item.workNo,jdbcType=VARCHAR}, #{item.workShift,jdbcType=VARCHAR},
+      #{item.deviceState,jdbcType=INTEGER}, #{item.inStation,jdbcType=TIMESTAMP}, #{item.outStation,jdbcType=TIMESTAMP},
+      #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workPeople,jdbcType=VARCHAR}, #{item.deviceCode,jdbcType=VARCHAR},
+      #{item.cellState,jdbcType=INTEGER}, #{item.channelNo,jdbcType=INTEGER}, #{item.pltId,jdbcType=BIGINT},
+      #{item.lineId,jdbcType=BIGINT}, #{item.OCV,jdbcType=DECIMAL}, #{item.IMP,jdbcType=DECIMAL}, #{item.deviceNo,jdbcType=VARCHAR},
+      #{item.processName,jdbcType=CHAR},#{item.trayCode,jdbcType=VARCHAR},#{item.flowVersion,jdbcType=VARCHAR},#{item.remark,jdbcType=VARCHAR}
+      ,#{item.errorCode,jdbcType=VARCHAR},#{item.k1,jdbcType=DECIMAL},#{item.retest,jdbcType=INTEGER})
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OCV2" useGeneratedKeys="true">
+    insert into OCV2 (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, LotNo, 
+      CellType, WorkNo, WorkShift, 
+      DeviceState, InStation, OutStation, 
+      CellBarCode, WorkPeople, DeviceCode, 
+      CellState, ChannelNo, PltId, 
+      LineId, OCV, IMP, DeviceNo, 
+      ProcessName,TrayCode,FlowVersion,Remark,ErrorCode,K1)
+    values (#{id,jdbcType=BIGINT},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{lotNo,jdbcType=VARCHAR}, 
+      #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, #{workShift,jdbcType=VARCHAR}, 
+      #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, #{deviceCode,jdbcType=VARCHAR}, 
+      #{cellState,jdbcType=INTEGER}, #{channelNo,jdbcType=INTEGER}, #{pltId,jdbcType=CHAR}, 
+      #{lineId,jdbcType=BIGINT}, #{OCV,jdbcType=DECIMAL}, #{IMP,jdbcType=DECIMAL}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{processName,jdbcType=CHAR},#{trayCode,jdbcType=VARCHAR},#{flowVersion,jdbcType=VARCHAR},#{remark,jdbcType=VARCHAR},#{errorCode,jdbcType=VARCHAR},
+      #{item.k1,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OCV2" useGeneratedKeys="true">
+    insert into OCV2
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceCode != null">
+        DeviceCode,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="OCV != null">
+        OCV,
+      </if>
+      <if test="IMP != null">
+        IMP,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="trayCode != null">
+        TrayCode,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+      <if test="k1 != null">
+        K1,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceCode != null">
+        #{deviceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="OCV != null">
+        #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=CHAR},
+      </if>
+      <if test="trayCode != null">
+        #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        #{k1,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.OCV2">
+    update OCV2
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceCode != null">
+        DeviceCode = #{deviceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="channelNo != null">
+        ChannelNo = #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="pltId != null">
+        PltId = #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="OCV != null">
+        OCV = #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        IMP = #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=CHAR},
+      </if>
+      <if test="trayCode != null">
+        TrayCode = #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        K1 = #{k1,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.OCV2">
+    update OCV2
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceCode = #{deviceCode,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ChannelNo = #{channelNo,jdbcType=INTEGER},
+      PltId = #{pltId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      OCV = #{OCV,jdbcType=DECIMAL},
+      IMP = #{IMP,jdbcType=DECIMAL},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      ProcessName = #{processName,jdbcType=CHAR},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      Remark = #{remark,jdbcType=VARCHAR},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      K1 = #{k1,jdbcType=DECIMAL},
+      TrayCode = #{trayCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectCountByCellBarCodes" parameterType="list" resultType="int">
+    select count(*) from OCV2 WHERE CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+  <select id="selectCellsByCellBarCodes" parameterType="list" resultType="java.lang.String">
+    select CellBarCode from OCV2 WHERE CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+  <update id="updateStatusByCellBarCodes" parameterType="Object">
+    update OCV2 SET Status = #{status,jdbcType=INTEGER} WHERE CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+
+  <!--归档部分-->
+  <select id="queryArchiveByCellBarCodes" resultMap="BaseResultMap" parameterType="list">
+    select
+    <include refid="Base_Column_List" />
+    from  OCV2
+    where CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+
+  <delete id="deleteArchiveByCellBarCodes" parameterType="list">
+    delete from OCV2 where
+    CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+</mapper>

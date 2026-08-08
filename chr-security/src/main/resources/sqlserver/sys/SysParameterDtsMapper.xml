@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.SysParameterDtsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.SysParameterDts">
+    <id column="SysParameterDts_Id" jdbcType="CHAR" property="id" />
+    <result column="SysParameterDts_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="SysParameterDts_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="SysParameterDts_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="SysParameterDts_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="SysParameterDts_Status" jdbcType="INTEGER" property="status" />
+    <result column="SysParameterDts_ParamId" jdbcType="CHAR" property="paramId" />
+    <result column="SysParameterDts_ParamKey" jdbcType="VARCHAR" property="paramKey" />
+    <result column="SysParameterDts_ParamValue" jdbcType="VARCHAR" property="paramValue" />
+    <result column="SysParameterDts_ParamDsc" jdbcType="VARCHAR" property="paramDsc" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    SysParameterDts.Id as SysParameterDts_Id, SysParameterDts.CreateTime as SysParameterDts_CreateTime,
+    SysParameterDts.`CreateUser` as `SysParameterDts_CreateUser`, SysParameterDts.LastModifyTime as SysParameterDts_LastModifyTime,
+    SysParameterDts.LastModifyUser as SysParameterDts_LastModifyUser, SysParameterDts.`Status` as `SysParameterDts_Status`,
+    SysParameterDts.ParamId as SysParameterDts_ParamId, SysParameterDts.ParamKey as SysParameterDts_ParamKey,
+    SysParameterDts.ParamValue as SysParameterDts_ParamValue,SysParameterDts.ParamDsc as SysParameterDts_ParamDsc
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.createDate != null ">and CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test="requestData.createUser != null ">and CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test="requestData.lastModifyDate != null ">and LastModifyDate like concat(#{requestData.lastModifyDate},'%')</if>
+      <if test="requestData.lastModifyUser != null ">and LastModifyUser like concat(#{requestData.lastModifyUser},'%')</if>
+      <if test="requestData.status != null ">and Status like concat(#{requestData.status},'%')</if>
+      <if test="requestData.paramKey != null ">and ParamKey like concat(#{requestData.paramKey},'%')</if>
+      <if test="requestData.paramValue != null ">and ParamValue like concat(#{requestData.paramValue},'%')</if>
+      <if test="requestData.paramId != null ">and ParamId like concat(#{requestData.paramId},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize + (current * pageSize)"/>
+    select
+    <include refid="Base_Column_List"/>
+    from SysParameterDts
+    <include refid="Where_page"/>
+    order by CreateTime desc
+        offset  #{left} rows
+    fetch next #{right} rows only
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select
+    count(1)
+    from SysParameterDts
+    <include refid="Where_page"/>
+  </select>
+  <select id="queryParamsByParamCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+     select
+      <include refid="Base_Column_List" />
+      from SysParameterDts SysParameterDts
+      where SysParameterDts.ParamId in (select Id from SysParameter where ParamCode = #{paramCode,jdbcType=VARCHAR})
+  </select>
+
+  <select id="queryParamsByParamCodeAndKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from SysParameterDts SysParameterDts
+    left join SysParameter SysParameter  on SysParameterDts.ParamId = SysParameter.Id
+    where SysParameter.ParamCode = #{paramCode,jdbcType=VARCHAR} and SysParameterDts.ParamKey = #{paramKey,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from SysParameterDts SysParameterDts
+    where SysParameterDts.Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="getByParamKey" resultType="java.lang.Integer">
+    select count(1) from SysParameterDts
+    where ParamKey = #{paramKey} and ParamId = #{paramId,jdbcType=CHAR}
+  </select>
+  <select id="getCountByParamId" resultType="java.lang.Integer">
+    select count(1) from SysParameterDts
+    where  ParamId = #{paramId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from SysParameterDts
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteByParamId" parameterType="java.lang.String">
+    delete from SysParameterDts
+    where ParamId = #{paramId,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.SysParameterDts" useGeneratedKeys="true">
+    insert into SysParameterDts (Id, CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, ParamId,
+      ParamKey, ParamValue,ParamDsc)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{paramId,jdbcType=CHAR},
+      #{paramKey,jdbcType=VARCHAR}, #{paramValue,jdbcType=VARCHAR}, #{paramDsc,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.SysParameterDts" useGeneratedKeys="true">
+    insert into SysParameterDts
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="paramId != null">
+        ParamId,
+      </if>
+      <if test="paramKey != null">
+        ParamKey,
+      </if>
+      <if test="paramValue != null">
+        ParamValue,
+      </if>
+      <if test="paramDsc != null">
+        ParamDsc,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="paramId != null">
+        #{paramId,jdbcType=CHAR},
+      </if>
+      <if test="paramKey != null">
+        #{paramKey,jdbcType=VARCHAR},
+      </if>
+      <if test="paramValue != null">
+        #{paramValue,jdbcType=VARCHAR},
+      </if>
+      <if test="paramDsc != null">
+        #{paramDsc,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.SysParameterDts">
+    update SysParameterDts
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="paramId != null">
+        ParamId = #{paramId,jdbcType=CHAR},
+      </if>
+      <if test="paramKey != null">
+        ParamKey = #{paramKey,jdbcType=VARCHAR},
+      </if>
+      <if test="paramValue != null">
+        ParamValue = #{paramValue,jdbcType=VARCHAR},
+      </if>
+      <if test="paramDsc != null">
+        ParamDsc = #{paramDsc,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.SysParameterDts">
+    update SysParameterDts
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ParamId = #{paramId,jdbcType=CHAR},
+      ParamKey = #{paramKey,jdbcType=VARCHAR},
+     ParamDsc = #{paramDsc,jdbcType=VARCHAR},
+      ParamValue = #{paramValue,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.RoleInfoMapper">
+    <resultMap id="BaseResultMap" type="com.chr.security.module.entity.RoleInfo">
+        <id column="RoleInfo_Id" jdbcType="CHAR" property="id"/>
+        <result column="RoleInfo_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="RoleInfo_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="RoleInfo_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+        <result column="RoleInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="RoleInfo_Status" jdbcType="INTEGER" property="status"/>
+        <result column="RoleInfo_RoleCode" jdbcType="VARCHAR" property="roleCode"/>
+        <result column="RoleInfo_RoleName" jdbcType="VARCHAR" property="roleName"/>
+        <result column="RoleInfo_UseState" jdbcType="INTEGER" property="useState"/>
+        <result column="RoleInfo_OrgId" jdbcType="CHAR" property="orgId"/>
+        <result column="RoleInfo_Scope" jdbcType="VARCHAR" property="scope"/>
+        <result column="RoleInfo_RoleMaxUser" jdbcType="INTEGER" property="roleMaxUser"/>
+        <result column="RoleInfo_RoleType" jdbcType="INTEGER" property="roleType"/>
+
+    </resultMap>
+    <sql id="Base_Column_List">
+    RoleInfo.Id as RoleInfo_Id, RoleInfo.CreateDate as RoleInfo_CreateDate, RoleInfo.CreateUser as RoleInfo_CreateUser,
+    RoleInfo.LastModifyDate as RoleInfo_LastModifyDate, RoleInfo.LastModifyUser as RoleInfo_LastModifyUser,
+    RoleInfo.Status as RoleInfo_Status, RoleInfo.RoleCode as RoleInfo_RoleCode, RoleInfo.RoleName as RoleInfo_RoleName,
+    RoleInfo.UseState as RoleInfo_UseState,RoleInfo.OrgId as RoleInfo_OrgId,RoleInfo.Scope as RoleInfo_Scope,
+    RoleInfo.RoleMaxUser as  RoleInfo_RoleMaxUser,RoleInfo.RoleType as RoleInfo_RoleType
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleInfo RoleInfo
+        where RoleInfo.Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <sql id="Where_page">
+        <where>
+            <if test="requestData.orgId != null ">and ((Scope='0' and OrgId = #{requestData.orgId}) or Scope='1')</if>
+            <if test="requestData.admin!=null and requestData.admin.size()>0">
+                and RoleCode not in
+                <foreach collection="requestData.admin" close=")" open="(" separator="," item="item" index="index">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </sql>
+
+    <select id="queryGrpRoles" parameterType="Object" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM RoleInfo RoleInfo
+        JOIN RoleGroupItem RoleGroupItem ON RoleGroupItem.RoleId = RoleInfo.Id
+        JOIN RoleGroup RoleGroup ON RoleGroup.Id = RoleGroupItem.GroupId
+        <where>
+            <if test="id!=null">
+               and  RoleGroup.Id = #{id}
+            </if>
+            <if test="orgId != null ">and ((RoleGroup.Scope='0' and RoleGroup.OrgId = #{orgId}) or RoleGroup.Scope='1')</if>
+        </where>
+    </select>
+
+    <!-- 获取该职位已经存在角色 -->
+    <select id="queryGrpRolesByJob" parameterType="Object" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM RoleAndGroupView RoleInfo
+        JOIN JobRole JobRole ON JobRole.RoleId = RoleInfo.Id
+        JOIN JobInfo JobInfo ON JobInfo.Id = JobRole.JobId
+        <where>
+            <if test="id!=null">
+                and  JobInfo.Id = #{id}
+            </if>
+            <if test="orgId != null ">and ((JobInfo.Scope='0' and JobInfo.OrgId = #{orgId}) or JobInfo.Scope='1')</if>
+        </where>
+    </select>
+
+    <!-- 获取该部门已经存在角色 -->
+    <select id="queryGrpRolesByDept" parameterType="Object" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM RoleAndGroupView RoleInfo
+        JOIN DepartmentRole DepartmentRole ON DepartmentRole.RoleId = RoleInfo.Id
+        JOIN Department Department ON Department.Id = DepartmentRole.DeptId
+        <where>
+            <if test="id!=null">
+                and  Department.Id = #{id}
+            </if>
+            <if test="orgId != null ">and Department.OrgId = #{orgId}</if>
+        </where>
+    </select>
+
+    <!-- 获取该用户组已经存在角色 -->
+    <select id="queryGrpRolesByUserGroup" parameterType="Object" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM RoleAndGroupView RoleInfo
+        JOIN UserGroupRole UserGroupRole ON UserGroupRole.RoleId = RoleInfo.Id
+        JOIN UserGroup UserGroup ON UserGroup.Id = UserGroupRole.GroupId
+        <where>
+            <if test="id!=null">
+                and  UserGroup.Id = #{id}
+            </if>
+            <if test="orgId != null ">and ((UserGroup.Scope='0' and UserGroup.OrgId = #{orgId}) or UserGroup.Scope='1')</if>
+        </where>
+    </select>
+
+
+    <select id="querySubRoleByRoleId" resultMap="BaseResultMap" resultType="String">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM RoleInfo RoleInfo
+            INNER JOIN SubRole SubRole ON SubRole.SubRoleId = RoleInfo.Id
+        WHERE SubRole.RoleId =#{roleId,jdbcType=CHAR}
+    </select>
+
+    <delete id="deleteSubRoleByRoleId" parameterType="String">
+        delete FROM SubRole where RoleId = #{roleId,jdbcType=CHAR}
+    </delete>
+
+    <select id="querySubCountByRoleId" parameterType="String" resultType="int">
+      select count(*) from  SubRole SubRole  WHERE SubRole.RoleId =#{roleId,jdbcType=CHAR}
+    </select>
+
+    <select id="queryRolesNotContainsCurrId" parameterType="String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleInfo RoleInfo
+        <where>
+            <if test="id !=null "> and Id != #{id,jdbcType=CHAR}</if>
+            <if test="orgId != null ">and ((RoleInfo.Scope='0' and RoleInfo.OrgId = #{orgId}) or RoleInfo.Scope='1')</if>
+            <if test="list!=null and list.size()>0">
+                and RoleCode not in
+                <foreach collection="list" close=")" open="(" separator="," item="item" index="index">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <insert id="batchInsertSubRole" parameterType="Object">
+        insert into SubRole(Id,RoleId,SubRoleId) values
+        <foreach collection="list" separator="," index="index" item="item">
+            (
+            #{item.id},#{item.roleId},#{item.subRoleId}
+            )
+        </foreach>
+    </insert>
+
+    <select id="queryAllRoles" resultMap="BaseResultMap" parameterType="Object">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleAndGroupView RoleInfo
+        <where>
+            <if test="list!=null and list.size()>0">
+                and RoleCode not in
+                <foreach collection="list" close=")" open="(" separator="," item="item" index="index">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="orgId != null ">and ((Scope='0' and OrgId = #{orgId}) or Scope='1')</if>
+
+        </where>
+        order by CreateDate desc
+    </select>
+    <select id="queryColumnRoles" parameterType="Object" resultType="com.chr.security.module.dto.ColumnRoleListDto">
+        SELECT COLUMN_NAME AS columnName,TABLE_NAME AS tableName,BIZ_CODE AS bizCode,TABLE_MAPPER AS tableMapper FROM V_CW_DYN_TABLE_COLUMN_ROLE
+        where BIZ_CODE = #{bizCode} and ROLE_CODE in
+        <foreach collection="list" separator="," item="item" index="index" close=")" open="(">
+            #{item}
+        </foreach>
+
+    </select>
+
+    <select id="queryColumnRolesByDb" parameterType="Object" resultType="com.chr.security.module.dto.ColumnRoleListDto">
+        SELECT COLUMN_NAME AS columnName,TABLE_NAME AS tableName,BIZ_CODE AS bizCode,TABLE_MAPPER AS tableMapper FROM V_CW_DYN_TABLE_COLUMN_ROLE
+        where DATABASE_NAME=#{dbName} and TABLE_NAME = #{tableName} and ROLE_CODE in
+        <foreach collection="list" separator="," item="item" index="index" close=")" open="(">
+            #{item}
+        </foreach>
+
+    </select>
+
+
+    <select id="queryTableInfo" parameterType="Object" resultType="com.chr.security.module.dto.ColumnRoleListDto">
+        SELECT TABLE_TYPE AS tableType,TABLE_NAME AS tableName,BIZ_CODE AS bizCode,TABLE_MAPPER AS tableMapper FROM V_CW_DYN_TABLE_NAME
+        where DATABASE_NAME=#{dbName} and TABLE_NAME = #{tableName}
+    </select>
+
+    <select id="queryTableInfoByBizCode" parameterType="Object" resultType="com.chr.security.module.dto.ColumnRoleListDto">
+        SELECT TABLE_TYPE AS tableType,TABLE_NAME AS tableName,BIZ_CODE AS bizCode,TABLE_MAPPER AS tableMapper FROM V_CW_DYN_TABLE_NAME
+        where BIZ_CODE = #{bizCode}
+    </select>
+
+    <select id="queryRoles" resultMap="BaseResultMap" parameterType="Object">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleInfo RoleInfo
+        <where>
+            <if test="list!=null and list.size()>0">
+                and RoleCode not in
+                <foreach collection="list" close=")" open="(" separator="," item="item" index="index">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="orgId != null ">and ((Scope='0' and OrgId = #{orgId}) or Scope='1')</if>
+
+        </where>
+        order by CreateDate desc
+    </select>
+
+    <select id="getRoleInfoAndUserRole" resultMap="BaseResultMap">
+         select RoleCode as RoleInfo_RoleCode,RoleName as RoleInfo_RoleName,UseState as RoleInfo_UseState from UserRole
+          left join RoleAndGroupView RoleInfo
+         on RoleInfo.`Id`=UserRole.`RoleId`
+          where UserRole.UserId = #{userId}
+    </select>
+
+    <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from RoleInfo
+        <include refid="Where_page"/>
+        order by CreateDate desc
+        limit #{left},#{right}
+    </select>
+    <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+        select count(1)
+        from RoleInfo
+        <include refid="Where_page"/>
+    </select>
+
+    <select id="queryRoleListByUserName" parameterType="String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM UserRoleView RoleInfo
+        where RoleInfo.UserName = #{username,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from RoleInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.RoleInfo"
+            useGeneratedKeys="true">
+    insert into RoleInfo (Id,CreateDate, `CreateUser`, LastModifyDate,
+      LastModifyUser, `Status`, RoleCode,
+      RoleName, UseState,OrgId,Scope,RoleMaxUser,RoleType)
+    values (#{id,jdbcType=CHAR},#{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{roleCode,jdbcType=VARCHAR},
+      #{roleName,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER},#{orgId,jdbcType=CHAR},#{scope,jdbcType=VARCHAR},
+            #{roleMaxUser,jdbcType=INTEGER}, #{roleType,jdbcType=INTEGER} )
+  </insert>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.RoleInfo"
+            useGeneratedKeys="true">
+        insert into RoleInfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createDate != null">
+                CreateDate,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="roleCode != null">
+                RoleCode,
+            </if>
+            <if test="roleName != null">
+                RoleName,
+            </if>
+            <if test="useState != null">
+                UseState,
+            </if>
+            <if test="orgId != null">
+                OrgId,
+            </if>
+            <if test="scope != null">
+                Scope,
+            </if>
+            <if test="roleMaxUser!=null">
+                RoleMaxUser
+            </if>
+            <if test="roleType!=null">
+                RoleType
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=CHAR},</if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="roleCode != null">
+                #{roleCode,jdbcType=VARCHAR},
+            </if>
+            <if test="roleName != null">
+                #{roleName,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                #{useState,jdbcType=INTEGER},
+            </if>
+            <if test="orgId != null">
+                #{orgId,jdbcType=CHAR},
+            </if>
+            <if test="scope != null">
+                #{scope,jdbcType=VARCHAR},
+            </if>
+            <if test="roleMaxUser!=null">
+                #{roleMaxUser,jdbcType=INTEGER}
+
+            </if>
+            <if test="roleType!=null">
+                #{roleType,jdbcType=INTEGER}
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.RoleInfo">
+        update RoleInfo
+        <set>
+            <if test="createDate != null">
+                CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="roleCode != null">
+                RoleCode = #{roleCode,jdbcType=VARCHAR},
+            </if>
+            <if test="roleName != null">
+                RoleName = #{roleName,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                UseState = #{useState,jdbcType=INTEGER},
+            </if>
+            <if test="orgId != null">
+                OrgId = #{orgId,jdbcType=CHAR},
+            </if>
+          <if test="scope != null">
+            Scope = #{scope,jdbcType=VARCHAR},
+           </if>
+            <if test="roleMaxUser != null">
+                RoleMaxUser = #{roleMaxUser,jdbcType=INTEGER},
+            </if>
+            <if test="roleType != null">
+                RoleType = #{roleType,jdbcType=INTEGER},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.RoleInfo">
+    update RoleInfo
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      RoleCode = #{roleCode,jdbcType=VARCHAR},
+      RoleName = #{roleName,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      OrgId = #{orgId,jdbcType=CHAR},
+      Scope = #{scope,jdbcType=VARCHAR},
+        RoleType = #{roleType,jdbcType=INTEGER},
+        RoleMaxUser = #{roleMaxUser,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+
+    <select id="queryAllowAuthAll" resultType="String">
+      select FuncId from  AllowAuthorized
+
+    </select>
+    <delete id="deleteAllowAuthByFuncIds" parameterType="Object">
+        delete from AllowAuthorized  where FuncId in
+        <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+            (#{item,jdbcType=CHAR})
+        </foreach>
+    </delete>
+
+    <insert id="replaceAllowAuth" keyColumn="Sequence" keyProperty="sequence" parameterType="Object" >
+        REPLACE INTO  AllowAuthorized (FuncId)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+            (#{item,jdbcType=CHAR})
+        </foreach>
+    </insert>
+</mapper>

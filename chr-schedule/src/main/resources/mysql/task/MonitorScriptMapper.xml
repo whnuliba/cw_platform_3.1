@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.MonitorScriptMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.MonitorScript">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="FileType" jdbcType="INTEGER" property="fileType" />
+    <result column="FileName" jdbcType="VARCHAR" property="fileName" />
+    <result column="SortNum" jdbcType="INTEGER" property="sortNum" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.schedule.entity.MonitorScript">
+    <result column="FileContext" jdbcType="LONGVARCHAR" property="fileContext" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, FileType, FileName, SortNum, Remark, `Status`, CreateTime, LastModifyTime, `CreateUser`,
+    LastModifyUser
+  </sql>
+  <sql id="Blob_Column_List">
+    FileContext
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.fileType != null "> and FileType = #{requestData.fileType}</if>
+      <if test="requestData.fileName != null and requestData.fileName != '' "> and FileName like concat(#{requestData.fileName},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from MONITOR_SCRIPT MONITOR_SCRIPT
+    <include refid="Where_page"/>
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from MONITOR_SCRIPT MONITOR_SCRIPT
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectScriptById" parameterType="Object" resultType="String">
+    select
+    <include refid="Blob_Column_List" />
+    from  MONITOR_SCRIPT where Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from MONITOR_SCRIPT
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from MONITOR_SCRIPT
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.schedule.entity.MonitorScript">
+    insert into MONITOR_SCRIPT (Id, FileType, FileName,
+      SortNum, Remark, `Status`,
+      CreateTime, LastModifyTime, `CreateUser`,
+      LastModifyUser, FileContext)
+    values (#{id,jdbcType=CHAR}, #{fileType,jdbcType=INTEGER}, #{fileName,jdbcType=VARCHAR},
+      #{sortNum,jdbcType=INTEGER}, #{remark,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+      #{createTime,jdbcType=TIMESTAMP}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{fileContext,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.MonitorScript">
+    insert into MONITOR_SCRIPT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="fileType != null">
+        FileType,
+      </if>
+      <if test="fileName != null">
+        FileName,
+      </if>
+      <if test="sortNum != null">
+        SortNum,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="fileContext != null">
+        FileContext,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="fileType != null">
+        #{fileType,jdbcType=INTEGER},
+      </if>
+      <if test="fileName != null">
+        #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNum != null">
+        #{sortNum,jdbcType=INTEGER},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="fileContext != null">
+        #{FileContext,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.MonitorScript">
+    update MONITOR_SCRIPT
+    <set>
+      <if test="fileType != null">
+        FileType = #{fileType,jdbcType=INTEGER},
+      </if>
+      <if test="fileName != null">
+        FileName = #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNum != null">
+        SortNum = #{sortNum,jdbcType=INTEGER},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="fileContext != null">
+        FileContext = #{fileContext,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.schedule.entity.MonitorScript">
+    update MONITOR_SCRIPT
+    set FileType = #{fileType,jdbcType=INTEGER},
+      FileName = #{fileName,jdbcType=VARCHAR},
+      SortNum = #{sortNum,jdbcType=INTEGER},
+      Remark = #{remark,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      FileContext = #{fileContext,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.MonitorScript">
+    update MONITOR_SCRIPT
+    set FileType = #{fileType,jdbcType=INTEGER},
+      FileName = #{fileName,jdbcType=VARCHAR},
+      SortNum = #{sortNum,jdbcType=INTEGER},
+      Remark = #{remark,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

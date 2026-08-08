@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.wcs.mapper.CarryTaskInfoMapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.wcs.entity.CarryTaskInfo">
+        <result column="CarryTaskInfo_TaskId" jdbcType="CHAR" property="taskId" />
+        <result column="CarryTaskInfo_TaskGroupId" jdbcType="CHAR" property="taskGroupId" />
+        <result column="CarryTaskInfo_PltCateId" jdbcType="CHAR" property="pltCateId" />
+        <result column="CarryTaskInfo_PltCateName" jdbcType="NVARCHAR" property="pltCateName" />
+        <result column="CarryTaskInfo_MatlCateId" jdbcType="VARCHAR" property="matlCateId" />
+        <result column="CarryTaskInfo_MatlCateName" jdbcType="NVARCHAR" property="matlCateName" />
+        <result column="CarryTaskInfo_PltId" jdbcType="CHAR" property="pltId" />
+        <result column="CarryTaskInfo_PltCode" jdbcType="VARCHAR" property="pltCode" />
+        <result column="CarryTaskInfo_CtrlCode" jdbcType="VARCHAR" property="ctrlCode" />
+        <result column="CarryTaskInfo_TaskType" jdbcType="INTEGER" property="taskType" />
+        <result column="CarryTaskInfo_RoadId" jdbcType="VARCHAR" property="roadId" />
+        <result column="CarryTaskInfo_RoadName" jdbcType="NVARCHAR" property="roadName" />
+        <result column="CarryTaskInfo_TaskNum" jdbcType="INTEGER" property="taskNum" />
+        <result column="CarryTaskInfo_CarryType" jdbcType="INTEGER" property="carryType" />
+        <result column="CarryTaskInfo_IsNullPlt" jdbcType="BIT" property="isNullPlt" />
+        <result column="CarryTaskInfo_CarryPriority" jdbcType="INTEGER" property="carryPriority" />
+        <result column="CarryTaskInfo_IsFire" jdbcType="BIT" property="isFire" />
+        <result column="CarryTaskInfo_TaskState" jdbcType="INTEGER" property="taskState" />
+        <result column="CarryTaskInfo_FromLocType" jdbcType="INTEGER" property="fromLocType" />
+        <result column="CarryTaskInfo_FromLocId" jdbcType="CHAR" property="fromLocId" />
+        <result column="CarryTaskInfo_FromLocName" jdbcType="NVARCHAR" property="fromLocName" />
+        <result column="CarryTaskInfo_FromCtrlCode" jdbcType="VARCHAR" property="fromCtrlCode" />
+        <result column="CarryTaskInfo_FromStaGrpName" jdbcType="NVARCHAR" property="fromStaGrpName" />
+        <result column="CarryTaskInfo_FromBoxCode" jdbcType="VARCHAR" property="fromBoxCode" />
+        <result column="CarryTaskInfo_FromForkNum" jdbcType="INTEGER" property="fromForkNum" />
+        <result column="CarryTaskInfo_FromLanePosition" jdbcType="INTEGER" property="fromLanePosition" />
+        <result column="CarryTaskInfo_FromMatlState" jdbcType="INTEGER" property="fromMatlState" />
+        <result column="CarryTaskInfo_FromCodeState" jdbcType="INTEGER" property="fromCodeState" />
+        <result column="CarryTaskInfo_FromMesState" jdbcType="INTEGER" property="fromMesState" />
+        <result column="CarryTaskInfo_FromCleanState" jdbcType="INTEGER" property="fromCleanState" />
+        <result column="CarryTaskInfo_FromDirState" jdbcType="INTEGER" property="fromDirState" />
+        <result column="CarryTaskInfo_ToLocType" jdbcType="INTEGER" property="toLocType" />
+        <result column="CarryTaskInfo_ToLocId" jdbcType="CHAR" property="toLocId" />
+        <result column="CarryTaskInfo_ToLocName" jdbcType="NVARCHAR" property="toLocName" />
+        <result column="CarryTaskInfo_ToCtrlCode" jdbcType="VARCHAR" property="toCtrlCode" />
+        <result column="CarryTaskInfo_ToStaGrpName" jdbcType="NVARCHAR" property="toStaGrpName" />
+        <result column="CarryTaskInfo_ToBoxCode" jdbcType="VARCHAR" property="toBoxCode" />
+        <result column="CarryTaskInfo_ToForkNum" jdbcType="INTEGER" property="toForkNum" />
+        <result column="CarryTaskInfo_ToLanePosition" jdbcType="INTEGER" property="toLanePosition" />
+        <result column="CarryTaskInfo_ToMatlState" jdbcType="INTEGER" property="toMatlState" />
+        <result column="CarryTaskInfo_ToCodeState" jdbcType="INTEGER" property="toCodeState" />
+        <result column="CarryTaskInfo_ToMesState" jdbcType="INTEGER" property="toMesState" />
+        <result column="CarryTaskInfo_ToCleanState" jdbcType="INTEGER" property="toCleanState" />
+        <result column="CarryTaskInfo_ToDirState" jdbcType="INTEGER" property="toDirState" />
+        <result column="CarryTaskInfo_PostState" jdbcType="INTEGER" property="postState" />
+        <result column="CarryTaskInfo_PostCount" jdbcType="INTEGER" property="postCount" />
+        <result column="CarryTaskInfo_ExecState" jdbcType="INTEGER" property="execState" />
+        <result column="CarryTaskInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="CarryTaskInfo_PlanExecTime" jdbcType="TIMESTAMP" property="planExecTime" />
+        <result column="CarryTaskInfo_PostTime" jdbcType="TIMESTAMP" property="postTime" />
+        <result column="CarryTaskInfo_FinishTime" jdbcType="TIMESTAMP" property="finishTime" />
+    </resultMap>
+    <sql id="Base_Column_List">
+    CarryTaskInfo.TaskId as CarryTaskInfo_TaskId,
+    CarryTaskInfo.TaskGroupId as CarryTaskInfo_TaskGroupId, CarryTaskInfo.PltCateId as CarryTaskInfo_PltCateId,
+    CarryTaskInfo.PltCateName as CarryTaskInfo_PltCateName, CarryTaskInfo.MatlCateId as CarryTaskInfo_MatlCateId,
+    CarryTaskInfo.MatlCateName as CarryTaskInfo_MatlCateName, CarryTaskInfo.PltId as CarryTaskInfo_PltId,
+    CarryTaskInfo.PltCode as CarryTaskInfo_PltCode, CarryTaskInfo.CtrlCode as CarryTaskInfo_CtrlCode,
+    CarryTaskInfo.TaskType as CarryTaskInfo_TaskType, CarryTaskInfo.RoadId as CarryTaskInfo_RoadId,
+    CarryTaskInfo.RoadName as CarryTaskInfo_RoadName, CarryTaskInfo.TaskNum as CarryTaskInfo_TaskNum,
+    CarryTaskInfo.CarryType as CarryTaskInfo_CarryType, CarryTaskInfo.IsNullPlt as CarryTaskInfo_IsNullPlt,
+    CarryTaskInfo.CarryPriority as CarryTaskInfo_CarryPriority, CarryTaskInfo.IsFire as CarryTaskInfo_IsFire,
+    CarryTaskInfo.TaskState as CarryTaskInfo_TaskState, CarryTaskInfo.FromLocType as CarryTaskInfo_FromLocType,
+    CarryTaskInfo.FromLocId as CarryTaskInfo_FromLocId, CarryTaskInfo.FromLocName as CarryTaskInfo_FromLocName,
+    CarryTaskInfo.FromCtrlCode as CarryTaskInfo_FromCtrlCode, CarryTaskInfo.FromStaGrpName as CarryTaskInfo_FromStaGrpName,
+    CarryTaskInfo.FromBoxCode as CarryTaskInfo_FromBoxCode, CarryTaskInfo.FromForkNum as CarryTaskInfo_FromForkNum,
+    CarryTaskInfo.FromLanePosition as CarryTaskInfo_FromLanePosition, CarryTaskInfo.FromMatlState as CarryTaskInfo_FromMatlState,
+    CarryTaskInfo.FromCodeState as CarryTaskInfo_FromCodeState, CarryTaskInfo.FromMesState as CarryTaskInfo_FromMesState,
+    CarryTaskInfo.FromCleanState as CarryTaskInfo_FromCleanState, CarryTaskInfo.FromDirState as CarryTaskInfo_FromDirState,
+    CarryTaskInfo.ToLocType as CarryTaskInfo_ToLocType, CarryTaskInfo.ToLocId as CarryTaskInfo_ToLocId,
+    CarryTaskInfo.ToLocName as CarryTaskInfo_ToLocName, CarryTaskInfo.ToCtrlCode as CarryTaskInfo_ToCtrlCode,
+    CarryTaskInfo.ToStaGrpName as CarryTaskInfo_ToStaGrpName, CarryTaskInfo.ToBoxCode as CarryTaskInfo_ToBoxCode,
+    CarryTaskInfo.ToForkNum as CarryTaskInfo_ToForkNum, CarryTaskInfo.ToLanePosition as CarryTaskInfo_ToLanePosition,
+    CarryTaskInfo.ToMatlState as CarryTaskInfo_ToMatlState, CarryTaskInfo.ToCodeState as CarryTaskInfo_ToCodeState,
+    CarryTaskInfo.ToMesState as CarryTaskInfo_ToMesState, CarryTaskInfo.ToCleanState as CarryTaskInfo_ToCleanState,
+    CarryTaskInfo.ToDirState as CarryTaskInfo_ToDirState, CarryTaskInfo.PostState as CarryTaskInfo_PostState,
+    CarryTaskInfo.PostCount as CarryTaskInfo_PostCount, CarryTaskInfo.ExecState as CarryTaskInfo_ExecState,
+    CarryTaskInfo.CreateTime as CarryTaskInfo_CreateTime, CarryTaskInfo.PlanExecTime as CarryTaskInfo_PlanExecTime,
+    CarryTaskInfo.PostTime as CarryTaskInfo_PostTime, CarryTaskInfo.FinishTime as CarryTaskInfo_FinishTime
+  </sql>
+    <sql id="Where_page">
+        <where>
+            <if test='requestData.taskNum != null and  requestData.taskNum != ""'>and TaskNum = #{requestData.taskNum}</if>
+            <if test='requestData.pltCode != null and  requestData.pltCode!=""'>and PltCode = #{requestData.pltCode}</if>
+            <if test='requestData.carryType != null and  requestData.carryType!=""'>and CarryType = #{requestData.carryType}</if>
+            <if test='requestData.matlCateName != null and  requestData.matlCateName!=""'>and MatlCateName = #{requestData.matlCateName}</if>
+            <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+            <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+        </where>
+    </sql>
+    <select id="getCarryTaskInfo" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from CarryTaskInfo
+        <include refid="Where_page"/>
+        order by CreateTime desc
+        offset #{left} rows
+        fetch next #{right} rows only
+
+
+    </select>
+    <select id="getCarryTaskInfoTotal" resultType="int" parameterType="com.chr.common.result.Page">
+        select count(1)
+        from CarryTaskInfo
+        <include refid="Where_page"/>
+    </select>
+
+</mapper>

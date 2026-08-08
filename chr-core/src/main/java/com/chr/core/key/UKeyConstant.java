@@ -1,0 +1,14 @@
+package com.chr.core.key;
+
+/**
+ * @Author: wanghao
+ * @Description: UKeyConstant
+ * @Date: Create in 13:26 2024/7/22
+ * @Modified by: USER
+ * @ProjectName: chr-platform
+ */
+public class UKeyConstant {
+    public final static String privateKey ="MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAJM/VGFtMRw1xoGCHB5LaZ+JfNXYhuoUEwLUVoq7Tn01MwtWMqFwd6LmBUyGw5LbNY/oLTvpAsXl1v2iWUSPJKZi2vtTQUvwf7Js1XsgSb4kvSu8xdDqSrTMZ0+a/GC1WcIXOG0o+scJ7o7ZDd7K4GQ5N2N33YrgujSWkxUe8zoPAgMBAAECgYB/aaxVRYvaUjn7tJ8qI6047FpGHL/ZaxdsOlrMXvmy5EbQB312LoCHR6zMJEy1FdQKOyhxD9ZjcdePz1yZM5fMw0z14haxjDV1OOmEf86zNcT2C7EOEmcC3kqcjYB/vv/9UWGiHJgQlexgwTB84q44szO1DVe5pOW3IVzNuWmZ2QJBANxCCq5z0RTMz6oCBsWwSM4ccTl6aGyNMx8r1TsiJrI2hjdqHY0pdfzuIG/oKiuggKAzxhjpaYimTHsAglx0mU0CQQCrJEgDR4CdRVX/8QDKoRnXSK2we2Q2zp1LLPTQiHQ0GcQZjqcoUIqmAjhsBZO+bLbOH2rAi1KIhfkmE9txb1LLAkEAkjPMP0xlZrckySabNDH1wcqjZZHZKuT3ICPKYHwkz3rd0H7Bqufwh7nREjc7dsYNW0nCntqg0LICZktKPPCwqQJBAIWodTFSc2jgULTtlK+rt9HBqhytkWuYW5Htj1kZaJ+UC+nl1jiPBml2THhYtrU+lFpQgP/VD2UeNKH/Wh+yUJcCQH6sMp0BqYAdjUmFzXciXRsMtsi912Con05QZnpfIDE1PycbemZHAzVlS/6FwDJjDjl6b6oT4sGTHCisLF+R8Zc=";
+    public final  static String publicKey= "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCTP1RhbTEcNcaBghweS2mfiXzV2IbqFBMC1FaKu059NTMLVjKhcHei5gVMhsOS2zWP6C076QLF5db9ollEjySmYtr7U0FL8H+ybNV7IEm+JL0rvMXQ6kq0zGdPmvxgtVnCFzhtKPrHCe6O2Q3eyuBkOTdjd92K4Lo0lpMVHvM6DwIDAQAB";
+
+}

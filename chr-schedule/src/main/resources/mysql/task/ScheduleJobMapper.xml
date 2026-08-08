@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.ScheduleJobMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.ScheduleJob">
+    <id column="SCHEDULE_JOB_Id" jdbcType="CHAR" property="id" />
+    <result column="SCHEDULE_JOB_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="SCHEDULE_JOB_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="SCHEDULE_JOB_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="SCHEDULE_JOB_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="SCHEDULE_JOB_Status" jdbcType="INTEGER" property="status" />
+    <result column="SCHEDULE_JOB_ScheduleCode" jdbcType="VARCHAR" property="scheduleCode" />
+    <result column="SCHEDULE_JOB_ScheduleName" jdbcType="VARCHAR" property="scheduleName" />
+    <result column="SCHEDULE_JOB_ScheduleGrpCode" jdbcType="VARCHAR" property="scheduleGrpCode" />
+    <result column="SCHEDULE_JOB_Cron" jdbcType="VARCHAR" property="cron" />
+    <result column="SCHEDULE_JOB_JobClass" jdbcType="VARCHAR" property="jobClass" />
+    <result column="SCHEDULE_JOB_ScheduleType" jdbcType="VARCHAR" property="scheduleType" />
+    <result column="SCHEDULE_JOB_BusinessCode" jdbcType="VARCHAR" property="businessCode" />
+
+  </resultMap>
+
+  <resultMap id="TriggerBaseResultMap" type="com.chr.schedule.entity.ScheduleJob">
+    <result column="SCHEDULE_JOB_Id" jdbcType="CHAR" property="id" />
+    <result column="SCHEDULE_JOB_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="SCHEDULE_JOB_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="SCHEDULE_JOB_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="SCHEDULE_JOB_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="SCHEDULE_JOB_Status" jdbcType="INTEGER" property="status" />
+    <result column="SCHEDULE_JOB_ScheduleCode" jdbcType="VARCHAR" property="scheduleCode" />
+    <result column="SCHEDULE_JOB_ScheduleName" jdbcType="VARCHAR" property="scheduleName" />
+    <result column="SCHEDULE_JOB_ScheduleGrpCode" jdbcType="VARCHAR" property="scheduleGrpCode" />
+    <result column="SCHEDULE_JOB_Cron" jdbcType="VARCHAR" property="cron" />
+    <result column="SCHEDULE_JOB_JobClass" jdbcType="VARCHAR" property="jobClass" />
+    <result column="SCHEDULE_JOB_ScheduleType" jdbcType="VARCHAR" property="scheduleType" />
+    <result column="SCHEDULE_JOB_TriggerState" jdbcType="VARCHAR" property="triggerState" />
+    <result column="SCHEDULE_JOB_NextFireTime" jdbcType="BIGINT" property="nextFireTime" />
+    <result column="SCHEDULE_JOB_PreFireTime" jdbcType="BIGINT" property="preFireTime" />
+    <result column="SCHEDULE_JOB_StartTime" jdbcType="BIGINT" property="startTime" />
+    <result column="SCHEDULE_JOB_EndTime" jdbcType="BIGINT" property="endTime" />
+    <result column="SCHEDULE_JOB_BusinessCode" jdbcType="VARCHAR" property="businessCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    SCHEDULE_JOB.Id as SCHEDULE_JOB_Id, SCHEDULE_JOB.CreateTime as SCHEDULE_JOB_CreateTime,
+    SCHEDULE_JOB.`CreateUser` as `SCHEDULE_JOB_CreateUser`, SCHEDULE_JOB.LastModifyTime as SCHEDULE_JOB_LastModifyTime,
+    SCHEDULE_JOB.LastModifyUser as SCHEDULE_JOB_LastModifyUser, SCHEDULE_JOB.`Status` as `SCHEDULE_JOB_Status`,
+    SCHEDULE_JOB.ScheduleCode as SCHEDULE_JOB_ScheduleCode, SCHEDULE_JOB.ScheduleName as SCHEDULE_JOB_ScheduleName,
+    SCHEDULE_JOB.ScheduleGrpCode as SCHEDULE_JOB_ScheduleGrpCode, SCHEDULE_JOB.Cron as SCHEDULE_JOB_Cron,
+    SCHEDULE_JOB.JobClass as SCHEDULE_JOB_JobClass, SCHEDULE_JOB.ScheduleType as SCHEDULE_JOB_ScheduleType,
+    SCHEDULE_JOB.BusinessCode as  SCHEDULE_JOB_BusinessCode
+  </sql>
+
+  <sql id="TriggerBase_Column_List">
+    SCHEDULE_JOB.Id as SCHEDULE_JOB_Id, SCHEDULE_JOB.CreateTime as SCHEDULE_JOB_CreateTime,
+    SCHEDULE_JOB.`CreateUser` as `SCHEDULE_JOB_CreateUser`, SCHEDULE_JOB.LastModifyTime as SCHEDULE_JOB_LastModifyTime,
+    SCHEDULE_JOB.LastModifyUser as SCHEDULE_JOB_LastModifyUser, SCHEDULE_JOB.`Status` as `SCHEDULE_JOB_Status`,
+    SCHEDULE_JOB.ScheduleCode as SCHEDULE_JOB_ScheduleCode, SCHEDULE_JOB.ScheduleName as SCHEDULE_JOB_ScheduleName,
+    SCHEDULE_JOB.ScheduleGrpCode as SCHEDULE_JOB_ScheduleGrpCode, SCHEDULE_JOB.Cron as SCHEDULE_JOB_Cron,
+    SCHEDULE_JOB.JobClass as SCHEDULE_JOB_JobClass, SCHEDULE_JOB.ScheduleType as SCHEDULE_JOB_ScheduleType,
+    SCHEDULE_JOB.TriggerState as  SCHEDULE_JOB_TriggerState,
+    SCHEDULE_JOB.NextFireTime as  SCHEDULE_JOB_NextFireTime,
+    SCHEDULE_JOB.PreFireTime as  SCHEDULE_JOB_PreFireTime,
+    SCHEDULE_JOB.StartTime as  SCHEDULE_JOB_StartTime,
+    SCHEDULE_JOB.EndTime as  SCHEDULE_JOB_EndTime,
+    SCHEDULE_JOB.BusinessCode as  SCHEDULE_JOB_BusinessCode
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.status != null ">and Status =#{requestData.status}</if>
+      <if test="requestData.scheduleGrpCode != null and requestData.scheduleGrpCode != ''  ">and ScheduleGrpCode like concat(#{requestData.scheduleGrpCode},'%')</if>
+      <if test="requestData.scheduleName != null and requestData.scheduleName != '' ">and ScheduleName like concat(#{requestData.scheduleName},'%')</if>
+      <if test="requestData.scheduleCode != null and requestData.scheduleCode != ''  ">and ScheduleCode like concat(#{requestData.scheduleCode},'%')</if>
+      <if test="requestData.scheduleType != null and requestData.scheduleType != '' ">and ScheduleType like concat(#{requestData.scheduleType},'%')</if>
+      <if test="requestData.triggerState != null and requestData.triggerState != ''  ">and TriggerState like concat(#{requestData.triggerState},'%')</if>
+
+    </where>
+  </sql>
+  <select id="getPage" resultMap="TriggerBaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="TriggerBase_Column_List"/>
+    from SCHEDULE_JOB_VIEW SCHEDULE_JOB
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from SCHEDULE_JOB_VIEW SCHEDULE_JOB
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="TriggerBaseResultMap">
+    select
+    <include refid="TriggerBase_Column_List" />
+    from SCHEDULE_JOB_VIEW SCHEDULE_JOB
+    where SCHEDULE_JOB.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByGrpAndCode" parameterType="java.lang.String" resultMap="TriggerBaseResultMap">
+    select
+    <include refid="TriggerBase_Column_List" />
+    from SCHEDULE_JOB_VIEW SCHEDULE_JOB
+    where SCHEDULE_JOB.ScheduleCode = #{scheduleCode,jdbcType=VARCHAR} AND SCHEDULE_JOB.ScheduleGrpCode = #{scheduleGrpCode,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from SCHEDULE_JOB
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.schedule.entity.ScheduleJob" useGeneratedKeys="true">
+    insert into SCHEDULE_JOB (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, ScheduleCode,
+      ScheduleName, ScheduleGrpCode, Cron,
+      JobClass, ScheduleType,BusinessCode)
+    values ( #{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{scheduleCode,jdbcType=VARCHAR},
+      #{scheduleName,jdbcType=VARCHAR}, #{scheduleGrpCode,jdbcType=VARCHAR}, #{cron,jdbcType=VARCHAR},
+      #{jobClass,jdbcType=VARCHAR}, #{scheduleType,jdbcType=VARCHAR}, #{businessCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.schedule.entity.ScheduleJob" useGeneratedKeys="true">
+    insert into SCHEDULE_JOB
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="scheduleCode != null">
+        ScheduleCode,
+      </if>
+      <if test="scheduleName != null">
+        ScheduleName,
+      </if>
+      <if test="scheduleGrpCode != null">
+        ScheduleGrpCode,
+      </if>
+      <if test="cron != null">
+        Cron,
+      </if>
+      <if test="jobClass != null">
+        JobClass,
+      </if>
+      <if test="scheduleType != null">
+        ScheduleType,
+      </if>
+      <if test="businessCode != null">
+        BusinessCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="scheduleCode != null">
+        #{scheduleCode,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleName != null">
+        #{scheduleName,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleGrpCode != null">
+        #{scheduleGrpCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cron != null">
+        #{cron,jdbcType=VARCHAR},
+      </if>
+      <if test="jobClass != null">
+        #{jobClass,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleType != null">
+        #{scheduleType,jdbcType=VARCHAR},
+      </if>
+      <if test="businessCode != null">
+        #{BusinessCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.ScheduleJob">
+    update SCHEDULE_JOB
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="scheduleCode != null">
+        ScheduleCode = #{scheduleCode,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleName != null">
+        ScheduleName = #{scheduleName,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleGrpCode != null">
+        ScheduleGrpCode = #{scheduleGrpCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cron != null">
+        Cron = #{cron,jdbcType=VARCHAR},
+      </if>
+      <if test="jobClass != null">
+        JobClass = #{jobClass,jdbcType=VARCHAR},
+      </if>
+      <if test="scheduleType != null">
+        ScheduleType = #{scheduleType,jdbcType=VARCHAR},
+      </if>
+      <if test="businessCode != null">
+        BusinessCode = #{businessCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.ScheduleJob">
+    update SCHEDULE_JOB
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ScheduleCode = #{scheduleCode,jdbcType=VARCHAR},
+      ScheduleName = #{scheduleName,jdbcType=VARCHAR},
+      ScheduleGrpCode = #{scheduleGrpCode,jdbcType=VARCHAR},
+      Cron = #{cron,jdbcType=VARCHAR},
+      JobClass = #{jobClass,jdbcType=VARCHAR},
+      ScheduleType = #{scheduleType,jdbcType=VARCHAR},
+      BusinessCode = #{businessCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

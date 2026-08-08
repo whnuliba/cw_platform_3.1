@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.PageMetaMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.PageMeta">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="BIZ_TYPE" jdbcType="VARCHAR" property="bizType" />
+    <result column="BIZ_NAME" jdbcType="VARCHAR" property="bizName" />
+    <result column="PAGE_CODE" jdbcType="VARCHAR" property="pageCode" />
+    <result column="PAGE_NAME" jdbcType="VARCHAR" property="pageName" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.schedule.entity.PageMeta">
+    <result column="SCRIPTS" jdbcType="LONGVARCHAR" property="scripts" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_USER, LAST_MODIFY_USER, CREATE_TIME, LAST_MODIFY_TIME, `STATUS`, BIZ_TYPE,
+    BIZ_NAME, PAGE_CODE, PAGE_NAME
+  </sql>
+  <sql id="Blob_Column_List">
+    SCRIPTS
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.bizName != null and requestData.bizName != '' ">and BIZ_NAME like concat(#{requestData.bizName},'%')</if>
+      <if test="requestData.bizType != null and requestData.bizType != ''  ">and BIZ_TYPE like concat(#{requestData.bizType},'%')</if>
+      <if test="requestData.pageCode != null and requestData.pageCode != '' ">and PAGE_CODE like concat(#{requestData.pageCode},'%')</if>
+      <if test="requestData.pageName != null and requestData.pageName != '' ">and PAGE_NAME like concat(#{requestData.pageName},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from PAGE_META PAGE_META
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from PAGE_META PAGE_META
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from PAGE_META
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="queryByBizTypeAndCode" resultMap="ResultMapWithBLOBs" parameterType="Object">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from PAGE_META where BIZ_TYPE = #{bizType,jdbcType=VARCHAR} and PAGE_CODE=#{pageCode,jdbcType=VARCHAR}
+  </select>
+
+  <select id="queryByBizType" resultMap="ResultMapWithBLOBs" parameterType="Object">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from PAGE_META where BIZ_TYPE = #{bizType,jdbcType=VARCHAR}
+  </select>
+
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from PAGE_META
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <update id="updateScript" parameterType="Object">
+    update PAGE_META set Scripts = #{scripts,jdbcType=LONGVARCHAR} where ID = #{id,jdbcType=CHAR}
+  </update>
+  <insert id="insert" parameterType="com.chr.schedule.entity.PageMeta">
+    insert into PAGE_META (ID, CREATE_USER, LAST_MODIFY_USER,
+      CREATE_TIME, LAST_MODIFY_TIME, `STATUS`,
+      BIZ_TYPE, BIZ_NAME, PAGE_CODE,
+      PAGE_NAME, SCRIPTS)
+    values (#{id,jdbcType=CHAR}, #{createUser,jdbcType=VARCHAR}, #{lastModifyUser,jdbcType=VARCHAR},
+      #{createTime,jdbcType=TIMESTAMP}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{bizType,jdbcType=VARCHAR}, #{bizName,jdbcType=VARCHAR}, #{pageCode,jdbcType=VARCHAR},
+      #{pageName,jdbcType=VARCHAR}, #{scripts,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.PageMeta">
+    insert into PAGE_META
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="bizType != null">
+        BIZ_TYPE,
+      </if>
+      <if test="bizName != null">
+        BIZ_NAME,
+      </if>
+      <if test="pageCode != null">
+        PAGE_CODE,
+      </if>
+      <if test="pageName != null">
+        PAGE_NAME,
+      </if>
+      <if test="scripts != null">
+        SCRIPTS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizType != null">
+        #{bizType,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="pageCode != null">
+        #{pageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pageName != null">
+        #{pageName,jdbcType=VARCHAR},
+      </if>
+      <if test="scripts != null">
+        #{scripts,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.PageMeta">
+    update PAGE_META
+    <set>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizType != null">
+        BIZ_TYPE = #{bizType,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        BIZ_NAME = #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="pageCode != null">
+        PAGE_CODE = #{pageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pageName != null">
+        PAGE_NAME = #{pageName,jdbcType=VARCHAR},
+      </if>
+      <if test="scripts != null">
+        SCRIPTS = #{scripts,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.schedule.entity.PageMeta">
+    update PAGE_META
+    set CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      BIZ_TYPE = #{bizType,jdbcType=VARCHAR},
+      BIZ_NAME = #{bizName,jdbcType=VARCHAR},
+      PAGE_CODE = #{pageCode,jdbcType=VARCHAR},
+      PAGE_NAME = #{pageName,jdbcType=VARCHAR},
+      SCRIPTS = #{scripts,jdbcType=LONGVARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.PageMeta">
+    update PAGE_META
+    set CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      BIZ_TYPE = #{bizType,jdbcType=VARCHAR},
+      BIZ_NAME = #{bizName,jdbcType=VARCHAR},
+      PAGE_CODE = #{pageCode,jdbcType=VARCHAR},
+      PAGE_NAME = #{pageName,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

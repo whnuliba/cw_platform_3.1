@@ -1,0 +1,137 @@
+{
+  "contentManagement": [
+    {
+      "title": "设备管理",
+      "icon": "&#xe630;",
+      "href": "",
+      "spread": false,
+      "children": [
+        {
+          "title": "设备信息",
+          "icon": "&#xe61c;",
+          "href": "page/404.html",
+          "spread": false
+        },
+        {
+          "title": "数据采集",
+          "icon": "&#xe609;",
+          "href": "page/login/login.html",
+          "spread": false,
+          "target": "_blank"
+        }
+      ,
+        {
+          "title": "设备状态",
+          "icon": "&#xe609;",
+          "href": "page/login/login.html",
+          "spread": false,
+          "target": "_blank"
+        }
+      ,
+        {
+          "title": "设备绩效",
+          "icon": "&#xe609;",
+          "href": "page/login/login.html",
+          "spread": false,
+          "target": "_blank"
+        }
+      ,
+        {
+          "title": "设备参数",
+          "icon": "&#xe609;",
+          "href": "page/login/login.html",
+          "spread": false,
+          "target": "_blank"
+        }
+      ]
+    },
+    {
+      "title": "标准工序",
+      "icon": "&#xe634;",
+      "href": "page/img/images.html",
+      "spread": false
+    },
+    {
+      "title": "工艺管理",
+      "icon": "&#xe630;",
+      "href": "",
+      "spread": false,
+      "children": [
+        {
+          "title": "流程管理",
+          "icon": "&#xe612;",
+          "href": "/page/user/userList.html",
+          "spread": false
+        }
+      ]
+    },
+    {
+      "title": "菜单管理",
+      "icon": "&#xe634;",
+      "href": "/page/menu/menuList.html",
+      "spread": false
+    },
+    {
+      "title": "用户管理",
+      "icon": "&#xe630;",
+      "href": "",
+      "spread": false,
+      "children": [
+        {
+          "title": "用户管理",
+          "icon": "&#xe612;",
+          "href": "/page/user/userList.html",
+          "spread": false
+        }
+      ]
+    },
+    {
+      "title": "权限管理",
+      "icon": "&#xe630;",
+      "href": "",
+      "spread": false,
+      "children": [
+        {
+          "title": "角色管理",
+          "icon": "&#xe612;",
+          "href": "/page/user/userList.html",
+          "spread": false
+        }
+        ,
+        {
+          "title": "功能管理",
+          "icon": "&#xe612;",
+          "href": "/page/user/userList.html",
+          "spread": false
+        }
+      ]
+    },
+    {
+      "title": "系统设置",
+      "icon": "&#xe620",
+      "href": "",
+      "spread": false,
+      "children": [
+        {
+          "title": "系统参数",
+          "icon": "&#xe631;",
+          "href": "page/systemSetting/basicParameter.html",
+          "spread": false
+        },
+        {
+          "title": "系统日志",
+          "icon": "icon-log",
+          "href": "page/systemSetting/logs.html",
+          "spread": false
+        }
+      ,
+        {
+          "title": "接口日志",
+          "icon": "icon-log",
+          "href": "page/systemSetting/logs.html",
+          "spread": false
+        }
+      ]
+    }
+  ]
+}

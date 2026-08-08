@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellCompleteProductOrderMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="OrderNo" jdbcType="VARCHAR" property="orderNo" />
+    <result column="ExtOrderNo" jdbcType="VARCHAR" property="extOrderNo" />
+    <result column="SapNo" jdbcType="VARCHAR" property="sapNo" />
+    <result column="OutTime" jdbcType="TIMESTAMP" property="outTime" />
+    <result column="TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="Channel" jdbcType="INTEGER" property="channel" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, CellBarCode, 
+    OrderNo, ExtOrderNo, SapNo, OutTime, TrayNo, RackCode, Channel,LineId
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.cellBarCode != null and requestData.cellBarCode != ""'> and cellBarCode like concat(#{requestData.cellBarCode},'%') </if>
+      <if test='requestData.orderNo != null and requestData.orderNo != ""'> and orderNo like concat(#{requestData.orderNo},'%') </if>
+      <if test='requestData.extOrderNo != null and requestData.extOrderNo != ""'> and extOrderNo like concat(#{requestData.extOrderNo},'%') </if>
+      <if test='requestData.sapNo != null and requestData.sapNo != ""'> and sapNo like concat(#{requestData.sapNo},'%') </if>
+      <if test="requestData.outTime != null "> and outTime = #{requestData.outTime} </if>
+      <if test='requestData.trayNo != null and requestData.trayNo != ""'> and trayNo like concat(#{requestData.trayNo},'%') </if>
+      <if test='requestData.rackCode != null and requestData.rackCode != ""'> and rackCode like concat(#{requestData.rackCode},'%') </if>
+      <if test="requestData.channel != null "> and channel = #{requestData.channel} </if>
+      <if test='requestData.lineId != null and requestData.lineId != ""'> and lineId like concat(#{requestData.lineId},'%') </if>
+      <if test='requestData.bTime != null'> and OutTime &gt;= #{requestData.bTime} </if>
+      <if test='requestData.eTime != null'> and OutTime &lt;= #{requestData.eTime}  </if>
+    </where>
+  </sql>
+
+  <select id="getPageNew" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CellCompleteProductOrder
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotalNew" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CellCompleteProductOrder
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellCompleteProductOrder
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectLineAndOrderByCellList" resultType="com.chr.project.square.fms.entity.CellCompleteProductOrder" parameterType="java.util.List">
+    SELECT c.`Id`,
+           c.`CreateTime`,
+           c.`CreateUser`,
+           c.`LastModifyTime`,
+           c.`LastModifyUser`,
+           c.`Status`,
+           c.`CellBarCode`,
+           c.`OrderNo`,
+           c.`ExtOrderNo`,
+           c.`SapNo`,
+           c.`OutTime`,
+           c.`TrayNo`,
+           c.`RackCode`,
+           c.`Channel`,
+           c.`LineId`,
+           l.`LineNo` FROM `CellCompleteProductOrder` c
+           LEFT JOIN LineInfo l ON l.Id = c.`LineId`
+           where
+           c.CellBarCode IN
+         <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+          #{item}
+         </foreach>
+  </select>
+  <select id="selectCountByCellList" resultType="Integer"  parameterType="java.util.List">
+    SELECT
+    count(*)
+    FROM CellCompleteProductOrder WHERE CellBarCode IN
+    <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectByCellList" resultMap="BaseResultMap"  parameterType="java.util.List">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM CellCompleteProductOrder WHERE CellBarCode IN
+    <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+
+  <update id="deleteByCellList"   parameterType="java.util.List">
+    DELETE
+    FROM CellCompleteProductOrder WHERE CellBarCode IN
+    <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </update>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CellCompleteProductOrder
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+    <delete id="deleteByCreateTime">
+        delete from CellCompleteProductOrder WHERE CreateTime &lt;= #{time}
+    </delete>
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    insert into CellCompleteProductOrder (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      CellBarCode, OrderNo, ExtOrderNo, 
+      SapNo, OutTime, TrayNo, 
+      RackCode, Channel,LineId)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{orderNo,jdbcType=VARCHAR}, #{extOrderNo,jdbcType=VARCHAR}, 
+      #{sapNo,jdbcType=VARCHAR}, #{outTime,jdbcType=TIMESTAMP}, #{trayNo,jdbcType=VARCHAR}, 
+      #{rackCode,jdbcType=VARCHAR}, #{channel,jdbcType=INTEGER}, #{lineId,jdbcType=BIGINT})
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    insert into CellCompleteProductOrder (Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      CellBarCode, OrderNo, ExtOrderNo,
+      SapNo, OutTime, TrayNo,
+      RackCode, Channel,LineId)
+    values
+    <foreach collection="list" separator="," index="index" item="item">
+    (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.cellBarCode,jdbcType=VARCHAR}, #{item.orderNo,jdbcType=VARCHAR}, #{item.extOrderNo,jdbcType=VARCHAR},
+      #{item.sapNo,jdbcType=VARCHAR}, #{item.outTime,jdbcType=TIMESTAMP}, #{item.trayNo,jdbcType=VARCHAR},
+      #{item.rackCode,jdbcType=VARCHAR}, #{item.channel,jdbcType=INTEGER}, #{item.lineId,jdbcType=CHAR})
+    </foreach>
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    insert into CellCompleteProductOrder
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="orderNo != null">
+        OrderNo,
+      </if>
+      <if test="extOrderNo != null">
+        ExtOrderNo,
+      </if>
+      <if test="sapNo != null">
+        SapNo,
+      </if>
+      <if test="outTime != null">
+        OutTime,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="channel != null">
+        Channel,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="extOrderNo != null">
+        #{extOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sapNo != null">
+        #{sapNo,jdbcType=VARCHAR},
+      </if>
+      <if test="outTime != null">
+        #{outTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    update CellCompleteProductOrder
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        OrderNo = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="extOrderNo != null">
+        ExtOrderNo = #{extOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sapNo != null">
+        SapNo = #{sapNo,jdbcType=VARCHAR},
+      </if>
+      <if test="outTime != null">
+        OutTime = #{outTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        RackCode = #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        Channel = #{channel,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellCompleteProductOrder">
+    update CellCompleteProductOrder
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      OrderNo = #{orderNo,jdbcType=VARCHAR},
+      ExtOrderNo = #{extOrderNo,jdbcType=VARCHAR},
+      SapNo = #{sapNo,jdbcType=VARCHAR},
+      OutTime = #{outTime,jdbcType=TIMESTAMP},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      RackCode = #{rackCode,jdbcType=VARCHAR},
+      Channel = #{channel,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

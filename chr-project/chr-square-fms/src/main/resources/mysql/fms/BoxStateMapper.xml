@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.BoxStateMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.BoxState">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="BoxCode" jdbcType="VARCHAR" property="boxCode" />
+    <result column="Row" jdbcType="VARCHAR" property="row" />
+    <result column="Layer" jdbcType="VARCHAR" property="layer" />
+    <result column="Col" jdbcType="VARCHAR" property="col" />
+    <result column="Auto" jdbcType="VARCHAR" property="auto" />
+    <result column="Alarm" jdbcType="VARCHAR" property="alarm" />
+    <result column="Run" jdbcType="VARCHAR" property="run" />
+    <result column="Step" jdbcType="VARCHAR" property="step" />
+    <result column="RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="Message" jdbcType="VARCHAR" property="message" />
+    <result column="Press" jdbcType="VARCHAR" property="press" />
+    <result column="NPress" jdbcType="VARCHAR" property="NPress" />
+    <result column="Temp" jdbcType="VARCHAR" property="temp" />
+    <result column="UpLimit" jdbcType="VARCHAR" property="upLimit" />
+    <result column="DownDown" jdbcType="VARCHAR" property="downDown" />
+    <result column="FaultChannel" jdbcType="VARCHAR" property="faultChannel" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, BoxCode, `Row`, Layer, Col, Auto, Alarm, `Run`, Step, RackCode, Message, Press, 
+    NPress, `Temp`, UpLimit, DownDown, FaultChannel
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from BoxState
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from BoxState
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.BoxState">
+    insert into BoxState (Id, BoxCode, `Row`, 
+      Layer, Col, Auto, Alarm, 
+      `Run`, Step, RackCode, 
+      Message, Press, NPress, 
+      `Temp`, UpLimit, DownDown, 
+      FaultChannel)
+    values (#{id,jdbcType=BIGINT}, #{boxCode,jdbcType=VARCHAR}, #{row,jdbcType=VARCHAR}, 
+      #{layer,jdbcType=VARCHAR}, #{col,jdbcType=VARCHAR}, #{auto,jdbcType=VARCHAR}, #{alarm,jdbcType=VARCHAR}, 
+      #{run,jdbcType=VARCHAR}, #{step,jdbcType=VARCHAR}, #{rackCode,jdbcType=VARCHAR}, 
+      #{message,jdbcType=VARCHAR}, #{press,jdbcType=VARCHAR}, #{NPress,jdbcType=VARCHAR}, 
+      #{temp,jdbcType=VARCHAR}, #{upLimit,jdbcType=VARCHAR}, #{downDown,jdbcType=VARCHAR}, 
+      #{faultChannel,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.BoxState">
+    insert into BoxState
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="boxCode != null">
+        BoxCode,
+      </if>
+      <if test="row != null">
+        `Row`,
+      </if>
+      <if test="layer != null">
+        Layer,
+      </if>
+      <if test="col != null">
+        Col,
+      </if>
+      <if test="auto != null">
+        Auto,
+      </if>
+      <if test="alarm != null">
+        Alarm,
+      </if>
+      <if test="run != null">
+        `Run`,
+      </if>
+      <if test="step != null">
+        Step,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="message != null">
+        Message,
+      </if>
+      <if test="press != null">
+        Press,
+      </if>
+      <if test="NPress != null">
+        NPress,
+      </if>
+      <if test="temp != null">
+        `Temp`,
+      </if>
+      <if test="upLimit != null">
+        UpLimit,
+      </if>
+      <if test="downDown != null">
+        DownDown,
+      </if>
+      <if test="faultChannel != null">
+        FaultChannel,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="boxCode != null">
+        #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="row != null">
+        #{row,jdbcType=VARCHAR},
+      </if>
+      <if test="layer != null">
+        #{layer,jdbcType=VARCHAR},
+      </if>
+      <if test="col != null">
+        #{col,jdbcType=VARCHAR},
+      </if>
+      <if test="auto != null">
+        #{auto,jdbcType=VARCHAR},
+      </if>
+      <if test="alarm != null">
+        #{alarm,jdbcType=VARCHAR},
+      </if>
+      <if test="run != null">
+        #{run,jdbcType=VARCHAR},
+      </if>
+      <if test="step != null">
+        #{step,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null">
+        #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="press != null">
+        #{press,jdbcType=VARCHAR},
+      </if>
+      <if test="NPress != null">
+        #{NPress,jdbcType=VARCHAR},
+      </if>
+      <if test="temp != null">
+        #{temp,jdbcType=VARCHAR},
+      </if>
+      <if test="upLimit != null">
+        #{upLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="downDown != null">
+        #{downDown,jdbcType=VARCHAR},
+      </if>
+      <if test="faultChannel != null">
+        #{faultChannel,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.BoxState">
+    update BoxState
+    <set>
+      <if test="boxCode != null">
+        BoxCode = #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="row != null">
+        `Row` = #{row,jdbcType=VARCHAR},
+      </if>
+      <if test="layer != null">
+        Layer = #{layer,jdbcType=VARCHAR},
+      </if>
+      <if test="col != null">
+        Col = #{col,jdbcType=VARCHAR},
+      </if>
+      <if test="auto != null">
+        Auto = #{auto,jdbcType=VARCHAR},
+      </if>
+      <if test="alarm != null">
+        Alarm = #{alarm,jdbcType=VARCHAR},
+      </if>
+      <if test="run != null">
+        `Run` = #{run,jdbcType=VARCHAR},
+      </if>
+      <if test="step != null">
+        Step = #{step,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        RackCode = #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null">
+        Message = #{message,jdbcType=VARCHAR},
+      </if>
+      <if test="press != null">
+        Press = #{press,jdbcType=VARCHAR},
+      </if>
+      <if test="NPress != null">
+        NPress = #{NPress,jdbcType=VARCHAR},
+      </if>
+      <if test="temp != null">
+        `Temp` = #{temp,jdbcType=VARCHAR},
+      </if>
+      <if test="upLimit != null">
+        UpLimit = #{upLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="downDown != null">
+        DownDown = #{downDown,jdbcType=VARCHAR},
+      </if>
+      <if test="faultChannel != null">
+        FaultChannel = #{faultChannel,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.BoxState">
+    update BoxState
+    set BoxCode = #{boxCode,jdbcType=VARCHAR},
+      `Row` = #{row,jdbcType=VARCHAR},
+      Layer = #{layer,jdbcType=VARCHAR},
+      Col = #{col,jdbcType=VARCHAR},
+      Auto = #{auto,jdbcType=VARCHAR},
+      Alarm = #{alarm,jdbcType=VARCHAR},
+      `Run` = #{run,jdbcType=VARCHAR},
+      Step = #{step,jdbcType=VARCHAR},
+      RackCode = #{rackCode,jdbcType=VARCHAR},
+      Message = #{message,jdbcType=VARCHAR},
+      Press = #{press,jdbcType=VARCHAR},
+      NPress = #{NPress,jdbcType=VARCHAR},
+      `Temp` = #{temp,jdbcType=VARCHAR},
+      UpLimit = #{upLimit,jdbcType=VARCHAR},
+      DownDown = #{downDown,jdbcType=VARCHAR},
+      FaultChannel = #{faultChannel,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

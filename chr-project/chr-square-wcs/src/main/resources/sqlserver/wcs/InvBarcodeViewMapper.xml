@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.wcs.mapper.InvBarcodeViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.wcs.entity.InvBarcodeView">
+    <result column="WareId" jdbcType="CHAR" property="wareId" />
+    <result column="WareCode" jdbcType="VARCHAR" property="wareCode" />
+    <result column="WareName" jdbcType="NVARCHAR" property="wareName" />
+    <result column="LaneId" jdbcType="CHAR" property="laneId" />
+    <result column="LaneCode" jdbcType="VARCHAR" property="laneCode" />
+    <result column="LaneName" jdbcType="NVARCHAR" property="laneName" />
+    <result column="RackId" jdbcType="CHAR" property="rackId" />
+    <result column="RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="RackName" jdbcType="NVARCHAR" property="rackName" />
+    <result column="X" jdbcType="VARCHAR" property="x" />
+    <result column="Y" jdbcType="VARCHAR" property="y" />
+    <result column="Z" jdbcType="VARCHAR" property="z" />
+    <result column="PltCateId" jdbcType="CHAR" property="pltCateId" />
+    <result column="PltCateName" jdbcType="NVARCHAR" property="pltCateName" />
+    <result column="PltCode" jdbcType="VARCHAR" property="pltCode" />
+    <result column="CtrlCode" jdbcType="VARCHAR" property="ctrlCode" />
+    <result column="LoadState" jdbcType="INTEGER" property="loadState" />
+    <result column="MatlState" jdbcType="INTEGER" property="matlState" />
+    <result column="ReadyTime" jdbcType="TIMESTAMP" property="readyTime" />
+    <result column="MatlCount" jdbcType="INTEGER" property="matlCount" />
+    <result column="PltCateCode" jdbcType="INTEGER" property="pltCateCode" />
+  </resultMap>
+
+  <sql id="SqlColumn">
+    WareId, WareCode, WareName,
+      LaneId, LaneCode, LaneName,
+      RackId, RackCode, RackName,
+      X, Y, Z, PltCateId,
+      PltCateName, PltCode, CtrlCode,
+      LoadState, MatlState, ReadyTime,
+      MatlCount
+  </sql>
+
+  <select id="getHomePieData" resultMap="BaseResultMap">
+         select PltCateCode,WareName,sum(MatlCount) MatlCount,WareName 'name', sum(MatlCount) 'value' from InvBarcodeView GROUP BY WareName,PltCateCode
+  </select>
+
+
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.InvBarcodeView">
+    insert into CHR.YWTH.CORE..InvBarcodeView (WareId, WareCode, WareName, 
+      LaneId, LaneCode, LaneName, 
+      RackId, RackCode, RackName, 
+      X, Y, Z, PltCateId, 
+      PltCateName, PltCode, CtrlCode, 
+      LoadState, MatlState, ReadyTime, 
+      MatlCount)
+    values (#{wareId,jdbcType=CHAR}, #{wareCode,jdbcType=VARCHAR}, #{wareName,jdbcType=NVARCHAR}, 
+      #{laneId,jdbcType=CHAR}, #{laneCode,jdbcType=VARCHAR}, #{laneName,jdbcType=NVARCHAR}, 
+      #{rackId,jdbcType=CHAR}, #{rackCode,jdbcType=VARCHAR}, #{rackName,jdbcType=NVARCHAR}, 
+      #{x,jdbcType=VARCHAR}, #{y,jdbcType=VARCHAR}, #{z,jdbcType=VARCHAR}, #{pltCateId,jdbcType=CHAR}, 
+      #{pltCateName,jdbcType=NVARCHAR}, #{pltCode,jdbcType=VARCHAR}, #{ctrlCode,jdbcType=VARCHAR}, 
+      #{loadState,jdbcType=INTEGER}, #{matlState,jdbcType=INTEGER}, #{readyTime,jdbcType=TIMESTAMP}, 
+      #{matlCount,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.InvBarcodeView">
+    insert into CHR.YWTH.CORE..InvBarcodeView
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="wareId != null">
+        WareId,
+      </if>
+      <if test="wareCode != null">
+        WareCode,
+      </if>
+      <if test="wareName != null">
+        WareName,
+      </if>
+      <if test="laneId != null">
+        LaneId,
+      </if>
+      <if test="laneCode != null">
+        LaneCode,
+      </if>
+      <if test="laneName != null">
+        LaneName,
+      </if>
+      <if test="rackId != null">
+        RackId,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="rackName != null">
+        RackName,
+      </if>
+      <if test="x != null">
+        X,
+      </if>
+      <if test="y != null">
+        Y,
+      </if>
+      <if test="z != null">
+        Z,
+      </if>
+      <if test="pltCateId != null">
+        PltCateId,
+      </if>
+      <if test="pltCateName != null">
+        PltCateName,
+      </if>
+      <if test="pltCode != null">
+        PltCode,
+      </if>
+      <if test="ctrlCode != null">
+        CtrlCode,
+      </if>
+      <if test="loadState != null">
+        LoadState,
+      </if>
+      <if test="matlState != null">
+        MatlState,
+      </if>
+      <if test="readyTime != null">
+        ReadyTime,
+      </if>
+      <if test="matlCount != null">
+        MatlCount,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="wareId != null">
+        #{wareId,jdbcType=CHAR},
+      </if>
+      <if test="wareCode != null">
+        #{wareCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wareName != null">
+        #{wareName,jdbcType=NVARCHAR},
+      </if>
+      <if test="laneId != null">
+        #{laneId,jdbcType=CHAR},
+      </if>
+      <if test="laneCode != null">
+        #{laneCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laneName != null">
+        #{laneName,jdbcType=NVARCHAR},
+      </if>
+      <if test="rackId != null">
+        #{rackId,jdbcType=CHAR},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="rackName != null">
+        #{rackName,jdbcType=NVARCHAR},
+      </if>
+      <if test="x != null">
+        #{x,jdbcType=VARCHAR},
+      </if>
+      <if test="y != null">
+        #{y,jdbcType=VARCHAR},
+      </if>
+      <if test="z != null">
+        #{z,jdbcType=VARCHAR},
+      </if>
+      <if test="pltCateId != null">
+        #{pltCateId,jdbcType=CHAR},
+      </if>
+      <if test="pltCateName != null">
+        #{pltCateName,jdbcType=NVARCHAR},
+      </if>
+      <if test="pltCode != null">
+        #{pltCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ctrlCode != null">
+        #{ctrlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="loadState != null">
+        #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="matlState != null">
+        #{matlState,jdbcType=INTEGER},
+      </if>
+      <if test="readyTime != null">
+        #{readyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="matlCount != null">
+        #{matlCount,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+</mapper>

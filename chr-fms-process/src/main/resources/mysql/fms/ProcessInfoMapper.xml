@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.fms.process.mapper.ProcessInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.fms.process.entity.ProcessInfo">
+    <id column="ProcessInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="ProcessInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProcessInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProcessInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ProcessInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ProcessInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessInfo_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="ProcessInfo_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ProcessInfo_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="ProcessInfo_Template" jdbcType="VARCHAR" property="template" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ProcessInfo.Id as ProcessInfo_Id, ProcessInfo.CreateTime as ProcessInfo_CreateTime, 
+    ProcessInfo.`CreateUser` as `ProcessInfo_CreateUser`, ProcessInfo.LastModifyTime as ProcessInfo_LastModifyTime, 
+    ProcessInfo.LastModifyUser as ProcessInfo_LastModifyUser, ProcessInfo.`Status` as `ProcessInfo_Status`, 
+    ProcessInfo.ProcessCode as ProcessInfo_ProcessCode, ProcessInfo.ProcessName as ProcessInfo_ProcessName, 
+    ProcessInfo.UseState as ProcessInfo_UseState,  ProcessInfo.Template as ProcessInfo_Template
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.id != null ">and Id like concat(#{requestData.id},'%')</if>
+      <if test="requestData.createTime != null ">and CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test="requestData.createUser != null ">and CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test="requestData.lastModifyTime != null ">and LastModifyDate like concat(#{requestData.lastModifyDate},'%')</if>
+      <if test="requestData.lastModifyUser != null ">and LastModifyUser like concat(#{requestData.lastModifyUser},'%')</if>
+      <if test="requestData.status != null ">and Status =#{requestData.status}</if>
+      <if test="requestData.UseState != null ">and UseState like concat(#{requestData.useState},'%')</if>
+      <if test="requestData.ProcessCode != null ">and ProcessCode like concat(#{requestData.processCode},'%')</if>
+      <if test="requestData.ProcessName != null ">and ProcessName like concat(#{requestData.processName},'%')</if>
+
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from ProcessInfo
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from ProcessInfo
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo
+    where ProcessInfo.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByProcessCodes" parameterType="List" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo
+    where ProcessInfo.ProcessCode in
+    <foreach collection="list"  open="(" separator="," close=")" item="item" index="index">
+      #{item,jdbcType=CHAR}
+    </foreach>
+  </select>
+
+  <select id="selectByProcessCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo
+    where ProcessInfo.ProcessCode = #{processCode,jdbcType=CHAR}
+  </select>
+
+  <select id="queryAllProcess"  resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo where UseState = 0
+  </select>
+  <select id="getAllByOcv" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo
+    where ProcessInfo.ProcessName like 'OCV%'
+  </select>
+  <select id="selectByProcessId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessInfo ProcessInfo
+    where id = #{id}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ProcessInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessInfo" useGeneratedKeys="true">
+    insert into ProcessInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, ProcessCode, 
+      ProcessName, UseState,Template)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{processCode,jdbcType=VARCHAR}, 
+      #{processName,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{template,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessInfo" useGeneratedKeys="true">
+    insert into ProcessInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processCode != null">
+        ProcessCode,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="template != null">
+        Template,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processCode != null">
+        #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="template != null">
+        #{template,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.fms.process.entity.ProcessInfo">
+    update ProcessInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processCode != null">
+        ProcessCode = #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+
+      <if test="template != null">
+        Template = #{template,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.fms.process.entity.ProcessInfo">
+    update ProcessInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessCode = #{processCode,jdbcType=VARCHAR},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      Template = #{template,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

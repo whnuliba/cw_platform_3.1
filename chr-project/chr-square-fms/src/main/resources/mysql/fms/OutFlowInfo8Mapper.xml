@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.OutFlowInfo8Mapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.OutFlowInfo8">
+        <id column="Id" jdbcType="BIGINT" property="id" />
+        <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+        <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+        <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="Status" jdbcType="INTEGER" property="status" />
+        <result column="ProcessCode" jdbcType="CHAR" property="processCode" />
+        <result column="InOutTime" jdbcType="TIMESTAMP" property="inOutTime" />
+        <result column="TrayId" jdbcType="CHAR" property="trayId" />
+        <result column="ActId" jdbcType="CHAR" property="actId" />
+        <result column="RackCode" jdbcType="VARCHAR" property="rackCode" />
+        <result column="RackType" jdbcType="INTEGER" property="rackType" />
+        <result column="TrayNo" jdbcType="VARCHAR" property="trayNo" />
+        <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+        <result column="IOFlag" jdbcType="INTEGER" property="IOFlag" />
+        <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+        <result column="Channel" jdbcType="INTEGER" property="channel" />
+        <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+        <result column="InId" jdbcType="CHAR" property="inId" />
+        <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+        <result column="LineId" jdbcType="CHAR" property="lineId" />
+
+    </resultMap>
+    <sql id="Base_Column_List">
+    Id, `CreateUser`, LastModifyTime, LastModifyUser, CreateTime, `Status`, ProcessCode,
+    InOutTime, TrayId, ActId, RackCode, RackType, TrayNo, DeviceNo, IOFlag, CellBarCode,Channel,FlowVersion,InId,FlowCode,LineId
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from OutFlowInfo8
+        where Id = #{id,jdbcType=BIGINT}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from OutFlowInfo8
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+
+    <insert id="insertBatch"  parameterType="com.chr.project.square.fms.entity.InoutFlowBase" >
+        insert into OutFlowInfo8 (Id,`CreateUser`, LastModifyTime, LastModifyUser,
+        CreateTime, `Status`, ProcessCode,
+        InOutTime, TrayId, ActId,
+        RackCode, RackType, TrayNo,
+        DeviceNo, IOFlag, CellBarCode,Channel,FlowVersion,InId,FlowCode,LineId
+        )
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id,jdbcType=BIGINT}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR},
+            #{item.createTime,jdbcType=TIMESTAMP}, #{item.status,jdbcType=INTEGER}, #{item.processCode,jdbcType=CHAR},
+            #{item.inOutTime,jdbcType=TIMESTAMP}, #{item.trayId,jdbcType=BIGINT}, #{item.actId,jdbcType=BIGINT},
+            #{item.rackCode,jdbcType=VARCHAR}, #{item.rackType,jdbcType=INTEGER}, #{item.trayNo,jdbcType=VARCHAR},
+            #{item.deviceNo,jdbcType=VARCHAR}, #{item.IOFlag,jdbcType=INTEGER}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.channel,jdbcType=INTEGER},
+            #{item.flowVersion,jdbcType=VARCHAR},#{item.inId,jdbcType=BIGINT},#{item.flowCode,jdbcType=VARCHAR},#{item.lineId,jdbcType=BIGINT}
+            )
+        </foreach>
+    </insert>
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.InoutFlowBase" useGeneratedKeys="true">
+    insert into OutFlowInfo8 (Id,`CreateUser`, LastModifyTime, LastModifyUser,
+      CreateTime, `Status`, ProcessCode,
+      InOutTime, TrayId, ActId,
+      RackCode, RackType, TrayNo,
+      DeviceNo, IOFlag, CellBarCode,Channel,FlowVersion,InId,FlowCode,LineId
+      )
+    values (#{id,jdbcType=BIGINT},#{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR},
+      #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, #{processCode,jdbcType=CHAR},
+      #{inOutTime,jdbcType=TIMESTAMP}, #{trayId,jdbcType=BIGINT}, #{actId,jdbcType=BIGINT},
+      #{rackCode,jdbcType=VARCHAR}, #{rackType,jdbcType=INTEGER}, #{trayNo,jdbcType=VARCHAR},
+      #{deviceNo,jdbcType=VARCHAR}, #{IOFlag,jdbcType=INTEGER}, #{cellBarCode,jdbcType=VARCHAR}, #{channel,jdbcType=INTEGER}, #{flowVersion,jdbcType=VARCHAR},
+      #{inId,jdbcType=CHAR},#{flowCode,jdbcType=VARCHAR},#{lineId,jdbcType=BIGINT}
+      )
+  </insert>
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.InoutFlowBase" useGeneratedKeys="true">
+        insert into OutFlowInfo8
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="createTime != null">
+                CreateTime,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="processCode != null">
+                ProcessCode,
+            </if>
+            <if test="inOutTime != null">
+                InOutTime,
+            </if>
+            <if test="trayId != null">
+                TrayId,
+            </if>
+            <if test="actId != null">
+                ActId,
+            </if>
+            <if test="rackCode != null">
+                RackCode,
+            </if>
+            <if test="rackType != null">
+                RackType,
+            </if>
+            <if test="trayNo != null">
+                TrayNo,
+            </if>
+            <if test="deviceNo != null">
+                DeviceNo,
+            </if>
+            <if test="IOFlag != null">
+                IOFlag,
+            </if>
+            <if test="cellBarCode != null">
+                CellBarCode,
+            </if>
+            <if test="channel != null">
+                Channel,
+            </if>
+            <if test="flowVersion != null">
+                FlowVersion,
+            </if>
+            <if test="inId != null">
+                InId,
+            </if>
+            <if test="flowCode != null">
+                FlowCode,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="processCode != null">
+                #{processCode,jdbcType=CHAR},
+            </if>
+            <if test="inOutTime != null">
+                #{inOutTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="trayId != null">
+                #{trayId,jdbcType=BIGINT},
+            </if>
+            <if test="actId != null">
+                #{actId,jdbcType=BIGINT},
+            </if>
+            <if test="rackCode != null">
+                #{rackCode,jdbcType=VARCHAR},
+            </if>
+            <if test="rackType != null">
+                #{rackType,jdbcType=INTEGER},
+            </if>
+            <if test="trayNo != null">
+                #{trayNo,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceNo != null">
+                #{deviceNo,jdbcType=VARCHAR},
+            </if>
+            <if test="IOFlag != null">
+                #{IOFlag,jdbcType=INTEGER},
+            </if>
+            <if test="cellBarCode != null">
+                #{cellBarCode,jdbcType=VARCHAR},
+            </if>
+            <if test="channel != null">
+                #{channel,jdbcType=INTEGER},
+            </if>
+            <if test="flowVersion != null">
+                #{flowVersion,jdbcType=VARCHAR},
+            </if>
+            <if test="inId != null">
+                #{inId,jdbcType=CHAR},
+            </if>
+            <if test="flowCode != null">
+                #{flowCode,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.InoutFlowBase">
+        update OutFlowInfo8
+        <set>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                CreateTime = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="processCode != null">
+                ProcessCode = #{processCode,jdbcType=CHAR},
+            </if>
+            <if test="inOutTime != null">
+                InOutTime = #{inOutTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="trayId != null">
+                TrayId = #{trayId,jdbcType=BIGINT},
+            </if>
+            <if test="actId != null">
+                ActId = #{actId,jdbcType=BIGINT},
+            </if>
+            <if test="rackCode != null">
+                RackCode = #{rackCode,jdbcType=VARCHAR},
+            </if>
+            <if test="rackType != null">
+                RackType = #{rackType,jdbcType=INTEGER},
+            </if>
+            <if test="trayNo != null">
+                TrayNo = #{trayNo,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceNo != null">
+                DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+            </if>
+            <if test="IOFlag != null">
+                IOFlag = #{IOFlag,jdbcType=INTEGER},
+            </if>
+            <if test="cellBarCode != null">
+                CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+            </if>
+            <if test="channel != null">
+                Channel = #{channel,jdbcType=INTEGER},
+            </if>
+            <if test="flowVersion != null">
+                FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+            </if>
+            <if test="inId != null">
+                InId = #{inId,jdbcType=CHAR},
+            </if>
+            <if test="flowCode != null">
+                FlowCode = #{flowCode,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.InoutFlowBase">
+    update OutFlowInfo8
+    set `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessCode = #{processCode,jdbcType=CHAR},
+      InOutTime = #{inOutTime,jdbcType=TIMESTAMP},
+      TrayId = #{trayId,jdbcType=BIGINT},
+      ActId = #{actId,jdbcType=BIGINT},
+      RackCode = #{rackCode,jdbcType=VARCHAR},
+      RackType = #{rackType,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      IOFlag = #{IOFlag,jdbcType=INTEGER},
+      Channel = #{channel,jdbcType=INTEGER},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      InId = #{inId,jdbcType=CHAR},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      FlowCode = #{flowCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+    <select id="selectCountByCellBarCodes" parameterType="list" resultType="int">
+        select count(*) from InFlowInfo WHERE
+        TrayNo = #{trayNo,jdbcType=VARCHAR}
+        and ProcessCode = #{processCode,jdbcType=VARCHAR}
+        and CellBarCode in
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+    <update id="updateStatusByCellBarCodes" parameterType="Object">
+        update InFlowInfo SET Status = #{status,jdbcType=INTEGER} WHERE
+        TrayNo = #{trayNo,jdbcType=VARCHAR}
+        and ProcessCode = #{processCode,jdbcType=VARCHAR}
+        and CellBarCode in
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </update>
+
+
+    <!--归档部分-->
+    <select id="queryArchiveByCellBarCodes" resultMap="BaseResultMap" parameterType="list">
+        select
+        <include refid="Base_Column_List" />
+        from  OutFlowInfo8
+        where CellBarCode in
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <delete id="deleteArchiveByCellBarCodes" parameterType="list">
+        delete from OutFlowInfo8 where
+        CellBarCode in
+        <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </delete>
+</mapper>

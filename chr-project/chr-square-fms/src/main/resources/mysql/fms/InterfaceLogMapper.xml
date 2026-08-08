@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.InterfaceLogMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.InterfaceLog">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="Ip" jdbcType="CHAR" property="ip" />
+    <result column="Code" jdbcType="VARCHAR" property="code" />
+    <result column="Type" jdbcType="INTEGER" property="type" />
+    <result column="Ticket" jdbcType="VARCHAR" property="ticket" />
+    <result column="InterfaceName" jdbcType="VARCHAR" property="interfaceName" />
+    <result column="bizCode" jdbcType="VARCHAR" property="bizCode" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.project.square.fms.entity.InterfaceLog">
+    <result column="Content" jdbcType="LONGVARCHAR" property="content" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, Ip, Code,
+    `Type`, Ticket, InterfaceName, bizCode
+  </sql>
+  <sql id="Blob_Column_List">
+    Content
+  </sql>
+
+
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>,
+    <include refid="Blob_Column_List"/>
+    from InterfaceLog
+    <include refid="whereSql"></include>
+    ORDER BY CreateTime desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="int">
+    select count(1) from InterfaceLog
+    <include refid="whereSql"></include>
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.ip != null and  requestData.ip != ""'> and ip =#{requestData.ip} </if>
+      <if test='requestData.bizCode != null and  requestData.bizCode != ""'> and bizCode =#{requestData.bizCode} </if>
+      <if test='requestData.content != null  and  requestData.content != ""'> and content like concat('%',#{requestData.content},'%') </if>
+      <if test='requestData.leftTime != null  and  requestData.leftTime != ""'> and CreateTime &gt;= #{requestData.leftTime} </if>
+      <if test='requestData.rightTime != null  and  requestData.rightTime != ""'> and CreateTime &lt;= #{requestData.rightTime} </if>
+    </where>
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from InterfaceLog
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from InterfaceLog
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.InterfaceLog">
+    insert into InterfaceLog (Id, CreateTime, `CreateUser`,
+                              LastModifyTime, LastModifyUser, `Status`,
+                              Ip, Code, `Type`, Ticket,
+                              InterfaceName, bizCode, Content
+    )
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+            #{ip,jdbcType=CHAR}, #{code,jdbcType=VARCHAR}, #{type,jdbcType=INTEGER}, #{ticket,jdbcType=VARCHAR},
+            #{interfaceName,jdbcType=VARCHAR}, #{bizCode,jdbcType=VARCHAR}, #{content,jdbcType=LONGVARCHAR}
+           )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.InterfaceLog">
+    insert into InterfaceLog
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="ip != null">
+        Ip,
+      </if>
+      <if test="code != null">
+        Code,
+      </if>
+      <if test="type != null">
+        `Type`,
+      </if>
+      <if test="ticket != null">
+        Ticket,
+      </if>
+      <if test="interfaceName != null">
+        InterfaceName,
+      </if>
+      <if test="bizCode != null">
+        bizCode,
+      </if>
+      <if test="content != null">
+        Content,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=CHAR},
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="ticket != null">
+        #{ticket,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceName != null">
+        #{interfaceName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.InterfaceLog">
+    update InterfaceLog
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ip != null">
+        Ip = #{ip,jdbcType=CHAR},
+      </if>
+      <if test="code != null">
+        Code = #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        `Type` = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="ticket != null">
+        Ticket = #{ticket,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceName != null">
+        InterfaceName = #{interfaceName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        bizCode = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        Content = #{content,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.project.square.fms.entity.InterfaceLog">
+    update InterfaceLog
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+        `Status` = #{status,jdbcType=INTEGER},
+        Ip = #{ip,jdbcType=CHAR},
+        Code = #{code,jdbcType=VARCHAR},
+        `Type` = #{type,jdbcType=INTEGER},
+        Ticket = #{ticket,jdbcType=VARCHAR},
+        InterfaceName = #{interfaceName,jdbcType=VARCHAR},
+        bizCode = #{bizCode,jdbcType=VARCHAR},
+        Content = #{content,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.InterfaceLog">
+    update InterfaceLog
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+        `Status` = #{status,jdbcType=INTEGER},
+        Ip = #{ip,jdbcType=CHAR},
+        Code = #{code,jdbcType=VARCHAR},
+        `Type` = #{type,jdbcType=INTEGER},
+        Ticket = #{ticket,jdbcType=VARCHAR},
+        InterfaceName = #{interfaceName,jdbcType=VARCHAR},
+        bizCode = #{bizCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <delete id="deleteByCreateTime">
+        delete from InterfaceLog WHERE CreateTime &lt;= #{time}
+    </delete>
+</mapper>

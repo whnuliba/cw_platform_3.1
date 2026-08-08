@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.ChargeTestProcessMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.ChargeTestProcess">
+    <id column="ChargeTestProcess_Id" jdbcType="BIGINT" property="id" />
+    <result column="ChargeTestProcess_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ChargeTestProcess_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ChargeTestProcess_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ChargeTestProcess_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ChargeTestProcess_Status" jdbcType="INTEGER" property="status" />
+    <result column="ChargeTestProcess_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="ChargeTestProcess_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="ChargeTestProcess_WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="ChargeTestProcess_WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="ChargeTestProcess_DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="ChargeTestProcess_InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="ChargeTestProcess_OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="ChargeTestProcess_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="ChargeTestProcess_WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="ChargeTestProcess_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="ChargeTestProcess_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ChargeTestProcess_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ChargeTestProcess_ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="ChargeTestProcess_ProtectState" jdbcType="INTEGER" property="protectState" />
+    <result column="ChargeTestProcess_StartVoltage" jdbcType="VARCHAR" property="startVoltage" />
+    <result column="ChargeTestProcess_StopVoltage" jdbcType="VARCHAR" property="stopVoltage" />
+    <result column="ChargeTestProcess_StartCurrent" jdbcType="VARCHAR" property="startCurrent" />
+    <result column="ChargeTestProcess_StopCurrent" jdbcType="VARCHAR" property="stopCurrent" />
+    <result column="ChargeTestProcess_BoxCode" jdbcType="VARCHAR" property="boxCode" />
+    <result column="ChargeTestProcess_Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="ChargeTestProcess_PltId" jdbcType="CHAR" property="pltId" />
+    <result column="ChargeTestProcess_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="ChargeTestProcess_ProcessId" jdbcType="CHAR" property="processId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ChargeTestProcess.Id as ChargeTestProcess_Id, ChargeTestProcess.CreateTime as ChargeTestProcess_CreateTime, 
+    ChargeTestProcess.`CreateUser` as `ChargeTestProcess_CreateUser`, ChargeTestProcess.LastModifyTime as ChargeTestProcess_LastModifyTime, 
+    ChargeTestProcess.LastModifyUser as ChargeTestProcess_LastModifyUser, ChargeTestProcess.`Status` as `ChargeTestProcess_Status`, 
+    ChargeTestProcess.LotNo as ChargeTestProcess_LotNo, ChargeTestProcess.CellType as ChargeTestProcess_CellType, 
+    ChargeTestProcess.WorkNo as ChargeTestProcess_WorkNo, ChargeTestProcess.WorkShift as ChargeTestProcess_WorkShift, 
+    ChargeTestProcess.DeviceState as ChargeTestProcess_DeviceState, ChargeTestProcess.InStation as ChargeTestProcess_InStation, 
+    ChargeTestProcess.OutStation as ChargeTestProcess_OutStation, ChargeTestProcess.CellBarCode as ChargeTestProcess_CellBarCode, 
+    ChargeTestProcess.WorkPeople as ChargeTestProcess_WorkPeople, ChargeTestProcess.DeviceNo as ChargeTestProcess_DeviceNo, 
+    ChargeTestProcess.CellState as ChargeTestProcess_CellState, ChargeTestProcess.ProcessName as ChargeTestProcess_ProcessName, 
+    ChargeTestProcess.ChannelNo as ChargeTestProcess_ChannelNo, ChargeTestProcess.ProtectState as ChargeTestProcess_ProtectState, 
+    ChargeTestProcess.StartVoltage as ChargeTestProcess_StartVoltage, ChargeTestProcess.StopVoltage as ChargeTestProcess_StopVoltage, 
+    ChargeTestProcess.StartCurrent as ChargeTestProcess_StartCurrent, ChargeTestProcess.StopCurrent as ChargeTestProcess_StopCurrent, 
+    ChargeTestProcess.BoxCode as ChargeTestProcess_BoxCode, ChargeTestProcess.Unit as ChargeTestProcess_Unit, 
+    ChargeTestProcess.PltId as ChargeTestProcess_PltId, ChargeTestProcess.LineId as ChargeTestProcess_LineId, 
+    ChargeTestProcess.ProcessId as ChargeTestProcess_ProcessId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ChargeTestProcess ChargeTestProcess
+    where ChargeTestProcess.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ChargeTestProcess
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.ChargeTestProcess" useGeneratedKeys="true">
+    insert into ChargeTestProcess (CreateTime, `CreateUser`, LastModifyTime, 
+      LastModifyUser, `Status`, LotNo, 
+      CellType, WorkNo, WorkShift, 
+      DeviceState, InStation, OutStation, 
+      CellBarCode, WorkPeople, DeviceNo, 
+      CellState, ProcessName, ChannelNo, 
+      ProtectState, StartVoltage, StopVoltage, 
+      StartCurrent, StopCurrent, BoxCode, 
+      Unit, PltId, LineId, ProcessId
+      )
+    values (#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{lotNo,jdbcType=VARCHAR}, 
+      #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, #{workShift,jdbcType=VARCHAR}, 
+      #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, #{channelNo,jdbcType=INTEGER}, 
+      #{protectState,jdbcType=INTEGER}, #{startVoltage,jdbcType=VARCHAR}, #{stopVoltage,jdbcType=VARCHAR}, 
+      #{startCurrent,jdbcType=VARCHAR}, #{stopCurrent,jdbcType=VARCHAR}, #{boxCode,jdbcType=VARCHAR}, 
+      #{unit,jdbcType=VARCHAR}, #{pltId,jdbcType=CHAR}, #{lineId,jdbcType=BIGINT}, #{processId,jdbcType=CHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.ChargeTestProcess" useGeneratedKeys="true">
+    insert into ChargeTestProcess
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="protectState != null">
+        ProtectState,
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage,
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage,
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent,
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent,
+      </if>
+      <if test="boxCode != null">
+        BoxCode,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="protectState != null">
+        #{protectState,jdbcType=INTEGER},
+      </if>
+      <if test="startVoltage != null">
+        #{startVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="stopVoltage != null">
+        #{stopVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="startCurrent != null">
+        #{startCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCurrent != null">
+        #{stopCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="boxCode != null">
+        #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.ChargeTestProcess">
+    update ChargeTestProcess
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        ChannelNo = #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="protectState != null">
+        ProtectState = #{protectState,jdbcType=INTEGER},
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage = #{startVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage = #{stopVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent = #{startCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent = #{stopCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="boxCode != null">
+        BoxCode = #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        PltId = #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.ChargeTestProcess">
+    update ChargeTestProcess
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      ChannelNo = #{channelNo,jdbcType=INTEGER},
+      ProtectState = #{protectState,jdbcType=INTEGER},
+      StartVoltage = #{startVoltage,jdbcType=VARCHAR},
+      StopVoltage = #{stopVoltage,jdbcType=VARCHAR},
+      StartCurrent = #{startCurrent,jdbcType=VARCHAR},
+      StopCurrent = #{stopCurrent,jdbcType=VARCHAR},
+      BoxCode = #{boxCode,jdbcType=VARCHAR},
+      Unit = #{unit,jdbcType=VARCHAR},
+      PltId = #{pltId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      ProcessId = #{processId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

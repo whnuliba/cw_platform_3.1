@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.TaskEsbScriptsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.TaskEsbScripts">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="TASK_ID" jdbcType="CHAR" property="taskId" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.schedule.entity.TaskEsbScripts">
+    <result column="SCRIPT_TEXT" jdbcType="LONGVARCHAR" property="scriptText" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_USER, CREATE_TIME, LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`, TASK_ID
+  </sql>
+  <sql id="Blob_Column_List">
+    SCRIPT_TEXT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_ESB_SCRIPTS
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByBussCode" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+      sc.ID, sc.CREATE_USER, sc.CREATE_TIME, sc.LAST_MODIFY_USER, sc.LAST_MODIFY_TIME, sc.STATUS, sc.TASK_ID, sc.SCRIPT_TEXT
+    FROM TASK_ESB_SCRIPTS sc
+    INNER JOIN SCHEDULE_JOB sj ON sj.Id = sc.TASK_ID
+    where sj.BusinessCode = #{businessCode,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectScriptByTaskId" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_ESB_SCRIPTS
+    where TASK_ID = #{taskId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from TASK_ESB_SCRIPTS
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    insert into TASK_ESB_SCRIPTS (ID, CREATE_USER, CREATE_TIME,
+      LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`,
+      TASK_ID, SCRIPT_TEXT)
+    values (#{id,jdbcType=CHAR}, #{createUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{taskId,jdbcType=CHAR}, #{scriptText,jdbcType=LONGVARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    insert into TASK_ESB_SCRIPTS
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="taskId != null">
+        TASK_ID,
+      </if>
+      <if test="scriptText != null">
+        SCRIPT_TEXT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="taskId != null">
+        #{taskId,jdbcType=CHAR},
+      </if>
+      <if test="scriptText != null">
+        #{scriptText,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelectiveByTaskId" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    update TASK_ESB_SCRIPTS
+    <set>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=CHAR},
+      </if>
+      <if test="scriptText != null">
+        SCRIPT_TEXT = #{scriptText,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where TASK_ID = #{taskId,jdbcType=CHAR}
+  </update>
+
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    update TASK_ESB_SCRIPTS
+    <set>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="taskId != null">
+        TASK_ID = #{taskId,jdbcType=CHAR},
+      </if>
+      <if test="scriptText != null">
+        SCRIPT_TEXT = #{scriptText,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    update TASK_ESB_SCRIPTS
+    set CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      TASK_ID = #{taskId,jdbcType=CHAR},
+      SCRIPT_TEXT = #{scriptText,jdbcType=LONGVARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.TaskEsbScripts">
+    update TASK_ESB_SCRIPTS
+    set CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      TASK_ID = #{taskId,jdbcType=CHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

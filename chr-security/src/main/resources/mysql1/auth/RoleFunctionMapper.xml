@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.RoleFunctionMapper">
+    <resultMap id="BaseResultMap" type="com.chr.security.module.entity.RoleFunction">
+        <id column="RoleFunction_Id" jdbcType="CHAR" property="id"/>
+        <result column="RoleFunction_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="RoleFunction_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="RoleFunction_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+        <result column="RoleFunction_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="RoleFunction_Status" jdbcType="INTEGER" property="status"/>
+        <result column="RoleFunction_RoleId" jdbcType="CHAR" property="roleId"/>
+        <result column="RoleFunction_FuncId" jdbcType="CHAR" property="funcId"/>
+        <result column="RoleFunction_Edit" jdbcType="INTEGER" property="edit"/>
+        <result column="RoleFunction_Add" jdbcType="INTEGER" property="add"/>
+        <result column="RoleFunction_Del" jdbcType="INTEGER" property="del"/>
+        <result column="RoleFunction_Upd" jdbcType="INTEGER" property="upd"/>
+        <result column="RoleFunction_MenuId" jdbcType="CHAR" property="menuId"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        RoleFunction.Id as RoleFunction_Id, RoleFunction.CreateDate as RoleFunction_CreateDate,
+    RoleFunction.`CreateUser` as `RoleFunction_CreateUser`, RoleFunction.LastModifyDate as RoleFunction_LastModifyDate,
+    RoleFunction.LastModifyUser as RoleFunction_LastModifyUser, RoleFunction.`Status` as `RoleFunction_Status`,
+    RoleFunction.RoleId as RoleFunction_RoleId, RoleFunction.FuncId as RoleFunction_FuncId,
+    RoleFunction.Edit as RoleFunction_Edit, RoleFunction.`Add` as `RoleFunction_Add`,
+    RoleFunction.Del as RoleFunction_Del, RoleFunction.Upd as RoleFunction_Upd, RoleFunction.MenuId as RoleFunction_MenuId
+    </sql>
+
+
+    <sql id="Where_page">
+        <where>
+            <if test="id != null ">and Id like concat(#{id},'%')</if>
+            <if test="createDate != null ">and CreateDate like concat(#{createDate},'%')</if>
+            <if test="createUser != null ">and CreateUser like concat(#{createUser},'%')</if>
+            <if test="lastModifyDate != null ">and LastModifyDate like concat(#{lastModifyDate},'%')</if>
+            <if test="lastModifyUser != null ">and LastModifyUser like concat(#{lastModifyUser},'%')</if>
+            <if test="status != null ">and Status like concat(#{status},'%')</if>
+            <if test="roleId != null ">and RoleId like concat(#{roleId},'%')</if>
+            <if test="funcId != null ">and FuncId like concat(#{funcId},'%')</if>
+            <if test="edit != null ">and Edit like concat(#{edit},'%')</if>
+            <if test="add != null ">and Add like concat(#{add},'%')</if>
+            <if test="del != null ">and Del like concat(#{del},'%')</if>
+            <if test="upd != null ">and Upd like concat(#{upd},'%')</if>
+            <if test="menuId != null ">and MenuId like concat(#{menuId},'%')</if>
+        </where>
+    </sql>
+
+
+    <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from RoleFunction RoleFunction where RoleFunction_Status!=0
+        <include refid="Where_page"/>
+        order by RoleFunction_CreateDate
+        limit #{left},#{right}
+    </select>
+    <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleFunction RoleFunction where RoleFunction_Status!=0
+        <include refid="Where_page"/>
+    </select>
+
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleFunction RoleFunction
+        where RoleFunction.Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <select id="selectByRoleId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from RoleFunction RoleFunction
+        where RoleFunction.RoleId = #{roleId,jdbcType=CHAR}
+    </select>
+
+
+    <delete id="deleteByRoleId" parameterType="java.lang.String" >
+        delete
+        from RoleFunction
+        where RoleFunction.RoleId = #{roleId,jdbcType=CHAR}
+    </delete>
+
+
+    <select id="getTotalByRoleId" resultType="int"  parameterType="java.lang.String">
+        select
+            count(1)
+        from RoleFunction RoleFunction where  RoleId = #{roleId,jdbcType=CHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete from RoleFunction
+        where Id = #{id,jdbcType=CHAR}
+    </delete>
+    <delete id="deleteByFuncId" parameterType="java.lang.String">
+        DELETE FROM  RoleFunction WHERE FuncId IN (SELECT Id FROM MenuInfo WHERE Pid= #{id,jdbcType=CHAR} OR Id = #{id,jdbcType=CHAR})
+    </delete>
+
+    <delete id="deleteByFuncIds" parameterType="java.lang.String">
+        DELETE FROM  RoleFunction WHERE FuncId IN
+        <foreach collection="list" separator="," item="item" index="index" close=")" open="(">
+            #{item}
+        </foreach>
+    </delete>
+
+    <delete id="deleteRoleFuncIdByIds" parameterType="list">
+        delete from RoleFunction where Id in
+        <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.RoleFunction"
+            useGeneratedKeys="true">
+        insert into RoleFunction (Id,CreateDate, `CreateUser`, LastModifyDate,
+                                  LastModifyUser, `Status`, RoleId,
+                                  FuncId, Edit, `Add`, Del,
+                                  Upd, MenuId)
+        values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP},
+                #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{roleId,jdbcType=CHAR},
+                #{funcId,jdbcType=CHAR}, #{edit,jdbcType=INTEGER}, #{add,jdbcType=INTEGER}, #{del,jdbcType=INTEGER},
+                #{upd,jdbcType=INTEGER}, #{menuId,jdbcType=CHAR})
+    </insert>
+
+    <insert id="batchInsert" keyColumn="Id" keyProperty="id" parameterType="List"
+            useGeneratedKeys="true">
+        insert into RoleFunction (Id,CreateDate, `CreateUser`, LastModifyDate,
+        LastModifyUser, `Status`, RoleId,
+        FuncId, Edit, `Add`, Del,
+        Upd, MenuId)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id,jdbcType=CHAR}, #{item.createDate,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyDate,jdbcType=TIMESTAMP},
+            #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.roleId,jdbcType=CHAR},
+            #{item.funcId,jdbcType=CHAR}, #{item.edit,jdbcType=INTEGER}, #{item.add,jdbcType=INTEGER}, #{item.del,jdbcType=INTEGER},
+            #{item.upd,jdbcType=INTEGER}, #{item.menuId,jdbcType=CHAR})
+        </foreach>
+    </insert>
+
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.RoleFunction"
+            useGeneratedKeys="true">
+        insert into RoleFunction
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createDate != null">
+                CreateDate,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="roleId != null">
+                RoleId,
+            </if>
+            <if test="funcId != null">
+                FuncId,
+            </if>
+            <if test="edit != null">
+                Edit,
+            </if>
+            <if test="add != null">
+                `Add`,
+            </if>
+            <if test="del != null">
+                Del,
+            </if>
+            <if test="upd != null">
+                Upd,
+            </if>
+            <if test="menuId != null">
+                MenuId,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=CHAR},</if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="roleId != null">
+                #{roleId,jdbcType=CHAR},
+            </if>
+            <if test="funcId != null">
+                #{funcId,jdbcType=CHAR},
+            </if>
+            <if test="edit != null">
+                #{edit,jdbcType=INTEGER},
+            </if>
+            <if test="add != null">
+                #{add,jdbcType=INTEGER},
+            </if>
+            <if test="del != null">
+                #{del,jdbcType=INTEGER},
+            </if>
+            <if test="upd != null">
+                #{upd,jdbcType=INTEGER},
+            </if>
+            <if test="menuId != null">
+                #{menuId,jdbcType=CHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.RoleFunction">
+        update RoleFunction
+        <set>
+            <if test="createDate != null">
+                CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="roleId != null">
+                RoleId = #{roleId,jdbcType=CHAR},
+            </if>
+            <if test="funcId != null">
+                FuncId = #{funcId,jdbcType=CHAR},
+            </if>
+            <if test="edit != null">
+                Edit = #{edit,jdbcType=INTEGER},
+            </if>
+            <if test="add != null">
+                `Add` = #{add,jdbcType=INTEGER},
+            </if>
+            <if test="del != null">
+                Del = #{del,jdbcType=INTEGER},
+            </if>
+            <if test="upd != null">
+                Upd = #{upd,jdbcType=INTEGER},
+            </if>
+            <if test="menuId != null">
+                MenuId = #{menuId,jdbcType=CHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.RoleFunction">
+        update RoleFunction
+        set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            `Status` = #{status,jdbcType=INTEGER},
+            RoleId = #{roleId,jdbcType=CHAR},
+            FuncId = #{funcId,jdbcType=CHAR},
+            Edit = #{edit,jdbcType=INTEGER},
+            `Add` = #{add,jdbcType=INTEGER},
+            Del = #{del,jdbcType=INTEGER},
+            Upd = #{upd,jdbcType=INTEGER},
+            MenuId = #{menuId,jdbcType=CHAR}
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+</mapper>

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.DcirHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.DcirHis">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceCode" jdbcType="VARCHAR" property="deviceCode" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="PltId" jdbcType="CHAR" property="pltId" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="OCV" jdbcType="DECIMAL" property="OCV" />
+    <result column="IMP" jdbcType="DECIMAL" property="IMP" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="TestTime" jdbcType="DECIMAL" property="testTime" />
+    <result column="DCIRValue" jdbcType="DECIMAL" property="DCIRValue" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="TrayCode" jdbcType="VARCHAR" property="trayCode" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="TestCurrent" jdbcType="DECIMAL" property="testCurrent" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, WorkShift, 
+    InStation, OutStation, CellBarCode, WorkPeople, DeviceCode, CellState, ChannelNo, 
+    PltId, LineId, OCV, IMP, DeviceNo, TestTime, DCIRValue, FlowCode, TrayCode, LotNo, 
+    CellType, ProcessName, TestCurrent, FlowVersion, Remark, ErrorCode
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DCIR_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DCIR_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.DcirHis">
+    insert into DCIR_${tbSuffix} (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      WorkShift, InStation, OutStation, 
+      CellBarCode, WorkPeople, DeviceCode, 
+      CellState, ChannelNo, PltId, 
+      LineId, OCV, IMP, DeviceNo, 
+      TestTime, DCIRValue, FlowCode, 
+      TrayCode, LotNo, CellType, 
+      ProcessName, TestCurrent, FlowVersion, 
+      Remark, ErrorCode)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{workShift,jdbcType=VARCHAR}, #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, #{deviceCode,jdbcType=VARCHAR}, 
+      #{cellState,jdbcType=INTEGER}, #{channelNo,jdbcType=INTEGER}, #{pltId,jdbcType=CHAR}, 
+      #{lineId,jdbcType=CHAR}, #{OCV,jdbcType=DECIMAL}, #{IMP,jdbcType=DECIMAL}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{testTime,jdbcType=DECIMAL}, #{DCIRValue,jdbcType=DECIMAL}, #{flowCode,jdbcType=VARCHAR}, 
+      #{trayCode,jdbcType=VARCHAR}, #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, 
+      #{processName,jdbcType=VARCHAR}, #{testCurrent,jdbcType=DECIMAL}, #{flowVersion,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{errorCode,jdbcType=VARCHAR})
+  </insert>
+
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.his.entity.DcirHis">
+    insert into DCIR_${tbSuffix} (Id, CreateTime, `CreateUser`,
+                                  LastModifyTime, LastModifyUser, `Status`,
+                                  WorkShift, InStation, OutStation,
+                                  CellBarCode, WorkPeople, DeviceCode,
+                                  CellState, ChannelNo, PltId,
+                                  LineId, OCV, IMP, DeviceNo,
+                                  TestTime, DCIRValue, FlowCode,
+                                  TrayCode, LotNo, CellType,
+                                  ProcessName, TestCurrent, FlowVersion,
+                                  Remark, ErrorCode)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+           (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+            #{item.workShift,jdbcType=VARCHAR}, #{item.inStation,jdbcType=TIMESTAMP}, #{item.outStation,jdbcType=TIMESTAMP},
+            #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workPeople,jdbcType=VARCHAR}, #{item.deviceCode,jdbcType=VARCHAR},
+            #{item.cellState,jdbcType=INTEGER}, #{item.channelNo,jdbcType=INTEGER}, #{item.pltId,jdbcType=CHAR},
+            #{item.lineId,jdbcType=CHAR}, #{item.OCV,jdbcType=DECIMAL}, #{item.IMP,jdbcType=DECIMAL}, #{item.deviceNo,jdbcType=VARCHAR},
+            #{item.testTime,jdbcType=DECIMAL}, #{item.DCIRValue,jdbcType=DECIMAL}, #{item.flowCode,jdbcType=VARCHAR},
+            #{item.trayCode,jdbcType=VARCHAR}, #{item.lotNo,jdbcType=VARCHAR}, #{item.cellType,jdbcType=VARCHAR},
+            #{item.processName,jdbcType=VARCHAR}, #{item.testCurrent,jdbcType=DECIMAL}, #{item.flowVersion,jdbcType=VARCHAR},
+            #{item.remark,jdbcType=VARCHAR}, #{item.errorCode,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.DcirHis">
+    insert into DCIR_${tbSuffix}
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceCode != null">
+        DeviceCode,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="OCV != null">
+        OCV,
+      </if>
+      <if test="IMP != null">
+        IMP,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="testTime != null">
+        TestTime,
+      </if>
+      <if test="DCIRValue != null">
+        DCIRValue,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="trayCode != null">
+        TrayCode,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="testCurrent != null">
+        TestCurrent,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceCode != null">
+        #{deviceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="OCV != null">
+        #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="testTime != null">
+        #{testTime,jdbcType=DECIMAL},
+      </if>
+      <if test="DCIRValue != null">
+        #{DCIRValue,jdbcType=DECIMAL},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="trayCode != null">
+        #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="testCurrent != null">
+        #{testCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.his.entity.DcirHis">
+    update DCIR_${tbSuffix}
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceCode != null">
+        DeviceCode = #{deviceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="channelNo != null">
+        ChannelNo = #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="pltId != null">
+        PltId = #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="OCV != null">
+        OCV = #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        IMP = #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="testTime != null">
+        TestTime = #{testTime,jdbcType=DECIMAL},
+      </if>
+      <if test="DCIRValue != null">
+        DCIRValue = #{DCIRValue,jdbcType=DECIMAL},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="trayCode != null">
+        TrayCode = #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="testCurrent != null">
+        TestCurrent = #{testCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.his.entity.DcirHis">
+    update DCIR_${tbSuffix}
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceCode = #{deviceCode,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ChannelNo = #{channelNo,jdbcType=INTEGER},
+      PltId = #{pltId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=CHAR},
+      OCV = #{OCV,jdbcType=DECIMAL},
+      IMP = #{IMP,jdbcType=DECIMAL},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      TestTime = #{testTime,jdbcType=DECIMAL},
+      DCIRValue = #{DCIRValue,jdbcType=DECIMAL},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      TrayCode = #{trayCode,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      TestCurrent = #{testCurrent,jdbcType=DECIMAL},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      Remark = #{remark,jdbcType=VARCHAR},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

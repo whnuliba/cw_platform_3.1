@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.FactoryInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.FactoryInfo">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="FactoryNo" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="FactoryName" jdbcType="VARCHAR" property="factoryName" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="FactoryDesc" jdbcType="VARCHAR" property="factoryDesc" />
+    <result column="Udf1" jdbcType="VARCHAR" property="udf1" />
+    <result column="Udf2" jdbcType="VARCHAR" property="udf2" />
+    <result column="Udf3" jdbcType="VARCHAR" property="udf3" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, LastModifyUser, LastModifyTime, `CreateUser`, CreateTime, `Status`, FactoryNo,
+    FactoryName, Remark, FactoryDesc, Udf1, Udf2, Udf3
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.factoryNo != null and  requestData.factoryNo!=''">and FactoryNo like concat(#{requestData.factoryNo},'%')</if>
+      <if test="requestData.factoryName != null and  requestData.factoryName!=''">and FactoryName like concat(#{requestData.factoryName},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from FactoryInfo FactoryInfo
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <insert id="batchInsertRoleFactory" parameterType="com.chr.security.module.entity.RoleFactory">
+  insert into RoleFactory (Id,FactoryId,RoleId)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+    (#{item.id,jdbcType=CHAR},#{item.factoryId,jdbcType=CHAR},#{item.roleId,jdbcType=CHAR})
+    </foreach>
+  </insert>
+
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select
+     count(*)
+    from FactoryInfo FactoryInfo
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByAll" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from FactoryInfo
+  </select>
+
+  <select id="selectByRoleId" parameterType="java.lang.String" resultType="com.chr.security.module.entity.RoleFactory">
+    select
+    *
+    from RoleFactory where RoleId = #{roleId}
+  </select>
+
+  <delete id="deleteByRoleId" parameterType="java.lang.String" >
+    delete from RoleFactory where RoleId = #{roleId}
+  </delete>
+
+  <delete id="deleteByIds" parameterType="Object"  >
+    delete from RoleFactory where Id in
+    <foreach collection="list" close="(" open=")" item="item" index="index" separator="," >
+    #{item}
+  </foreach>
+  </delete>
+
+  <select id="selectFactoryByRole" parameterType="Object" resultMap="BaseResultMap">
+    select
+    DISTINCT FactoryInfo.Id as Id, LastModifyUser, LastModifyTime, `CreateUser`, CreateTime, `Status`, FactoryNo,
+    FactoryName, Remark, FactoryDesc, Udf1, Udf2, Udf3
+    from FactoryInfo FactoryInfo
+    inner join RoleFactory RoleFactory on RoleFactory.FactoryId = FactoryInfo.Id
+    where RoleFactory.RoleId in
+    <foreach collection="list" separator="," index="" item="item" open="(" close=")">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from FactoryInfo
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FactoryInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.security.module.entity.FactoryInfo">
+    insert into FactoryInfo (Id, LastModifyUser, LastModifyTime,
+      `CreateUser`, CreateTime, `Status`,
+      FactoryNo, FactoryName, Remark,
+      FactoryDesc, Udf1, Udf2,
+      Udf3)
+    values (#{id,jdbcType=CHAR}, #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{createUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{factoryNo,jdbcType=VARCHAR}, #{factoryName,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR},
+      #{factoryDesc,jdbcType=VARCHAR}, #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR},
+      #{udf3,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.FactoryInfo">
+    insert into FactoryInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="factoryNo != null">
+        FactoryNo,
+      </if>
+      <if test="factoryName != null">
+        FactoryName,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="factoryDesc != null">
+        FactoryDesc,
+      </if>
+      <if test="udf1 != null">
+        Udf1,
+      </if>
+      <if test="udf2 != null">
+        Udf2,
+      </if>
+      <if test="udf3 != null">
+        Udf3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="factoryNo != null">
+        #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryName != null">
+        #{factoryName,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryDesc != null">
+        #{factoryDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.FactoryInfo">
+    update FactoryInfo
+    <set>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="factoryNo != null">
+        FactoryNo = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryName != null">
+        FactoryName = #{factoryName,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryDesc != null">
+        FactoryDesc = #{factoryDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        Udf1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        Udf2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        Udf3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.FactoryInfo">
+    update FactoryInfo
+    set LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      FactoryNo = #{factoryNo,jdbcType=VARCHAR},
+      FactoryName = #{factoryName,jdbcType=VARCHAR},
+      Remark = #{remark,jdbcType=VARCHAR},
+      FactoryDesc = #{factoryDesc,jdbcType=VARCHAR},
+      Udf1 = #{udf1,jdbcType=VARCHAR},
+      Udf2 = #{udf2,jdbcType=VARCHAR},
+      Udf3 = #{udf3,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

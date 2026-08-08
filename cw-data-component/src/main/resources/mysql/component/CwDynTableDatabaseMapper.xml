@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwDynTableDatabaseMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwDynTableDatabase">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="DATABASE_NAME" jdbcType="VARCHAR" property="databaseName" />
+    <result column="DATABASE_COMMENTS" jdbcType="VARCHAR" property="databaseComments" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DATABASE_DETAILS" jdbcType="VARCHAR" property="databaseDetails" />
+    <result column="DS_ID" jdbcType="CHAR" property="dsId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, DATABASE_NAME, DATABASE_COMMENTS, CREATE_USER, CREATE_TIME, DATABASE_DETAILS, 
+    DS_ID
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_DATABASE
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByDsIdAndDbName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_DATABASE
+    where DS_ID = #{dsId,jdbcType=CHAR}
+    AND DATABASE_NAME=#{databaseName,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_DYN_TABLE_DATABASE
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwDynTableDatabase">
+    insert into CW_DYN_TABLE_DATABASE (ID, DATABASE_NAME, DATABASE_COMMENTS, 
+      CREATE_USER, CREATE_TIME, DATABASE_DETAILS, 
+      DS_ID)
+    values (#{id,jdbcType=CHAR}, #{databaseName,jdbcType=VARCHAR}, #{databaseComments,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{databaseDetails,jdbcType=VARCHAR}, 
+      #{dsId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwDynTableDatabase">
+    insert into CW_DYN_TABLE_DATABASE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="databaseName != null">
+        DATABASE_NAME,
+      </if>
+      <if test="databaseComments != null">
+        DATABASE_COMMENTS,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="databaseDetails != null">
+        DATABASE_DETAILS,
+      </if>
+      <if test="dsId != null">
+        DS_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="databaseName != null">
+        #{databaseName,jdbcType=VARCHAR},
+      </if>
+      <if test="databaseComments != null">
+        #{databaseComments,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="databaseDetails != null">
+        #{databaseDetails,jdbcType=VARCHAR},
+      </if>
+      <if test="dsId != null">
+        #{dsId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwDynTableDatabase">
+    update CW_DYN_TABLE_DATABASE
+    <set>
+      <if test="databaseName != null">
+        DATABASE_NAME = #{databaseName,jdbcType=VARCHAR},
+      </if>
+      <if test="databaseComments != null">
+        DATABASE_COMMENTS = #{databaseComments,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="databaseDetails != null">
+        DATABASE_DETAILS = #{databaseDetails,jdbcType=VARCHAR},
+      </if>
+      <if test="dsId != null">
+        DS_ID = #{dsId,jdbcType=CHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwDynTableDatabase">
+    update CW_DYN_TABLE_DATABASE
+    set DATABASE_NAME = #{databaseName,jdbcType=VARCHAR},
+      DATABASE_COMMENTS = #{databaseComments,jdbcType=VARCHAR},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      DATABASE_DETAILS = #{databaseDetails,jdbcType=VARCHAR},
+      DS_ID = #{dsId,jdbcType=CHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

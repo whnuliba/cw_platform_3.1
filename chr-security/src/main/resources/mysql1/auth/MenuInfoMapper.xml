@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.MenuInfoMapper">
+    <resultMap id="BaseResultMap" type="com.chr.security.module.entity.MenuInfo">
+        <id column="MenuInfo_Id" jdbcType="CHAR" property="id"/>
+        <result column="MenuInfo_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="MenuInfo_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="MenuInfo_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+        <result column="MenuInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="MenuInfo_Status" jdbcType="INTEGER" property="status"/>
+        <result column="MenuInfo_MenuRoute" jdbcType="VARCHAR" property="menuRoute"/>
+        <result column="MenuInfo_MenuName" jdbcType="VARCHAR" property="menuName"/>
+        <result column="MenuInfo_MenuNameEn" jdbcType="VARCHAR" property="menuNameEn"/>
+        <result column="MenuInfo_MenuCode" jdbcType="VARCHAR" property="menuCode"/>
+        <result column="MenuInfo_Pid" jdbcType="VARCHAR" property="pid"/>
+        <result column="MenuInfo_MenuType" jdbcType="INTEGER" property="menuType"/>
+        <result column="MenuInfo_MenuGroup" jdbcType="INTEGER" property="menuGroup"/>
+        <result column="MenuInfo_TextIcon" jdbcType="VARCHAR" property="textIcon"/>
+        <result column="MenuInfo_Href" jdbcType="VARCHAR" property="href"/>
+        <result column="MenuInfo_Component" jdbcType="VARCHAR" property="component"/>
+        <result column="MenuInfo_Sort" jdbcType="INTEGER" property="sort"/>
+        <result column="MenuInfo_OrgId" jdbcType="VARCHAR" property="orgId"/>
+        <result column="MenuInfo_Scope" jdbcType="VARCHAR" property="scope"/>
+        <result column="MenuInfo_Platform" jdbcType="VARCHAR" property="platform"/>
+        <result column="MenuInfo_Udf1" jdbcType="VARCHAR" property="udf1"/>
+        <result column="MenuInfo_Udf2" jdbcType="VARCHAR" property="udf2"/>
+        <result column="MenuInfo_Udf3" jdbcType="VARCHAR" property="udf3"/>
+        <result column="MenuInfo_Udf4" jdbcType="VARCHAR" property="udf4"/>
+        <result column="MenuInfo_Udf5" jdbcType="VARCHAR" property="udf5"/>
+        <result column="MenuInfo_Udf6" jdbcType="VARCHAR" property="udf6"/>
+
+        <collection property="roles" ofType="com.chr.security.module.entity.RoleFunctionView">
+            <result column="RoleFunctionView_Id" jdbcType="CHAR" property="id"/>
+            <result column="RoleFunctionView_RoleCode" jdbcType="VARCHAR" property="roleCode"/>
+            <result column="RoleFunctionView_RoleName" jdbcType="VARCHAR" property="roleName"/>
+            <result column="RoleFunctionView_Upd" jdbcType="INTEGER" property="upd"/>
+            <result column="RoleFunctionView_Edit" jdbcType="INTEGER" property="edit"/>
+            <result column="RoleFunctionView_Del" jdbcType="INTEGER" property="del"/>
+            <result column="RoleFunctionView_Add" jdbcType="INTEGER" property="add"/>
+            <result column="RoleFunctionView_Status" jdbcType="INTEGER" property="status"/>
+            <result column="RoleFunctionView_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+            <result column="RoleFunctionView_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+            <result column="RoleFunctionView_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+            <result column="RoleFunctionView_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+            <result column="RoleFunctionView_MenuId" jdbcType="CHAR" property="menuId"/>
+            <result column="RoleFunctionView_FuncId" jdbcType="CHAR" property="funcId"/>
+
+        </collection>
+    </resultMap>
+    <sql id="Base_Column_List">
+        MenuInfo.Id as MenuInfo_Id, MenuInfo.CreateDate as MenuInfo_CreateDate, MenuInfo.`CreateUser` as `MenuInfo_CreateUser`,
+    MenuInfo.LastModifyDate as MenuInfo_LastModifyDate, MenuInfo.LastModifyUser as MenuInfo_LastModifyUser,
+    MenuInfo.`Status` as `MenuInfo_Status`, MenuInfo.MenuRoute as MenuInfo_MenuRoute,
+    MenuInfo.MenuName as MenuInfo_MenuName,MenuInfo.MenuNameEn as MenuInfo_MenuNameEn, MenuInfo.MenuCode as MenuInfo_MenuCode,MenuInfo.Pid as MenuInfo_Pid,
+    MenuInfo.MenuType as MenuInfo_MenuType,MenuInfo.TextIcon as MenuInfo_TextIcon,MenuInfo.Sort as MenuInfo_Sort,MenuInfo.MenuGroup as MenuInfo_MenuGroup,
+    MenuInfo.Href as MenuInfo_Href,MenuInfo.Component as MenuInfo_Component,MenuInfo.OrgId as MenuInfo_OrgId,MenuInfo.Scope as MenuInfo_Scope,
+    MenuInfo.Platform as MenuInfo_Platform,MenuInfo.Udf1 as MenuInfo_Udf1,MenuInfo.Udf2 as MenuInfo_Udf2,MenuInfo.Udf3 as MenuInfo_Udf3,
+    MenuInfo.Udf4 as MenuInfo_Udf4,MenuInfo.Udf5 as MenuInfo_Udf5,MenuInfo.Udf6 as MenuInfo_Udf6
+    </sql>
+    <sql id="Base_RoleFunc_Column_List">
+        RoleFunctionView.Id as RoleFunctionView_Id,
+    RoleFunctionView.RoleCode as RoleFunctionView_RoleCode,
+    RoleFunctionView.RoleName as RoleFunctionView_RoleName,
+    RoleFunctionView.Upd as RoleFunctionView_Upd,
+    RoleFunctionView.Edit as RoleFunctionView_Edit,
+    RoleFunctionView.Del as RoleFunctionView_Del,
+    RoleFunctionView.Add as RoleFunctionView_Add,
+    RoleFunctionView.Status as RoleFunctionView_Status,
+    RoleFunctionView.CreateDate as RoleFunctionView_CreateDate,
+    RoleFunctionView.CreateUser as RoleFunctionView_CreateUser,
+    RoleFunctionView.LastModifyDate as RoleFunctionView_LastModifyDate,
+    RoleFunctionView.LastModifyUser as RoleFunctionView_LastModifyUser,
+    RoleFunctionView.MenuId as RoleFunctionView_MenuId,
+ RoleFunctionView.FuncId as RoleFunctionView_FuncId
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where MenuInfo.Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <delete id="deleteByIds" parameterType="Object">
+        delete from MenuInfo
+        where Id in
+        <foreach collection="list" open="(" close=")" index="index" item="item" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="queryAllMenuRoles" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        <include refid="Base_RoleFunc_Column_List"/>
+        FROM OrgMenuInfoView
+        LEFT JOIN RoleFunctionView ON MenuInfo.Id=RoleFunctionView.FuncId
+    </select>
+    <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+
+    </select>
+    <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+
+    </select>
+    <select id="queryAllMenusByStatus" parameterType="int" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where MenuInfo.Status=#{status} and MenuInfo.MenuType=0  order by MenuInfo.Sort asc
+    </select>
+    <select id="queryMenuByMenuCodes" parameterType="Object" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where MenuCode in
+        <foreach collection="list" open="(" close=")" index="index" item="item" separator=",">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="queryAllByPids" parameterType="list" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where Pid in
+        <foreach collection="list" open="(" close=")" index="index" item="item" separator=",">
+            #{item,jdbcType=CHAR}
+        </foreach>
+    </select>
+
+    <select id="queryAllMenusByUsername" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+                        `FuncName` AS MenuName,MenuNameEn,`FuncCode` AS MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+                        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM UserRoleFuncView
+                                                                        inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  UserRoleFuncView.Id
+        where UserRoleFuncView.Status=1 and UserRoleFuncView.MenuType in(0,2) and UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR} and UserRoleFuncView.MenuGroup = #{menuGroup,jdbcType=VARCHAR}
+          AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+        order by UserRoleFuncView.Sort asc
+    </select>
+
+    <!--支持菜单模糊搜索-->
+    <select id="queryAllMenusByUsernameAndRouteName" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+                        `FuncName` AS MenuName,MenuNameEn,`FuncCode` AS MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+                        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM UserRoleFuncView
+                                                                        inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  UserRoleFuncView.Id
+        where UserRoleFuncView.Status=1
+          and UserRoleFuncView.MenuType in(0,2)
+          and UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR}
+          and UserRoleFuncView.MenuGroup = #{menuGroup,jdbcType=VARCHAR}
+          AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+          AND UserRoleFuncView.FuncName like concat('%',#{menuName},'%')
+        order by UserRoleFuncView.Sort asc
+    </select>
+
+
+
+    <select id="queryAllMenusBySuperAdmin" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+                        MenuName,MenuNameEn,MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+                        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM OrgMenuInfoView MenuInfo
+        where MenuInfo.Status=1 and MenuInfo.MenuType in(0,2) and MenuInfo.MenuGroup = #{menuGroup,jdbcType=VARCHAR} order by MenuInfo.Sort asc
+    </select>
+
+
+    <select id="queryAllMenusBySuperAdminAndRouteName" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+                        MenuName,MenuNameEn,MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+                        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM OrgMenuInfoView MenuInfo
+        where MenuInfo.Status=1
+          and MenuInfo.MenuType in(0,2)
+          and MenuInfo.MenuGroup = #{menuGroup,jdbcType=VARCHAR}
+          AND MenuInfo.MenuName like concat('%',#{menuName},'%')
+        order by MenuInfo.Sort asc
+    </select>
+
+
+    <select id="queryAllGroupMenusByUsername" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+        `FuncName` AS MenuName,MenuNameEn,`FuncCode` AS MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6
+        FROM UserRoleFuncView
+        inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  UserRoleFuncView.Id
+        where UserRoleFuncView.Status=1 and UserRoleFuncView.MenuType in(0,2) and UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR}
+        AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+        and UserRoleFuncView.MenuGroup IN
+        <foreach collection="list" open="(" close=")" index="index" item="item" separator=",">
+            #{item,jdbcType=CHAR}
+        </foreach>
+        order by UserRoleFuncView.Sort asc
+    </select>
+
+
+    <select id="queryAllGroupMenusBySuperAdmin" parameterType="String"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+        MenuName,MenuNameEn, MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,Href,Component,OrgId,
+        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM OrgMenuInfoView MenuInfo
+        where MenuInfo.Status=1 and MenuInfo.MenuType in(0,2)
+        and MenuInfo.MenuGroup IN
+        <foreach collection="list" open="(" close=")" index="index" item="item" separator=",">
+            #{item,jdbcType=CHAR}
+        </foreach>
+        order by MenuInfo.Sort asc
+    </select>
+
+
+
+    <select id="getButton" parameterType="Object"  resultType="com.chr.security.module.entity.MenuInfo">
+        SELECT DISTINCT Id,CreateDate,`CreateUser`,`LastModifyDate`,`LastModifyUser`,`Status`,`MenuRoute`,
+                        `FuncName` AS MenuName,`FuncCode` AS MenuCode,`Pid`,`Sort`,`MenuType`,`TextIcon`,MenuGroup,OrgId,
+                        Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6 FROM UserRoleFuncView
+        where  UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR} and UserRoleFuncView.MenuGroup = #{menuGroup,jdbcType=VARCHAR}
+        group by UserRoleFuncView.FuncCode
+        order by UserRoleFuncView.Sort asc
+    </select>
+
+    <select id="findCountByTypeAndGroup" parameterType="Object" resultType="Integer">
+        select count(*) from MenuInfo where MenuType = #{menuType,jdbcType=INTEGER} and MenuGroup=#{menuGroup,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryAllMenuGroupByUsername" parameterType="String"  resultType="String">
+        SELECT DISTINCT MenuGroup FROM UserRoleFuncView
+                                           inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  UserRoleFuncView.Id
+        WHERE UserRoleFuncView.Status=1 AND UserRoleFuncView.MenuType=0 and UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR} and UserRoleFuncView.Pid!='0'  and MenuGroup is not null
+          AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+
+    </select>
+
+    <select id="queryAllMenuGroupBySuperAdmin" resultType="String">
+        SELECT DISTINCT MenuGroup FROM MenuInfo
+        WHERE MenuInfo.Status=1 AND MenuInfo.MenuType=0 and MenuGroup is not null
+    </select>
+
+    <select id="queryAllMenus"  resultMap="BaseResultMap" parameterType="String">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        inner join UserOrgDepartmentView uod on uod.OrgId = MenuInfo.OrgId
+        where MenuInfo.MenuType in (0,1,2)
+        and  uod.UserName= #{username,jdbcType=VARCHAR}
+        order by MenuInfo.Sort asc
+    </select>
+
+    <select id="queryAllMenusByAdmin"  resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where MenuInfo.MenuType in (0,1,2)
+        order by MenuInfo.Sort asc
+    </select>
+
+    <select id="queryAllMenusByPid" parameterType="String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from OrgMenuInfoView MenuInfo
+        where MenuInfo.Pid=#{pid} and MenuInfo.MenuType in (0,1,2)  order by MenuInfo.Sort asc
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete from MenuInfo
+        where Id = #{id,jdbcType=CHAR}
+    </delete>
+    <delete id="deleteByPid" parameterType="java.lang.String">
+        delete from MenuInfo
+        where Id in (SELECT Id FROM MenuInfo WHERE Pid= #{id,jdbcType=CHAR} OR Id = #{id,jdbcType=CHAR})
+    </delete>
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.MenuInfo"
+            useGeneratedKeys="true">
+        insert into MenuInfo (Id,CreateDate, CreateUser, LastModifyDate,
+                              LastModifyUser, Status, MenuRoute,
+                              MenuName,MenuNameEn, MenuCode,Sort,MenuType,TextIcon,Pid,MenuGroup,Href,Component,OrgId,Scope,
+                              Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6
+        )
+        values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP},
+                #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{menuRoute,jdbcType=VARCHAR},
+                #{menuName,jdbcType=VARCHAR}, #{menuNameEn,jdbcType=VARCHAR}, #{menuCode,jdbcType=VARCHAR}, #{sort,jdbcType=INTEGER}, #{menuType,jdbcType=INTEGER}, #{textIcon,jdbcType=VARCHAR}, #{pid,jdbcType=VARCHAR}, #{menuGroup,jdbcType=VARCHAR},
+                #{href,jdbcType=VARCHAR},#{component,jdbcType=VARCHAR},#{orgId,jdbcType=CHAR},#{scope,jdbcType=VARCHAR},
+                #{platform,jdbcType=VARCHAR},#{udf1,jdbcType=VARCHAR},#{udf2,jdbcType=VARCHAR},#{udf3,jdbcType=VARCHAR},
+                #{udf4,jdbcType=VARCHAR},#{udf5,jdbcType=VARCHAR},#{udf6,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.MenuInfo"
+            useGeneratedKeys="true">
+        insert into MenuInfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createDate != null">
+                CreateDate,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="menuRoute != null">
+                MenuRoute,
+            </if>
+            <if test="menuName != null">
+                MenuName,
+            </if>
+            <if test="menuNameEn != null">
+                MenuNameEn,
+            </if>
+            <if test="menuCode != null">
+                MenuCode,
+            </if>
+            <if test="textIcon != null">
+                TextIcon,
+            </if>
+            <if test="menuType != null">
+                MenuType,
+            </if>
+            <if test="sort != null">
+                Sort,
+            </if>
+            <if test="pid != null">
+                Pid,
+            </if>
+            <if test="menuGroup != null">
+                MenuGroup,
+            </if>
+            <if test="orgId != null">
+                OrgId,
+            </if>
+            <if test="scope != null">
+                Scope,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=CHAR},</if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="menuRoute != null">
+                #{menuRoute,jdbcType=VARCHAR},
+            </if>
+            <if test="menuName != null">
+                #{menuName,jdbcType=VARCHAR},
+            </if>
+            <if test="menuNameEn != null">
+                #{menuNameEn,jdbcType=VARCHAR},
+            </if>
+            <if test="menuCode != null">
+                #{menuCode,jdbcType=VARCHAR},
+            </if>
+            <if test="textIcon != null">
+                #{textIcon,jdbcType=VARCHAR},
+            </if>
+            <if test="menuType != null">
+                #{menuType,jdbcType=INTEGER},
+            </if>
+            <if test="sort != null">
+                #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="pid != null">
+                #{Pid,jdbcType=VARCHAR},
+            </if>
+            <if test="menuGroup != null">
+                #{menuGroup,jdbcType=VARCHAR},
+            </if>
+            <if test="orgId != null">
+                #{orgId,jdbcType=CHAR},
+            </if>
+            <if test="scope != null">
+                #{scope,jdbcType=CHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.MenuInfo">
+        update MenuInfo
+        <set>
+            <if test="createDate != null">
+                CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="menuRoute != null">
+                MenuRoute = #{menuRoute,jdbcType=VARCHAR},
+            </if>
+            <if test="menuName != null">
+                MenuName = #{menuName,jdbcType=VARCHAR},
+            </if>
+            <if test="menuNameEn != null">
+                MenuNameEn = #{menuNameEn,jdbcType=VARCHAR},
+            </if>
+            <if test="menuCode != null">
+                MenuCode = #{menuCode,jdbcType=VARCHAR},
+            </if>
+            <if test="textIcon != null">
+                TextIcon = #{textIcon,jdbcType=VARCHAR},
+            </if>
+            <if test="sort != null">
+                Sort = #{sort,jdbcType=INTEGER},
+            </if>
+            <if test="menuType != null">
+                MenuType = #{menuType,jdbcType=INTEGER},
+            </if>
+            <if test="pid != null">
+                Pid = #{pid,jdbcType=VARCHAR},
+            </if>
+            <if test="menuGroup != null">
+                MenuGroup =#{menuGroup,jdbcType=VARCHAR},
+            </if>
+            <if test="href != null">
+                Href =#{href,jdbcType=VARCHAR},
+            </if>
+            <if test="component != null">
+                Component =#{component,jdbcType=VARCHAR},
+            </if>
+            <if test="orgId != null">
+                OrgId =#{orgId,jdbcType=VARCHAR},
+            </if>
+            <if test="scope != null">
+                Scope =#{scope,jdbcType=VARCHAR},
+            </if>
+            <if test="platform != null">
+                Platform =#{platform,jdbcType=VARCHAR},
+            </if>
+            <if test="udf1 != null">
+                Udf1 =#{udf1,jdbcType=VARCHAR},
+            </if>
+            <if test="udf2 != null">
+                Udf2 =#{udf2,jdbcType=VARCHAR},
+            </if>
+            <if test="udf3 != null">
+                Udf3 =#{udf3,jdbcType=VARCHAR},
+            </if>
+            <if test="udf4 != null">
+                Udf4 =#{udf4,jdbcType=VARCHAR},
+            </if>
+            <if test="udf5 != null">
+                Udf5 =#{udf5,jdbcType=VARCHAR},
+            </if>
+            <if test="udf6 != null">
+                Udf6 =#{udf6,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.MenuInfo">
+        update MenuInfo
+        set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            `Status` = #{status,jdbcType=INTEGER},
+            MenuRoute = #{menuRoute,jdbcType=VARCHAR},
+            MenuName = #{menuName,jdbcType=VARCHAR},
+            MenuNameEn = #{menuNameEn,jdbcType=VARCHAR},
+            MenuCode = #{menuCode,jdbcType=VARCHAR},
+            TextIcon = #{textIcon,jdbcType=VARCHAR},
+            Sort = #{Sort,jdbcType=VARCHAR},
+            MenuType = #{menuType,jdbcType=VARCHAR},
+            Pid = #{pid,jdbcType=VARCHAR},
+            MenuGroup =#{menuGroup,jdbcType=VARCHAR},
+            Href =#{href,jdbcType=VARCHAR},
+            Component =#{component,jdbcType=VARCHAR},
+            OrgId =#{orgId,jdbcType=VARCHAR},
+            Scope =#{scope,jdbcType=VARCHAR},
+            Platform =#{platform,jdbcType=VARCHAR},
+            Udf1 =#{udf1,jdbcType=VARCHAR},
+            Udf2 =#{udf2,jdbcType=VARCHAR},
+            Udf3 =#{udf3,jdbcType=VARCHAR},
+            Udf4 =#{udf4,jdbcType=VARCHAR},
+            Udf5 =#{udf5,jdbcType=VARCHAR},
+            Udf6 =#{udf6,jdbcType=VARCHAR}
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateMenuSort" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+            update MenuInfo
+            <set>
+                Sort=#{item.sort}
+            </set>
+            where id = #{item.id}
+        </foreach>
+
+    </update>
+
+    <update id="reloadMenuDir" parameterType="com.chr.security.module.dto.ChangeMenuInfoDto">
+        update MenuInfo
+        <set>
+            Pid=#{pid,jdbcType=CHAR},
+            MenuGroup=#{menuGroup,jdbcType=VARCHAR}
+        </set>
+        where Id in
+        <foreach collection="id" open="(" close=")" index="index" item="item" separator=",">
+            #{item,jdbcType=CHAR}
+        </foreach>
+    </update>
+
+    <update id="reloadMenuGroup" parameterType="com.chr.security.module.dto.ChangeMenuInfoDto">
+        update MenuInfo
+        <set>
+            MenuGroup=#{menuGroup,jdbcType=VARCHAR}
+        </set>
+        where Id in
+        <foreach collection="id" open="(" close=")" index="index" item="item" separator=",">
+            #{item,jdbcType=CHAR}
+        </foreach>
+    </update>
+
+</mapper>

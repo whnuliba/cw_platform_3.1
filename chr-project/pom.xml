@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>platform</artifactId>
+        <groupId>com.chr</groupId>
+        <version>3.0.0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>chr-project</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>chr-square-task</module>
+<!--        <module>chr-square-task-startup</module>-->
+        <module>chr-square-fms</module>
+        <module>chr-square-wcs</module>
+        <module>chr-square-tomes</module>
+        <module>chr-square-fms-his</module>
+        <!--        <module>chr-square-wcs-startup</module>-->
+<!--        <module>chr-square-server-startup</module>-->
+    </modules>
+
+
+</project>

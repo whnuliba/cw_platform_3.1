@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.SequenceGeneratorMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.SequenceGenerator">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="CLASSIFICATION" jdbcType="VARCHAR" property="classification" />
+    <result column="PREFIX" jdbcType="VARCHAR" property="prefix" />
+    <result column="INCREASE" jdbcType="INTEGER" property="increase" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, CLASSIFICATION,
+    PREFIX, INCREASE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from SEQUENCE_GENERATOR SequenceGenerator
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <update id="updateByClzAndPrefix">
+    update SEQUENCE_GENERATOR set INCREASE =  NVL(INCREASE,0)+1
+    where CLASSIFICATION = #{classification,jdbcType=VARCHAR} AND PREFIX=#{prefix,jdbcType=VARCHAR}
+  </update>
+  <select id="selectByClzAndPrefix" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from SEQUENCE_GENERATOR
+    where CLASSIFICATION = #{classification,jdbcType=VARCHAR} AND PREFIX=#{prefix,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from SEQUENCE_GENERATOR
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <update id="updateIncrease">
+    update SEQUENCE_GENERATOR set INCREASE =  IFNULL(INCREASE,0)+1 where ID =  #{id,jdbcType=CHAR}
+  </update>
+  <insert id="insert" parameterType="com.chr.security.module.entity.SequenceGenerator">
+    insert into SEQUENCE_GENERATOR (ID, CREATE_TIME, CREATE_USER,
+      LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+      CLASSIFICATION, `PREFIX`, INCREASE
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+      #{classification,jdbcType=VARCHAR}, #{prefix,jdbcType=VARCHAR}, #{increase,jdbcType=INTEGER}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.SequenceGenerator">
+    insert into SEQUENCE_GENERATOR
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="classification != null">
+        CLASSIFICATION,
+      </if>
+      <if test="prefix != null">
+        `PREFIX`,
+      </if>
+      <if test="increase != null">
+        INCREASE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="classification != null">
+        #{classification,jdbcType=VARCHAR},
+      </if>
+      <if test="prefix != null">
+        #{prefix,jdbcType=VARCHAR},
+      </if>
+      <if test="increase != null">
+        #{increase,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.SequenceGenerator">
+    update SEQUENCE_GENERATOR
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="classification != null">
+        CLASSIFICATION = #{classification,jdbcType=VARCHAR},
+      </if>
+      <if test="prefix != null">
+        `PREFIX` = #{prefix,jdbcType=VARCHAR},
+      </if>
+      <if test="increase != null">
+        INCREASE = #{increase,jdbcType=INTEGER},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.SequenceGenerator">
+    update SEQUENCE_GENERATOR
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      CLASSIFICATION = #{classification,jdbcType=VARCHAR},
+      `PREFIX` = #{prefix,jdbcType=VARCHAR},
+      INCREASE = #{increase,jdbcType=INTEGER}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

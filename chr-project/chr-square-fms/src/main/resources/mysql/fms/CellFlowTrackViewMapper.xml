@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellFlowTrackViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellFlowTrackView">
+    <result column="CellFlowTrackView_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellFlowTrackView_CellId" jdbcType="CHAR" property="cellId" />
+    <result column="CellFlowTrackView_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CellFlowTrackView_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellFlowTrackView_InStationTime" jdbcType="TIMESTAMP" property="inStationTime" />
+    <result column="CellFlowTrackView_OutStationTime" jdbcType="TIMESTAMP" property="outStationTime" />
+    <result column="CellFlowTrackView_ExtId" jdbcType="CHAR" property="extId" />
+    <result column="CellFlowTrackView_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="CellFlowTrackView_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="CellFlowTrackView_ProcessId" jdbcType="CHAR" property="processId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellFlowTrackView.Id as CellFlowTrackView_Id, CellFlowTrackView.CellId as CellFlowTrackView_CellId, 
+    CellFlowTrackView.CellBarCode as CellFlowTrackView_CellBarCode, CellFlowTrackView.CreateTime as CellFlowTrackView_CreateTime, 
+    CellFlowTrackView.InStationTime as CellFlowTrackView_InStationTime, CellFlowTrackView.OutStationTime as CellFlowTrackView_OutStationTime, 
+    CellFlowTrackView.ExtId as CellFlowTrackView_ExtId, CellFlowTrackView.ProcessCode as CellFlowTrackView_ProcessCode, 
+    CellFlowTrackView.ProcessName as CellFlowTrackView_ProcessName, CellFlowTrackView.ProcessId as CellFlowTrackView_ProcessId
+  </sql>
+  <select id="selectByCellId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellFlowTrackView CellFlowTrackView
+    where CellFlowTrackView.CellId = #{cellId,jdbcType=CHAR} order by CreateTime asc
+  </select>
+</mapper>

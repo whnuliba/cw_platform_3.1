@@ -1,0 +1,35 @@
+{
+  //"properties":[
+  //   {"field":"year","title":"年份","query":true,require:true,"queryType":"input","default":"2022","width":100}
+  // ],
+  //"dynamicDataSource":"tti-arch-fms_@{year}",
+  //"paramType":1,
+  "sql":"InterfaceLog",
+  "totalSql":"InterfaceLog",
+  "paramType":"0", //参数类型 1 采用${}格式化 ，2采用#{where}
+  "collectionName":"InterfaceLog",
+  "orderBy":"createTime",
+  "asc":true,
+  "exportRow":200000,
+  "exportType":"xlsx",
+  "page":true,
+  "cols": [
+
+    { "field": "_id", "title": "ID", "minWidth": 100, "align": "center","query":true,"queryType":"input","set":true,export:true},
+    { "field": "createTime", "title": "创建时间", "minWidth": 100, "align": "center","query":true,"queryType":"datetimerange","set":true,export:true},
+    { "field": "bizCode", "title": "编码", "minWidth": 100, "align": "center","query":true,"queryType":"input","set":true,export:true},
+    { "field": "result", "title": "返回", "minWidth": 100, "align": "center","query":true,"cond":"like","queryType":"input","set":true,export:true,isChart:true},
+    { "field": "ip", "title": "IP", "minWidth": 100, "align": "center","query":false,"queryType":"input","set":true,export:true}
+
+  ],
+  "chart":{
+    "allow":true,
+    "plot":{
+      "_id":function(title,cols,y_data,data){
+  console.log(data)
+
+},
+},
+},
+
+}

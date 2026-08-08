@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.CustomInfoOutputMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.CustomInfoOutput">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="UserName" jdbcType="VARCHAR" property="userName" />
+    <result column="Mark" jdbcType="VARCHAR" property="mark" />
+    <result column="Item" jdbcType="VARCHAR" property="item" />
+    <result column="Item1" jdbcType="VARCHAR" property="item1" />
+    <result column="Item2" jdbcType="VARCHAR" property="item2" />
+    <result column="Item3" jdbcType="VARCHAR" property="item3" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, UserName, Mark, Item, Item1, Item2, Item3
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CUSTOM_INFO_OUTPUT
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByUserName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CUSTOM_INFO_OUTPUT
+    where UserName = #{userName,jdbcType=VARCHAR} AND Mark = #{mark,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="queryCountByUserName" parameterType="java.lang.String" resultType="int">
+    select
+      count(*)
+    from CUSTOM_INFO_OUTPUT
+    where UserName = #{userName,jdbcType=VARCHAR} AND Mark = #{mark,jdbcType=VARCHAR}
+  </select>
+
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CUSTOM_INFO_OUTPUT
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+
+  <delete id="deleteByUserName" parameterType="java.lang.String">
+    delete from CUSTOM_INFO_OUTPUT
+    where UserName = #{userName,jdbcType=VARCHAR} AND Mark = #{mark,jdbcType=VARCHAR}
+  </delete>
+
+  <insert id="insert" parameterType="com.chr.schedule.entity.CustomInfoOutput">
+    insert into CUSTOM_INFO_OUTPUT (Id, UserName, Mark,
+      Item, Item1, Item2,
+      Item3)
+    values (#{id,jdbcType=CHAR}, #{userName,jdbcType=VARCHAR}, #{mark,jdbcType=VARCHAR},
+      #{item,jdbcType=VARCHAR}, #{item1,jdbcType=VARCHAR}, #{item2,jdbcType=VARCHAR},
+      #{item3,jdbcType=VARCHAR})
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.chr.schedule.entity.CustomInfoOutput">
+    insert into CUSTOM_INFO_OUTPUT (Id, UserName, Mark,
+                                    Item, Item1, Item2,
+                                    Item3)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+           (#{item.id,jdbcType=CHAR}, #{item.userName,jdbcType=VARCHAR}, #{item.mark,jdbcType=VARCHAR},
+            #{item.item,jdbcType=VARCHAR}, #{item.item1,jdbcType=VARCHAR}, #{item.item2,jdbcType=VARCHAR},
+            #{item.item3,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.CustomInfoOutput">
+    insert into CUSTOM_INFO_OUTPUT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="userName != null">
+        UserName,
+      </if>
+      <if test="mark != null">
+        Mark,
+      </if>
+      <if test="item != null">
+        Item,
+      </if>
+      <if test="item1 != null">
+        Item1,
+      </if>
+      <if test="item2 != null">
+        Item2,
+      </if>
+      <if test="item3 != null">
+        Item3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="item != null">
+        #{item,jdbcType=VARCHAR},
+      </if>
+      <if test="item1 != null">
+        #{item1,jdbcType=VARCHAR},
+      </if>
+      <if test="item2 != null">
+        #{item2,jdbcType=VARCHAR},
+      </if>
+      <if test="item3 != null">
+        #{item3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.CustomInfoOutput">
+    update CUSTOM_INFO_OUTPUT
+    <set>
+      <if test="userName != null">
+        UserName = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        Mark = #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="item != null">
+        Item = #{item,jdbcType=VARCHAR},
+      </if>
+      <if test="item1 != null">
+        Item1 = #{item1,jdbcType=VARCHAR},
+      </if>
+      <if test="item2 != null">
+        Item2 = #{item2,jdbcType=VARCHAR},
+      </if>
+      <if test="item3 != null">
+        Item3 = #{item3,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.CustomInfoOutput">
+    update CUSTOM_INFO_OUTPUT
+    set UserName = #{userName,jdbcType=VARCHAR},
+      Mark = #{mark,jdbcType=VARCHAR},
+      Item = #{item,jdbcType=VARCHAR},
+      Item1 = #{item1,jdbcType=VARCHAR},
+      Item2 = #{item2,jdbcType=VARCHAR},
+      Item3 = #{item3,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.PointsForProcessMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.PointsForProcess">
+    <id column="PointsForProcess_Id" jdbcType="BIGINT" property="id" />
+    <result column="PointsForProcess_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="PointsForProcess_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="PointsForProcess_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="PointsForProcess_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="PointsForProcess_Status" jdbcType="INTEGER" property="status" />
+    <result column="PointsForProcess_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="PointsForProcess_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="PointsForProcess_WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="PointsForProcess_WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="PointsForProcess_DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="PointsForProcess_InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="PointsForProcess_OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="PointsForProcess_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="PointsForProcess_WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="PointsForProcess_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="PointsForProcess_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="PointsForProcess_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="PointsForProcess_ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="PointsForProcess_ShepNo" jdbcType="VARCHAR" property="shepNo" />
+    <result column="PointsForProcess_ResetNo" jdbcType="VARCHAR" property="resetNo" />
+    <result column="PointsForProcess_StepStae" jdbcType="INTEGER" property="stepStae" />
+    <result column="PointsForProcess_ProtectState" jdbcType="INTEGER" property="protectState" />
+    <result column="PointsForProcess_StartVoltage" jdbcType="VARCHAR" property="startVoltage" />
+    <result column="PointsForProcess_StopVoltage" jdbcType="VARCHAR" property="stopVoltage" />
+    <result column="PointsForProcess_StartCurrent" jdbcType="VARCHAR" property="startCurrent" />
+    <result column="PointsForProcess_StopCurrent" jdbcType="VARCHAR" property="stopCurrent" />
+    <result column="PointsForProcess_TimeVoltage" jdbcType="VARCHAR" property="timeVoltage" />
+    <result column="PointsForProcess_TimeCurrent" jdbcType="VARCHAR" property="timeCurrent" />
+    <result column="PointsForProcess_StepStopTime" jdbcType="VARCHAR" property="stepStopTime" />
+    <result column="PointsForProcess_StopCapacity" jdbcType="VARCHAR" property="stopCapacity" />
+    <result column="PointsForProcess_StopEnergy" jdbcType="VARCHAR" property="stopEnergy" />
+    <result column="PointsForProcess_StartTemperature" jdbcType="VARCHAR" property="startTemperature" />
+    <result column="PointsForProcess_StopTemperature" jdbcType="VARCHAR" property="stopTemperature" />
+    <result column="PointsForProcess_StartPressure" jdbcType="VARCHAR" property="startPressure" />
+    <result column="PointsForProcess_StopPressure" jdbcType="VARCHAR" property="stopPressure" />
+    <result column="PointsForProcess_BoxCode" jdbcType="VARCHAR" property="boxCode" />
+    <result column="PointsForProcess_Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="PointsForProcess_PltId" jdbcType="CHAR" property="pltId" />
+    <result column="PointsForProcess_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="PointsForProcess_BeforeId" jdbcType="CHAR" property="beforeId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    PointsForProcess.Id as PointsForProcess_Id, PointsForProcess.CreateTime as PointsForProcess_CreateTime, 
+    PointsForProcess.`CreateUser` as `PointsForProcess_CreateUser`, PointsForProcess.LastModifyTime as PointsForProcess_LastModifyTime, 
+    PointsForProcess.LastModifyUser as PointsForProcess_LastModifyUser, PointsForProcess.`Status` as `PointsForProcess_Status`, 
+    PointsForProcess.LotNo as PointsForProcess_LotNo, PointsForProcess.CellType as PointsForProcess_CellType, 
+    PointsForProcess.WorkNo as PointsForProcess_WorkNo, PointsForProcess.WorkShift as PointsForProcess_WorkShift, 
+    PointsForProcess.DeviceState as PointsForProcess_DeviceState, PointsForProcess.InStation as PointsForProcess_InStation, 
+    PointsForProcess.OutStation as PointsForProcess_OutStation, PointsForProcess.CellBarCode as PointsForProcess_CellBarCode, 
+    PointsForProcess.WorkPeople as PointsForProcess_WorkPeople, PointsForProcess.DeviceNo as PointsForProcess_DeviceNo, 
+    PointsForProcess.CellState as PointsForProcess_CellState, PointsForProcess.ProcessName as PointsForProcess_ProcessName, 
+    PointsForProcess.ChannelNo as PointsForProcess_ChannelNo, PointsForProcess.ShepNo as PointsForProcess_ShepNo, 
+    PointsForProcess.ResetNo as PointsForProcess_ResetNo, PointsForProcess.StepStae as PointsForProcess_StepStae, 
+    PointsForProcess.ProtectState as PointsForProcess_ProtectState, PointsForProcess.StartVoltage as PointsForProcess_StartVoltage, 
+    PointsForProcess.StopVoltage as PointsForProcess_StopVoltage, PointsForProcess.StartCurrent as PointsForProcess_StartCurrent, 
+    PointsForProcess.StopCurrent as PointsForProcess_StopCurrent, PointsForProcess.TimeVoltage as PointsForProcess_TimeVoltage, 
+    PointsForProcess.TimeCurrent as PointsForProcess_TimeCurrent, PointsForProcess.StepStopTime as PointsForProcess_StepStopTime, 
+    PointsForProcess.StopCapacity as PointsForProcess_StopCapacity, PointsForProcess.StopEnergy as PointsForProcess_StopEnergy, 
+    PointsForProcess.StartTemperature as PointsForProcess_StartTemperature, PointsForProcess.StopTemperature as PointsForProcess_StopTemperature, 
+    PointsForProcess.StartPressure as PointsForProcess_StartPressure, PointsForProcess.StopPressure as PointsForProcess_StopPressure, 
+    PointsForProcess.BoxCode as PointsForProcess_BoxCode, PointsForProcess.Unit as PointsForProcess_Unit, 
+    PointsForProcess.PltId as PointsForProcess_PltId, PointsForProcess.LineId as PointsForProcess_LineId, 
+    PointsForProcess.BeforeId as PointsForProcess_BeforeId
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.lotNo != null and  requestData.lotNo != ""'>and LotNo = #{requestData.lotNo}</if>
+      <if test='requestData.workNo != null and  requestData.workNo!=""'>and WorkNo = #{requestData.workNo}</if>
+      <if test='requestData.cellType != null and  requestData.cellType!=""'>and CellType = #{requestData.cellType}</if>
+      <if test='requestData.cellBarCode != null and  requestData.cellBarCode!=""'>and CellBarCode = #{requestData.cellBarCode}</if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+      <if test="requestData.cellState != null ">and CellState = #{requestData.cellState}</if>
+    </where>
+  </sql>
+  <select id="getPointsForProcess" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from PointsForProcess
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getPointsForProcessTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from PointsForProcess
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from PointsForProcess PointsForProcess
+    where PointsForProcess.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from PointsForProcess
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.PointsForProcess" useGeneratedKeys="true">
+    insert into PointsForProcess (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, LotNo, 
+      CellType, WorkNo, WorkShift, 
+      DeviceState, InStation, OutStation, 
+      CellBarCode, WorkPeople, DeviceNo, 
+      CellState, ProcessName, ChannelNo, 
+      ShepNo, ResetNo, StepStae, 
+      ProtectState, StartVoltage, StopVoltage, 
+      StartCurrent, StopCurrent, TimeVoltage, 
+      TimeCurrent, StepStopTime, StopCapacity, 
+      StopEnergy, StartTemperature, StopTemperature, 
+      StartPressure, StopPressure, BoxCode, 
+      Unit, PltId, LineId, BeforeId
+      )
+    values (#{id,jdbcType=BIGINT},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{lotNo,jdbcType=VARCHAR}, 
+      #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, #{workShift,jdbcType=VARCHAR}, 
+      #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, #{channelNo,jdbcType=INTEGER}, 
+      #{shepNo,jdbcType=VARCHAR}, #{resetNo,jdbcType=VARCHAR}, #{stepStae,jdbcType=INTEGER}, 
+      #{protectState,jdbcType=INTEGER}, #{startVoltage,jdbcType=VARCHAR}, #{stopVoltage,jdbcType=VARCHAR}, 
+      #{startCurrent,jdbcType=VARCHAR}, #{stopCurrent,jdbcType=VARCHAR}, #{timeVoltage,jdbcType=VARCHAR}, 
+      #{timeCurrent,jdbcType=VARCHAR}, #{stepStopTime,jdbcType=VARCHAR}, #{stopCapacity,jdbcType=VARCHAR}, 
+      #{stopEnergy,jdbcType=VARCHAR}, #{startTemperature,jdbcType=VARCHAR}, #{stopTemperature,jdbcType=VARCHAR}, 
+      #{startPressure,jdbcType=VARCHAR}, #{stopPressure,jdbcType=VARCHAR}, #{boxCode,jdbcType=VARCHAR}, 
+      #{unit,jdbcType=VARCHAR}, #{pltId,jdbcType=CHAR}, #{lineId,jdbcType=BIGINT}, #{beforeId,jdbcType=CHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.PointsForProcess" useGeneratedKeys="true">
+    insert into PointsForProcess
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="shepNo != null">
+        ShepNo,
+      </if>
+      <if test="resetNo != null">
+        ResetNo,
+      </if>
+      <if test="stepStae != null">
+        StepStae,
+      </if>
+      <if test="protectState != null">
+        ProtectState,
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage,
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage,
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent,
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent,
+      </if>
+      <if test="timeVoltage != null">
+        TimeVoltage,
+      </if>
+      <if test="timeCurrent != null">
+        TimeCurrent,
+      </if>
+      <if test="stepStopTime != null">
+        StepStopTime,
+      </if>
+      <if test="stopCapacity != null">
+        StopCapacity,
+      </if>
+      <if test="stopEnergy != null">
+        StopEnergy,
+      </if>
+      <if test="startTemperature != null">
+        StartTemperature,
+      </if>
+      <if test="stopTemperature != null">
+        StopTemperature,
+      </if>
+      <if test="startPressure != null">
+        StartPressure,
+      </if>
+      <if test="stopPressure != null">
+        StopPressure,
+      </if>
+      <if test="boxCode != null">
+        BoxCode,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="beforeId != null">
+        BeforeId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="shepNo != null">
+        #{shepNo,jdbcType=VARCHAR},
+      </if>
+      <if test="resetNo != null">
+        #{resetNo,jdbcType=VARCHAR},
+      </if>
+      <if test="stepStae != null">
+        #{stepStae,jdbcType=INTEGER},
+      </if>
+      <if test="protectState != null">
+        #{protectState,jdbcType=INTEGER},
+      </if>
+      <if test="startVoltage != null">
+        #{startVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="stopVoltage != null">
+        #{stopVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="startCurrent != null">
+        #{startCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCurrent != null">
+        #{stopCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="timeVoltage != null">
+        #{timeVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="timeCurrent != null">
+        #{timeCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stepStopTime != null">
+        #{stepStopTime,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCapacity != null">
+        #{stopCapacity,jdbcType=VARCHAR},
+      </if>
+      <if test="stopEnergy != null">
+        #{stopEnergy,jdbcType=VARCHAR},
+      </if>
+      <if test="startTemperature != null">
+        #{startTemperature,jdbcType=VARCHAR},
+      </if>
+      <if test="stopTemperature != null">
+        #{stopTemperature,jdbcType=VARCHAR},
+      </if>
+      <if test="startPressure != null">
+        #{startPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="stopPressure != null">
+        #{stopPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="boxCode != null">
+        #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="beforeId != null">
+        #{beforeId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.PointsForProcess">
+    update PointsForProcess
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        ChannelNo = #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="shepNo != null">
+        ShepNo = #{shepNo,jdbcType=VARCHAR},
+      </if>
+      <if test="resetNo != null">
+        ResetNo = #{resetNo,jdbcType=VARCHAR},
+      </if>
+      <if test="stepStae != null">
+        StepStae = #{stepStae,jdbcType=INTEGER},
+      </if>
+      <if test="protectState != null">
+        ProtectState = #{protectState,jdbcType=INTEGER},
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage = #{startVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage = #{stopVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent = #{startCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent = #{stopCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="timeVoltage != null">
+        TimeVoltage = #{timeVoltage,jdbcType=VARCHAR},
+      </if>
+      <if test="timeCurrent != null">
+        TimeCurrent = #{timeCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="stepStopTime != null">
+        StepStopTime = #{stepStopTime,jdbcType=VARCHAR},
+      </if>
+      <if test="stopCapacity != null">
+        StopCapacity = #{stopCapacity,jdbcType=VARCHAR},
+      </if>
+      <if test="stopEnergy != null">
+        StopEnergy = #{stopEnergy,jdbcType=VARCHAR},
+      </if>
+      <if test="startTemperature != null">
+        StartTemperature = #{startTemperature,jdbcType=VARCHAR},
+      </if>
+      <if test="stopTemperature != null">
+        StopTemperature = #{stopTemperature,jdbcType=VARCHAR},
+      </if>
+      <if test="startPressure != null">
+        StartPressure = #{startPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="stopPressure != null">
+        StopPressure = #{stopPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="boxCode != null">
+        BoxCode = #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        PltId = #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="beforeId != null">
+        BeforeId = #{beforeId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.PointsForProcess">
+    update PointsForProcess
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      ChannelNo = #{channelNo,jdbcType=INTEGER},
+      ShepNo = #{shepNo,jdbcType=VARCHAR},
+      ResetNo = #{resetNo,jdbcType=VARCHAR},
+      StepStae = #{stepStae,jdbcType=INTEGER},
+      ProtectState = #{protectState,jdbcType=INTEGER},
+      StartVoltage = #{startVoltage,jdbcType=VARCHAR},
+      StopVoltage = #{stopVoltage,jdbcType=VARCHAR},
+      StartCurrent = #{startCurrent,jdbcType=VARCHAR},
+      StopCurrent = #{stopCurrent,jdbcType=VARCHAR},
+      TimeVoltage = #{timeVoltage,jdbcType=VARCHAR},
+      TimeCurrent = #{timeCurrent,jdbcType=VARCHAR},
+      StepStopTime = #{stepStopTime,jdbcType=VARCHAR},
+      StopCapacity = #{stopCapacity,jdbcType=VARCHAR},
+      StopEnergy = #{stopEnergy,jdbcType=VARCHAR},
+      StartTemperature = #{startTemperature,jdbcType=VARCHAR},
+      StopTemperature = #{stopTemperature,jdbcType=VARCHAR},
+      StartPressure = #{startPressure,jdbcType=VARCHAR},
+      StopPressure = #{stopPressure,jdbcType=VARCHAR},
+      BoxCode = #{boxCode,jdbcType=VARCHAR},
+      Unit = #{unit,jdbcType=VARCHAR},
+      PltId = #{pltId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      BeforeId = #{beforeId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

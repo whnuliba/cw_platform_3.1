@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.HisCapReportMapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.HisCapReport">
+        <id column="Id" jdbcType="BIGINT" property="id"/>
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime"/>
+        <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="Status" jdbcType="INTEGER" property="status"/>
+        <result column="ProcessCode" jdbcType="VARCHAR" property="processCode"/>
+        <result column="ProcessName" jdbcType="VARCHAR" property="processName"/>
+        <result column="LineNo" jdbcType="VARCHAR" property="lineNo"/>
+        <result column="StatTime" jdbcType="VARCHAR" property="statTime"/>
+        <result column="Grade" jdbcType="VARCHAR" property="grade"/>
+        <result column="CellState" jdbcType="INTEGER" property="cellState"/>
+        <result column="CellType" jdbcType="VARCHAR" property="cellType"/>
+        <result column="CellSum" jdbcType="INTEGER" property="cellSum"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, ProcessCode, 
+    ProcessName, `LineNo`, StatTime, Grade, CellState, CellType, CellSum
+  </sql>
+
+
+    <select id="getPage" resultMap="BaseResultMap">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from HisCapReport
+        <include refid="whereSql"></include>
+        limit #{left},#{right}
+    </select>
+
+    <select id="getTotal" resultType="int">
+        select count(1) from HisCapReport
+        <include refid="whereSql"></include>
+    </select>
+
+
+    <sql id="whereSql">
+        <where>
+            <if test="requestData.processCode != null">and processCode like concat(#{requestData.processCode},'%')</if>
+            <if test="requestData.processName != null">and processName like concat(#{requestData.processName},'%')</if>
+            <if test="requestData.lineNo != null">and lineNo like concat(#{requestData.lineNo},'%')</if>
+            <if test="requestData.statTime != null">and statTime like concat(#{requestData.statTime},'%')</if>
+            <if test="requestData.grade != null">and grade like concat(#{requestData.grade},'%')</if>
+            <if test="requestData.cellState != null">and cellState like concat(#{requestData.cellState},'%')</if>
+            <if test="requestData.cellType != null">and cellType like concat(#{requestData.cellType},'%')</if>
+            <if test="requestData.cellSum != null">and cellSum like concat(#{requestData.cellSum},'%')</if>
+        </where>
+    </sql>
+
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from HisCapReport
+        where Id = #{id,jdbcType=CHAR}
+    </select>
+    <select id="selectCountByStatTime" resultType="java.lang.Integer">
+        select count(1) from HisCapReport where
+        statTime = #{statTime}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from HisCapReport
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.HisCapReport">
+    insert into HisCapReport (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      ProcessCode, ProcessName, `LineNo`, 
+      StatTime, Grade, CellState, 
+      CellType, CellSum)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{processCode,jdbcType=VARCHAR}, #{processName,jdbcType=VARCHAR}, #{lineNo,jdbcType=VARCHAR}, 
+      #{statTime,jdbcType=VARCHAR}, #{grade,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, 
+      #{cellType,jdbcType=VARCHAR}, #{cellSum,jdbcType=INTEGER})
+  </insert>
+    <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.HisCapReport">
+        insert into HisCapReport
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createTime != null">
+                CreateTime,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="processCode != null">
+                ProcessCode,
+            </if>
+            <if test="processName != null">
+                ProcessName,
+            </if>
+            <if test="lineNo != null">
+                `LineNo`,
+            </if>
+            <if test="statTime != null">
+                StatTime,
+            </if>
+            <if test="grade != null">
+                Grade,
+            </if>
+            <if test="cellState != null">
+                CellState,
+            </if>
+            <if test="cellType != null">
+                CellType,
+            </if>
+            <if test="cellSum != null">
+                CellSum,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=CHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="processCode != null">
+                #{processCode,jdbcType=VARCHAR},
+            </if>
+            <if test="processName != null">
+                #{processName,jdbcType=VARCHAR},
+            </if>
+            <if test="lineNo != null">
+                #{lineNo,jdbcType=VARCHAR},
+            </if>
+            <if test="statTime != null">
+                #{statTime,jdbcType=VARCHAR},
+            </if>
+            <if test="grade != null">
+                #{grade,jdbcType=VARCHAR},
+            </if>
+            <if test="cellState != null">
+                #{cellState,jdbcType=INTEGER},
+            </if>
+            <if test="cellType != null">
+                #{cellType,jdbcType=VARCHAR},
+            </if>
+            <if test="cellSum != null">
+                #{cellSum,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <insert id="insertList">
+        insert into HisCapReport (Id, CreateTime, `CreateUser`,
+        LastModifyTime, LastModifyUser, `Status`,
+        ProcessCode, ProcessName, `LineNo`,
+        StatTime, Grade, CellState,
+        CellType, CellSum)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR},
+            #{item.status,jdbcType=INTEGER},
+            #{item.processCode,jdbcType=VARCHAR}, #{item.processName,jdbcType=VARCHAR}, #{item.lineNo,jdbcType=VARCHAR},
+            #{item.statTime,jdbcType=VARCHAR}, #{item.grade,jdbcType=VARCHAR}, #{item.cellState,jdbcType=INTEGER},
+            #{item.cellType,jdbcType=VARCHAR}, #{item.cellSum,jdbcType=INTEGER})
+        </foreach>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.HisCapReport">
+        update HisCapReport
+        <set>
+            <if test="createTime != null">
+                CreateTime = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="processCode != null">
+                ProcessCode = #{processCode,jdbcType=VARCHAR},
+            </if>
+            <if test="processName != null">
+                ProcessName = #{processName,jdbcType=VARCHAR},
+            </if>
+            <if test="lineNo != null">
+                `LineNo` = #{lineNo,jdbcType=VARCHAR},
+            </if>
+            <if test="statTime != null">
+                StatTime = #{statTime,jdbcType=VARCHAR},
+            </if>
+            <if test="grade != null">
+                Grade = #{grade,jdbcType=VARCHAR},
+            </if>
+            <if test="cellState != null">
+                CellState = #{cellState,jdbcType=INTEGER},
+            </if>
+            <if test="cellType != null">
+                CellType = #{cellType,jdbcType=VARCHAR},
+            </if>
+            <if test="cellSum != null">
+                CellSum = #{cellSum,jdbcType=INTEGER},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.HisCapReport">
+    update HisCapReport
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessCode = #{processCode,jdbcType=VARCHAR},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      StatTime = #{statTime,jdbcType=VARCHAR},
+      Grade = #{grade,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      CellSum = #{cellSum,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

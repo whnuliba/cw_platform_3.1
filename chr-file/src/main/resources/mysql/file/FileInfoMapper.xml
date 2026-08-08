@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.file.mapper.FileInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.file.model.FileInfo">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="EDIT_TIME" jdbcType="TIMESTAMP" property="editTime" />
+    <result column="FILE_NAME" jdbcType="VARCHAR" property="fileName" />
+    <result column="FILE_TYPE" jdbcType="VARCHAR" property="fileType" />
+    <result column="FILE_PATH" jdbcType="VARCHAR" property="filePath" />
+    <result column="ALIAS_NAME" jdbcType="VARCHAR" property="aliasName" />
+    <result column="EDIT_USER" jdbcType="VARCHAR" property="editUser" />
+    <result column="FILE_GROUP" jdbcType="VARCHAR" property="fileGroup" />
+    <result column="FILE_ORG" jdbcType="VARCHAR" property="fileOrg" />
+    <result column="CLASS_NAME" jdbcType="VARCHAR" property="className" />
+    <result column="CLASS_NAME2" jdbcType="VARCHAR" property="className2" />
+    <result column="CLASS_NAME3" jdbcType="VARCHAR" property="className3" />
+    <result column="FILE_SIZE" jdbcType="BIGINT" property="fileSize" />
+    <result column="CONTENT_TYPE" jdbcType="VARCHAR" property="contentType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`, EDIT_TIME, 
+    FILE_NAME, FILE_TYPE, FILE_PATH, ALIAS_NAME, EDIT_USER, FILE_GROUP, FILE_ORG, CLASS_NAME, 
+    CLASS_NAME2, CLASS_NAME3, FILE_SIZE, CONTENT_TYPE
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.fileName != null and requestData.fileName != '' ">and FILE_NAME like concat(#{requestData.fileName},'%')</if>
+      <if test="requestData.aliasName != null and requestData.aliasName != ''  ">and ALIAS_NAME like concat(#{requestData.aliasName},'%')</if>
+      <if test="requestData.filePath != null and requestData.filePath != '' ">and FILE_PATH like concat(#{requestData.filePath},'%')</if>
+      <if test="requestData.fileGroup != null and requestData.fileGroup != '' ">and FILE_GROUP like concat(#{requestData.fileGroup},'%')</if>
+
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize + (current * pageSize)"/>
+    select
+    <include refid="Base_Column_List"/>
+    from FILE_INFO FILE_INFO
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from FILE_INFO FILE_INFO
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from FILE_INFO
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByFileName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from FILE_INFO
+    where FILE_NAME = #{fileName,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FILE_INFO
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.file.model.FileInfo">
+    insert into FILE_INFO (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`, 
+      EDIT_TIME, FILE_NAME, FILE_TYPE, 
+      FILE_PATH, ALIAS_NAME, EDIT_USER, 
+      FILE_GROUP, FILE_ORG, CLASS_NAME, 
+      CLASS_NAME2, CLASS_NAME3, FILE_SIZE, 
+      CONTENT_TYPE)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{editTime,jdbcType=TIMESTAMP}, #{fileName,jdbcType=VARCHAR}, #{fileType,jdbcType=VARCHAR}, 
+      #{filePath,jdbcType=VARCHAR}, #{aliasName,jdbcType=VARCHAR}, #{editUser,jdbcType=VARCHAR}, 
+      #{fileGroup,jdbcType=VARCHAR}, #{fileOrg,jdbcType=VARCHAR}, #{className,jdbcType=VARCHAR}, 
+      #{className2,jdbcType=VARCHAR}, #{className3,jdbcType=VARCHAR}, #{fileSize,jdbcType=BIGINT}, 
+      #{contentType,jdbcType=VARCHAR})
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.chr.file.model.FileInfo">
+    insert into FILE_INFO (ID, CREATE_TIME, CREATE_USER,
+                           LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`,
+                           EDIT_TIME, FILE_NAME, FILE_TYPE,
+                           FILE_PATH, ALIAS_NAME, EDIT_USER,
+                           FILE_GROUP, FILE_ORG, CLASS_NAME,
+                           CLASS_NAME2, CLASS_NAME3, FILE_SIZE,
+                           CONTENT_TYPE)
+    values
+        <foreach collection="list" item="item" index="index" separator=",">
+          (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+          #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.status,jdbcType=INTEGER},
+          #{item.editTime,jdbcType=TIMESTAMP}, #{item.fileName,jdbcType=VARCHAR}, #{item.fileType,jdbcType=VARCHAR},
+          #{item.filePath,jdbcType=VARCHAR}, #{item.aliasName,jdbcType=VARCHAR}, #{item.editUser,jdbcType=VARCHAR},
+          #{item.fileGroup,jdbcType=VARCHAR}, #{item.fileOrg,jdbcType=VARCHAR}, #{item.className,jdbcType=VARCHAR},
+          #{item.className2,jdbcType=VARCHAR}, #{item.className3,jdbcType=VARCHAR}, #{item.fileSize,jdbcType=BIGINT},
+          #{item.contentType,jdbcType=VARCHAR})
+        </foreach>
+
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.file.model.FileInfo">
+    insert into FILE_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="editTime != null">
+        EDIT_TIME,
+      </if>
+      <if test="fileName != null">
+        FILE_NAME,
+      </if>
+      <if test="fileType != null">
+        FILE_TYPE,
+      </if>
+      <if test="filePath != null">
+        FILE_PATH,
+      </if>
+      <if test="aliasName != null">
+        ALIAS_NAME,
+      </if>
+      <if test="editUser != null">
+        EDIT_USER,
+      </if>
+      <if test="fileGroup != null">
+        FILE_GROUP,
+      </if>
+      <if test="fileOrg != null">
+        FILE_ORG,
+      </if>
+      <if test="className != null">
+        CLASS_NAME,
+      </if>
+      <if test="className2 != null">
+        CLASS_NAME2,
+      </if>
+      <if test="className3 != null">
+        CLASS_NAME3,
+      </if>
+      <if test="fileSize != null">
+        FILE_SIZE,
+      </if>
+      <if test="contentType != null">
+        CONTENT_TYPE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="editTime != null">
+        #{editTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fileName != null">
+        #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null">
+        #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="filePath != null">
+        #{filePath,jdbcType=VARCHAR},
+      </if>
+      <if test="aliasName != null">
+        #{aliasName,jdbcType=VARCHAR},
+      </if>
+      <if test="editUser != null">
+        #{editUser,jdbcType=VARCHAR},
+      </if>
+      <if test="fileGroup != null">
+        #{fileGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="fileOrg != null">
+        #{fileOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="className != null">
+        #{className,jdbcType=VARCHAR},
+      </if>
+      <if test="className2 != null">
+        #{className2,jdbcType=VARCHAR},
+      </if>
+      <if test="className3 != null">
+        #{className3,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSize != null">
+        #{fileSize,jdbcType=BIGINT},
+      </if>
+      <if test="contentType != null">
+        #{contentType,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.file.model.FileInfo">
+    update FILE_INFO
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="editTime != null">
+        EDIT_TIME = #{editTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fileName != null">
+        FILE_NAME = #{fileName,jdbcType=VARCHAR},
+      </if>
+      <if test="fileType != null">
+        FILE_TYPE = #{fileType,jdbcType=VARCHAR},
+      </if>
+      <if test="filePath != null">
+        FILE_PATH = #{filePath,jdbcType=VARCHAR},
+      </if>
+      <if test="aliasName != null">
+        ALIAS_NAME = #{aliasName,jdbcType=VARCHAR},
+      </if>
+      <if test="editUser != null">
+        EDIT_USER = #{editUser,jdbcType=VARCHAR},
+      </if>
+      <if test="fileGroup != null">
+        FILE_GROUP = #{fileGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="fileOrg != null">
+        FILE_ORG = #{fileOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="className != null">
+        CLASS_NAME = #{className,jdbcType=VARCHAR},
+      </if>
+      <if test="className2 != null">
+        CLASS_NAME2 = #{className2,jdbcType=VARCHAR},
+      </if>
+      <if test="className3 != null">
+        CLASS_NAME3 = #{className3,jdbcType=VARCHAR},
+      </if>
+      <if test="fileSize != null">
+        FILE_SIZE = #{fileSize,jdbcType=BIGINT},
+      </if>
+      <if test="contentType != null">
+        CONTENT_TYPE = #{contentType,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.file.model.FileInfo">
+    update FILE_INFO
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      EDIT_TIME = #{editTime,jdbcType=TIMESTAMP},
+      FILE_NAME = #{fileName,jdbcType=VARCHAR},
+      FILE_TYPE = #{fileType,jdbcType=VARCHAR},
+      FILE_PATH = #{filePath,jdbcType=VARCHAR},
+      ALIAS_NAME = #{aliasName,jdbcType=VARCHAR},
+      EDIT_USER = #{editUser,jdbcType=VARCHAR},
+      FILE_GROUP = #{fileGroup,jdbcType=VARCHAR},
+      FILE_ORG = #{fileOrg,jdbcType=VARCHAR},
+      CLASS_NAME = #{className,jdbcType=VARCHAR},
+      CLASS_NAME2 = #{className2,jdbcType=VARCHAR},
+      CLASS_NAME3 = #{className3,jdbcType=VARCHAR},
+      FILE_SIZE = #{fileSize,jdbcType=BIGINT},
+      CONTENT_TYPE = #{contentType,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

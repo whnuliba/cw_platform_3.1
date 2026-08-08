@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.JobInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.JobInfo">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="JobNo" jdbcType="VARCHAR" property="jobNo" />
+    <result column="JobName" jdbcType="VARCHAR" property="jobName" />
+    <result column="JobType" jdbcType="VARCHAR" property="jobType" />
+    <result column="JobDesc" jdbcType="VARCHAR" property="jobDesc" />
+    <result column="OrgId" jdbcType="CHAR" property="orgId" />
+    <result column="Scope" jdbcType="VARCHAR" property="scope" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateDate, `CreateUser`, LastModifyUser, LastModifyDate, `Status`, JobNo, JobName,
+    JobType, JobDesc, OrgId, `Scope`
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test="requestData.orgId != null and requestData.orgId != '' "> and ((JobInfo.Scope='0' and JobInfo.OrgId = #{requestData.orgId}) or Scope='1')</if>
+      <if test='requestData.jobName != null and  requestData.jobName!=""'> and JobInfo.jobName = #{requestData.jobName}</if>
+      <if test='requestData.jobNo != null and  requestData.jobNo!=""'> and JobInfo.jobNo =#{requestData.jobNo}  </if>
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from JOB_INFO JobInfo
+    <include refid="whereAll"></include>
+    limit #{left},#{right}
+  </select>
+
+  <!--查询总条数-->
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from JOB_INFO JobInfo
+    <include refid="whereAll"></include>
+  </select>
+
+  <select id="queryAllJobByOrgId" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List" />
+    from JOB_INFO JobInfo
+    <where>
+      <if test="orgId != null ">and ((JobInfo.Scope='0' and JobInfo.OrgId = #{orgId}) or JobInfo.Scope='1')</if>
+    </where>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from JOB_INFO JobInfo
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectJobByNos" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from JOB_INFO JobInfo
+    where JobNo in
+     <foreach collection="list" separator="," item="item" index="index" open="(" close=")">
+       #{item,jdbcType=VARCHAR}
+     </foreach>
+
+  </select>
+  <select id="selectJobInfo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from JOB_INFO JobInfo
+    where JobNo like CONCAT('%',#{jobNo,jdbcType=CHAR})  OR JobNo like CONCAT('%',#{jobNo,jdbcType=CHAR})
+    <if test="orgId != null ">and ((JobInfo.Scope='0' and JobInfo.OrgId = #{orgId}) or JobInfo.Scope='1')</if>
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from JOB_INFO
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+  <select id="queryCountByJobId" parameterType="String" resultType="int">
+    select count(*) from JOB_INFO JobRole where JobId = #{jobId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteJobRoleItemByJobId" parameterType="String">
+    delete from JOB_INFO where JobId = #{jobId,jdbcType=CHAR}
+  </delete>
+  <insert id="batchInsert" parameterType="Object">
+    insert into JOB_INFO(Id,JobId,RoleId,RoleType) values
+    <foreach collection="list" separator="," index="index" item="item">
+      (
+      #{item.id},#{item.jobId},#{item.roleId},#{item.roleType}
+      )
+    </foreach>
+  </insert>
+
+  <insert id="insert" parameterType="com.chr.security.module.entity.JobInfo">
+    insert into JOB_INFO (Id, CreateDate, `CreateUser`,
+      LastModifyUser, LastModifyDate, `Status`,
+      JobNo, JobName, JobType,
+      JobDesc, OrgId, `Scope`)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{jobNo,jdbcType=VARCHAR}, #{jobName,jdbcType=VARCHAR}, #{jobType,jdbcType=VARCHAR},
+      #{jobDesc,jdbcType=VARCHAR}, #{orgId,jdbcType=CHAR}, #{scope,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.JobInfo">
+    insert into JOB_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createDate != null">
+        CreateDate,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="jobNo != null">
+        JobNo,
+      </if>
+      <if test="jobName != null">
+        JobName,
+      </if>
+      <if test="jobType != null">
+        JobType,
+      </if>
+      <if test="jobDesc != null">
+        JobDesc,
+      </if>
+      <if test="orgId != null">
+        OrgId,
+      </if>
+      <if test="scope != null">
+        `Scope`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="jobNo != null">
+        #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobName != null">
+        #{jobName,jdbcType=VARCHAR},
+      </if>
+      <if test="jobType != null">
+        #{jobType,jdbcType=VARCHAR},
+      </if>
+      <if test="jobDesc != null">
+        #{jobDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        #{scope,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.JobInfo">
+    update JOB_INFO
+    <set>
+      <if test="createDate != null">
+        CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="jobNo != null">
+        JobNo = #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobName != null">
+        JobName = #{jobName,jdbcType=VARCHAR},
+      </if>
+      <if test="jobType != null">
+        JobType = #{jobType,jdbcType=VARCHAR},
+      </if>
+      <if test="jobDesc != null">
+        JobDesc = #{jobDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        OrgId = #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        `Scope` = #{scope,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.JobInfo">
+    update JOB_INFO
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      JobNo = #{jobNo,jdbcType=VARCHAR},
+      JobName = #{jobName,jdbcType=VARCHAR},
+      JobType = #{jobType,jdbcType=VARCHAR},
+      JobDesc = #{jobDesc,jdbcType=VARCHAR},
+      OrgId = #{orgId,jdbcType=CHAR},
+      `Scope` = #{scope,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

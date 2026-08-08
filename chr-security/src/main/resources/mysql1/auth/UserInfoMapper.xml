@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.UserInfoMapper">
+    <resultMap id="BaseResultMap" type="com.chr.security.module.entity.UserInfo">
+        <id column="UserInfo_Id" jdbcType="CHAR" property="id"/>
+        <result column="UserInfo_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="UserInfo_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="UserInfo_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+        <result column="UserInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="UserInfo_Status" jdbcType="INTEGER" property="status"/>
+        <result column="UserInfo_UserName" jdbcType="VARCHAR" property="userName"/>
+        <result column="UserInfo_RealName" jdbcType="VARCHAR" property="realName"/>
+        <result column="UserInfo_Password" jdbcType="VARCHAR" property="password"/>
+        <result column="UserInfo_UseState" jdbcType="INTEGER" property="useState"/>
+        <result column="UserInfo_Email" jdbcType="VARCHAR" property="email"/>
+        <result column="UserInfo_Sex" jdbcType="INTEGER" property="sex"/>
+        <result column="UserInfo_DeptId" jdbcType="CHAR" property="deptId"/>
+        <result column="UserInfo_JobId" jdbcType="CHAR" property="jobId"/>
+        <result column="UserInfo_Mobile" jdbcType="VARCHAR" property="mobile"/>
+
+        <result column="UserInfo_DeptCode" jdbcType="VARCHAR" property="deptCode"/>
+        <result column="UserInfo_DeptName" jdbcType="VARCHAR" property="deptName"/>
+        <result column="UserInfo_DeptType" jdbcType="INTEGER" property="deptType"/>
+        <result column="UserInfo_OrgCode" jdbcType="VARCHAR" property="orgCode"/>
+        <result column="UserInfo_OrgName" jdbcType="VARCHAR" property="orgName"/>
+
+        <result column="UserInfo_UserLeader" jdbcType="VARCHAR" property="leader"/>
+        <result column="UserInfo_UserLeaderId" jdbcType="VARCHAR" property="leaderId"/>
+        <result column="UserInfo_UserLeaderName" jdbcType="VARCHAR" property="leaderName"/>
+        <result column="UserInfo_DeptLeader" jdbcType="VARCHAR" property="deptLeader"/>
+        <result column="UserInfo_DeptLeaderId" jdbcType="VARCHAR" property="deptLeaderId"/>
+        <result column="UserInfo_DeptLeaderName" jdbcType="VARCHAR" property="deptLeaderName"/>
+
+        <collection property="roles" ofType="com.chr.security.module.entity.RoleInfo">
+            <id column="RoleInfo_Id" jdbcType="CHAR" property="id"/>
+            <result column="RoleInfo_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+            <result column="RoleInfo_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+            <result column="RoleInfo_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+            <result column="RoleInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+            <result column="RoleInfo_Status" jdbcType="INTEGER" property="status"/>
+            <result column="RoleInfo_RoleCode" jdbcType="VARCHAR" property="roleCode"/>
+            <result column="RoleInfo_RoleName" jdbcType="VARCHAR" property="roleName"/>
+            <result column="RoleInfo_UseState" jdbcType="INTEGER" property="useState"/>
+        </collection>
+    </resultMap>
+    <sql id="Base_Column_List">
+    UserInfo.Id as UserInfo_Id, UserInfo.CreateDate as UserInfo_CreateDate, UserInfo.`CreateUser` as `UserInfo_CreateUser`,
+    UserInfo.LastModifyDate as UserInfo_LastModifyDate, UserInfo.LastModifyUser as UserInfo_LastModifyUser,
+    UserInfo.`Status` as `UserInfo_Status`, UserInfo.UserName as UserInfo_UserName, UserInfo.RealName as UserInfo_RealName,
+    UserInfo.`Password` as `UserInfo_Password`, UserInfo.UseState as UserInfo_UseState,UserInfo.Email as UserInfo_Email,UserInfo.Sex as UserInfo_Sex,
+    UserInfo.DeptId as UserInfo_DeptId,UserInfo.JobId as UserInfo_JobId,UserInfo.Mobile as UserInfo_Mobile,
+       UserInfo.DeptCode as UserInfo_DeptCode,
+       UserInfo.DeptName as UserInfo_DeptName,
+       UserInfo.DeptType as  UserInfo_DeptType,
+       UserInfo.OrgCode as  UserInfo_OrgCode,
+       UserInfo.OrgName as UserInfo_OrgName,
+      UserInfo.UserLeader         AS UserInfo_UserLeader,
+      UserInfo.UserLeaderId       AS UserInfo_UserLeaderId,
+      UserInfo.UserLeaderName     AS UserInfo_UserLeaderName,
+      UserInfo.DeptLeader        AS UserInfo_DeptLeader,
+      UserInfo.DeptLeaderId      AS UserInfo_DeptLeaderId,
+      UserInfo.DeptLeaderName    AS UserInfo_DeptLeaderName
+  </sql>
+    <sql id="Base_Role_Column_List">
+    RoleInfo.Id as RoleInfo_Id, RoleInfo.CreateDate as RoleInfo_CreateDate, RoleInfo.`CreateUser` as `RoleInfo_CreateUser`,
+    RoleInfo.LastModifyDate as RoleInfo_LastModifyDate, RoleInfo.LastModifyUser as RoleInfo_LastModifyUser,
+    RoleInfo.`Status` as `RoleInfo_Status`, RoleInfo.RoleCode as RoleInfo_RoleCode, RoleInfo.RoleName as RoleInfo_RoleName,
+    RoleInfo.UseState as RoleInfo_UseState
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo
+        where UserInfo.Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <select id="selectUserByUserGroup" parameterType="String" resultType="com.chr.security.module.entity.UserInfo">
+        SELECT u.* FROM UserInfo u
+                            INNER JOIN UserGroupUser ugu ON u.Id=ugu.UserId
+                            INNER JOIN UserGroup ug ON  ug.Id = ugu.GroupId
+        WHERE ug.Id = #{group,jdbcType=VARCHAR} OR ug.GroupNo=ug.Id = #{group,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByCurrUserDeptId"  parameterType="String"  resultType="com.chr.security.module.entity.UserInfo">
+        SELECT u.* FROM UserInfo u
+                            INNER JOIN
+                        DepartmentUserView dpt1 ON u.Id = dpt1.Id
+
+        WHERE dpt1.DeptId IN (SELECT DeptId FROM DepartmentUserView dpt2 WHERE dpt2.UserName = #{user,jdbcType=VARCHAR} OR dpt2.Id = #{user,jdbcType=VARCHAR})
+    </select>
+
+    <select id="selectByCurrUserDeptIdAndJobId" parameterType="String" resultType="com.chr.security.module.entity.UserInfo">
+        SELECT u.* FROM UserInfo u
+                            INNER JOIN
+                        DepartmentUserView dpt1 ON u.Id = dpt1.Id
+        WHERE dpt1.JobId = #{jobId,jdbcType=CHAR}
+          AND dpt1.DeptId =  #{deptId,jdbcType=CHAR}
+    </select>
+
+    <select id="queryAllUser" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo where UserInfo.Status=0
+    </select>
+
+    <select id="selectDeptUser" parameterType="String" resultType="com.chr.security.module.entity.UserInfo">
+        select
+            UserInfo.Id as id,UserInfo.CreateDate as createDate,
+               UserInfo.CreateUser as createUser,UserInfo.LastModifyDate AS LastModifyDate,
+               UserInfo.LastModifyUser AS lastModifyUser,UserInfo.Status as status,UserInfo.JobId as jobId,
+            UserInfo.UserName as userName,UserInfo.RealName as realName,UserInfo.Password as password,UserInfo.Mobile as Mobile,
+            UserInfo.Leader as leader,UserInfo.LeaderName as leaderName,UserInfo.LeaderId as leaderId,
+            UseState as useState,UserInfo.Email as email,UserInfo.Sex as sex,UserInfo.OrgId as orgId,
+               DepartmentUser.DeptId as deptId
+        from UserInfo UserInfo
+            left join DepartmentUser DepartmentUser on DepartmentUser.UserId =UserInfo.Id
+        where DepartmentUser.DeptId =#{deptId,jdbcType=CHAR}
+    </select>
+
+    <select id="queryUserRoles" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>,
+        <include refid="Base_Role_Column_List"/>
+        from DepartmentUserView UserInfo
+        inner join UserRoleView RoleInfo on RoleInfo.`UserId`=UserInfo.`Id`
+        where UserInfo.UserName = #{userName,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryUserByLoginAttr" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo
+        where UserInfo.UserName = #{userName,jdbcType=VARCHAR} or UserInfo.Mobile =  #{userName,jdbcType=VARCHAR}
+    </select>
+
+
+    <select id="queryUserRolesByMobile" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo
+        where UserInfo.Mobile = #{mobile,jdbcType=VARCHAR}
+    </select>
+
+    <sql id="whereAll">
+        <where>
+            <if test='requestData.userName != null and  requestData.userName!=""'> and UserInfo.UserName = #{requestData.userName}</if>
+            <if test='requestData.realName != null and  requestData.realName!=""'> and UserInfo.RealName =#{requestData.realName}  </if>
+            <if test='requestData.loginUser != null and  requestData.loginUser!=""'> and  UserInfo.OrgId IN (SELECT OrgId FROM UserInfo UserInfo1 WHERE UserInfo1.UserName =#{requestData.loginUser})  </if>
+        </where>
+    </sql>
+    <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo
+        <include refid="whereAll"></include>
+        limit #{left},#{right}
+    </select>
+
+    <!--查询总条数-->
+    <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+        select count(*)
+        from DepartmentUserView UserInfo
+        <include refid="whereAll"></include>
+    </select>
+
+    <select id="queryRoleByUserIds" parameterType="Object" resultType="com.chr.security.module.entity.RoleInfo">
+        SELECT
+        RoleInfo.Id as id, RoleInfo.RoleCode as roleCode,RoleInfo.RoleName as roleName,RoleInfo.UseState as useState,UserRole.UserId as userId,RoleInfo.RoleType as RoleType
+        FROM  RoleAndGroupView RoleInfo
+        INNER JOIN  UserRole UserRole ON RoleInfo.Id=UserRole.RoleId
+        WHERE UserRole.UserId IN
+        <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="queryUserInfoByUserName" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from DepartmentUserView UserInfo
+        where UserInfo.UserName = #{userName,jdbcType=VARCHAR}
+    </select>
+
+    <select id="queryUserByIds" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from DepartmentUserView UserInfo where Id in
+        <foreach item="item" index="index" collection="list" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="queryUserByUserNames" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from DepartmentUserView UserInfo where UserName in
+        <foreach item="item" index="index" collection="list" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from UserInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.UserInfo"
+            useGeneratedKeys="true">
+    insert into UserInfo (Id,CreateDate, `CreateUser`, LastModifyDate,
+      LastModifyUser, `Status`, UserName,
+      RealName, `Password`, UseState,Email,Sex,OrgId,JobId,Mobile,
+                          Leader,LeaderId,LeaderName
+      )
+    values (#{id,jdbcType=CHAR},#{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{userName,jdbcType=VARCHAR},
+      #{realName,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{email,jdbcType=VARCHAR}, #{sex,jdbcType=INTEGER},
+      #{orgId,jdbcType=CHAR}, #{jobId,jdbcType=CHAR},#{mobile,jdbcType=VARCHAR},
+            #{leader,jdbcType=VARCHAR}, #{leaderId,jdbcType=VARCHAR}, #{leaderName,jdbcType=VARCHAR}
+      )
+  </insert>
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.UserInfo"
+            useGeneratedKeys="true">
+        insert into UserInfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createDate != null">
+                CreateDate,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="userName != null">
+                UserName,
+            </if>
+            <if test="realName != null">
+                RealName,
+            </if>
+            <if test="password != null">
+                `Password`,
+            </if>
+            <if test="useState != null">
+                UseState,
+            </if>
+            <if test="email != null">
+                `Email`,
+            </if>
+            <if test="sex != null">
+                Sex,
+            </if>
+            <if test="orgId != null">
+                OrgId,
+            </if>
+            <if test="jobId != null">
+                JobId,
+            </if>
+            <if test="mobile != null">
+                Mobile,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=CHAR},</if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="userName != null">
+                #{userName,jdbcType=VARCHAR},
+            </if>
+            <if test="realName != null">
+                #{realName,jdbcType=VARCHAR},
+            </if>
+            <if test="password != null">
+                #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                #{useState,jdbcType=INTEGER},
+            </if>
+            <if test="email != null">
+                #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                #{sex,jdbcType=INTEGER},
+            </if>
+            <if test="orgId != null">
+                #{orgId,jdbcType=CHAR},
+            </if>
+            <if test="jobId != null">
+                #{jobId,jdbcType=CHAR},
+            </if>
+            <if test="mobile != null">
+                #{mobile,jdbcType=CHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.UserInfo">
+        update UserInfo
+        <set>
+            <if test="createDate != null">
+                CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="userName != null">
+                UserName = #{userName,jdbcType=VARCHAR},
+            </if>
+            <if test="realName != null">
+                RealName = #{realName,jdbcType=VARCHAR},
+            </if>
+            <if test="password != null">
+                `Password` = #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                UseState = #{useState,jdbcType=INTEGER},
+            </if>
+            <if test="email != null">
+                Email = #{email,jdbcType=VARCHAR},
+            </if>
+            <if test="sex != null">
+                Sex = #{sex,jdbcType=INTEGER},
+            </if>
+            <if test="orgId != null">
+                OrgId = #{orgId,jdbcType=CHAR},
+            </if>
+            <if test="orgId != null">
+                JobId = #{jobId,jdbcType=CHAR},
+            </if>
+            <if test="mobile != null">
+                Mobile = #{mobile,jdbcType=VARCHAR},
+            </if>
+            <if test="leader != null">
+                Leader = #{leader,jdbcType=VARCHAR},
+            </if>
+            <if test="leaderId != null">
+                LeaderId = #{leaderId,jdbcType=VARCHAR},
+            </if>
+            <if test="leaderName != null">
+                LeaderName = #{leaderName,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updatePwd" parameterType="com.chr.security.module.dto.ChangeUserPwdDto">
+       update UserInfo set Password= #{newPassword,jdbcType=VARCHAR} where UserName = #{userName,jdbcType=VARCHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.UserInfo">
+    update UserInfo
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      UserName = #{userName,jdbcType=VARCHAR},
+      RealName = #{realName,jdbcType=VARCHAR},
+      `Password` = #{password,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      Email = #{email,jdbcType=VARCHAR},
+      Sex = #{sex,jdbcType=VARCHAR},
+      OrgId = #{orgId,jdbcType=CHAR},
+        Mobile = #{mobile,jdbcType=VARCHAR},
+      JobId = #{jobId,jdbcType=CHAR},
+        Leader = #{leader,jdbcType=VARCHAR},
+        LeaderId = #{leaderId,jdbcType=VARCHAR},
+        LeaderName = #{leaderName,jdbcType=VARCHAR}
+        where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

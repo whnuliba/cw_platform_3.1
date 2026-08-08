@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellAttributeMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellAttribute">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="LotAttr1" jdbcType="VARCHAR" property="lotAttr1" />
+    <result column="LotAttr2" jdbcType="VARCHAR" property="lotAttr2" />
+    <result column="LotAttr3" jdbcType="VARCHAR" property="lotAttr3" />
+    <result column="LotAttr4" jdbcType="VARCHAR" property="lotAttr4" />
+    <result column="LotAttr5" jdbcType="VARCHAR" property="lotAttr5" />
+    <result column="Ocv1" jdbcType="DECIMAL" property="ocv1" />
+    <result column="Ocv2" jdbcType="DECIMAL" property="ocv2" />
+    <result column="Ocv3" jdbcType="DECIMAL" property="ocv3" />
+    <result column="Ocv4" jdbcType="DECIMAL" property="ocv4" />
+    <result column="Ocv5" jdbcType="DECIMAL" property="ocv5" />
+    <result column="Ocv6" jdbcType="DECIMAL" property="ocv6" />
+    <result column="Ocv7" jdbcType="DECIMAL" property="ocv7" />
+    <result column="Ocv8" jdbcType="DECIMAL" property="ocv8" />
+    <result column="Ir1" jdbcType="DECIMAL" property="ir1" />
+    <result column="Ir2" jdbcType="DECIMAL" property="ir2" />
+    <result column="Ir3" jdbcType="DECIMAL" property="ir3" />
+    <result column="Ir4" jdbcType="DECIMAL" property="ir4" />
+    <result column="Ir5" jdbcType="DECIMAL" property="ir5" />
+    <result column="Ir6" jdbcType="DECIMAL" property="ir6" />
+    <result column="Ir7" jdbcType="DECIMAL" property="ir7" />
+    <result column="Ir8" jdbcType="DECIMAL" property="ir8" />
+    <result column="Voltage" jdbcType="DECIMAL" property="voltage" />
+    <result column="Capacity" jdbcType="DECIMAL" property="capacity" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="k1" jdbcType="DECIMAL" property="k1" />
+    <result column="k2" jdbcType="DECIMAL" property="k2" />
+    <result column="k3" jdbcType="DECIMAL" property="k3" />
+    <result column="k4" jdbcType="DECIMAL" property="k4" />
+    <result column="k5" jdbcType="DECIMAL" property="k5" />
+    <result column="k6" jdbcType="DECIMAL" property="k6" />
+    <result column="k7" jdbcType="DECIMAL" property="k7" />
+    <result column="k8" jdbcType="DECIMAL" property="k8" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+    <result column="Voltage1" jdbcType="DECIMAL" property="voltage1" />
+    <result column="Capacity1" jdbcType="DECIMAL" property="capacity1" />
+    <result column="Voltage3" jdbcType="DECIMAL" property="voltage3" />
+    <result column="Capacity3" jdbcType="DECIMAL" property="capacity3" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CellBarCode, LotAttr1, LotAttr2, LotAttr3, LotAttr4, LotAttr5, Ocv1, Ocv2, Ocv3,
+    Ocv4, Ocv5, Ocv6, Ocv7, Ocv8, Ir1, Ir2, Ir3, Ir4, Ir5, Ir6, Ir7, Ir8, Voltage, Capacity,
+    Remark, k1, k2, k3, k4, k5, k6, k7, k8, ErrorCode, Voltage1, Capacity1, Voltage3, Capacity3,CellState
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellAttribute
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from CellAttribute
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    insert into CellAttribute (Id, CellBarCode, LotAttr1,
+      LotAttr2, LotAttr3, LotAttr4,
+      LotAttr5, Ocv1, Ocv2,
+      Ocv3, Ocv4, Ocv5, Ocv6,
+      Ocv7, Ocv8, Ir1, Ir2,
+      Ir3, Ir4, Ir5, Ir6,
+      Ir7, Ir8, Voltage,
+      Capacity, Remark, k1,
+      k2, k3, k4, k5,
+      k6, ErrorCode, Voltage1,
+      Capacity1, Voltage3, Capacity3,CellState
+      )
+    values (#{id,jdbcType=BIGINT}, #{cellBarCode,jdbcType=VARCHAR}, #{lotAttr1,jdbcType=VARCHAR},
+      #{lotAttr2,jdbcType=VARCHAR}, #{lotAttr3,jdbcType=VARCHAR}, #{lotAttr4,jdbcType=VARCHAR},
+      #{lotAttr5,jdbcType=VARCHAR}, #{ocv1,jdbcType=DECIMAL}, #{ocv2,jdbcType=DECIMAL},
+      #{ocv3,jdbcType=DECIMAL}, #{ocv4,jdbcType=DECIMAL}, #{ocv5,jdbcType=DECIMAL}, #{ocv6,jdbcType=DECIMAL},
+      #{ocv7,jdbcType=DECIMAL}, #{ocv8,jdbcType=DECIMAL}, #{ir1,jdbcType=DECIMAL}, #{ir2,jdbcType=DECIMAL},
+      #{ir3,jdbcType=DECIMAL}, #{ir4,jdbcType=DECIMAL}, #{ir5,jdbcType=DECIMAL}, #{ir6,jdbcType=DECIMAL},
+      #{ir7,jdbcType=DECIMAL}, #{ir8,jdbcType=DECIMAL}, #{voltage,jdbcType=DECIMAL},
+      #{capacity,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR}, #{k1,jdbcType=DECIMAL},
+      #{k2,jdbcType=DECIMAL}, #{k3,jdbcType=DECIMAL}, #{k4,jdbcType=DECIMAL}, #{k5,jdbcType=DECIMAL},
+      #{k6,jdbcType=DECIMAL}, #{errorCode,jdbcType=VARCHAR}, #{voltage1,jdbcType=DECIMAL},
+      #{capacity1,jdbcType=DECIMAL}, #{voltage3,jdbcType=DECIMAL}, #{capacity3,jdbcType=DECIMAL}, #{cellState,jdbcType=INTEGER}
+      )
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    insert into CellAttribute (Id, CellBarCode, LotAttr1,
+                               LotAttr2, LotAttr3, LotAttr4,
+                               LotAttr5, Ocv1, Ocv2,
+                               Ocv3, Ocv4, Ocv5, Ocv6,
+                               Ocv7, Ocv8, Ir1, Ir2,
+                               Ir3, Ir4, Ir5, Ir6,
+                               Ir7, Ir8, Voltage,
+                               Capacity, Remark, k1,
+                               k2, k3, k4, k5,
+                               k6, ErrorCode, Voltage1,
+                               Capacity1, Voltage3, Capacity3,CellState
+    )
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+           (#{item.id,jdbcType=BIGINT}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.lotAttr1,jdbcType=VARCHAR},
+            #{item.lotAttr2,jdbcType=VARCHAR}, #{item.lotAttr3,jdbcType=VARCHAR}, #{item.lotAttr4,jdbcType=VARCHAR},
+            #{item.lotAttr5,jdbcType=VARCHAR}, #{item.ocv1,jdbcType=DECIMAL}, #{item.ocv2,jdbcType=DECIMAL},
+            #{item.ocv3,jdbcType=DECIMAL}, #{item.ocv4,jdbcType=DECIMAL}, #{item.ocv5,jdbcType=DECIMAL}, #{item.ocv6,jdbcType=DECIMAL},
+            #{item.ocv7,jdbcType=DECIMAL}, #{item.ocv8,jdbcType=DECIMAL}, #{item.ir1,jdbcType=DECIMAL}, #{item.ir2,jdbcType=DECIMAL},
+            #{item.ir3,jdbcType=DECIMAL}, #{item.ir4,jdbcType=DECIMAL}, #{item.ir5,jdbcType=DECIMAL}, #{item.ir6,jdbcType=DECIMAL},
+            #{item.ir7,jdbcType=DECIMAL}, #{item.ir8,jdbcType=DECIMAL}, #{item.voltage,jdbcType=DECIMAL},
+            #{item.capacity,jdbcType=DECIMAL}, #{item.remark,jdbcType=VARCHAR}, #{item.k1,jdbcType=DECIMAL},
+            #{item.k2,jdbcType=DECIMAL}, #{item.k3,jdbcType=DECIMAL}, #{item.k4,jdbcType=DECIMAL}, #{item.k5,jdbcType=DECIMAL},
+            #{item.k6,jdbcType=DECIMAL}, #{item.errorCode,jdbcType=VARCHAR}, #{item.voltage1,jdbcType=DECIMAL},
+            #{item.capacity1,jdbcType=DECIMAL}, #{item.voltage3,jdbcType=DECIMAL}, #{item.capacity3,jdbcType=DECIMAL}, #{item.CellState,jdbcType=INTEGER}
+           )
+    </foreach>
+  </insert>
+
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    insert into CellAttribute
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="lotAttr1 != null">
+        LotAttr1,
+      </if>
+      <if test="lotAttr2 != null">
+        LotAttr2,
+      </if>
+      <if test="lotAttr3 != null">
+        LotAttr3,
+      </if>
+      <if test="lotAttr4 != null">
+        LotAttr4,
+      </if>
+      <if test="lotAttr5 != null">
+        LotAttr5,
+      </if>
+      <if test="ocv1 != null">
+        Ocv1,
+      </if>
+      <if test="ocv2 != null">
+        Ocv2,
+      </if>
+      <if test="ocv3 != null">
+        Ocv3,
+      </if>
+      <if test="ocv4 != null">
+        Ocv4,
+      </if>
+      <if test="ocv5 != null">
+        Ocv5,
+      </if>
+      <if test="ocv6 != null">
+        Ocv6,
+      </if>
+      <if test="ocv7 != null">
+        Ocv7,
+      </if>
+      <if test="ocv8 != null">
+        Ocv8,
+      </if>
+      <if test="ir1 != null">
+        Ir1,
+      </if>
+      <if test="ir2 != null">
+        Ir2,
+      </if>
+      <if test="ir3 != null">
+        Ir3,
+      </if>
+      <if test="ir4 != null">
+        Ir4,
+      </if>
+      <if test="ir5 != null">
+        Ir5,
+      </if>
+      <if test="ir6 != null">
+        Ir6,
+      </if>
+      <if test="ir7 != null">
+        Ir7,
+      </if>
+      <if test="ir8 != null">
+        Ir8,
+      </if>
+      <if test="voltage != null">
+        Voltage,
+      </if>
+      <if test="capacity != null">
+        Capacity,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="k1 != null">
+        k1,
+      </if>
+      <if test="k2 != null">
+        k2,
+      </if>
+      <if test="k3 != null">
+        k3,
+      </if>
+      <if test="k4 != null">
+        k4,
+      </if>
+      <if test="k5 != null">
+        k5,
+      </if>
+      <if test="k6 != null">
+        k6,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+      <if test="voltage1 != null">
+        Voltage1,
+      </if>
+      <if test="capacity1 != null">
+        Capacity1,
+      </if>
+      <if test="voltage3 != null">
+        Voltage3,
+      </if>
+      <if test="capacity3 != null">
+        Capacity3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr1 != null">
+        #{lotAttr1,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr2 != null">
+        #{lotAttr2,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr3 != null">
+        #{lotAttr3,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr4 != null">
+        #{lotAttr4,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr5 != null">
+        #{lotAttr5,jdbcType=VARCHAR},
+      </if>
+      <if test="ocv1 != null">
+        #{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        #{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        #{ocv3,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv4 != null">
+        #{ocv4,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv5 != null">
+        #{ocv5,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv6 != null">
+        #{ocv6,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv7 != null">
+        #{ocv7,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv8 != null">
+        #{ocv8,jdbcType=DECIMAL},
+      </if>
+      <if test="ir1 != null">
+        #{ir1,jdbcType=DECIMAL},
+      </if>
+      <if test="ir2 != null">
+        #{ir2,jdbcType=DECIMAL},
+      </if>
+      <if test="ir3 != null">
+        #{ir3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir4 != null">
+        #{ir4,jdbcType=DECIMAL},
+      </if>
+      <if test="ir5 != null">
+        #{ir5,jdbcType=DECIMAL},
+      </if>
+      <if test="ir6 != null">
+        #{ir6,jdbcType=DECIMAL},
+      </if>
+      <if test="ir7 != null">
+        #{ir7,jdbcType=DECIMAL},
+      </if>
+      <if test="ir8 != null">
+        #{ir8,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        #{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity != null">
+        #{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        #{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="k2 != null">
+        #{k2,jdbcType=DECIMAL},
+      </if>
+      <if test="k3 != null">
+        #{k3,jdbcType=DECIMAL},
+      </if>
+      <if test="k4 != null">
+        #{k4,jdbcType=DECIMAL},
+      </if>
+      <if test="k5 != null">
+        #{k5,jdbcType=DECIMAL},
+      </if>
+      <if test="k6 != null">
+        #{k6,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="voltage1 != null">
+        #{voltage1,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity1 != null">
+        #{capacity1,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage3 != null">
+        #{voltage3,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity3 != null">
+        #{capacity3,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    update CellAttribute
+    <set>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr1 != null">
+        LotAttr1 = #{lotAttr1,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr2 != null">
+        LotAttr2 = #{lotAttr2,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr3 != null">
+        LotAttr3 = #{lotAttr3,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr4 != null">
+        LotAttr4 = #{lotAttr4,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr5 != null">
+        LotAttr5 = #{lotAttr5,jdbcType=VARCHAR},
+      </if>
+      <if test="ocv1 != null">
+        Ocv1 = #{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        Ocv2 = #{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        Ocv3 = #{ocv3,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv4 != null">
+        Ocv4 = #{ocv4,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv5 != null">
+        Ocv5 = #{ocv5,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv6 != null">
+        Ocv6 = #{ocv6,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv7 != null">
+        Ocv7 = #{ocv7,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv8 != null">
+        Ocv8 = #{ocv8,jdbcType=DECIMAL},
+      </if>
+      <if test="ir1 != null">
+        Ir1 = #{ir1,jdbcType=DECIMAL},
+      </if>
+      <if test="ir2 != null">
+        Ir2 = #{ir2,jdbcType=DECIMAL},
+      </if>
+      <if test="ir3 != null">
+        Ir3 = #{ir3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir4 != null">
+        Ir4 = #{ir4,jdbcType=DECIMAL},
+      </if>
+      <if test="ir5 != null">
+        Ir5 = #{ir5,jdbcType=DECIMAL},
+      </if>
+      <if test="ir6 != null">
+        Ir6 = #{ir6,jdbcType=DECIMAL},
+      </if>
+      <if test="ir7 != null">
+        Ir7 = #{ir7,jdbcType=DECIMAL},
+      </if>
+      <if test="ir8 != null">
+        Ir8 = #{ir8,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        Voltage = #{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity != null">
+        Capacity = #{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        k1 = #{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="k2 != null">
+        k2 = #{k2,jdbcType=DECIMAL},
+      </if>
+      <if test="k3 != null">
+        k3 = #{k3,jdbcType=DECIMAL},
+      </if>
+      <if test="k4 != null">
+        k4 = #{k4,jdbcType=DECIMAL},
+      </if>
+      <if test="k5 != null">
+        k5 = #{k5,jdbcType=DECIMAL},
+      </if>
+      <if test="k6 != null">
+        k6 = #{k6,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="voltage1 != null">
+        Voltage1 = #{voltage1,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity1 != null">
+        Capacity1 = #{capacity1,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage3 != null">
+        Voltage3 = #{voltage3,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity3 != null">
+        Capacity3 = #{capacity3,jdbcType=DECIMAL},
+      </if>
+      <if test="cellState!=null">
+          CellState = #{cellState,jdbcType=INTEGER}
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByCellBarCode" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    update CellAttribute
+    <set>
+      <if test="lotAttr1 != null">
+        LotAttr1 = #{lotAttr1,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr2 != null">
+        LotAttr2 = #{lotAttr2,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr3 != null">
+        LotAttr3 = #{lotAttr3,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr4 != null">
+        LotAttr4 = #{lotAttr4,jdbcType=VARCHAR},
+      </if>
+      <if test="lotAttr5 != null">
+        LotAttr5 = #{lotAttr5,jdbcType=VARCHAR},
+      </if>
+      <if test="ocv1 != null">
+        Ocv1 = #{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        Ocv2 = #{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        Ocv3 = #{ocv3,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv4 != null">
+        Ocv4 = #{ocv4,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv5 != null">
+        Ocv5 = #{ocv5,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv6 != null">
+        Ocv6 = #{ocv6,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv7 != null">
+        Ocv7 = #{ocv7,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv8 != null">
+        Ocv8 = #{ocv8,jdbcType=DECIMAL},
+      </if>
+      <if test="ir1 != null">
+        Ir1 = #{ir1,jdbcType=DECIMAL},
+      </if>
+      <if test="ir2 != null">
+        Ir2 = #{ir2,jdbcType=DECIMAL},
+      </if>
+      <if test="ir3 != null">
+        Ir3 = #{ir3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir4 != null">
+        Ir4 = #{ir4,jdbcType=DECIMAL},
+      </if>
+      <if test="ir5 != null">
+        Ir5 = #{ir5,jdbcType=DECIMAL},
+      </if>
+      <if test="ir6 != null">
+        Ir6 = #{ir6,jdbcType=DECIMAL},
+      </if>
+      <if test="ir7 != null">
+        Ir7 = #{ir7,jdbcType=DECIMAL},
+      </if>
+      <if test="ir8 != null">
+        Ir8 = #{ir8,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        Voltage = #{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity != null">
+        Capacity = #{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        k1 = #{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="k2 != null">
+        k2 = #{k2,jdbcType=DECIMAL},
+      </if>
+      <if test="k3 != null">
+        k3 = #{k3,jdbcType=DECIMAL},
+      </if>
+      <if test="k4 != null">
+        k4 = #{k4,jdbcType=DECIMAL},
+      </if>
+      <if test="k5 != null">
+        k5 = #{k5,jdbcType=DECIMAL},
+      </if>
+      <if test="k6 != null">
+        k6 = #{k6,jdbcType=DECIMAL},
+      </if>
+      <if test="k7 != null">
+        k7 = #{k7,jdbcType=DECIMAL},
+      </if>
+      <if test="k8 != null">
+        k8 = #{k8,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="voltage1 != null">
+        Voltage1 = #{voltage1,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity1 != null">
+        Capacity1 = #{capacity1,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage3 != null">
+        Voltage3 = #{voltage3,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity3 != null">
+        Capacity3 = #{capacity3,jdbcType=DECIMAL},
+      </if>
+      <if test="cellState!=null">
+        CellState = #{cellState,jdbcType=INTEGER}
+      </if>
+    </set>
+    <where>
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+    </where>
+  </update>
+
+  <update id="batchUpdateByCellBarCode" parameterType="list">
+    <foreach collection="list" separator=";" open="" close="" item="item" index="index">
+      update CellAttribute
+      <set>
+        <if test="item.lotAttr1 != null">
+          LotAttr1 = #{item.lotAttr1,jdbcType=VARCHAR},
+        </if>
+        <if test="item.lotAttr2 != null">
+          LotAttr2 = #{item.lotAttr2,jdbcType=VARCHAR},
+        </if>
+        <if test="item.lotAttr3 != null">
+          LotAttr3 = #{item.lotAttr3,jdbcType=VARCHAR},
+        </if>
+        <if test="item.lotAttr4 != null">
+          LotAttr4 = #{item.lotAttr4,jdbcType=VARCHAR},
+        </if>
+        <if test="item.lotAttr5 != null">
+          LotAttr5 = #{item.lotAttr5,jdbcType=VARCHAR},
+        </if>
+        <if test="item.ocv1 != null">
+          Ocv1 = #{item.ocv1,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv2 != null">
+          Ocv2 = #{item.ocv2,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv3 != null">
+          Ocv3 = #{item.ocv3,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv4 != null">
+          Ocv4 = #{item.ocv4,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv5 != null">
+          Ocv5 = #{item.ocv5,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv6 != null">
+          Ocv6 = #{item.ocv6,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv7 != null">
+          Ocv7 = #{item.ocv7,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ocv8 != null">
+          Ocv8 = #{item.ocv8,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir1 != null">
+          Ir1 = #{item.ir1,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir2 != null">
+          Ir2 = #{item.ir2,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir3 != null">
+          Ir3 = #{item.ir3,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir4 != null">
+          Ir4 = #{item.ir4,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir5 != null">
+          Ir5 = #{item.ir5,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir6 != null">
+          Ir6 = #{item.ir6,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir7 != null">
+          Ir7 = #{item.ir7,jdbcType=DECIMAL},
+        </if>
+        <if test="item.ir8 != null">
+          Ir8 = #{item.ir8,jdbcType=DECIMAL},
+        </if>
+        <if test="item.voltage != null">
+          Voltage = #{item.voltage,jdbcType=DECIMAL},
+        </if>
+        <if test="item.capacity != null">
+          Capacity = #{item.capacity,jdbcType=DECIMAL},
+        </if>
+        <if test="item.remark != null">
+          Remark = #{item.remark,jdbcType=VARCHAR},
+        </if>
+        <if test="item.k1 != null">
+          k1 = #{item.k1,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k2 != null">
+          k2 = #{item.k2,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k3 != null">
+          k3 = #{item.k3,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k4 != null">
+          k4 = #{item.k4,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k5 != null">
+          k5 = #{item.k5,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k6 != null">
+          k6 = #{item.k6,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k7 != null">
+          k7 = #{item.k7,jdbcType=DECIMAL},
+        </if>
+        <if test="item.k8 != null">
+          k8 = #{item.k8,jdbcType=DECIMAL},
+        </if>
+        <if test="item.errorCode != null">
+          ErrorCode = #{item.errorCode,jdbcType=VARCHAR},
+        </if>
+        <if test="item.voltage1 != null">
+          Voltage1 = #{item.voltage1,jdbcType=DECIMAL},
+        </if>
+        <if test="item.capacity1 != null">
+          Capacity1 = #{item.capacity1,jdbcType=DECIMAL},
+        </if>
+        <if test="item.voltage3 != null">
+          Voltage3 = #{item.voltage3,jdbcType=DECIMAL},
+        </if>
+        <if test="item.capacity3 != null">
+          Capacity3 = #{item.capacity3,jdbcType=DECIMAL},
+        </if>
+        <if test="item.cellState!=null">
+          CellState = #{item.cellState,jdbcType=INTEGER}
+        </if>
+      </set>
+      <where>
+        CellBarCode = #{item.cellBarCode,jdbcType=VARCHAR}
+      </where>
+    </foreach>
+  </update>
+
+<update id="updateBatchAttrOcv1">
+  update CellAttribute
+  <trim prefix="set" suffixOverrides=",">
+    <trim prefix="Ocv1=case" suffix="end,">
+      <foreach collection="list" item="item" index="index">
+        <if test="item.ocv1!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.ocv1}
+        </if>
+      </foreach>
+    </trim>
+    <trim prefix="Ir1 =case" suffix="end,">
+      <foreach collection="list" item="item" index="index">
+        <if test="item.ir!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.ir}
+        </if>
+      </foreach>
+    </trim>
+  </trim>
+  where
+  <foreach collection="list" separator="or" item="item" index="index">
+    CellBarCode=#{item.cellBarCode}
+  </foreach>
+</update>
+  <update id="updateBatchAttrOcv" parameterType="Object">
+    update CellAttribute
+    <trim prefix="set" suffixOverrides=",">
+      ${ocv}=case
+      <foreach collection="list" item="item" index="index">
+        <if test="item.ocv!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.ocv}
+        </if>
+      </foreach>
+      end,
+      ${ir}=case
+      <foreach collection="list" item="item" index="index">
+        <if test="item.ir!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.ir}
+        </if>
+      </foreach>
+      end,
+      <trim prefix="ErrorCode =case" suffix="end,">
+        <foreach collection="list" item="item" index="index">
+          <if test="item.errorCode!=null">
+            when CellBarCode=#{item.cellBarCode} then #{item.errorCode}
+          </if>
+        </foreach>
+      </trim>
+      <trim prefix="Remark =case" suffix="end,">
+        <foreach collection="list" item="item" index="index">
+          <if test="item.remark!=null">
+            when CellBarCode=#{item.cellBarCode} then #{item.remark}
+          </if>
+        </foreach>
+      </trim>
+    </trim>
+    where
+    <foreach collection="list" separator="or" item="item" index="index">
+      CellBarCode=#{item.cellBarCode}
+    </foreach>
+  </update>
+
+  <update id="updateBatchAttrCap" parameterType="Object">
+    update CellAttribute
+    <trim prefix="set" suffixOverrides=",">
+      ${voltage}=case
+      <foreach collection="list" item="item" index="index">
+        <if test="item.voltage!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.voltage}
+        </if>
+      </foreach>
+      end,
+      ${capacity}=case
+      <foreach collection="list" item="item" index="index">
+        <if test="item.capacity!=null">
+          when CellBarCode=#{item.cellBarCode} then #{item.capacity}
+        </if>
+      </foreach>
+      end,
+      <trim prefix="ErrorCode =case" suffix="end,">
+        <foreach collection="list" item="item" index="index">
+          <if test="item.errorCode!=null">
+            when CellBarCode=#{item.cellBarCode} then #{item.errorCode}
+          </if>
+        </foreach>
+      </trim>
+      <trim prefix="Remark =case" suffix="end,">
+        <foreach collection="list" item="item" index="index">
+          <if test="item.remark!=null">
+            when CellBarCode=#{item.cellBarCode} then #{item.remark}
+          </if>
+        </foreach>
+      </trim>
+    </trim>
+    where
+    <foreach collection="list" separator="or" item="item" index="index">
+      CellBarCode=#{item.cellBarCode}
+    </foreach>
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellAttribute">
+    update CellAttribute
+    set CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      LotAttr1 = #{lotAttr1,jdbcType=VARCHAR},
+      LotAttr2 = #{lotAttr2,jdbcType=VARCHAR},
+      LotAttr3 = #{lotAttr3,jdbcType=VARCHAR},
+      LotAttr4 = #{lotAttr4,jdbcType=VARCHAR},
+      LotAttr5 = #{lotAttr5,jdbcType=VARCHAR},
+      Ocv1 = #{ocv1,jdbcType=DECIMAL},
+      Ocv2 = #{ocv2,jdbcType=DECIMAL},
+      Ocv3 = #{ocv3,jdbcType=DECIMAL},
+      Ocv4 = #{ocv4,jdbcType=DECIMAL},
+      Ocv5 = #{ocv5,jdbcType=DECIMAL},
+      Ocv6 = #{ocv6,jdbcType=DECIMAL},
+      Ocv7 = #{ocv7,jdbcType=DECIMAL},
+      Ocv8 = #{ocv8,jdbcType=DECIMAL},
+      Ir1 = #{ir1,jdbcType=DECIMAL},
+      Ir2 = #{ir2,jdbcType=DECIMAL},
+      Ir3 = #{ir3,jdbcType=DECIMAL},
+      Ir4 = #{ir4,jdbcType=DECIMAL},
+      Ir5 = #{ir5,jdbcType=DECIMAL},
+      Ir6 = #{ir6,jdbcType=DECIMAL},
+      Ir7 = #{ir7,jdbcType=DECIMAL},
+      Ir8 = #{ir8,jdbcType=DECIMAL},
+      Voltage = #{voltage,jdbcType=DECIMAL},
+      Capacity = #{capacity,jdbcType=DECIMAL},
+      Remark = #{remark,jdbcType=VARCHAR},
+      k1 = #{k1,jdbcType=DECIMAL},
+      k2 = #{k2,jdbcType=DECIMAL},
+      k3 = #{k3,jdbcType=DECIMAL},
+      k4 = #{k4,jdbcType=DECIMAL},
+      k5 = #{k5,jdbcType=DECIMAL},
+      k6 = #{k6,jdbcType=DECIMAL},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      Voltage1 = #{voltage1,jdbcType=DECIMAL},
+      Capacity1 = #{capacity1,jdbcType=DECIMAL},
+      Voltage3 = #{voltage3,jdbcType=DECIMAL},
+      Capacity3 = #{capacity3,jdbcType=DECIMAL}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DeviceStopDateTimeMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DeviceStopDateTime">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="DeviceId" jdbcType="CHAR" property="deviceId" />
+    <result column="StatisticalDay" jdbcType="VARCHAR" property="statisticalDay" />
+    <result column="StatisticalHour" jdbcType="VARCHAR" property="statisticalHour" />
+    <result column="Hour" jdbcType="INTEGER" property="hour" />
+    <result column="Stop" jdbcType="INTEGER" property="stop" />
+    <result column="Run" jdbcType="INTEGER" property="run" />
+    <result column="PlanStop" jdbcType="INTEGER" property="planStop" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, DeviceNo, 
+    DeviceId, StatisticalDay, StatisticalHour, `Hour`, Stop, `Run`, PlanStop
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DeviceStopDateTime
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="selectByStatisticalHour" resultType="Integer" parameterType="Object">
+    select
+    count(*)
+    from DeviceStopDateTime
+    where StatisticalHour = #{statisticalHour,jdbcType=VARCHAR}
+    and DeviceId=#{deviceId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DeviceStopDateTime
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+    <delete id="deleteByCreateTime">
+            delete from DeviceStopDateTime WHERE CreateTime &lt;= #{time}
+    </delete>
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.DeviceStopDateTime">
+    insert into DeviceStopDateTime (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      DeviceNo, DeviceId, StatisticalDay, 
+      StatisticalHour, `Hour`, Stop, 
+      `Run`, PlanStop)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{deviceId,jdbcType=CHAR}, #{statisticalDay,jdbcType=VARCHAR}, 
+      #{statisticalHour,jdbcType=VARCHAR}, #{hour,jdbcType=INTEGER}, #{stop,jdbcType=INTEGER}, 
+      #{run,jdbcType=INTEGER}, #{planStop,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.DeviceStopDateTime">
+    insert into DeviceStopDateTime
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="deviceId != null">
+        DeviceId,
+      </if>
+      <if test="statisticalDay != null">
+        StatisticalDay,
+      </if>
+      <if test="statisticalHour != null">
+        StatisticalHour,
+      </if>
+      <if test="hour != null">
+        `Hour`,
+      </if>
+      <if test="stop != null">
+        Stop,
+      </if>
+      <if test="run != null">
+        `Run`,
+      </if>
+      <if test="planStop != null">
+        PlanStop,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        #{deviceId,jdbcType=CHAR},
+      </if>
+      <if test="statisticalDay != null">
+        #{statisticalDay,jdbcType=VARCHAR},
+      </if>
+      <if test="statisticalHour != null">
+        #{statisticalHour,jdbcType=VARCHAR},
+      </if>
+      <if test="hour != null">
+        #{hour,jdbcType=INTEGER},
+      </if>
+      <if test="stop != null">
+        #{stop,jdbcType=INTEGER},
+      </if>
+      <if test="run != null">
+        #{run,jdbcType=INTEGER},
+      </if>
+      <if test="planStop != null">
+        #{planStop,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DeviceStopDateTime">
+    update DeviceStopDateTime
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        DeviceId = #{deviceId,jdbcType=CHAR},
+      </if>
+      <if test="statisticalDay != null">
+        StatisticalDay = #{statisticalDay,jdbcType=VARCHAR},
+      </if>
+      <if test="statisticalHour != null">
+        StatisticalHour = #{statisticalHour,jdbcType=VARCHAR},
+      </if>
+      <if test="hour != null">
+        `Hour` = #{hour,jdbcType=INTEGER},
+      </if>
+      <if test="stop != null">
+        Stop = #{stop,jdbcType=INTEGER},
+      </if>
+      <if test="run != null">
+        `Run` = #{run,jdbcType=INTEGER},
+      </if>
+      <if test="planStop != null">
+        PlanStop = #{planStop,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DeviceStopDateTime">
+    update DeviceStopDateTime
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      DeviceId = #{deviceId,jdbcType=CHAR},
+      StatisticalDay = #{statisticalDay,jdbcType=VARCHAR},
+      StatisticalHour = #{statisticalHour,jdbcType=VARCHAR},
+      `Hour` = #{hour,jdbcType=INTEGER},
+      Stop = #{stop,jdbcType=INTEGER},
+      `Run` = #{run,jdbcType=INTEGER},
+      PlanStop = #{planStop,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

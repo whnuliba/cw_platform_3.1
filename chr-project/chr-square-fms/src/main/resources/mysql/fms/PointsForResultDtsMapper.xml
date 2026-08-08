@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.PointsForResultDtsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.PointsForResultDts">
+    <id column="PointsForResultDts_Id" jdbcType="BIGINT" property="id" />
+    <result column="PointsForResultDts_HedId" jdbcType="BIGINT" property="hedId" />
+    <result column="PointsForResultDts_FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="PointsForResultDts_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="PointsForResultDts_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="PointsForResultDts_StartCapacity" jdbcType="DECIMAL" property="startCapacity" />
+    <result column="PointsForResultDts_StopCapacity" jdbcType="DECIMAL" property="stopCapacity" />
+    <result column="PointsForResultDts_StartVoltage" jdbcType="DECIMAL" property="startVoltage" />
+    <result column="PointsForResultDts_StopVoltage" jdbcType="DECIMAL" property="stopVoltage" />
+    <result column="PointsForResultDts_StartCurrent" jdbcType="DECIMAL" property="startCurrent" />
+    <result column="PointsForResultDts_StopCurrent" jdbcType="DECIMAL" property="stopCurrent" />
+    <result column="PointsForResultDts_StartEnergy" jdbcType="DECIMAL" property="startEnergy" />
+    <result column="PointsForResultDts_StopEnergy" jdbcType="DECIMAL" property="stopEnergy" />
+    <result column="PointsForResultDts_Temperature" jdbcType="DECIMAL" property="temperature" />
+    <result column="PointsForResultDts_Sequence" jdbcType="INTEGER" property="sequence" />
+    <result column="PointsForResultDts_Vacuum" jdbcType="DECIMAL" property="vacuum" />
+    <result column="PointsForResultDts_SettingStepName" jdbcType="VARCHAR" property="settingStepName" />
+    <result column="PointsForResultDts_SettingTime" jdbcType="VARCHAR" property="settingTime" />
+    <result column="PointsForResultDts_SettingCurrent" jdbcType="DECIMAL" property="settingCurrent" />
+    <result column="PointsForResultDts_SettingVoltage" jdbcType="DECIMAL" property="settingVoltage" />
+    <result column="PointsForResultDts_SettingEndCurrent" jdbcType="DECIMAL" property="settingEndCurrent" />
+    <result column="PointsForResultDts_SettingCycleFrequency" jdbcType="INTEGER" property="settingCycleFrequency" />
+    <result column="PointsForResultDts_SettingStartStepName" jdbcType="VARCHAR" property="settingStartStepName" />
+    <result column="PointsForResultDts_SettingEndStepName" jdbcType="VARCHAR" property="settingEndStepName" />
+    <result column="PointsForResultDts_ActualStepName" jdbcType="VARCHAR" property="actualStepName" />
+    <result column="PointsForResultDts_ActualTime" jdbcType="VARCHAR" property="actualTime" />
+    <result column="PointsForResultDts_ActualCurrent" jdbcType="DECIMAL" property="actualCurrent" />
+    <result column="PointsForResultDts_ActualVoltage" jdbcType="DECIMAL" property="actualVoltage" />
+    <result column="PointsForResultDts_ActualEndCurrent" jdbcType="DECIMAL" property="actualEndCurrent" />
+    <result column="PointsForResultDts_ActualCycleFrequency" jdbcType="DECIMAL" property="actualCycleFrequency" />
+    <result column="PointsForResultDts_ActualStartStepName" jdbcType="VARCHAR" property="actualStartStepName" />
+    <result column="PointsForResultDts_ActualEndStepName" jdbcType="VARCHAR" property="actualEndStepName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    PointsForResultDts.Id as PointsForResultDts_Id, PointsForResultDts.HedId as PointsForResultDts_HedId,
+    PointsForResultDts.FlowCode as PointsForResultDts_FlowCode, PointsForResultDts.StartTime as PointsForResultDts_StartTime,
+    PointsForResultDts.StopTime as PointsForResultDts_StopTime, PointsForResultDts.StartCapacity as PointsForResultDts_StartCapacity,
+    PointsForResultDts.StopCapacity as PointsForResultDts_StopCapacity, PointsForResultDts.StartVoltage as PointsForResultDts_StartVoltage,
+    PointsForResultDts.StopVoltage as PointsForResultDts_StopVoltage, PointsForResultDts.StartCurrent as PointsForResultDts_StartCurrent,
+    PointsForResultDts.StopCurrent as PointsForResultDts_StopCurrent, PointsForResultDts.StartEnergy as PointsForResultDts_StartEnergy,
+    PointsForResultDts.StopEnergy as PointsForResultDts_StopEnergy, PointsForResultDts.Temperature as PointsForResultDts_Temperature,
+    PointsForResultDts.`Sequence` as `PointsForResultDts_Sequence`, PointsForResultDts.`Vacuum` as `PointsForResultDts_Vacuum`,
+    PointsForResultDts.SettingStepName as PointsForResultDts_SettingStepName, PointsForResultDts.SettingTime as PointsForResultDts_SettingTime,
+    PointsForResultDts.SettingCurrent as PointsForResultDts_SettingCurrent, PointsForResultDts.SettingVoltage as PointsForResultDts_SettingVoltage,
+    PointsForResultDts.SettingEndCurrent as PointsForResultDts_SettingEndCurrent, PointsForResultDts.SettingCycleFrequency as PointsForResultDts_SettingCycleFrequency,
+    PointsForResultDts.SettingStartStepName as PointsForResultDts_SettingStartStepName, PointsForResultDts.SettingEndStepName as PointsForResultDts_SettingEndStepName,
+    PointsForResultDts.ActualStepName as PointsForResultDts_ActualStepName, PointsForResultDts.ActualTime as PointsForResultDts_ActualTime,
+    PointsForResultDts.ActualCurrent as PointsForResultDts_ActualCurrent, PointsForResultDts.ActualVoltage as PointsForResultDts_ActualVoltage,
+    PointsForResultDts.ActualEndCurrent as PointsForResultDts_ActualEndCurrent, PointsForResultDts.ActualCycleFrequency as PointsForResultDts_ActualCycleFrequency,
+    PointsForResultDts.ActualStartStepName as PointsForResultDts_ActualStartStepName, PointsForResultDts.ActualEndStepName as PointsForResultDts_ActualEndStepName
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from PointsForResultDts PointsForResultDts
+    where PointsForResultDts.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from PointsForResultDts
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.entity.PointsForResultDts">
+    insert into PointsForResultDts (Id, HedId, FlowCode,
+    StartTime, StopTime, StartCapacity,
+    StopCapacity, StartVoltage, StopVoltage,
+    StartCurrent, StopCurrent, StartEnergy,
+    StopEnergy, Temperature, `Sequence`,
+    `Vacuum`, SettingStepName, SettingTime,
+    SettingCurrent, SettingVoltage, SettingEndCurrent,
+    SettingCycleFrequency, SettingStartStepName,
+    SettingEndStepName, ActualStepName, ActualTime,
+    ActualCurrent, ActualVoltage, ActualEndCurrent,
+    ActualCycleFrequency, ActualStartStepName,
+    ActualEndStepName)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=BIGINT}, #{item.hedId,jdbcType=BIGINT}, #{item.flowCode,jdbcType=VARCHAR},
+      #{item.startTime,jdbcType=TIMESTAMP}, #{item.stopTime,jdbcType=TIMESTAMP}, #{item.startCapacity,jdbcType=DECIMAL},
+      #{item.stopCapacity,jdbcType=DECIMAL}, #{item.startVoltage,jdbcType=DECIMAL}, #{item.stopVoltage,jdbcType=DECIMAL},
+      #{item.startCurrent,jdbcType=DECIMAL}, #{item.stopCurrent,jdbcType=DECIMAL}, #{item.startEnergy,jdbcType=DECIMAL},
+      #{item.stopEnergy,jdbcType=DECIMAL}, #{item.temperature,jdbcType=DECIMAL}, #{item.sequence,jdbcType=INTEGER},
+      #{item.vacuum,jdbcType=DECIMAL}, #{item.settingStepName,jdbcType=VARCHAR}, #{item.settingTime,jdbcType=VARCHAR},
+      #{item.settingCurrent,jdbcType=DECIMAL}, #{item.settingVoltage,jdbcType=DECIMAL}, #{item.settingEndCurrent,jdbcType=DECIMAL},
+      #{item.settingCycleFrequency,jdbcType=INTEGER}, #{item.settingStartStepName,jdbcType=VARCHAR},
+      #{item.settingEndStepName,jdbcType=VARCHAR}, #{item.actualStepName,jdbcType=VARCHAR}, #{item.actualTime,jdbcType=VARCHAR},
+      #{item.actualCurrent,jdbcType=DECIMAL}, #{item.actualVoltage,jdbcType=DECIMAL}, #{item.actualEndCurrent,jdbcType=DECIMAL},
+      #{item.actualCycleFrequency,jdbcType=DECIMAL}, #{item.actualStartStepName,jdbcType=VARCHAR},
+      #{item.actualEndStepName,jdbcType=VARCHAR}      )
+    </foreach>
+  </insert>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.PointsForResultDts">
+    insert into PointsForResultDts (Id, HedId, FlowCode,
+                                 StartTime, StopTime, StartCapacity,
+                                 StopCapacity, StartVoltage, StopVoltage,
+                                 StartCurrent, StopCurrent, StartEnergy,
+                                 StopEnergy, Temperature, `Sequence`,
+                                 `Vacuum`, SettingStepName, SettingTime,
+                                 SettingCurrent, SettingVoltage, SettingEndCurrent,
+                                 SettingCycleFrequency, SettingStartStepName,
+                                 SettingEndStepName, ActualStepName, ActualTime,
+                                 ActualCurrent, ActualVoltage, ActualEndCurrent,
+                                 ActualCycleFrequency, ActualStartStepName,
+                                 ActualEndStepName)
+    values (#{id,jdbcType=BIGINT}, #{hedId,jdbcType=BIGINT}, #{flowCode,jdbcType=VARCHAR},
+            #{startTime,jdbcType=TIMESTAMP}, #{stopTime,jdbcType=TIMESTAMP}, #{startCapacity,jdbcType=DECIMAL},
+            #{stopCapacity,jdbcType=DECIMAL}, #{startVoltage,jdbcType=DECIMAL}, #{stopVoltage,jdbcType=DECIMAL},
+            #{startCurrent,jdbcType=DECIMAL}, #{stopCurrent,jdbcType=DECIMAL}, #{startEnergy,jdbcType=DECIMAL},
+            #{stopEnergy,jdbcType=DECIMAL}, #{temperature,jdbcType=DECIMAL}, #{sequence,jdbcType=INTEGER},
+            #{vacuum,jdbcType=DECIMAL}, #{settingStepName,jdbcType=VARCHAR}, #{settingTime,jdbcType=VARCHAR},
+            #{settingCurrent,jdbcType=DECIMAL}, #{settingVoltage,jdbcType=DECIMAL}, #{settingEndCurrent,jdbcType=DECIMAL},
+            #{settingCycleFrequency,jdbcType=INTEGER}, #{settingStartStepName,jdbcType=VARCHAR},
+            #{settingEndStepName,jdbcType=VARCHAR}, #{actualStepName,jdbcType=VARCHAR}, #{actualTime,jdbcType=VARCHAR},
+            #{actualCurrent,jdbcType=DECIMAL}, #{actualVoltage,jdbcType=DECIMAL}, #{actualEndCurrent,jdbcType=DECIMAL},
+            #{actualCycleFrequency,jdbcType=DECIMAL}, #{actualStartStepName,jdbcType=VARCHAR},
+            #{actualEndStepName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.PointsForResultDts">
+    insert into PointsForResultDts
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="hedId != null">
+        HedId,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="stopTime != null">
+        StopTime,
+      </if>
+      <if test="startCapacity != null">
+        StartCapacity,
+      </if>
+      <if test="stopCapacity != null">
+        StopCapacity,
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage,
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage,
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent,
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent,
+      </if>
+      <if test="startEnergy != null">
+        StartEnergy,
+      </if>
+      <if test="stopEnergy != null">
+        StopEnergy,
+      </if>
+      <if test="temperature != null">
+        Temperature,
+      </if>
+      <if test="sequence != null">
+        `Sequence`,
+      </if>
+      <if test="vacuum != null">
+        `Vacuum`,
+      </if>
+      <if test="settingStepName != null">
+        SettingStepName,
+      </if>
+      <if test="settingTime != null">
+        SettingTime,
+      </if>
+      <if test="settingCurrent != null">
+        SettingCurrent,
+      </if>
+      <if test="settingVoltage != null">
+        SettingVoltage,
+      </if>
+      <if test="settingEndCurrent != null">
+        SettingEndCurrent,
+      </if>
+      <if test="settingCycleFrequency != null">
+        SettingCycleFrequency,
+      </if>
+      <if test="settingStartStepName != null">
+        SettingStartStepName,
+      </if>
+      <if test="settingEndStepName != null">
+        SettingEndStepName,
+      </if>
+      <if test="actualStepName != null">
+        ActualStepName,
+      </if>
+      <if test="actualTime != null">
+        ActualTime,
+      </if>
+      <if test="actualCurrent != null">
+        ActualCurrent,
+      </if>
+      <if test="actualVoltage != null">
+        ActualVoltage,
+      </if>
+      <if test="actualEndCurrent != null">
+        ActualEndCurrent,
+      </if>
+      <if test="actualCycleFrequency != null">
+        ActualCycleFrequency,
+      </if>
+      <if test="actualStartStepName != null">
+        ActualStartStepName,
+      </if>
+      <if test="actualEndStepName != null">
+        ActualEndStepName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="hedId != null">
+        #{hedId,jdbcType=BIGINT},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="startCapacity != null">
+        #{startCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCapacity != null">
+        #{stopCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="startVoltage != null">
+        #{startVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="stopVoltage != null">
+        #{stopVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="startCurrent != null">
+        #{startCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCurrent != null">
+        #{stopCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="startEnergy != null">
+        #{startEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="stopEnergy != null">
+        #{stopEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="temperature != null">
+        #{temperature,jdbcType=DECIMAL},
+      </if>
+      <if test="sequence != null">
+        #{sequence,jdbcType=INTEGER},
+      </if>
+      <if test="vacuum != null">
+        #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="settingStepName != null">
+        #{settingStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingTime != null">
+        #{settingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="settingCurrent != null">
+        #{settingCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingVoltage != null">
+        #{settingVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="settingEndCurrent != null">
+        #{settingEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingCycleFrequency != null">
+        #{settingCycleFrequency,jdbcType=INTEGER},
+      </if>
+      <if test="settingStartStepName != null">
+        #{settingStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingEndStepName != null">
+        #{settingEndStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualStepName != null">
+        #{actualStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualTime != null">
+        #{actualTime,jdbcType=VARCHAR},
+      </if>
+      <if test="actualCurrent != null">
+        #{actualCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualVoltage != null">
+        #{actualVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="actualEndCurrent != null">
+        #{actualEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualCycleFrequency != null">
+        #{actualCycleFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="actualStartStepName != null">
+        #{actualStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualEndStepName != null">
+        #{actualEndStepName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.PointsForResultDts">
+    update PointsForResultDts
+    <set>
+      <if test="hedId != null">
+        HedId = #{hedId,jdbcType=BIGINT},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="startCapacity != null">
+        StartCapacity = #{startCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCapacity != null">
+        StopCapacity = #{stopCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage = #{startVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage = #{stopVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent = #{startCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent = #{stopCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="startEnergy != null">
+        StartEnergy = #{startEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="stopEnergy != null">
+        StopEnergy = #{stopEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="temperature != null">
+        Temperature = #{temperature,jdbcType=DECIMAL},
+      </if>
+      <if test="sequence != null">
+        `Sequence` = #{sequence,jdbcType=INTEGER},
+      </if>
+      <if test="vacuum != null">
+        `Vacuum` = #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="settingStepName != null">
+        SettingStepName = #{settingStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingTime != null">
+        SettingTime = #{settingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="settingCurrent != null">
+        SettingCurrent = #{settingCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingVoltage != null">
+        SettingVoltage = #{settingVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="settingEndCurrent != null">
+        SettingEndCurrent = #{settingEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingCycleFrequency != null">
+        SettingCycleFrequency = #{settingCycleFrequency,jdbcType=INTEGER},
+      </if>
+      <if test="settingStartStepName != null">
+        SettingStartStepName = #{settingStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingEndStepName != null">
+        SettingEndStepName = #{settingEndStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualStepName != null">
+        ActualStepName = #{actualStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualTime != null">
+        ActualTime = #{actualTime,jdbcType=VARCHAR},
+      </if>
+      <if test="actualCurrent != null">
+        ActualCurrent = #{actualCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualVoltage != null">
+        ActualVoltage = #{actualVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="actualEndCurrent != null">
+        ActualEndCurrent = #{actualEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualCycleFrequency != null">
+        ActualCycleFrequency = #{actualCycleFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="actualStartStepName != null">
+        ActualStartStepName = #{actualStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualEndStepName != null">
+        ActualEndStepName = #{actualEndStepName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.PointsForResultDts">
+    update PointsForResultDts
+    set HedId = #{hedId,jdbcType=BIGINT},
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+        StopTime = #{stopTime,jdbcType=TIMESTAMP},
+        StartCapacity = #{startCapacity,jdbcType=DECIMAL},
+        StopCapacity = #{stopCapacity,jdbcType=DECIMAL},
+        StartVoltage = #{startVoltage,jdbcType=DECIMAL},
+        StopVoltage = #{stopVoltage,jdbcType=DECIMAL},
+        StartCurrent = #{startCurrent,jdbcType=DECIMAL},
+        StopCurrent = #{stopCurrent,jdbcType=DECIMAL},
+        StartEnergy = #{startEnergy,jdbcType=DECIMAL},
+        StopEnergy = #{stopEnergy,jdbcType=DECIMAL},
+        Temperature = #{temperature,jdbcType=DECIMAL},
+        `Sequence` = #{sequence,jdbcType=INTEGER},
+        `Vacuum` = #{vacuum,jdbcType=DECIMAL},
+        SettingStepName = #{settingStepName,jdbcType=VARCHAR},
+        SettingTime = #{settingTime,jdbcType=VARCHAR},
+        SettingCurrent = #{settingCurrent,jdbcType=DECIMAL},
+        SettingVoltage = #{settingVoltage,jdbcType=DECIMAL},
+        SettingEndCurrent = #{settingEndCurrent,jdbcType=DECIMAL},
+        SettingCycleFrequency = #{settingCycleFrequency,jdbcType=INTEGER},
+        SettingStartStepName = #{settingStartStepName,jdbcType=VARCHAR},
+        SettingEndStepName = #{settingEndStepName,jdbcType=VARCHAR},
+        ActualStepName = #{actualStepName,jdbcType=VARCHAR},
+        ActualTime = #{actualTime,jdbcType=VARCHAR},
+        ActualCurrent = #{actualCurrent,jdbcType=DECIMAL},
+        ActualVoltage = #{actualVoltage,jdbcType=DECIMAL},
+        ActualEndCurrent = #{actualEndCurrent,jdbcType=DECIMAL},
+        ActualCycleFrequency = #{actualCycleFrequency,jdbcType=DECIMAL},
+        ActualStartStepName = #{actualStartStepName,jdbcType=VARCHAR},
+        ActualEndStepName = #{actualEndStepName,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectByHedId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from PointsForResultDts PointsForResultDts
+    where PointsForResultDts.HedId = #{hedId,jdbcType=BIGINT} order by StartTime asc
+  </select>
+  <!--归档部分-->
+  <select id="queryArchiveByHedId" resultMap="BaseResultMap" parameterType="list">
+    select
+    <include refid="Base_Column_List" />
+    from  PointsForResultDts
+    where HedId in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </select>
+
+  <delete id="deleteArchiveByHedId" parameterType="list">
+    delete from PointsForResultDts where
+    HedId in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+</mapper>

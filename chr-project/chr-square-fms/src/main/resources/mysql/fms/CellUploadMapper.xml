@@ -1,0 +1,822 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellUploadMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellUpload">
+    <id column="CellUpload_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellUpload_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellUpload_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CellUpload_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CellUpload_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CellUpload_Status" jdbcType="INTEGER" property="status" />
+    <result column="CellUpload_OrderId" jdbcType="BIGINT" property="orderId" />
+    <result column="CellUpload_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellUpload_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="CellUpload_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="CellUpload_CellTypeId" jdbcType="BIGINT" property="cellTypeId" />
+    <result column="CellUpload_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CellUpload_LineId" jdbcType="BIGINT" property="lineId" />
+    <result column="CellUpload_StopProcessId" jdbcType="CHAR" property="stopProcessId" />
+    <result column="CellUpload_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="CellUpload_LineState" jdbcType="INTEGER" property="lineState" />
+    <result column="CellUpload_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="CellUpload_TrayId" jdbcType="BIGINT" property="trayId" />
+    <result column="CellUpload_Channel" jdbcType="INTEGER" property="channel" />
+    <result column="CellUpload_FirstInjectWeight" jdbcType="DECIMAL" property="firstInjectWeight" />
+    <result column="CellUpload_Reason" jdbcType="VARCHAR" property="reason" />
+    <result column="CellUpload_Grade" jdbcType="INTEGER" property="grade" />
+    <result column="CellUpload_Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="CellUpload_ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+    <result column="CellUpload_K1" jdbcType="DECIMAL" property="k1" />
+    <result column="CellUpload_K2" jdbcType="DECIMAL" property="k2" />
+    <result column="CellUpload_K3" jdbcType="DECIMAL" property="k3" />
+    <result column="CellUpload_Ir" jdbcType="DECIMAL" property="ir" />
+    <result column="CellUpload_Voltage" jdbcType="DECIMAL" property="voltage" />
+    <result column="CellUpload_Capacity" jdbcType="DECIMAL" property="capacity" />
+    <result column="CellUpload_SecondInjectWeight" jdbcType="DECIMAL" property="secondInjectWeight" />
+    <result column="CellUpload_Udf1" jdbcType="VARCHAR" property="udf1" />
+    <result column="CellUpload_Udf2" jdbcType="VARCHAR" property="udf2" />
+    <result column="CellUpload_Udf3" jdbcType="VARCHAR" property="udf3" />
+    <result column="CellUpload_Udf4" jdbcType="VARCHAR" property="udf4" />
+    <result column="CellUpload_Ocv1" jdbcType="DECIMAL" property="ocv1" />
+    <result column="CellUpload_Ocv2" jdbcType="DECIMAL" property="ocv2" />
+    <result column="CellUpload_Ocv3" jdbcType="DECIMAL" property="ocv3" />
+
+    <result column="CellUpload_Ir1" jdbcType="DECIMAL" property="ir1" />
+    <result column="CellUpload_Ir2" jdbcType="DECIMAL" property="ir2" />
+    <result column="CellUpload_Ir3" jdbcType="DECIMAL" property="ir3" />
+    <result column="CellUpload_Dcr1" jdbcType="DECIMAL" property="dcr1" />
+    <result column="CellUpload_DcrOcv1" jdbcType="DECIMAL" property="dcrOcv1" />
+
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellUpload.Id as CellUpload_Id, CellUpload.CreateTime as CellUpload_CreateTime, CellUpload.`CreateUser` as `CellUpload_CreateUser`,
+    CellUpload.LastModifyTime as CellUpload_LastModifyTime, CellUpload.LastModifyUser as CellUpload_LastModifyUser,
+    CellUpload.`Status` as `CellUpload_Status`, CellUpload.OrderId as CellUpload_OrderId,
+    CellUpload.LotNo as CellUpload_LotNo, CellUpload.StartTime as CellUpload_StartTime,
+    CellUpload.StopTime as CellUpload_StopTime, CellUpload.CellTypeId as CellUpload_CellTypeId,
+    CellUpload.CellBarCode as CellUpload_CellBarCode, CellUpload.`LineId` as `CellUpload_LineId`,
+    CellUpload.StopProcessId as CellUpload_StopProcessId, CellUpload.ProcessId as CellUpload_ProcessId,
+    CellUpload.LineState as CellUpload_LineState, CellUpload.CellState as CellUpload_CellState,
+    CellUpload.TrayId as CellUpload_TrayId, CellUpload.Channel as CellUpload_Channel,CellUpload.FirstInjectWeight as CellUpload_FirstInjectWeight,
+    CellUpload.Reason as CellUpload_Reason,CellUpload.Grade as CellUpload_Grade,CellUpload.Remark as CellUpload_Remark,CellUpload.ErrorCode as CellUpload_ErrorCode,
+    CellUpload.K1 as CellUpload_K1, CellUpload.K2 as CellUpload_K2,
+    CellUpload.K3 as CellUpload_K3, CellUpload.Ir as CellUpload_Ir, CellUpload.Voltage as CellUpload_Voltage,
+    CellUpload.Capacity as CellUpload_Capacity, CellUpload.SecondInjectWeight as CellUpload_SecondInjectWeight,
+    CellUpload.Udf1 as CellUpload_Udf1, CellUpload.Udf2 as CellUpload_Udf2, CellUpload.Udf3 as CellUpload_Udf3,
+    CellUpload.Udf4 as CellUpload_Udf4, CellUpload.Ocv1 as CellUpload_Ocv1, CellUpload.Ocv2 as CellUpload_Ocv2,
+    CellUpload.Ocv3 as CellUpload_Ocv3,CellUpload.Ir1 as CellUpload_Ir1,CellUpload.Ir2 as CellUpload_Ir2,
+    CellUpload.Ir3 as CellUpload_Ir3,CellUpload.Dcr1 as CellUpload_Dcr1,CellUpload.DcrOcv1 as CellUpload_DcrOcv1
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUpload CellUpload
+    where CellUpload.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByCellBarCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUpload CellUpload
+    where CellUpload.CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByTrayId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUpload CellUpload
+    where CellUpload.TrayId = #{trayId}
+  </select>
+  <update id="updateProcessIdByBarCode" parameterType="java.lang.String">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      ProcessId=#{processId}
+    </set>
+    where CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+  </update>
+
+  <update id="updateProcStateByBarCode" parameterType="Object">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      <if test="cellState != null">
+        CellState =#{cellState},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode =#{errorCode},
+      </if>
+      <if test="remark != null">
+        Remark =#{remark},
+      </if>
+      <if test="processId != null">
+        ProcessId=#{processId},
+      </if>
+    </set>
+    where CellBarCode = #{cellBarCode,jdbcType=VARCHAR} and ProcessId = #{processId1,jdbcType=CHAR}
+  </update>
+
+<update id="updateCellStateByNotTray" parameterType="Object">
+    update CellUpload
+    set  LastModifyTime=NOW(),
+     LastModifyUser= #{modifyUser,jdbcType=VARCHAR},
+     CellState = #{cellState,jdbcType=INTEGER}
+     <if test="lineState != null">
+        ,LineState = #{lineState,jdbcType=INTEGER}
+     </if>
+    where TrayId IS NULL
+     AND CellState !=#{oldCellState,jdbcType=INTEGER}
+     AND CellBarCode IN
+    <foreach collection="list" separator="," close=")" open="(" index="index" item="item">
+      #{item}
+    </foreach>
+</update>
+
+  <update id="updateCellState" parameterType="Object">
+    update CellUpload
+    set  LastModifyTime=NOW(),
+    LastModifyUser= #{modifyUser,jdbcType=VARCHAR},
+    CellState = #{cellState,jdbcType=INTEGER}
+    where
+     CellState !=#{oldCellState,jdbcType=INTEGER}
+     AND CellBarCode IN
+    <foreach collection="list" separator="," close=")" open="(" index="index" item="item">
+      #{item}
+    </foreach>
+
+  </update>
+<!--修改电芯常规属性-->
+  <update id="updateNormalByCellBarCode" parameterType="com.chr.project.square.fms.dto.CellResultUpdateDto">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      <if test="newCellState != null">
+        CellState =#{newCellState,jdbcType=INTEGER},
+      </if>
+      <if test="capacity != null">
+        Capacity =#{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        voltage =#{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="ir != null">
+        Ir =#{ir,jdbcType=DECIMAL},
+      </if>
+      <if test="k1 != null">
+        K1 =#{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode =#{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark =#{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="newProcessId != null">
+        ProcessId=#{newProcessId,jdbcType=CHAR},
+      </if>
+      <if test="secondInjectWeight != null">
+        SecondInjectWeight=#{secondInjectWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv1 != null">
+        Ocv1=#{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        Ocv2=#{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        Ocv3=#{ocv3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir1 != null">
+        Ir1=#{ir1,jdbcType=DECIMAL},
+      </if>
+      <if test="ir2 != null">
+        Ir2=#{ir2,jdbcType=DECIMAL},
+      </if>
+      <if test="ir3 != null">
+        Ir3=#{ir3,jdbcType=DECIMAL},
+      </if>
+      <if test="dcr1 != null">
+        Dcr1=#{dcr1,jdbcType=DECIMAL},
+      </if>
+      <if test="dcrOcv1 != null">
+        DcrOcv1=#{dcrOcv1,jdbcType=DECIMAL},
+      </if>
+    </set>
+    <where>
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+      <if test="oldCellState != null">
+        and CellState = #{oldCellState,jdbcType=INTEGER}
+      </if>
+      <if test="oldProcessId != null">
+        and ProcessId = #{oldProcessId,jdbcType=CHAR}
+      </if>
+    </where>
+  </update>
+
+  <update id="updateProcStateAndK1ByBarCode" parameterType="Object">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      <if test="cellState != null">
+        CellState =#{cellState},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode =#{errorCode},
+      </if>
+      <if test="remark != null">
+        Remark =#{remark},
+      </if>
+      <if test="processId != null">
+        ProcessId=#{processId},
+      </if>
+      <if test="k1 != null">
+        k1=#{k1},
+      </if>
+    </set>
+    where CellBarCode = #{cellBarCode,jdbcType=VARCHAR} and ProcessId = #{processId1,jdbcType=CHAR}
+  </update>
+
+  <update id="unBindTrayByTrayId" parameterType="String">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      TrayId=NULL,
+      Channel=NULL
+    </set>
+    where TrayId = #{trayId,jdbcType=BIGINT}
+  </update>
+
+  <update id="unBindTrayByCellBarCode" parameterType="java.util.List">
+      update CellUpload
+      <set>
+        LastModifyTime=NOW(),
+        TrayId=NULL,
+        Channel=NULL
+      </set>
+      where CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+     #{item}
+    </foreach>
+  </update>
+
+  <update id="updateBatchTrayIdAndCellState"  parameterType="java.util.List">
+    <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+      update CellUpload
+      <set>
+        LastModifyTime=NOW(),
+        TrayId=#{item.trayId},
+        CellState =#{item.cellState},
+        Channel=#{item.channel}
+      </set>
+       where CellBarCode = #{item.cellBarCode} and TrayId IS NULL
+    </foreach>
+  </update>
+
+  <update id="updateTrayIdAndCellState"  parameterType="com.chr.project.square.fms.dto.BindCellDto">
+    update CellUpload
+    <set>
+      LastModifyTime=NOW(),
+      TrayId=#{trayId},
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      Channel=#{channel}
+    </set>
+    where CellBarCode = #{cellBarCode} and TrayId IS NULL
+  </update>
+  <delete id="deleteArchiveByCellBarCodes" parameterType="list">
+    delete from CellUpload where
+    CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CellUpload
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.CellUpload">
+    insert into CellUpload (Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      OrderId, LotNo, StartTime,
+      StopTime, CellTypeId, CellBarCode,
+      `LineId`, StopProcessId, ProcessId,
+      LineState, CellState,FirstInjectWeight,Reason,Grade,TrayId,ErrorCode,Remark,
+      K1, K2, K3, Ir,
+      Voltage, Capacity, SecondInjectWeight,
+      Udf1, Udf2, Udf3, Udf4,Ocv1,Ocv2,Ocv3,ActId)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+      #{orderId,jdbcType=BIGINT}, #{lotNo,jdbcType=VARCHAR}, #{startTime,jdbcType=TIMESTAMP},
+      #{stopTime,jdbcType=TIMESTAMP}, #{cellTypeId,jdbcType=BIGINT}, #{cellBarCode,jdbcType=VARCHAR},
+      #{lineId,jdbcType=BIGINT}, #{stopProcessId,jdbcType=CHAR}, #{processId,jdbcType=CHAR},
+      #{lineState,jdbcType=INTEGER}, #{cellState,jdbcType=INTEGER}, #{firstInjectWeight,jdbcType=DECIMAL},
+      #{reason,jdbcType=VARCHAR},#{grade,jdbcType=INTEGER},#{trayId,jdbcType=BIGINT},
+      #{errorCode,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR},
+      #{k1,jdbcType=DECIMAL}, #{k2,jdbcType=DECIMAL}, #{k3,jdbcType=DECIMAL}, #{ir,jdbcType=DECIMAL},
+      #{voltage,jdbcType=DECIMAL}, #{capacity,jdbcType=DECIMAL}, #{secondInjectWeight,jdbcType=DECIMAL},
+      #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR},
+      #{ocv1,jdbcType=DECIMAL}, #{ocv2,jdbcType=DECIMAL}, #{ocv3,jdbcType=DECIMAL},#{actId,jdbcType=BIGINT}
+)
+  </insert>
+
+  <insert id="batchInsert"  parameterType="com.chr.project.square.fms.pojo.UploadCellPo">
+    insert into CellUpload (Id, CreateTime, `CreateUser`,Channel, StartTime,
+                           `Status`, OrderId, LotNo,
+                            CellTypeId, CellBarCode,
+                           `LineId`, ProcessId,
+                            LineState, CellState,Reason,Grade,TrayId,
+                            Udf1, Udf2, Udf3, Udf4,ActId)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+           (#{item.id,jdbcType=BIGINT}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.channel,jdbcType=INTEGER},
+            #{startTime,jdbcType=TIMESTAMP},#{item.status,jdbcType=INTEGER}, #{item.orderId,jdbcType=BIGINT}, #{item.lotNo,jdbcType=VARCHAR},
+            #{item.cellTypeId,jdbcType=BIGINT}, #{item.cellBarCode,jdbcType=VARCHAR},
+            #{item.lineId,jdbcType=BIGINT}, #{item.processId,jdbcType=CHAR},
+            #{item.lineState,jdbcType=INTEGER}, #{item.cellState,jdbcType=INTEGER},
+            #{item.reason,jdbcType=VARCHAR},#{item.grade,jdbcType=INTEGER},#{item.trayId,jdbcType=BIGINT},
+            #{item.udf1,jdbcType=VARCHAR}, #{item.udf2,jdbcType=VARCHAR}, #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR},
+      ,#    #{item.actId,jdbcType=BIGINT}
+           )
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.CellUpload">
+    insert into CellUpload
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="orderId != null">
+        OrderId,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="stopTime != null">
+        StopTime,
+      </if>
+      <if test="cellTypeId != null">
+        CellTypeId,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="lineId != null">
+        `LineId`,
+      </if>
+      <if test="stopProcessId != null">
+        StopProcessId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="lineState != null">
+        LineState,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="firstInjectWeight != null">
+        FirstInjectWeight,
+      </if>
+      <if test="reason != null">
+        Reason,
+      </if>
+      <if test="grade != null">
+        Grade,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="k1 != null">
+        K1,
+      </if>
+      <if test="k2 != null">
+        K2,
+      </if>
+      <if test="k3 != null">
+        K3,
+      </if>
+      <if test="ir != null">
+        Ir,
+      </if>
+      <if test="voltage != null">
+        Voltage,
+      </if>
+      <if test="capacity != null">
+        Capacity,
+      </if>
+      <if test="secondInjectWeight != null">
+        SecondInjectWeight,
+      </if>
+      <if test="udf1 != null">
+        Udf1,
+      </if>
+      <if test="udf2 != null">
+        Udf2,
+      </if>
+      <if test="udf3 != null">
+        Udf3,
+      </if>
+      <if test="udf4 != null">
+        Udf4,
+      </if>
+      <if test="ocv1 != null">
+        Ocv1,
+      </if>
+      <if test="ocv2 != null">
+        Ocv2,
+      </if>
+      <if test="ocv3 != null">
+        Ocv3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=BIGINT},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellTypeId != null">
+        #{cellTypeId,jdbcType=BIGINT},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="stopProcessId != null">
+        #{stopProcessId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="lineState != null">
+        #{lineState,jdbcType=INTEGER},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="firstInjectWeight != null">
+        #{firstInjectWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="reason != null">
+        #{reason,jdbcType=VARCHAR})
+      </if>
+      <if test="grade != null">
+        #{grade,jdbcType=INTEGER})
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR})
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR})
+      </if>
+      <if test="k1 != null">
+        #{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="k2 != null">
+        #{k2,jdbcType=DECIMAL},
+      </if>
+      <if test="k3 != null">
+        #{k3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir != null">
+        #{ir,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        #{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity != null">
+        #{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="secondInjectWeight != null">
+        #{secondInjectWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="ocv1 != null">
+        #{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        #{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        #{ocv3,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <insert id="insertList">
+      insert into CellUpload (Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      OrderId, LotNo, StartTime,
+      StopTime, CellTypeId, CellBarCode,
+      `LineId`, StopProcessId, ProcessId,
+      LineState, CellState,FirstInjectWeight,Reason,Grade,TrayId,ErrorCode,Remark,
+      K1, K2, K3, Ir,
+      Voltage, Capacity, SecondInjectWeight,
+      Udf1, Udf2, Udf3, Udf4,Ocv1,Ocv2,Ocv3)
+    values
+    <foreach collection="list" item="item" separator=",">
+    (#{item.id,jdbcType=BIGINT}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.orderId,jdbcType=BIGINT}, #{item.lotNo,jdbcType=VARCHAR}, #{item.startTime,jdbcType=TIMESTAMP},
+      #{item.stopTime,jdbcType=TIMESTAMP}, #{item.cellTypeId,jdbcType=BIGINT}, #{item.cellBarCode,jdbcType=VARCHAR},
+      #{item.lineId,jdbcType=BIGINT}, #{item.stopProcessId,jdbcType=CHAR}, #{item.processId,jdbcType=CHAR},
+      #{item.lineState,jdbcType=INTEGER}, #{item.cellState,jdbcType=INTEGER}, #{item.firstInjectWeight,jdbcType=DECIMAL},
+      #{item.reason,jdbcType=VARCHAR},#{item.grade,jdbcType=INTEGER},#{item.trayId,jdbcType=BIGINT},
+      #{item.errorCode,jdbcType=VARCHAR}, #{item.remark,jdbcType=VARCHAR},
+      #{item.k1,jdbcType=DECIMAL}, #{item.k2,jdbcType=DECIMAL}, #{item.k3,jdbcType=DECIMAL}, #{item.ir,jdbcType=DECIMAL},
+      #{item.voltage,jdbcType=DECIMAL}, #{item.capacity,jdbcType=DECIMAL}, #{item.secondInjectWeight,jdbcType=DECIMAL},
+      #{item.udf1,jdbcType=VARCHAR}, #{item.udf2,jdbcType=VARCHAR}, #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR},
+      #{item.ocv1,jdbcType=DECIMAL}, #{item.ocv2,jdbcType=DECIMAL}, #{item.ocv3,jdbcType=DECIMAL}
+)</foreach>
+  </insert>
+
+  <update id="batchUpdateProcess" parameterType="Object">
+     update  CellUpload set processId = #{processId,jdbcType=CHAR} where
+     CellBarCode in
+     <foreach collection="list" close=")" index="index" item="item" open="(" separator=",">
+       #{item}
+     </foreach>
+     and processId = #{origin_processId,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellUpload">
+    update CellUpload
+    <set>
+      <if test="firstInjectWeight != null">
+        FirstInjectWeight =#{firstInjectWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="reason != null">
+        Reason =#{reason,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orderId != null">
+        OrderId = #{orderId,jdbcType=BIGINT},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellTypeId != null">
+        CellTypeId = #{cellTypeId,jdbcType=BIGINT},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        `LineId` = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="stopProcessId != null">
+        StopProcessId = #{stopProcessId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="lineState != null">
+        LineState = #{lineState,jdbcType=INTEGER},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="grade != null">
+        Grade = #{grade,jdbcType=INTEGER},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="k1 != null">
+        K1 = #{k1,jdbcType=DECIMAL},
+      </if>
+      <if test="k2 != null">
+        K2 = #{k2,jdbcType=DECIMAL},
+      </if>
+      <if test="k3 != null">
+        K3 = #{k3,jdbcType=DECIMAL},
+      </if>
+      <if test="ir != null">
+        Ir = #{ir,jdbcType=DECIMAL},
+      </if>
+      <if test="voltage != null">
+        Voltage = #{voltage,jdbcType=DECIMAL},
+      </if>
+      <if test="capacity != null">
+        Capacity = #{capacity,jdbcType=DECIMAL},
+      </if>
+      <if test="secondInjectWeight != null">
+        SecondInjectWeight = #{secondInjectWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="udf1 != null">
+        Udf1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        Udf2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        Udf3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        Udf4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="ocv1 != null">
+        Ocv1 = #{ocv1,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv2 != null">
+        Ocv2 = #{ocv2,jdbcType=DECIMAL},
+      </if>
+      <if test="ocv3 != null">
+        Ocv3 = #{ocv3,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellUpload">
+    update CellUpload
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+       Reason =#{reason,jdbcType=VARCHAR},
+      FirstInjectWeight =#{firstInjectWeight,jdbcType=DECIMAL},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      OrderId = #{orderId,jdbcType=BIGINT},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      StartTime = #{startTime,jdbcType=TIMESTAMP},
+      StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      CellTypeId = #{cellTypeId,jdbcType=BIGINT},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      `LineId` = #{lineId,jdbcType=BIGINT},
+      StopProcessId = #{stopProcessId,jdbcType=CHAR},
+      ProcessId = #{processId,jdbcType=CHAR},
+      LineState = #{lineState,jdbcType=INTEGER},
+      Grade = #{grade,jdbcType=INTEGER},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      Remark = #{remark,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      K1 = #{k1,jdbcType=DECIMAL},
+      K2 = #{k2,jdbcType=DECIMAL},
+      K3 = #{k3,jdbcType=DECIMAL},
+      Ir = #{ir,jdbcType=DECIMAL},
+      Voltage = #{voltage,jdbcType=DECIMAL},
+      Capacity = #{capacity,jdbcType=DECIMAL},
+      SecondInjectWeight = #{secondInjectWeight,jdbcType=DECIMAL},
+      Udf1 = #{udf1,jdbcType=VARCHAR},
+      Udf2 = #{udf2,jdbcType=VARCHAR},
+      Udf3 = #{udf3,jdbcType=VARCHAR},
+      Udf4 = #{udf4,jdbcType=VARCHAR},
+      Ocv1 = #{ocv1,jdbcType=DECIMAL},
+      Ocv2 = #{ocv2,jdbcType=DECIMAL},
+      Ocv3 = #{ocv3,jdbcType=DECIMAL}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <!--单电芯拆组盘-->
+  <update id="updateSplitCell" parameterType="Object">
+    update CellUpload set TrayId=NULL,Channel=NULL
+    where CellBarCode=#{cellBarCode,jdbcType=VARCHAR} and TrayId=#{trayId,jdbcType=BIGINT} and Channel = #{channel,jdbcType=INTEGER}
+  </update>
+
+  <update id="updateBindCell" parameterType="Object">
+    update CellUpload set TrayId=#{trayId,jdbcType=BIGINT},Channel=#{channel,jdbcType=INTEGER}
+    where CellBarCode=#{cellBarCode,jdbcType=VARCHAR} and TrayId=IS NULL and Channel =IS NULL
+  </update>
+  <!--更新报工状态-->
+  <update id="batchSubLineStateByCellBarCode" parameterType="Object">
+    update CellUpload set LineState = #{lineState,jdbcType=INTEGER} WHERE CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+     #{item,jdbcType=VARCHAR}
+    </foreach>
+    <if test="lineState1 != null">
+      and LineState = #{lineState1,jdbcType=INTEGER}
+    </if>
+  </update>
+
+  <!--更新报工状态-->
+  <update id="updateSubLineStateByCellBarCode" parameterType="Object">
+    update CellUpload set LineState = #{lineState,jdbcType=INTEGER} WHERE
+    CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+    <if test="lineState1 != null">
+      and LineState = #{lineState1,jdbcType=INTEGER}
+    </if>
+  </update>
+  <update id="updateProcessIdByTrayId" parameterType="Object">
+     update CellUpload set ProcessId = #{processId,jdbcType=CHAR}
+     WHERE TrayId IS NOT NULL AND  TrayId = #{trayId,jdbcType=BIGINT}  and ProcessId = #{processId1,jdbcType=CHAR}
+  </update>
+  <update id="updateProcessIdByCellBarCode" parameterType="Object">
+     update CellUpload set ProcessId = #{processId,jdbcType=CHAR}
+     WHERE CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+     and ProcessId = #{processId1,jdbcType=CHAR}
+     and TrayId IS NULL
+  </update>
+
+  <update id="updateFirstInjectWeightByCellCode" parameterType="com.chr.project.square.fms.dto.upload.UpdateFirstLiquidWeightDto">
+      update CellUpload set FirstInjectWeight = #{weight} where CellBarCode = #{cellBarCode}
+  </update>
+
+  <!--电芯拦截接口-->
+  <update id="updateStopProcessCodeByCellBarCodes" parameterType="Object">
+     update CellUpload set  StopProcessId = #{stopProcessId,jdbcType=CHAR}, Reason =#{reason,jdbcType=VARCHAR}
+     where CellBarCode in
+     <foreach collection="list" close=")" index="index" item="item" open="(" separator=",">
+       #{item,jdbcType=VARCHAR}
+     </foreach>
+  </update>
+
+
+  <!--电芯修改接口-->
+  <update id="updateLineOrderTypeByCellBarCodes" parameterType="Object">
+    update CellUpload set
+     LineId = #{lineId,jdbcType=BIGINT},
+     CellTypeId =#{cellTypeId,jdbcType=BIGINT},
+     OrderId =#{orderId,jdbcType=BIGINT}
+    where CellBarCode in
+    <foreach collection="list" close=")" index="index" item="item" open="(" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+
+</mapper>

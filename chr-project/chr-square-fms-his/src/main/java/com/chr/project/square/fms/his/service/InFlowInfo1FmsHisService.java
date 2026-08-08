@@ -1,0 +1,7 @@
+package com.chr.project.square.fms.his.service;
+
+import com.chr.base.BaseService;
+import com.chr.project.square.fms.his.entity.InFlowInfo1FmsHis;
+
+public interface InFlowInfo1FmsHisService extends BaseService<InFlowInfo1FmsHis> {
+}

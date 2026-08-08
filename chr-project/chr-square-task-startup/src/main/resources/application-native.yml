@@ -1,0 +1,128 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /wms
+  max-http-header-size: 10000000
+  debug: true
+
+mybatis:
+  mapper-locations:
+#  - classpath*:sqlserver/*/*Mapper.xml
+  - classpath*:mysql/*/*Mapper.xml
+  type-aliases-package: com.hr.**.mapper
+  configuration:
+    map-underscore-to-camel-case: true
+spring:
+  datasource:
+    master:
+      password: 123456
+      url: jdbc:mysql://10.2.200.205:3306/hk_wms_common?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true
+      driver-class-name: com.mysql.jdbc.Driver
+      username: mes
+    cluster:
+    - key: hk_wms
+      password: 123456
+      url: jdbc:mysql://10.2.200.205:3306/chr_q5c_wms?useUnicode=true&characterEncoding=UTF-8&allowMultiQueries=true
+      idle-timeout: 20000
+      driver-class-name: com.mysql.jdbc.Driver
+      username: mes
+  thymeleaf:
+    mode: LEGACYHTML5
+    encoding: UTF-8
+    cache: false
+    servlet:
+      content-type: text/html
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  redis:
+    host: 10.2.200.206
+    port: 6380
+    database: 1
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  kafka:
+    bootstrap-servers: 10.2.200.219:9092
+    producer:
+      retries: 0
+      atch-size: 16384
+      buffer-memory: 33554432
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: test_group
+      auto-offset-reset: earliest
+      enable-auto-commit: true
+      auto-commit-interval: 100
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  activiti:
+    process-definition-location-prefix: classpath*:/wf/
+#  quartz:
+#    job-store-type: jdbc
+#    initialize-schema: embedded
+#    properties:
+#      org:
+#        quartz:
+#          scheduler:
+#            instanceName: MyScheduler
+#            instanceId: AUTO
+#          jobStore:
+#            class: org.quartz.impl.jdbcjobstore.JobStoreTX
+#            driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+#            tablePrefix: QRTZ_
+#            isClustered: false
+#            clusterCheckinInterval: 10000
+#            useProperties: false
+#          threadPool:
+#            class: org.quartz.simpl.SimpleThreadPool
+#            threadCount: 100
+#            threadPriority: 5
+#            threadsInheritContextClassLoaderOfInitializingThread: true
+#  devtools:
+#    restart:
+#      additional-paths: src/main/java
+#      enabled: true
+report:
+  path: D:\\临时文件\\1
+logging:
+  config: classpath:log4j2-spring.xml
+  file:
+    path: D:\\临时文件\\1
+RSA:
+  privateKey: MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAIM52A6Nm1UoZBJUl+mPXPGPnHOeR5x+Yuuwbgf2BjXnsBp7t1yvk+TkcPUsfderUwMWoNIWJAG9p2RvbNTYhlHpq45gjfzpYEhLXmWls9F9TRbJF9x4QxlypWmffOQ8OcRxaCmSBBj1y5oyrDbGDIPJBtafxO6x5VVnTPIZecxHAgMBAAECgYACEYJXUGIXaIiTRWQTmV/kqtfTdrY4QEG8504EsBsO9HTxJewQ+O+C1xr0slvVb2ziipPEW/b7VAr0aVE01ajgUbbqBP1fe6pXotECYUDwMGQFZjiz1Ok3RxLPwBBwVlY1cq04Ij/1JjvVPPKjctNywdtI7t68hTXbzE6mGWI+KQJBAOgjl89uWvSJv6+ecSawbObOpKhu4yx44M1QReSEN5osm3Fc7HiAO6nqbFqQtsEiPresAKJtqsfp6n5SfLJP0kUCQQCQtt4ObJaMDXmzIgs7B/3oeIzVDJXEd6Zb9IhgeDP/1zA3JJBAZoXEksAdCFHPKdDDhz+F+P8IXsrGqw4NnZMbAkB24juN7MtB7wWvD+qM0M+EyJFE/Tz0epdOLm0M4bWEDJIy1U75S1rC4x5Ip1IgyMPr1negt589sIr51I6t1vktAkAalx9SMy2uakN0YMsDe8Jx1sS52OgkA4Az4Ui1wSB84ANh/nvq+WuW5QgbzY2KrTpI0y8e5NOnrBNCUefxJIUFAkBx1htU3F64tzNcxJCRPWpWlC7GARc3M1w6zCkOcQHeHDw4XckvIrXET1psyHrPjGtK/m2MODSZ2J+6CVmKZEeA
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCDOdgOjZtVKGQSVJfpj1zxj5xznkecfmLrsG4H9gY157Aae7dcr5Pk5HD1LH3Xq1MDFqDSFiQBvadkb2zU2IZR6auOYI386WBIS15lpbPRfU0WyRfceEMZcqVpn3zkPDnEcWgpkgQY9cuaMqw2xgyDyQbWn8TuseVVZ0zyGXnMRwIDAQAB
+LOGIN:
+  login: /login
+  logout: bakmes/login
+  not-authority: ROLE_LOGIN
+  au: au
+  un: nu
+  role-name: roleCode
+  #无需认证可访问地址，以逗号隔开
+  antMatchers:
+  - /login.html
+  - /authentication/request
+  - /favicon.ico
+  - /code/image
+  #- /**
+  #  - /index
+  #  - /a/a
+  #  - /b/a
+  - /loc/**
+  - /swagger-ui.html
+  - /v2/**
+  - /swagger-resources/configuration/ui
+  - /swagger-resources
+  - /swagger-resources/configuration/security
+  - /webjars/**
+  - /csrf
+#    - /Rule/**
+Monitoring:
+  data-storage-path: \\home\\Monitoring
+
+

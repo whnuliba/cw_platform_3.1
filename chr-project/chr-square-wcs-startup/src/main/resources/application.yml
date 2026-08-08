@@ -1,0 +1,146 @@
+#spring:
+#  profiles:
+#    active: test #@profile.active@
+server:
+  port: 8086
+  servlet:
+    context-path: /c-mes-wcs
+  max-http-header-size: 10000000
+  debug: true
+  tomcat:
+    max-connections: 8192
+mybatis:
+  mapper-locations:
+  - classpath*:sqlserver/*/*Mapper.xml
+  - classpath*:mysql/*/*Mapper.xml
+  type-aliases-package: com.chr.**.mapper
+  configuration:
+    map-underscore-to-camel-case: true
+    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+spring:
+  datasource:
+    master:
+      password: @c.mes.wcs.mysql1.password@
+      url: @c.mes.wcs.mysql1.url@
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: @c.mes.wcs.mysql1.username@
+      #druid数据源专有配置
+      initialSize: 5
+      minIdle: 5
+      maxActive: 20
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      poolPreparedStatements: true
+      #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+      #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+      #则导入log4j 依赖就行
+      #filters: stat,wall,log4j
+      maxPoolPreparedStatementPerConnectionSize: 20
+      useGlobalDataSourceStat: true
+      connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+    cluster:
+    - key: c-mes-sqlserver
+      password: @c.mes.wcs.sqlserver.password@
+      url: @c.mes.wcs.sqlserver.url@
+      idle-timeout: 20000
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: @c.mes.wcs.sqlserver.username@
+      #druid数据源专有配置
+      initialSize: 5
+      minIdle: 5
+      maxActive: 20
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      #validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      poolPreparedStatements: true
+        #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+        #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+        #则导入log4j 依赖就行
+      #filters: stat,wall,log4j
+      maxPoolPreparedStatementPerConnectionSize: 20
+      useGlobalDataSourceStat: true
+      connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+    - key: c-mes-slave
+      password: @c.mes.wcs.mysql11.password@
+      url: @c.mes.wcs.mysql11.url@
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: @c.mes.wcs.mysql11.username@
+      #druid数据源专有配置
+      idle-timeout: 20000
+      initialSize: 5
+      minIdle: 5
+      maxActive: 20
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      poolPreparedStatements: true
+      maxPoolPreparedStatementPerConnectionSize: 20
+      useGlobalDataSourceStat: true
+      connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+  thymeleaf:
+    mode: LEGACYHTML5
+    encoding: UTF-8
+    cache: false
+    servlet:
+      content-type: text/html
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  redis:
+    host: @c.mes.wcs.redis.ip@
+    port: @c.mes.wcs.redis.port@
+    database: 2
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+    redisson:
+      file: classpath:redisson.yml
+report:
+  path: @c.mes.wcs.log.path@
+
+sso:
+  secret: www.chr-group.net
+  url: @c.mes.auth.url@
+  antmatchers:
+    - /authentication/request
+    - /favicon.ico
+    - /code/image
+    - /swagger-ui.html
+    - /v2/**
+    - /swagger-resources/configuration/ui
+    - /swagger-resources
+    - /swagger-resources/configuration/security
+    - /webjars/**
+    - /csrf
+
+logging:
+  config: classpath:log4j2-spring.xml
+  file:
+    path: @c.mes.wcs.log.path@
+RSA:
+  privateKey: MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAIM52A6Nm1UoZBJUl+mPXPGPnHOeR5x+Yuuwbgf2BjXnsBp7t1yvk+TkcPUsfderUwMWoNIWJAG9p2RvbNTYhlHpq45gjfzpYEhLXmWls9F9TRbJF9x4QxlypWmffOQ8OcRxaCmSBBj1y5oyrDbGDIPJBtafxO6x5VVnTPIZecxHAgMBAAECgYACEYJXUGIXaIiTRWQTmV/kqtfTdrY4QEG8504EsBsO9HTxJewQ+O+C1xr0slvVb2ziipPEW/b7VAr0aVE01ajgUbbqBP1fe6pXotECYUDwMGQFZjiz1Ok3RxLPwBBwVlY1cq04Ij/1JjvVPPKjctNywdtI7t68hTXbzE6mGWI+KQJBAOgjl89uWvSJv6+ecSawbObOpKhu4yx44M1QReSEN5osm3Fc7HiAO6nqbFqQtsEiPresAKJtqsfp6n5SfLJP0kUCQQCQtt4ObJaMDXmzIgs7B/3oeIzVDJXEd6Zb9IhgeDP/1zA3JJBAZoXEksAdCFHPKdDDhz+F+P8IXsrGqw4NnZMbAkB24juN7MtB7wWvD+qM0M+EyJFE/Tz0epdOLm0M4bWEDJIy1U75S1rC4x5Ip1IgyMPr1negt589sIr51I6t1vktAkAalx9SMy2uakN0YMsDe8Jx1sS52OgkA4Az4Ui1wSB84ANh/nvq+WuW5QgbzY2KrTpI0y8e5NOnrBNCUefxJIUFAkBx1htU3F64tzNcxJCRPWpWlC7GARc3M1w6zCkOcQHeHDw4XckvIrXET1psyHrPjGtK/m2MODSZ2J+6CVmKZEeA
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCDOdgOjZtVKGQSVJfpj1zxj5xznkecfmLrsG4H9gY157Aae7dcr5Pk5HD1LH3Xq1MDFqDSFiQBvadkb2zU2IZR6auOYI386WBIS15lpbPRfU0WyRfceEMZcqVpn3zkPDnEcWgpkgQY9cuaMqw2xgyDyQbWn8TuseVVZ0zyGXnMRwIDAQAB
+PCS:
+  URL:
+    PATH:
+      ROOT: http://192.168.20.10:8902/FmsApi/  #现场
+#      ROOT: http://10.2.104.86:8902/FmsApi/  #家里 10.2.104.86 za3gj6

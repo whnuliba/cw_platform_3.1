@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.FunctionInfoMapper">
+    <resultMap id="BaseResultMap" type="com.chr.security.module.entity.FunctionInfo">
+        <id column="FunctionInfo_Id" jdbcType="CHAR" property="id"/>
+        <result column="FunctionInfo_CreateDate" jdbcType="TIMESTAMP" property="createDate"/>
+        <result column="FunctionInfo_CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="FunctionInfo_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate"/>
+        <result column="FunctionInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="FunctionInfo_Status" jdbcType="INTEGER" property="status"/>
+        <result column="FunctionInfo_FuncCode" jdbcType="VARCHAR" property="funcCode"/>
+        <result column="FunctionInfo_FuncName" jdbcType="VARCHAR" property="funcName"/>
+        <result column="FunctionInfo_UseState" jdbcType="INTEGER" property="useState"/>
+        <result column="FunctionInfo_OrgId" jdbcType="VARCHAR" property="orgId"/>
+
+    </resultMap>
+    <sql id="Base_Column_List">
+    FunctionInfo.Id as FunctionInfo_Id, FunctionInfo.CreateDate as FunctionInfo_CreateDate,
+    FunctionInfo.`CreateUser` as `FunctionInfo_CreateUser`, FunctionInfo.LastModifyDate as FunctionInfo_LastModifyDate,
+    FunctionInfo.LastModifyUser as FunctionInfo_LastModifyUser, FunctionInfo.`Status` as `FunctionInfo_Status`,
+    FunctionInfo.FuncCode as FunctionInfo_FuncCode, FunctionInfo.FuncName as FunctionInfo_FuncName,
+    FunctionInfo.UseState as FunctionInfo_UseState,FunctionInfo.OrgId as FunctionInfo_OrgId
+
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from FunctionInfo FunctionInfo
+        where FunctionInfo.Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <sql id="Where_page">
+        <where>
+            <if test="id != null ">and Id like concat(#{id},'%')</if>
+            <if test="createDate != null ">and CreateDate like concat(#{createDate},'%')</if>
+            <if test="createUser != null ">and CreateUser like concat(#{createUser},'%')</if>
+            <if test="lastModifyDate != null ">and LastModifyDate like concat(#{lastModifyDate},'%')</if>
+            <if test="lastModifyUser != null ">and LastModifyUser like concat(#{lastModifyUser},'%')</if>
+            <if test="status != null ">and Status like concat(#{status},'%')</if>
+            <if test="funcCode != null ">and FuncCode like concat(#{funcCode},'%')</if>
+            <if test="funcName != null ">and FuncName like concat(#{funcName},'%')</if>
+            <if test="useState != null ">and UseState like concat(#{useState},'%')</if>
+        </where>
+    </sql>
+    <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        from FunctionInfo FunctionInfo where FunctionInfo_Status!=0
+        <include refid="Where_page"/>
+        order by FunctionInfo_CreateDate
+        limit #{left},#{right}
+    </select>
+    <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+        select
+        <include refid="Base_Column_List"/>
+        from FunctionInfo FunctionInfo where FunctionInfo_Status!=0
+        <include refid="Where_page"/>
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FunctionInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+    <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.FunctionInfo"
+            useGeneratedKeys="true">
+    insert into FunctionInfo (Id,CreateDate, `CreateUser`, LastModifyDate,
+      LastModifyUser, `Status`, FuncCode,
+      FuncName, UseState)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{funcCode,jdbcType=VARCHAR},
+      #{funcName,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER})
+  </insert>
+    <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.FunctionInfo"
+            useGeneratedKeys="true">
+        insert into FunctionInfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createDate != null">
+                CreateDate,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="funcCode != null">
+                FuncCode,
+            </if>
+            <if test="funcName != null">
+                FuncName,
+            </if>
+            <if test="useState != null">
+                UseState,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=CHAR},</if>
+            <if test="createDate != null">
+                #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="funcCode != null">
+                #{funcCode,jdbcType=VARCHAR},
+            </if>
+            <if test="funcName != null">
+                #{funcName,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                #{useState,jdbcType=INTEGER},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.FunctionInfo">
+        update FunctionInfo
+        <set>
+            <if test="createDate != null">
+                CreateDate = #{createDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyDate != null">
+                LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="funcCode != null">
+                FuncCode = #{funcCode,jdbcType=VARCHAR},
+            </if>
+            <if test="funcName != null">
+                FuncName = #{funcName,jdbcType=VARCHAR},
+            </if>
+            <if test="useState != null">
+                UseState = #{useState,jdbcType=INTEGER},
+            </if>
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.FunctionInfo">
+    update FunctionInfo
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      FuncCode = #{funcCode,jdbcType=VARCHAR},
+      FuncName = #{funcName,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

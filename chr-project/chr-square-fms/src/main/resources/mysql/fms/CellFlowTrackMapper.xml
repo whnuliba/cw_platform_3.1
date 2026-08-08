@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellFlowTrackMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellFlowTrack">
+    <id column="CellFlowTrack_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellFlowTrack_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellFlowTrack_Status" jdbcType="INTEGER" property="status" />
+    <result column="CellFlowTrack_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="CellFlowTrack_InStationTime" jdbcType="TIMESTAMP" property="inStationTime" />
+    <result column="CellFlowTrack_OutStationTime" jdbcType="TIMESTAMP" property="outStationTime" />
+    <result column="CellFlowTrack_ExtId" jdbcType="CHAR" property="extId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellFlowTrack.Id as CellFlowTrack_Id, CellFlowTrack.CreateTime as CellFlowTrack_CreateTime, 
+    CellFlowTrack.`Status` as `CellFlowTrack_Status`, CellFlowTrack.ProcessId as CellFlowTrack_ProcessId, 
+    CellFlowTrack.InStationTime as CellFlowTrack_InStationTime, CellFlowTrack.OutStationTime as CellFlowTrack_OutStationTime, 
+    CellFlowTrack.ExtId as CellFlowTrack_ExtId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellFlowTrack CellFlowTrack
+    where CellFlowTrack.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CellFlowTrack
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.CellFlowTrack">
+    insert into CellFlowTrack (Id, CreateTime, `Status`, 
+      ProcessId, InStationTime, OutStationTime, 
+      ExtId)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{processId,jdbcType=CHAR}, #{inStationTime,jdbcType=TIMESTAMP}, #{outStationTime,jdbcType=TIMESTAMP}, 
+      #{extId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.CellFlowTrack">
+    insert into CellFlowTrack
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="inStationTime != null">
+        InStationTime,
+      </if>
+      <if test="outStationTime != null">
+        OutStationTime,
+      </if>
+      <if test="extId != null">
+        ExtId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="inStationTime != null">
+        #{inStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStationTime != null">
+        #{outStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extId != null">
+        #{extId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellFlowTrack">
+    update CellFlowTrack
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="inStationTime != null">
+        InStationTime = #{inStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStationTime != null">
+        OutStationTime = #{outStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extId != null">
+        ExtId = #{extId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellFlowTrack">
+    update CellFlowTrack
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessId = #{processId,jdbcType=CHAR},
+      InStationTime = #{inStationTime,jdbcType=TIMESTAMP},
+      OutStationTime = #{outStationTime,jdbcType=TIMESTAMP},
+      ExtId = #{extId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

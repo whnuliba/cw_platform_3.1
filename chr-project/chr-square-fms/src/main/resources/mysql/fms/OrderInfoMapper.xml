@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.OrderInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.OrderInfo">
+    <id column="OrderInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="OrderInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="OrderInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="OrderInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="OrderInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="OrderInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="OrderInfo_OrderNo" jdbcType="VARCHAR" property="orderNo" />
+    <result column="OrderInfo_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="OrderInfo_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="OrderInfo_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="OrderInfo_ReportQty" jdbcType="INTEGER" property="reportQty" />
+    <result column="OrderInfo_CellTypeId" jdbcType="CHAR" property="cellTypeId" />
+    <result column="OrderInfo_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="OrderInfo_MfgOrderName" jdbcType="VARCHAR" property="mfgOrderName" />
+    <result column="OrderInfo_FactoryName" jdbcType="VARCHAR" property="factoryName" />
+    <result column="OrderInfo_OrderTypeName" jdbcType="VARCHAR" property="orderTypeName" />
+    <result column="OrderInfo_OrderStatusName" jdbcType="VARCHAR" property="orderStatusName" />
+    <result column="OrderInfo_ProductName" jdbcType="VARCHAR" property="productName" />
+    <result column="OrderInfo_ProductRevision" jdbcType="VARCHAR" property="productRevision" />
+    <result column="OrderInfo_Qty" jdbcType="DECIMAL" property="qty" />
+    <result column="OrderInfo_UomName" jdbcType="VARCHAR" property="uomName" />
+    <result column="OrderInfo_PlannedStartDate" jdbcType="TIMESTAMP" property="plannedStartDate" />
+    <result column="OrderInfo_PlannedCompletionDate" jdbcType="TIMESTAMP" property="plannedCompletionDate" />
+    <result column="OrderInfo_MfgLineName" jdbcType="VARCHAR" property="mfgLineName" />
+    <result column="OrderInfo_IsSAPSync" jdbcType="BIGINT" property="isSAPSync" />
+    <result column="OrderInfo_WorkCenterName" jdbcType="VARCHAR" property="workCenterName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    OrderInfo.Id as OrderInfo_Id, OrderInfo.CreateTime as OrderInfo_CreateTime, OrderInfo.`CreateUser` as `OrderInfo_CreateUser`,
+    OrderInfo.LastModifyTime as OrderInfo_LastModifyTime, OrderInfo.LastModifyUser as OrderInfo_LastModifyUser,
+    OrderInfo.`Status` as `OrderInfo_Status`, OrderInfo.OrderNo as OrderInfo_OrderNo,
+    OrderInfo.LotNo as OrderInfo_LotNo, OrderInfo.StartTime as OrderInfo_StartTime, OrderInfo.StopTime as OrderInfo_StopTime,
+    OrderInfo.ReportQty as OrderInfo_ReportQty, OrderInfo.CellTypeId as OrderInfo_CellTypeId,
+    OrderInfo.LineId as OrderInfo_LineId, OrderInfo.MfgOrderName as OrderInfo_MfgOrderName,
+    OrderInfo.FactoryName as OrderInfo_FactoryName, OrderInfo.OrderTypeName as OrderInfo_OrderTypeName,
+    OrderInfo.OrderStatusName as OrderInfo_OrderStatusName, OrderInfo.ProductName as OrderInfo_ProductName,
+    OrderInfo.ProductRevision as OrderInfo_ProductRevision, OrderInfo.Qty as OrderInfo_Qty,
+    OrderInfo.UomName as OrderInfo_UomName, OrderInfo.PlannedStartDate as OrderInfo_PlannedStartDate,
+    OrderInfo.PlannedCompletionDate as OrderInfo_PlannedCompletionDate, OrderInfo.MfgLineName as OrderInfo_MfgLineName,
+    OrderInfo.IsSAPSync as OrderInfo_IsSAPSync, OrderInfo.WorkCenterName as OrderInfo_WorkCenterName
+  </sql>
+
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.id != null ">and Id like concat(#{requestData.id},'%')</if>
+      <if test="requestData.createTime != null ">and o.CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test="requestData.createUser != null ">and o.CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test="requestData.orderNo != null ">and o.OrderNo like concat(#{requestData.orderNo},'%')</if>
+      <if test="requestData.lotNo != null ">and o.LotNo like concat(#{requestData.lotNo},'%')</if>
+      <if test="requestData.lineNo != null ">and l.LineNo like concat(#{requestData.lineNo},'%')</if>
+      <if test="requestData.cellType != null ">and c.CellType like concat(#{requestData.cellType},'%')</if>
+      <if test="requestData.status != null ">and o.Status like concat(#{requestData.status},'%')</if>
+    </where>
+  </sql>
+  <select id="getOrders" resultType="com.chr.project.square.fms.dto.OrderInfoDto" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    SELECT o.*,
+    c.CellType,c.CellTypeName,l.LineNo,l.LineName FROM OrderInfo o
+    LEFT JOIN CellMainData c ON c.Id=o.CellTypeId
+    LEFT JOIN LineInfo l ON l.Id=o.LineId
+    <include refid="Where_page"/>
+    order by o.CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getOrderTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    SELECT count(1) FROM OrderInfo o
+    LEFT JOIN CellMainData c ON c.Id=o.CellTypeId
+    LEFT JOIN LineInfo l ON l.Id=o.LineId
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByOrderNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from OrderInfo OrderInfo
+    where OrderInfo.OrderNo = #{orderNo,jdbcType=VARCHAR}
+  </select>
+  <select id="queryOrderNoByCurrTime" parameterType="java.lang.Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"  />
+    from OrderInfo OrderInfo
+    where
+    OrderInfo.LineId = #{lineId,jdbcType=BIGINT}
+    and PlannedStartDate <![CDATA[<=]]> #{currTime}
+    and PlannedCompletionDate <![CDATA[>]]> #{currTime}
+    and OrderInfo.OrderTypeName=#{orderTypeName,jdbcType=VARCHAR}
+    and Status in
+    <foreach collection="list" separator="," item="item" open="(" index="index" close=")">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="queryAlreadyCompleteByCurrTime" parameterType="Object"  resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"  />
+    from OrderInfo OrderInfo
+    where PlannedCompletionDate <![CDATA[<]]> #{currTime,jdbcType=TIMESTAMP} and Status=#{status,jdbcType=INTEGER}
+  </select>
+
+  <select id="queryOrderNoByPlanDate" parameterType="java.lang.Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"  />
+    from OrderInfo OrderInfo
+    where
+    OrderInfo.LineId = #{lineId,jdbcType=BIGINT}
+    and PlannedCompletionDate <![CDATA[>]]> #{plannedStartDate}
+    and OrderInfo.OrderTypeName=#{orderTypeName,jdbcType=VARCHAR}
+    and Status in
+    <foreach collection="list" separator="," item="item" open="(" index="index" close=")">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectByMfgOrderName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from OrderInfo OrderInfo
+    where OrderInfo.MfgOrderName = #{mfgOrderName,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByLineIdAndStatus" parameterType="java.lang.Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from OrderInfo OrderInfo
+    where OrderInfo.LineId = #{lineId,jdbcType=BIGINT} and OrderInfo.OrderTypeName=#{orderTypeName,jdbcType=VARCHAR}  and Status=#{status,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectByLineIdAndCellType" parameterType="java.lang.Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from OrderInfo OrderInfo
+    where OrderInfo.LineId = #{lineId,jdbcType=BIGINT} and OrderInfo.CellTypeId=#{cellTypeId,jdbcType=CHAR} and OrderInfo.OrderTypeName=#{orderTypeName,jdbcType=VARCHAR}  and Status=#{status,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from OrderInfo OrderInfo
+    where OrderInfo.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from OrderInfo
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OrderInfo" useGeneratedKeys="true">
+    insert into OrderInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, OrderNo,
+      LotNo, StartTime, StopTime,
+      ReportQty, CellTypeId, LineId,
+      MfgOrderName, FactoryName, OrderTypeName,
+      OrderStatusName, ProductName, ProductRevision,
+      Qty, UomName, PlannedStartDate,
+      PlannedCompletionDate, MfgLineName, IsSAPSync,
+      WorkCenterName)
+    values ( #{id,jdbcType=BIGINT},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{orderNo,jdbcType=VARCHAR},
+      #{lotNo,jdbcType=VARCHAR}, #{startTime,jdbcType=TIMESTAMP}, #{stopTime,jdbcType=TIMESTAMP},
+      #{reportQty,jdbcType=INTEGER}, #{cellTypeId,jdbcType=CHAR}, #{lineId,jdbcType=BIGINT},
+      #{mfgOrderName,jdbcType=VARCHAR}, #{factoryName,jdbcType=VARCHAR}, #{orderTypeName,jdbcType=VARCHAR},
+      #{orderStatusName,jdbcType=VARCHAR}, #{productName,jdbcType=VARCHAR}, #{productRevision,jdbcType=VARCHAR},
+      #{qty,jdbcType=DECIMAL}, #{uomName,jdbcType=VARCHAR}, #{plannedStartDate,jdbcType=TIMESTAMP},
+      #{plannedCompletionDate,jdbcType=TIMESTAMP}, #{mfgLineName,jdbcType=VARCHAR}, #{isSAPSync,jdbcType=BIGINT},
+      #{workCenterName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OrderInfo" useGeneratedKeys="true">
+    insert into OrderInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="orderNo != null">
+        OrderNo,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="stopTime != null">
+        StopTime,
+      </if>
+      <if test="reportQty != null">
+        ReportQty,
+      </if>
+      <if test="cellTypeId != null">
+        CellTypeId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="mfgOrderName != null">
+        MfgOrderName,
+      </if>
+      <if test="factoryName != null">
+        FactoryName,
+      </if>
+      <if test="orderTypeName != null">
+        OrderTypeName,
+      </if>
+      <if test="orderStatusName != null">
+        OrderStatusName,
+      </if>
+      <if test="productName != null">
+        ProductName,
+      </if>
+      <if test="productRevision != null">
+        ProductRevision,
+      </if>
+      <if test="qty != null">
+        Qty,
+      </if>
+      <if test="uomName != null">
+        UomName,
+      </if>
+      <if test="plannedStartDate != null">
+        PlannedStartDate,
+      </if>
+      <if test="plannedCompletionDate != null">
+        PlannedCompletionDate,
+      </if>
+      <if test="mfgLineName != null">
+        MfgLineName,
+      </if>
+      <if test="isSAPSync != null">
+        IsSAPSync,
+      </if>
+      <if test="workCenterName != null">
+        WorkCenterName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="reportQty != null">
+        #{reportQty,jdbcType=INTEGER},
+      </if>
+      <if test="cellTypeId != null">
+        #{cellTypeId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="mfgOrderName != null">
+        #{mfgOrderName,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryName != null">
+        #{factoryName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderTypeName != null">
+        #{orderTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatusName != null">
+        #{orderStatusName,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="uomName != null">
+        #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="plannedStartDate != null">
+        #{plannedStartDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="plannedCompletionDate != null">
+        #{plannedCompletionDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="mfgLineName != null">
+        #{mfgLineName,jdbcType=VARCHAR},
+      </if>
+      <if test="isSAPSync != null">
+        #{isSAPSync,jdbcType=BIGINT},
+      </if>
+      <if test="workCenterName != null">
+        #{workCenterName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.OrderInfo">
+    update OrderInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orderNo != null">
+        OrderNo = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="reportQty != null">
+        ReportQty = #{reportQty,jdbcType=INTEGER},
+      </if>
+      <if test="cellTypeId != null">
+        CellTypeId = #{cellTypeId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="mfgOrderName != null">
+        MfgOrderName = #{mfgOrderName,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryName != null">
+        FactoryName = #{factoryName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderTypeName != null">
+        OrderTypeName = #{orderTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="orderStatusName != null">
+        OrderStatusName = #{orderStatusName,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        ProductName = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        Qty = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="uomName != null">
+        UomName = #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="plannedStartDate != null">
+        PlannedStartDate = #{plannedStartDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="plannedCompletionDate != null">
+        PlannedCompletionDate = #{plannedCompletionDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="mfgLineName != null">
+        MfgLineName = #{mfgLineName,jdbcType=VARCHAR},
+      </if>
+      <if test="isSAPSync != null">
+        IsSAPSync = #{isSAPSync,jdbcType=BIGINT},
+      </if>
+      <if test="workCenterName != null">
+        WorkCenterName = #{workCenterName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateReportQty">
+     update OrderInfo set ReportQty = IFNULL(ReportQty,0)+#{reportQty,jdbcType=INTEGER}  where Id = #{id,jdbcType=BIGINT} and Status = #{status,jdbcType=INTEGER}
+  </update>
+  <update id="updateStatus">
+    update OrderInfo set Status = #{status,jdbcType=INTEGER}  where Id = #{id,jdbcType=BIGINT} and Status = #{state,jdbcType=INTEGER}
+  </update>
+
+  <update id="forceCompleteOrder" parameterType="java.lang.Object">
+    update OrderInfo set Status = #{status,jdbcType=INTEGER}
+     where Id = #{id,jdbcType=BIGINT}
+     and Status in
+    <foreach collection="list" separator="," item="item" open="(" index="index" close=")">
+      #{item}
+    </foreach>
+  </update>
+
+  <update id="changeOrder" parameterType="com.chr.project.square.fms.dto.ChangeOrderDto">
+    update OrderInfo
+    <set>
+      LastModifyTime=NOW(),
+      LastModifyUser= #{modifyUser,jdbcType=VARCHAR},
+      <if test="qty != null">
+        Qty = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="plannedStartDate != null">
+        PlannedStartDate = #{plannedStartDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="plannedCompletionDate != null">
+        PlannedCompletionDate = #{plannedCompletionDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where MfgOrderName = #{mfgOrderName,jdbcType=VARCHAR,jdbcType=CHAR}
+    and  MfgLineName = #{mfgLineName,jdbcType=VARCHAR}
+  </update>
+
+
+  <update id="batchUpdateStatus" parameterType="Object">
+    update OrderInfo set Status = #{status,jdbcType=INTEGER}  where Id in
+     <foreach collection="list" separator="," close=")" open="(" index="index" item="item">
+       #{item,jdbcType=CHAR}
+     </foreach>
+     and Status = #{state,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.OrderInfo">
+    update OrderInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      OrderNo = #{orderNo,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      StartTime = #{startTime,jdbcType=TIMESTAMP},
+      StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      ReportQty = #{reportQty,jdbcType=INTEGER},
+      CellTypeId = #{cellTypeId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      MfgOrderName = #{mfgOrderName,jdbcType=VARCHAR},
+      FactoryName = #{factoryName,jdbcType=VARCHAR},
+      OrderTypeName = #{orderTypeName,jdbcType=VARCHAR},
+      OrderStatusName = #{orderStatusName,jdbcType=VARCHAR},
+      ProductName = #{productName,jdbcType=VARCHAR},
+      ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      Qty = #{qty,jdbcType=DECIMAL},
+      UomName = #{uomName,jdbcType=VARCHAR},
+      PlannedStartDate = #{plannedStartDate,jdbcType=TIMESTAMP},
+      PlannedCompletionDate = #{plannedCompletionDate,jdbcType=TIMESTAMP},
+      MfgLineName = #{mfgLineName,jdbcType=VARCHAR},
+      IsSAPSync = #{isSAPSync,jdbcType=BIGINT},
+      WorkCenterName = #{workCenterName,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwPmsProjectItemUserMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwPmsProjectItemUser">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="PERMISSION" jdbcType="VARCHAR" property="permission" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="ITEM_ID" jdbcType="VARCHAR" property="itemId" />
+    <result column="USER_ID" jdbcType="VARCHAR" property="userId" />
+    <result column="USER_NAME" jdbcType="VARCHAR" property="userName" />
+    <result column="REAL_NAME" jdbcType="VARCHAR" property="realName" />
+    <result column="DESCRIPTION" jdbcType="VARCHAR" property="description" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, PERMISSION, `STATUS`, 
+    ITEM_ID, USER_ID, USER_NAME, REAL_NAME, DESCRIPTION, UDF1, UDF2, UDF3, UDF4, UDF5, 
+    UDF6, UDF7
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_PMS_PROJECT_ITEM_USER
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_PMS_PROJECT_ITEM_USER
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwPmsProjectItemUser">
+    insert into CW_PMS_PROJECT_ITEM_USER (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_TIME, LAST_MODIFY_USER, PERMISSION, 
+      `STATUS`, ITEM_ID, USER_ID, 
+      USER_NAME, REAL_NAME, DESCRIPTION, 
+      UDF1, UDF2, UDF3, UDF4, 
+      UDF5, UDF6, UDF7)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{permission,jdbcType=VARCHAR}, 
+      #{status,jdbcType=INTEGER}, #{itemId,jdbcType=VARCHAR}, #{userId,jdbcType=VARCHAR}, 
+      #{userName,jdbcType=VARCHAR}, #{realName,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, 
+      #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR}, 
+      #{udf5,jdbcType=VARCHAR}, #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwPmsProjectItemUser">
+    insert into CW_PMS_PROJECT_ITEM_USER
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="permission != null">
+        PERMISSION,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="itemId != null">
+        ITEM_ID,
+      </if>
+      <if test="userId != null">
+        USER_ID,
+      </if>
+      <if test="userName != null">
+        USER_NAME,
+      </if>
+      <if test="realName != null">
+        REAL_NAME,
+      </if>
+      <if test="description != null">
+        DESCRIPTION,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        #{permission,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="itemId != null">
+        #{itemId,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="realName != null">
+        #{realName,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwPmsProjectItemUser">
+    update CW_PMS_PROJECT_ITEM_USER
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        PERMISSION = #{permission,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="itemId != null">
+        ITEM_ID = #{itemId,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        USER_ID = #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null">
+        USER_NAME = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="realName != null">
+        REAL_NAME = #{realName,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        DESCRIPTION = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwPmsProjectItemUser">
+    update CW_PMS_PROJECT_ITEM_USER
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      PERMISSION = #{permission,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      ITEM_ID = #{itemId,jdbcType=VARCHAR},
+      USER_ID = #{userId,jdbcType=VARCHAR},
+      USER_NAME = #{userName,jdbcType=VARCHAR},
+      REAL_NAME = #{realName,jdbcType=VARCHAR},
+      DESCRIPTION = #{description,jdbcType=VARCHAR},
+      UDF1 = #{udf1,jdbcType=VARCHAR},
+      UDF2 = #{udf2,jdbcType=VARCHAR},
+      UDF3 = #{udf3,jdbcType=VARCHAR},
+      UDF4 = #{udf4,jdbcType=VARCHAR},
+      UDF5 = #{udf5,jdbcType=VARCHAR},
+      UDF6 = #{udf6,jdbcType=VARCHAR},
+      UDF7 = #{udf7,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

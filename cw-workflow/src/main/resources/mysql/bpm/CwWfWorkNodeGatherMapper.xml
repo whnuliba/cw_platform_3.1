@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.workflow.mapper.CwWfWorkNodeGatherMapper">
+  <resultMap id="BaseResultMap" type="com.cw.workflow.model.CwWfWorkNodeGather">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="NODE_ID" jdbcType="VARCHAR" property="nodeId" />
+    <result column="DEPT_NO" jdbcType="VARCHAR" property="deptNo" />
+    <result column="JOB_NO" jdbcType="VARCHAR" property="jobNo" />
+    <result column="APPROVE_USER" jdbcType="VARCHAR" property="approveUser" />
+    <result column="APPROVE_ROLE" jdbcType="VARCHAR" property="approveRole" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, NODE_ID, 
+    DEPT_NO, JOB_NO, APPROVE_USER, APPROVE_ROLE, UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, 
+    UDF7,FACTORY_NO
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.createUser != null and  requestData.createUser!=""'>and CREATE_USER = #{requestData.createUser}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CW_WF_WORK_NODE_GATHER
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CW_WF_WORK_NODE_GATHER
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_WF_WORK_NODE_GATHER
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_GATHER
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.workflow.model.CwWfWorkNodeGather">
+    insert into CW_WF_WORK_NODE_GATHER (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, 
+      NODE_ID, DEPT_NO, JOB_NO, 
+      APPROVE_USER, APPROVE_ROLE, UDF1, 
+      UDF2, UDF3, UDF4, UDF5, 
+      UDF6, UDF7,FACTORY_NO)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{nodeId,jdbcType=VARCHAR}, #{deptNo,jdbcType=VARCHAR}, #{jobNo,jdbcType=VARCHAR}, 
+      #{approveUser,jdbcType=VARCHAR}, #{approveRole,jdbcType=VARCHAR}, #{udf1,jdbcType=VARCHAR}, 
+      #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR}, #{udf5,jdbcType=VARCHAR}, 
+      #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR},#{factoryNo,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.workflow.model.CwWfWorkNodeGather">
+    insert into CW_WF_WORK_NODE_GATHER
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="nodeId != null">
+        NODE_ID,
+      </if>
+      <if test="deptNo != null">
+        DEPT_NO,
+      </if>
+      <if test="jobNo != null">
+        JOB_NO,
+      </if>
+      <if test="approveUser != null">
+        APPROVE_USER,
+      </if>
+      <if test="approveRole != null">
+        APPROVE_ROLE,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeId != null">
+        #{nodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="deptNo != null">
+        #{deptNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobNo != null">
+        #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUser != null">
+        #{approveUser,jdbcType=VARCHAR},
+      </if>
+      <if test="approveRole != null">
+        #{approveRole,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.workflow.model.CwWfWorkNodeGather">
+    update CW_WF_WORK_NODE_GATHER
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeId != null">
+        NODE_ID = #{nodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="deptNo != null">
+        DEPT_NO = #{deptNo,jdbcType=VARCHAR},
+      </if>
+      <if test="jobNo != null">
+        JOB_NO = #{jobNo,jdbcType=VARCHAR},
+      </if>
+      <if test="approveUser != null">
+        APPROVE_USER = #{approveUser,jdbcType=VARCHAR},
+      </if>
+      <if test="approveRole != null">
+        APPROVE_ROLE = #{approveRole,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.workflow.model.CwWfWorkNodeGather">
+    update CW_WF_WORK_NODE_GATHER
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      NODE_ID = #{nodeId,jdbcType=VARCHAR},
+      DEPT_NO = #{deptNo,jdbcType=VARCHAR},
+      JOB_NO = #{jobNo,jdbcType=VARCHAR},
+      APPROVE_USER = #{approveUser,jdbcType=VARCHAR},
+      APPROVE_ROLE = #{approveRole,jdbcType=VARCHAR},
+      UDF1 = #{udf1,jdbcType=VARCHAR},
+      UDF2 = #{udf2,jdbcType=VARCHAR},
+      UDF3 = #{udf3,jdbcType=VARCHAR},
+      UDF4 = #{udf4,jdbcType=VARCHAR},
+      UDF5 = #{udf5,jdbcType=VARCHAR},
+      UDF6 = #{udf6,jdbcType=VARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+
+        UDF7 = #{udf7,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.workflow.mapper.CwWfDocumentModeMapper">
+  <resultMap id="BaseResultMap" type="com.cw.workflow.model.CwWfDocumentMode">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="ENABLE_STATE" jdbcType="INTEGER" property="enableState" />
+    <result column="DOC_NAME" jdbcType="VARCHAR" property="docName" />
+    <result column="DOC_URI" jdbcType="VARCHAR" property="docUri" />
+
+    <result column="DOC_NO" jdbcType="VARCHAR" property="docNo" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.cw.workflow.model.CwWfDocumentMode">
+    <result column="DOC_RENDER_SCRIPT" jdbcType="LONGVARCHAR" property="docRenderScript" />
+    <result column="EXECUTE_SCRIPT" jdbcType="LONGVARCHAR" property="executeScript" />
+    <result column="DATA_SCRIPT" jdbcType="LONGVARCHAR" property="dataScript" />
+    <result column="GRAPH_SCRIPT" jdbcType="LONGVARCHAR" property="graphScript" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, ENABLE_STATE, 
+    DOC_NAME, DOC_NO, UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, UDF7,DOC_URI,FACTORY_NO
+  </sql>
+  <sql id="Blob_Column_List">
+    DOC_RENDER_SCRIPT, EXECUTE_SCRIPT, DATA_SCRIPT, GRAPH_SCRIPT
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.createUser != null and  requestData.createUser!=""'>and CREATE_USER = #{requestData.createUser}</if>
+      <if test='requestData.factoryNo != null and  requestData.factoryNo!=""'>and FACTORY_NO = #{requestData.factoryNo}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>,
+    <include refid="Blob_Column_List" />
+    from CW_WF_DOCUMENT_MODE
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CW_WF_DOCUMENT_MODE
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_DOCUMENT_MODE
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByDocNo" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from CW_WF_DOCUMENT_MODE
+    where DOC_NO = #{docNo,jdbcType=VARCHAR}
+  </select>
+  <update id="updateGraphScript">
+    update CW_WF_DOCUMENT_MODE set GRAPH_SCRIPT = #{graphScript,jdbcType=LONGVARCHAR}
+    where ID=#{id,jdbcType=CHAR}
+  </update>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_WF_DOCUMENT_MODE
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.workflow.model.CwWfDocumentMode">
+    insert into CW_WF_DOCUMENT_MODE (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, 
+      ENABLE_STATE, DOC_NAME, DOC_NO, 
+      UDF1, UDF2, UDF3, UDF4, 
+      UDF5, UDF6, UDF7, DOC_RENDER_SCRIPT, 
+      EXECUTE_SCRIPT, DATA_SCRIPT, GRAPH_SCRIPT,DOC_URI,FACTORY_NO
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{enableState,jdbcType=INTEGER}, #{docName,jdbcType=VARCHAR}, #{docNo,jdbcType=VARCHAR}, 
+      #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR}, 
+      #{udf5,jdbcType=VARCHAR}, #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR}, #{docRenderScript,jdbcType=LONGVARCHAR}, 
+      #{executeScript,jdbcType=LONGVARCHAR}, #{dataScript,jdbcType=LONGVARCHAR}, #{graphScript,jdbcType=LONGVARCHAR},
+      #{docUri,jdbcType=VARCHAR},#{factoryNo,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.workflow.model.CwWfDocumentMode">
+    insert into CW_WF_DOCUMENT_MODE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="enableState != null">
+        ENABLE_STATE,
+      </if>
+      <if test="docName != null">
+        DOC_NAME,
+      </if>
+      <if test="docNo != null">
+        DOC_NO,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+      <if test="docRenderScript != null">
+        DOC_RENDER_SCRIPT,
+      </if>
+      <if test="executeScript != null">
+        EXECUTE_SCRIPT,
+      </if>
+      <if test="dataScript != null">
+        DATA_SCRIPT,
+      </if>
+      <if test="graphScript != null">
+        GRAPH_SCRIPT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="enableState != null">
+        #{enableState,jdbcType=INTEGER},
+      </if>
+      <if test="docName != null">
+        #{docName,jdbcType=VARCHAR},
+      </if>
+      <if test="docNo != null">
+        #{docNo,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="docRenderScript != null">
+        #{docRenderScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="executeScript != null">
+        #{executeScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="dataScript != null">
+        #{dataScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="graphScript != null">
+        #{graphScript,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.workflow.model.CwWfDocumentMode">
+    update CW_WF_DOCUMENT_MODE
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="enableState != null">
+        ENABLE_STATE = #{enableState,jdbcType=INTEGER},
+      </if>
+      <if test="docName != null">
+        DOC_NAME = #{docName,jdbcType=VARCHAR},
+      </if>
+      <if test="docNo != null">
+        DOC_NO = #{docNo,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="docRenderScript != null">
+        DOC_RENDER_SCRIPT = #{docRenderScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="executeScript != null">
+        EXECUTE_SCRIPT = #{executeScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="dataScript != null">
+        DATA_SCRIPT = #{dataScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="graphScript != null">
+        GRAPH_SCRIPT = #{graphScript,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="docUri != null">
+        DOC_URI = #{docUri,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cw.workflow.model.CwWfDocumentMode">
+    update CW_WF_DOCUMENT_MODE
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      ENABLE_STATE = #{enableState,jdbcType=INTEGER},
+      DOC_NAME = #{docName,jdbcType=VARCHAR},
+      DOC_NO = #{docNo,jdbcType=VARCHAR},
+      UDF1 = #{udf1,jdbcType=VARCHAR},
+      UDF2 = #{udf2,jdbcType=VARCHAR},
+      UDF3 = #{udf3,jdbcType=VARCHAR},
+      UDF4 = #{udf4,jdbcType=VARCHAR},
+      UDF5 = #{udf5,jdbcType=VARCHAR},
+      UDF6 = #{udf6,jdbcType=VARCHAR},
+      UDF7 = #{udf7,jdbcType=VARCHAR},
+      DOC_RENDER_SCRIPT = #{docRenderScript,jdbcType=LONGVARCHAR},
+      EXECUTE_SCRIPT = #{executeScript,jdbcType=LONGVARCHAR},
+      DATA_SCRIPT = #{dataScript,jdbcType=LONGVARCHAR},
+      GRAPH_SCRIPT = #{graphScript,jdbcType=LONGVARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+
+        DOC_URI = #{docUri,jdbcType=VARCHAR}
+
+        where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.workflow.model.CwWfDocumentMode">
+    update CW_WF_DOCUMENT_MODE
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      ENABLE_STATE = #{enableState,jdbcType=INTEGER},
+      DOC_NAME = #{docName,jdbcType=VARCHAR},
+      DOC_NO = #{docNo,jdbcType=VARCHAR},
+      UDF1 = #{udf1,jdbcType=VARCHAR},
+      UDF2 = #{udf2,jdbcType=VARCHAR},
+      UDF3 = #{udf3,jdbcType=VARCHAR},
+      UDF4 = #{udf4,jdbcType=VARCHAR},
+      UDF5 = #{udf5,jdbcType=VARCHAR},
+      UDF6 = #{udf6,jdbcType=VARCHAR},
+      UDF7 = #{udf7,jdbcType=VARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+
+        DOC_URI = #{docUri,jdbcType=VARCHAR}
+        where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

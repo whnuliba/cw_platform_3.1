@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.OrganizationMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.Organization">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="OrgName" jdbcType="VARCHAR" property="orgName" />
+    <result column="OrgCode" jdbcType="VARCHAR" property="orgCode" />
+    <result column="Grade" jdbcType="INTEGER" property="grade" />
+    <result column="Sort" jdbcType="INTEGER" property="sort" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateDate, CreateUser, LastModifyDate, LastModifyUser, Status, OrgName,
+    OrgCode, Grade, Sort
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.id != null ">and Id = #{requestData.id}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from Organization
+    <include refid="Where_page"/>
+    order by CreateDate desc
+        offset  #{left} rows
+    fetch next #{right} rows only
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from RoleInfo
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectOrgViewBy" resultType="com.chr.security.module.entity.OrganizationView">
+     select * from OrganizationView
+     where Pid = #{pid,jdbcType=CHAR}
+  </select>
+
+  <select id="selectOrgByOrgCode" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from Organization
+    where OrgCode = #{orgCode,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="selectOrgByOrgCodes" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from Organization
+    where OrgCode in
+     <foreach collection="list" separator="," item="item" index="index" open="(" close=")">
+       #{item,jdbcType=VARCHAR}
+     </foreach>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from Organization
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="getAllOrg" resultType="com.chr.security.module.entity.OrganizationView" parameterType="String">
+    select * from OrganizationView
+    WHERE EXISTS (SELECT 1 FROM UserOrgDepartmentView uod WHERE uod.OrgId =OrganizationView.OrgId AND uod.UserName=  #{username,jdbcType=VARCHAR})
+  </select>
+
+  <select id="queryUserOrg" resultType="com.chr.security.module.entity.UserOrgDepartmentView" parameterType="String">
+    SELECT * FROM UserOrgDepartmentView WHERE UserName = #{username,jdbcType=VARCHAR}
+  </select>
+
+  <select id="queryUserOrgByUserLike" resultType="com.chr.security.module.entity.UserOrgDepartmentView" parameterType="String">
+    SELECT * FROM UserOrgDepartmentView WHERE UserName like  concat(#{username,jdbcType=VARCHAR},'%')
+  </select>
+
+  <select id="getAllOrgByAdmin" resultType="com.chr.security.module.entity.OrganizationView">
+    select * from OrganizationView
+  </select>
+
+  <select id="selectOrgUserByUserName" parameterType="String" resultType="com.chr.security.module.entity.OrganizationView">
+    SELECT
+      Organization.Id AS Id,
+      '#' AS Pid,
+      Organization.Status AS Status,
+      Organization.CreateUser AS CreateUser,
+      Organization.OrgName AS Name,
+      Organization.OrgCode AS Code,
+      0 AS Sort,
+      100 AS DeptType,
+      Organization.Grade AS Grade,
+      Organization.Id AS OrgId,
+      '#' AS JobDsc
+    FROM
+      Organization
+    <where>
+      <if test="orgId!=null">
+        and Organization.Id = #{orgId}
+      </if>
+    </where>
+    UNION ALL
+    SELECT
+      Department.Id AS Id,
+      Department.Pid AS Pid,
+      Department.Status AS Status,
+      Department.CreateUser AS CreateUser,
+      Department.DeptName AS Name,
+      Department.DeptCode AS Code,
+      Department.Sort AS Sort,
+      Department.DeptType AS DeptType,
+      Department.DeptGrade AS Grade,
+      Department.OrgId AS OrgId,
+      Department.JobDsc AS JobDsc
+    FROM
+      Department
+    <where>
+      <if test="orgId!=null">
+        and Department.OrgId = #{orgId}
+      </if>
+    </where>
+    UNION
+      ALL
+    SELECT
+      UserInfo.Id AS Id,
+      DepartmentUser.DeptId AS Pid,
+      UserInfo.Status AS Status,
+      UserInfo.CreateUser AS CreateUser,
+      UserInfo.RealName AS Name,
+      UserInfo.UserName AS Code,
+      0 AS Sort,
+      300 AS DeptType,
+      0 AS Grade,
+      UserInfo.OrgId AS OrgId,
+      '#' AS JobDsc
+    FROM UserInfo
+    INNER JOIN DepartmentUser ON  DepartmentUser.UserId = UserInfo.Id
+    <where>
+      <if test="orgId!=null">
+        and UserInfo.OrgId = #{orgId}
+      </if>
+      <if test="username!=null">
+        and UserInfo.RealName like concat(#{username},'%')
+      </if>
+    </where>
+
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from Organization
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.security.module.entity.Organization">
+    insert into Organization (Id, CreateDate, CreateUser,
+                              LastModifyDate, LastModifyUser, Status,
+                              OrgName, OrgCode, Grade,
+                              Sort)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyDate,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+            #{orgName,jdbcType=VARCHAR}, #{orgCode,jdbcType=VARCHAR}, #{grade,jdbcType=INTEGER},
+            #{sort,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.Organization">
+    insert into Organization
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createDate != null">
+        CreateDate,
+      </if>
+      <if test="createUser != null">
+        CreateUser,
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        Status,
+      </if>
+      <if test="orgName != null">
+        OrgName,
+      </if>
+      <if test="orgCode != null">
+        OrgCode,
+      </if>
+      <if test="grade != null">
+        Grade,
+      </if>
+      <if test="sort != null">
+        Sort,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orgName != null">
+        #{orgName,jdbcType=VARCHAR},
+      </if>
+      <if test="orgCode != null">
+        #{orgCode,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        #{grade,jdbcType=INTEGER},
+      </if>
+      <if test="sort != null">
+        #{sort,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.Organization">
+    update Organization
+    <set>
+      <if test="createDate != null">
+        CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CreateUser = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        Status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="orgName != null">
+        OrgName = #{orgName,jdbcType=VARCHAR},
+      </if>
+      <if test="orgCode != null">
+        OrgCode = #{orgCode,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        Grade = #{grade,jdbcType=INTEGER},
+      </if>
+      <if test="sort != null">
+        Sort = #{sort,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.Organization">
+    update Organization
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+        CreateUser = #{createUser,jdbcType=VARCHAR},
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+        Status = #{status,jdbcType=INTEGER},
+        OrgName = #{orgName,jdbcType=VARCHAR},
+        OrgCode = #{orgCode,jdbcType=VARCHAR},
+        Grade = #{grade,jdbcType=INTEGER},
+        Sort = #{sort,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

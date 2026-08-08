@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.OneLiquidProcessMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.OneLiquidProcess">
+    <id column="OneLiquidProcess_Id" jdbcType="BIGINT" property="id" />
+    <result column="OneLiquidProcess_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="OneLiquidProcess_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="OneLiquidProcess_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="OneLiquidProcess_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="OneLiquidProcess_Status" jdbcType="INTEGER" property="status" />
+    <result column="OneLiquidProcess_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="OneLiquidProcess_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="OneLiquidProcess_WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="OneLiquidProcess_InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OneLiquidProcess_OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="OneLiquidProcess_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="OneLiquidProcess_VacuumBeforeInjection" jdbcType="VARCHAR" property="vacuumBeforeInjection" />
+    <result column="OneLiquidProcess_ElectrolyteContent" jdbcType="REAL" property="electrolyteContent" />
+    <result column="OneLiquidProcess_CellBeforeWeight" jdbcType="REAL" property="cellBeforeWeight" />
+    <result column="OneLiquidProcess_CellAfterWeight" jdbcType="REAL" property="cellAfterWeight" />
+    <result column="OneLiquidProcess_LiquidRate" jdbcType="REAL" property="liquidRate" />
+    <result column="OneLiquidProcess_HoldingTime" jdbcType="REAL" property="holdingTime" />
+    <result column="OneLiquidProcess_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="OneLiquidProcess_CupNo" jdbcType="VARCHAR" property="cupNo" />
+    <result column="OneLiquidProcess_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="OneLiquidProcess_WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="OneLiquidProcess_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="OneLiquidProcess_BnNo" jdbcType="VARCHAR" property="bnNo" />
+    <result column="OneLiquidProcess_WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="OneLiquidProcess_DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="OneLiquidProcess_Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="OneLiquidProcess_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="OneLiquidProcess_ProcessId" jdbcType="CHAR" property="processId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    OneLiquidProcess.Id as OneLiquidProcess_Id, OneLiquidProcess.CreateTime as OneLiquidProcess_CreateTime, 
+    OneLiquidProcess.`CreateUser` as `OneLiquidProcess_CreateUser`, OneLiquidProcess.LastModifyTime as OneLiquidProcess_LastModifyTime, 
+    OneLiquidProcess.LastModifyUser as OneLiquidProcess_LastModifyUser, OneLiquidProcess.`Status` as `OneLiquidProcess_Status`, 
+    OneLiquidProcess.LotNo as OneLiquidProcess_LotNo, OneLiquidProcess.CellType as OneLiquidProcess_CellType, 
+    OneLiquidProcess.WorkNo as OneLiquidProcess_WorkNo, OneLiquidProcess.InStation as OneLiquidProcess_InStation, 
+    OneLiquidProcess.OutStation as OneLiquidProcess_OutStation, OneLiquidProcess.CellBarCode as OneLiquidProcess_CellBarCode, 
+    OneLiquidProcess.VacuumBeforeInjection as OneLiquidProcess_VacuumBeforeInjection, 
+    OneLiquidProcess.ElectrolyteContent as OneLiquidProcess_ElectrolyteContent, OneLiquidProcess.CellBeforeWeight as OneLiquidProcess_CellBeforeWeight, 
+    OneLiquidProcess.CellAfterWeight as OneLiquidProcess_CellAfterWeight, OneLiquidProcess.LiquidRate as OneLiquidProcess_LiquidRate, 
+    OneLiquidProcess.HoldingTime as OneLiquidProcess_HoldingTime, OneLiquidProcess.ProcessName as OneLiquidProcess_ProcessName, 
+    OneLiquidProcess.CupNo as OneLiquidProcess_CupNo, OneLiquidProcess.CellState as OneLiquidProcess_CellState, 
+    OneLiquidProcess.WorkPeople as OneLiquidProcess_WorkPeople, OneLiquidProcess.DeviceNo as OneLiquidProcess_DeviceNo, 
+    OneLiquidProcess.BnNo as OneLiquidProcess_BnNo, OneLiquidProcess.WorkShift as OneLiquidProcess_WorkShift, 
+    OneLiquidProcess.DeviceState as OneLiquidProcess_DeviceState, OneLiquidProcess.Unit as OneLiquidProcess_Unit, 
+    OneLiquidProcess.LineId as OneLiquidProcess_LineId, OneLiquidProcess.ProcessId as OneLiquidProcess_ProcessId
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.lotNo != null and  requestData.lotNo != ""'>and LotNo = #{requestData.lotNo}</if>
+      <if test='requestData.workNo != null and  requestData.workNo!=""'>and WorkNo = #{requestData.workNo}</if>
+      <if test='requestData.cellType != null and  requestData.cellType!=""'>and CellType = #{requestData.cellType}</if>
+      <if test='requestData.cellBarCode != null and  requestData.cellBarCode!=""'>and CellBarCode = #{requestData.cellBarCode}</if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+      <if test="requestData.cellState != null or requestData.cellState == 0 ">and CellState = #{requestData.cellState}</if>
+    </where>
+  </sql>
+  <select id="getOneLiquidProcess" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from OneLiquidProcess
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getOneLiquidProcessTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from OneLiquidProcess
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from OneLiquidProcess OneLiquidProcess
+    where OneLiquidProcess.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from OneLiquidProcess
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OneLiquidProcess" useGeneratedKeys="true">
+    insert into OneLiquidProcess (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, LotNo, 
+      CellType, WorkNo, InStation, 
+      OutStation, CellBarCode, VacuumBeforeInjection, 
+      ElectrolyteContent, CellBeforeWeight, CellAfterWeight, 
+      LiquidRate, HoldingTime, ProcessName, 
+      CupNo, CellState, WorkPeople, 
+      DeviceNo, BnNo, WorkShift, 
+      DeviceState, Unit, LineId, 
+      ProcessId)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{lotNo,jdbcType=VARCHAR}, 
+      #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{vacuumBeforeInjection,jdbcType=VARCHAR}, 
+      #{electrolyteContent,jdbcType=REAL}, #{cellBeforeWeight,jdbcType=REAL}, #{cellAfterWeight,jdbcType=REAL}, 
+      #{liquidRate,jdbcType=REAL}, #{holdingTime,jdbcType=REAL}, #{processName,jdbcType=VARCHAR}, 
+      #{cupNo,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{bnNo,jdbcType=VARCHAR}, #{workShift,jdbcType=VARCHAR}, 
+      #{deviceState,jdbcType=INTEGER}, #{unit,jdbcType=VARCHAR}, #{lineId,jdbcType=BIGINT}, 
+      #{processId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.OneLiquidProcess" useGeneratedKeys="true">
+    insert into OneLiquidProcess
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        VacuumBeforeInjection,
+      </if>
+      <if test="electrolyteContent != null">
+        ElectrolyteContent,
+      </if>
+      <if test="cellBeforeWeight != null">
+        CellBeforeWeight,
+      </if>
+      <if test="cellAfterWeight != null">
+        CellAfterWeight,
+      </if>
+      <if test="liquidRate != null">
+        LiquidRate,
+      </if>
+      <if test="holdingTime != null">
+        HoldingTime,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="cupNo != null">
+        CupNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="bnNo != null">
+        BnNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      </if>
+      <if test="electrolyteContent != null">
+        #{electrolyteContent,jdbcType=REAL},
+      </if>
+      <if test="cellBeforeWeight != null">
+        #{cellBeforeWeight,jdbcType=REAL},
+      </if>
+      <if test="cellAfterWeight != null">
+        #{cellAfterWeight,jdbcType=REAL},
+      </if>
+      <if test="liquidRate != null">
+        #{liquidRate,jdbcType=REAL},
+      </if>
+      <if test="holdingTime != null">
+        #{holdingTime,jdbcType=REAL},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="cupNo != null">
+        #{cupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.OneLiquidProcess">
+    update OneLiquidProcess
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        VacuumBeforeInjection = #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      </if>
+      <if test="electrolyteContent != null">
+        ElectrolyteContent = #{electrolyteContent,jdbcType=REAL},
+      </if>
+      <if test="cellBeforeWeight != null">
+        CellBeforeWeight = #{cellBeforeWeight,jdbcType=REAL},
+      </if>
+      <if test="cellAfterWeight != null">
+        CellAfterWeight = #{cellAfterWeight,jdbcType=REAL},
+      </if>
+      <if test="liquidRate != null">
+        LiquidRate = #{liquidRate,jdbcType=REAL},
+      </if>
+      <if test="holdingTime != null">
+        HoldingTime = #{holdingTime,jdbcType=REAL},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="cupNo != null">
+        CupNo = #{cupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        BnNo = #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.OneLiquidProcess">
+    update OneLiquidProcess
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      VacuumBeforeInjection = #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      ElectrolyteContent = #{electrolyteContent,jdbcType=REAL},
+      CellBeforeWeight = #{cellBeforeWeight,jdbcType=REAL},
+      CellAfterWeight = #{cellAfterWeight,jdbcType=REAL},
+      LiquidRate = #{liquidRate,jdbcType=REAL},
+      HoldingTime = #{holdingTime,jdbcType=REAL},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      CupNo = #{cupNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      BnNo = #{bnNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      Unit = #{unit,jdbcType=VARCHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      ProcessId = #{processId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

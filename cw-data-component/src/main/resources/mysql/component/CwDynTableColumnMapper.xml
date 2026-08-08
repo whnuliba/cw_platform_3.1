@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwDynTableColumnMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwDynTableColumn">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="COLUMN_NAME" jdbcType="VARCHAR" property="columnName" />
+    <result column="COLUMN_COMMENTS" jdbcType="VARCHAR" property="columnComments" />
+    <result column="COLUMN_MAPPER" jdbcType="VARCHAR" property="columnMapper" />
+    <result column="COLUMN_TYPE" jdbcType="VARCHAR" property="columnType" />
+    <result column="COLUMN_LENGTH" jdbcType="INTEGER" property="columnLength" />
+    <result column="COLUMN_IS_NULL" jdbcType="CHAR" property="columnIsNull" />
+    <result column="COLUMN_DEFAULT" jdbcType="VARCHAR" property="columnDefault" />
+    <result column="COLUMN_JDBC_TYPE" jdbcType="VARCHAR" property="columnJdbcType" />
+    <result column="COLUMN_STATE" jdbcType="VARCHAR" property="columnState" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="COLUMN_CODE_TYPE" jdbcType="VARCHAR" property="columnCodeType" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="UDF8" jdbcType="VARCHAR" property="udf8" />
+    <result column="UDF9" jdbcType="VARCHAR" property="udf9" />
+    <result column="UDF10" jdbcType="VARCHAR" property="udf10" />
+    <result column="TABLE_ID" jdbcType="CHAR" property="tableId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, `COLUMN_NAME`, COLUMN_COMMENTS, COLUMN_MAPPER, COLUMN_TYPE, COLUMN_LENGTH, COLUMN_IS_NULL, 
+    COLUMN_DEFAULT, COLUMN_JDBC_TYPE, COLUMN_STATE, `STATUS`, CREATE_USER, CREATE_TIME, 
+    COLUMN_CODE_TYPE, UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, UDF7, UDF8, UDF9, UDF10, TABLE_ID
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_COLUMN
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByTabId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_COLUMN
+    where TABLE_ID = #{tableId,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByTableName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+      COL.ID, COL.`COLUMN_NAME`, COL.COLUMN_COMMENTS, COL.COLUMN_MAPPER, COL.COLUMN_TYPE, COL.COLUMN_LENGTH, COL.COLUMN_IS_NULL,
+      COL.COLUMN_DEFAULT, COL.COLUMN_JDBC_TYPE, COL.COLUMN_STATE, COL.`STATUS`, COL.CREATE_USER, COL.CREATE_TIME,
+      COL.COLUMN_CODE_TYPE, COL.UDF1, COL.UDF2, COL.UDF3, COL.UDF4, COL.UDF5, COL.UDF6, COL.UDF7, COL.UDF8, COL.UDF9, COL.UDF10, COL.TABLE_ID
+    from CW_DYN_TABLE_COLUMN COL
+      INNER JOIN CW_DYN_TABLE_NAME TAB ON TAB.ID = COL.TABLE_ID
+      INNER JOIN CW_DYN_TABLE_DATABASE db ON db.ID = TAB.DB_ID
+      INNER JOIN CW_DYN_TABLE_DATASOURCE ds ON ds.ID = db.DS_ID
+    where TAB.TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+        and ds.DS_NAME = #{dsName}
+        and db.DATABASE_NAME = #{databaseName}
+  </select>
+  <delete id="deleteByTabId" parameterType="java.lang.String">
+    delete from CW_DYN_TABLE_COLUMN
+    where TABLE_ID = #{tableId,jdbcType=CHAR}
+  </delete>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_DYN_TABLE_COLUMN
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwDynTableColumn">
+    insert into CW_DYN_TABLE_COLUMN (ID, `COLUMN_NAME`, COLUMN_COMMENTS, 
+      COLUMN_MAPPER, COLUMN_TYPE, COLUMN_LENGTH, 
+      COLUMN_IS_NULL, COLUMN_DEFAULT, COLUMN_JDBC_TYPE, 
+      COLUMN_STATE, `STATUS`, CREATE_USER, 
+      CREATE_TIME, COLUMN_CODE_TYPE, UDF1, 
+      UDF2, UDF3, UDF4, UDF5, 
+      UDF6, UDF7, UDF8, UDF9, 
+      UDF10, TABLE_ID)
+    values (#{id,jdbcType=CHAR}, #{columnName,jdbcType=VARCHAR}, #{columnComments,jdbcType=VARCHAR}, 
+      #{columnMapper,jdbcType=VARCHAR}, #{columnType,jdbcType=VARCHAR}, #{columnLength,jdbcType=INTEGER}, 
+      #{columnIsNull,jdbcType=CHAR}, #{columnDefault,jdbcType=VARCHAR}, #{columnJdbcType,jdbcType=VARCHAR}, 
+      #{columnState,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{createUser,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{columnCodeType,jdbcType=VARCHAR}, #{udf1,jdbcType=VARCHAR}, 
+      #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR}, #{udf5,jdbcType=VARCHAR}, 
+      #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR}, #{udf8,jdbcType=VARCHAR}, #{udf9,jdbcType=VARCHAR}, 
+      #{udf10,jdbcType=VARCHAR}, #{tableId,jdbcType=CHAR})
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.cw.data.component.model.CwDynTableColumn">
+    insert into CW_DYN_TABLE_COLUMN (ID, `COLUMN_NAME`, COLUMN_COMMENTS,
+                                     COLUMN_MAPPER, COLUMN_TYPE, COLUMN_LENGTH,
+                                     COLUMN_IS_NULL, COLUMN_DEFAULT, COLUMN_JDBC_TYPE,
+                                     COLUMN_STATE, `STATUS`, CREATE_USER,
+                                     CREATE_TIME, COLUMN_CODE_TYPE, UDF1,
+                                     UDF2, UDF3, UDF4, UDF5,
+                                     UDF6, UDF7, UDF8, UDF9,
+                                     UDF10, TABLE_ID)
+    values 
+      <foreach collection="list" index="index" item="item" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.columnName,jdbcType=VARCHAR}, #{item.columnComments,jdbcType=VARCHAR},
+            #{item.columnMapper,jdbcType=VARCHAR}, #{item.columnType,jdbcType=VARCHAR}, #{item.columnLength,jdbcType=INTEGER},
+            #{item.columnIsNull,jdbcType=CHAR}, #{item.columnDefault,jdbcType=VARCHAR}, #{item.columnJdbcType,jdbcType=VARCHAR},
+            #{item.columnState,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.createTime,jdbcType=TIMESTAMP}, #{item.columnCodeType,jdbcType=VARCHAR}, #{item.udf1,jdbcType=VARCHAR},
+            #{item.udf2,jdbcType=VARCHAR}, #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR}, #{item.udf5,jdbcType=VARCHAR},
+            #{item.udf6,jdbcType=VARCHAR}, #{item.udf7,jdbcType=VARCHAR}, #{item.udf8,jdbcType=VARCHAR}, #{item.udf9,jdbcType=VARCHAR},
+            #{item.udf10,jdbcType=VARCHAR}, #{item.tableId,jdbcType=CHAR})
+      </foreach>
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwDynTableColumn">
+    insert into CW_DYN_TABLE_COLUMN
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="columnName != null">
+        `COLUMN_NAME`,
+      </if>
+      <if test="columnComments != null">
+        COLUMN_COMMENTS,
+      </if>
+      <if test="columnMapper != null">
+        COLUMN_MAPPER,
+      </if>
+      <if test="columnType != null">
+        COLUMN_TYPE,
+      </if>
+      <if test="columnLength != null">
+        COLUMN_LENGTH,
+      </if>
+      <if test="columnIsNull != null">
+        COLUMN_IS_NULL,
+      </if>
+      <if test="columnDefault != null">
+        COLUMN_DEFAULT,
+      </if>
+      <if test="columnJdbcType != null">
+        COLUMN_JDBC_TYPE,
+      </if>
+      <if test="columnState != null">
+        COLUMN_STATE,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="columnCodeType != null">
+        COLUMN_CODE_TYPE,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+      <if test="udf8 != null">
+        UDF8,
+      </if>
+      <if test="udf9 != null">
+        UDF9,
+      </if>
+      <if test="udf10 != null">
+        UDF10,
+      </if>
+      <if test="tableId != null">
+        TABLE_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="columnName != null">
+        #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnComments != null">
+        #{columnComments,jdbcType=VARCHAR},
+      </if>
+      <if test="columnMapper != null">
+        #{columnMapper,jdbcType=VARCHAR},
+      </if>
+      <if test="columnType != null">
+        #{columnType,jdbcType=VARCHAR},
+      </if>
+      <if test="columnLength != null">
+        #{columnLength,jdbcType=INTEGER},
+      </if>
+      <if test="columnIsNull != null">
+        #{columnIsNull,jdbcType=CHAR},
+      </if>
+      <if test="columnDefault != null">
+        #{columnDefault,jdbcType=VARCHAR},
+      </if>
+      <if test="columnJdbcType != null">
+        #{columnJdbcType,jdbcType=VARCHAR},
+      </if>
+      <if test="columnState != null">
+        #{columnState,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="columnCodeType != null">
+        #{columnCodeType,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="udf8 != null">
+        #{udf8,jdbcType=VARCHAR},
+      </if>
+      <if test="udf9 != null">
+        #{udf9,jdbcType=VARCHAR},
+      </if>
+      <if test="udf10 != null">
+        #{udf10,jdbcType=VARCHAR},
+      </if>
+      <if test="tableId != null">
+        #{tableId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwDynTableColumn">
+    update CW_DYN_TABLE_COLUMN
+    <set>
+      <if test="columnName != null">
+        `COLUMN_NAME` = #{columnName,jdbcType=VARCHAR},
+      </if>
+      <if test="columnComments != null">
+        COLUMN_COMMENTS = #{columnComments,jdbcType=VARCHAR},
+      </if>
+      <if test="columnMapper != null">
+        COLUMN_MAPPER = #{columnMapper,jdbcType=VARCHAR},
+      </if>
+      <if test="columnType != null">
+        COLUMN_TYPE = #{columnType,jdbcType=VARCHAR},
+      </if>
+      <if test="columnLength != null">
+        COLUMN_LENGTH = #{columnLength,jdbcType=INTEGER},
+      </if>
+      <if test="columnIsNull != null">
+        COLUMN_IS_NULL = #{columnIsNull,jdbcType=CHAR},
+      </if>
+      <if test="columnDefault != null">
+        COLUMN_DEFAULT = #{columnDefault,jdbcType=VARCHAR},
+      </if>
+      <if test="columnJdbcType != null">
+        COLUMN_JDBC_TYPE = #{columnJdbcType,jdbcType=VARCHAR},
+      </if>
+      <if test="columnState != null">
+        COLUMN_STATE = #{columnState,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="columnCodeType != null">
+        COLUMN_CODE_TYPE = #{columnCodeType,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="udf8 != null">
+        UDF8 = #{udf8,jdbcType=VARCHAR},
+      </if>
+      <if test="udf9 != null">
+        UDF9 = #{udf9,jdbcType=VARCHAR},
+      </if>
+      <if test="udf10 != null">
+        UDF10 = #{udf10,jdbcType=VARCHAR},
+      </if>
+      <if test="tableId != null">
+        TABLE_ID = #{tableId,jdbcType=CHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwDynTableColumn">
+    update CW_DYN_TABLE_COLUMN
+    set `COLUMN_NAME` = #{columnName,jdbcType=VARCHAR},
+      COLUMN_COMMENTS = #{columnComments,jdbcType=VARCHAR},
+      COLUMN_MAPPER = #{columnMapper,jdbcType=VARCHAR},
+      COLUMN_TYPE = #{columnType,jdbcType=VARCHAR},
+      COLUMN_LENGTH = #{columnLength,jdbcType=INTEGER},
+      COLUMN_IS_NULL = #{columnIsNull,jdbcType=CHAR},
+      COLUMN_DEFAULT = #{columnDefault,jdbcType=VARCHAR},
+      COLUMN_JDBC_TYPE = #{columnJdbcType,jdbcType=VARCHAR},
+      COLUMN_STATE = #{columnState,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      COLUMN_CODE_TYPE = #{columnCodeType,jdbcType=VARCHAR},
+      UDF1 = #{udf1,jdbcType=VARCHAR},
+      UDF2 = #{udf2,jdbcType=VARCHAR},
+      UDF3 = #{udf3,jdbcType=VARCHAR},
+      UDF4 = #{udf4,jdbcType=VARCHAR},
+      UDF5 = #{udf5,jdbcType=VARCHAR},
+      UDF6 = #{udf6,jdbcType=VARCHAR},
+      UDF7 = #{udf7,jdbcType=VARCHAR},
+      UDF8 = #{udf8,jdbcType=VARCHAR},
+      UDF9 = #{udf9,jdbcType=VARCHAR},
+      UDF10 = #{udf10,jdbcType=VARCHAR},
+      TABLE_ID = #{tableId,jdbcType=CHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

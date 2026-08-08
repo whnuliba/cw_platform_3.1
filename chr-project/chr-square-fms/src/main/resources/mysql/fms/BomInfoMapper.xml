@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.BomInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.BomInfo">
+    <id column="BomInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="BomInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="BomInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="BomInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="BomInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="BomInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="BomInfo_BomName" jdbcType="CHAR" property="bomName" />
+    <result column="BomInfo_BomRevision" jdbcType="CHAR" property="bomRevision" />
+    <result column="BomInfo_BomTypeName" jdbcType="CHAR" property="bomTypeName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    BomInfo.Id as BomInfo_Id, BomInfo.CreateTime as BomInfo_CreateTime, BomInfo.`CreateUser` as `BomInfo_CreateUser`, 
+    BomInfo.LastModifyTime as BomInfo_LastModifyTime, BomInfo.LastModifyUser as BomInfo_LastModifyUser, 
+    BomInfo.`Status` as `BomInfo_Status`, BomInfo.BomName as BomInfo_BomName, BomInfo.BomRevision as BomInfo_BomRevision, 
+    BomInfo.BomTypeName as BomInfo_BomTypeName
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from BomInfo BomInfo
+    where BomInfo.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.bomName != null'>and BomInfo.BomName like concat(#{requestData.bomName},'%')</if>
+      <if test='requestData.bomRevision != null'>and BomInfo.BomRevision like concat(#{requestData.bomRevision},'%')</if>
+      <if test='requestData.bomTypeName != null'>and BomInfo.BomTypeName like concat(#{requestData.bomTypeName},'%')</if>
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List" />
+    from BomInfo BomInfo
+    <include refid="whereSql"></include>
+     limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="java.lang.Integer">
+    select
+    count(1)
+    from BomInfo BomInfo
+    <include refid="whereSql"></include>
+  </select>
+
+
+  <select id="selectByBomName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from BomInfo BomInfo
+    where BomInfo.BomName = #{bomName,jdbcType=VARCHAR} AND BomInfo.BomRevision = #{bomRevision,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from BomInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomInfo" useGeneratedKeys="true">
+    insert into BomInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, BomName, 
+      BomRevision, BomTypeName)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{bomName,jdbcType=CHAR}, 
+      #{bomRevision,jdbcType=CHAR}, #{bomTypeName,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomInfo" useGeneratedKeys="true">
+    insert into BomInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="bomName != null">
+        BomName,
+      </if>
+      <if test="bomRevision != null">
+        BomRevision,
+      </if>
+      <if test="bomTypeName != null">
+        BomTypeName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bomName != null">
+        #{bomName,jdbcType=CHAR},
+      </if>
+      <if test="bomRevision != null">
+        #{bomRevision,jdbcType=CHAR},
+      </if>
+      <if test="bomTypeName != null">
+        #{bomTypeName,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.BomInfo">
+    update BomInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bomName != null">
+        BomName = #{bomName,jdbcType=CHAR},
+      </if>
+      <if test="bomRevision != null">
+        BomRevision = #{bomRevision,jdbcType=CHAR},
+      </if>
+      <if test="bomTypeName != null">
+        BomTypeName = #{bomTypeName,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.BomInfo">
+    update BomInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      BomName = #{bomName,jdbcType=CHAR},
+      BomRevision = #{bomRevision,jdbcType=CHAR},
+      BomTypeName = #{bomTypeName,jdbcType=CHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

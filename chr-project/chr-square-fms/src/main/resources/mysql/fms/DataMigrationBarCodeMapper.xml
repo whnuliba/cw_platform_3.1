@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DataMigrationBarCodeMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DataMigrationBarCode">
+    <id column="Sequence" jdbcType="INTEGER" property="sequence" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="OfflineTime" jdbcType="TIMESTAMP" property="offlineTime" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    `Sequence`, CreateTime, OfflineTime, `Status`, CellBarCode
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DataMigrationBarCode
+    where `Sequence` = #{sequence,jdbcType=INTEGER}
+  </select>
+
+  <select id="queryArchiveCreateByDateTime" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from DataMigrationBarCode
+    WHERE OfflineTime <![CDATA[<=]]> #{offlineTime,jdbcType=TIMESTAMP} and Status in
+    <foreach collection="list" separator="," item="item" open="(" index="index" close=")">
+      #{item}
+    </foreach>
+    Limit 0,48
+  </select>
+
+  <update id="updateArchiveStateBySequence" parameterType="Object">
+    update DataMigrationBarCode set Status =   #{status,jdbcType=INTEGER}
+    where  Sequence in
+    <foreach collection="list" close=")" index="index" open="(" item="item" separator=",">
+      #{item,jdbcType=INTEGER}
+    </foreach>
+    and  Status in
+    <foreach collection="state" close=")" index="index" open="(" item="item" separator=",">
+      #{item,jdbcType=INTEGER}
+    </foreach>
+  </update>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from DataMigrationBarCode
+    where `Sequence` = #{sequence,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteArchiveByCellBarCodes" parameterType="list">
+    delete from DataMigrationBarCode where
+    CellBarCode in
+    <foreach collection="list" item="item" index="index" open="(" close=")" separator=",">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </delete>
+  <insert id="insert" keyColumn="Sequence" keyProperty="sequence" parameterType="com.chr.project.square.fms.entity.DataMigrationBarCode" useGeneratedKeys="true">
+    insert into DataMigrationBarCode (CreateTime, OfflineTime, `Status`,
+      CellBarCode)
+    values (#{createTime,jdbcType=TIMESTAMP}, #{offlineTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{cellBarCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="replaceInsert" keyColumn="Sequence" keyProperty="sequence" parameterType="com.chr.project.square.fms.entity.DataMigrationBarCode" >
+    REPLACE INTO  DataMigrationBarCode (CreateTime, OfflineTime, `Status`,
+      CellBarCode)
+    values (#{createTime,jdbcType=TIMESTAMP}, #{offlineTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{cellBarCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Sequence" keyProperty="sequence" parameterType="com.chr.project.square.fms.entity.DataMigrationBarCode" useGeneratedKeys="true">
+    insert into DataMigrationBarCode
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="offlineTime != null">
+        OfflineTime,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="offlineTime != null">
+        #{offlineTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DataMigrationBarCode">
+    update DataMigrationBarCode
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="offlineTime != null">
+        OfflineTime = #{offlineTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where `Sequence` = #{sequence,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DataMigrationBarCode">
+    update DataMigrationBarCode
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      OfflineTime = #{offlineTime,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+    where `Sequence` = #{sequence,jdbcType=INTEGER}
+  </update>
+</mapper>

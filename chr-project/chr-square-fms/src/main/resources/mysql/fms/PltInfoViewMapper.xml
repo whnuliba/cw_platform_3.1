@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.PltInfoViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.PltInfoView">
+    <id column="PltInfoView_Id" jdbcType="BIGINT" property="id" />
+    <result column="PltInfoView_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="PltInfoView_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="PltInfoView_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="PltInfoView_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="PltInfoView_Status" jdbcType="INTEGER" property="status" />
+    <result column="PltInfoView_TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="PltInfoView_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="PltInfoView_TrayType" jdbcType="VARCHAR" property="trayType" />
+    <result column="PltInfoView_NextProcessId" jdbcType="CHAR" property="nextProcessId" />
+    <result column="PltInfoView_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="PltInfoView_OrderId" jdbcType="VARCHAR" property="orderId" />
+    <result column="PltInfoView_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="PltInfoView_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="PltInfoView_NextProcessCode" jdbcType="VARCHAR" property="nextProcessCode" />
+    <result column="PltInfoView_NextProcessName" jdbcType="VARCHAR" property="nextProcessName" />
+    <result column="PltInfoView_ActId" jdbcType="CHAR" property="actId" />
+    <result column="PltInfoView_CellNumber" jdbcType="INTEGER" property="cellNumber" />
+    <result column="PltInfoView_Length" jdbcType="INTEGER" property="length" />
+    <result column="PltInfoView_Width" jdbcType="INTEGER" property="width" />
+    <result column="PltInfoView_CellTypeId" jdbcType="BIGINT" property="cellTypeId" />
+
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    PltInfoView.Id as PltInfoView_Id, PltInfoView.CreateTime as PltInfoView_CreateTime,
+    PltInfoView.`CreateUser` as `PltInfoView_CreateUser`, PltInfoView.LastModifyTime as PltInfoView_LastModifyTime,
+    PltInfoView.LastModifyUser as PltInfoView_LastModifyUser, PltInfoView.`Status` as `PltInfoView_Status`,
+    PltInfoView.TrayId as PltInfoView_TrayId, PltInfoView.TrayNo as PltInfoView_TrayNo,
+    PltInfoView.TrayType as PltInfoView_TrayType, PltInfoView.NextProcessId as PltInfoView_NextProcessId,
+    PltInfoView.ProcessId as PltInfoView_ProcessId, PltInfoView.OrderId as PltInfoView_OrderId,
+    PltInfoView.ProcessCode as PltInfoView_ProcessCode, PltInfoView.ProcessName as PltInfoView_ProcessName,
+    PltInfoView.NextProcessCode as PltInfoView_NextProcessCode, PltInfoView.NextProcessName as PltInfoView_NextProcessName,
+    PltInfoView.ActId as PltInfoView_ActId,
+    PltInfoView.CellNumber as PltInfoView_CellNumber,
+    PltInfoView.Length as PltInfoView_Length,
+    PltInfoView.Width as PltInfoView_Width,PltInfoView.CellTypeId as PltInfoView_CellTypeId
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.trayType != null and  requestData.trayType!=""'>and TrayType = #{requestData.trayType}</if>
+      <if test='requestData.trayNo != null and  requestData.trayNo!=""'>and TrayNo = #{requestData.trayNo}</if>
+      <if test='requestData.processId != null and  requestData.processId!=""'>and ProcessId = #{requestData.processId}</if>
+    </where>
+  </sql>
+  <select id="getPlts" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from PltInfoView PltInfoView
+    <include refid="Where_page"/>
+    order by CreateTime Desc
+    limit #{left},#{right}
+  </select>
+  <select id="getPltTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from PltInfoView PltInfoView
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from PltInfoView PltInfoView
+    where PltInfoView.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectPltViewByTrayNo" parameterType="String">
+    select
+    <include refid="Base_Column_List" />
+    from PltInfoView PltInfoView
+    where PltInfoView.TrayNo = #{trayNo,jdbcType=VARCHAR}
+
+  </select>
+</mapper>

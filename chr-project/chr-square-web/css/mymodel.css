@@ -1,0 +1,27 @@
+.layui-form-label {
+    padding: 4px 10px !important;
+    font-size: 12px;
+    width: 180px;
+}
+.layui-input, .layui-select, .layui-textarea {
+    height: 25px !important;
+    background-color: #fff;
+    color: rgba(0,0,0,.85);
+}
+.layui-input-block {
+    margin-left: 200px !important;
+}
+.magb15 {
+     margin-bottom: 2px !important;
+}
+.layui-table-view .layui-table td, .layui-table-view .layui-table th {
+    padding: 2px 0 !important;
+}
+
+.layui-form-select dl {
+
+}
+.layui-form-select dl dd, .layui-form-select dl dt {
+    padding: 0 10px;
+    line-height: 30px;
+}

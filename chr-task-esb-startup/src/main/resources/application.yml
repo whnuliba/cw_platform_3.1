@@ -1,0 +1,194 @@
+server:
+  port: 8803
+  servlet:
+    context-path: /@saas.application.name@
+  max-http-header-size: 10000000
+  debug: true
+hpc:
+  tcp:
+    port: 28083
+file:
+  ftp:
+    enable: true
+    user: administrator
+    password: wh7842659031
+    host: 10.3.8.63
+    timeout: 300000
+    port: 21
+    rootPath: root
+mybatis:
+  mapper-locations:
+    # - classpath*:sqlserver/*/*Mapper.xml
+    - classpath*:mysql/*/*Mapper.xml
+  type-aliases-package: com.chr.**.mapper
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+spring:
+  application:
+    name: @saas.application.name@
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 512MB
+    main:
+  allow-circular-references: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    master:
+      password: @c.mes.task.mysql1.password@
+      url: @c.mes.task.mysql1.url@
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: @c.mes.task.mysql1.username@
+      #druid数据源专有配置
+      initialSize: 5
+      minIdle: 5
+      maxActive: 20
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      poolPreparedStatements: true
+      #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+      #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+      #则导入log4j 依赖就行
+      #filters: stat,wall,log4j
+      maxPoolPreparedStatementPerConnectionSize: 20
+      useGlobalDataSourceStat: true
+      connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+    cluster:
+      - key: c-mes-mdm
+        password: @c.mes.task.mysql3.password@
+        url: @c.mes.task.mysql3.url@
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        type: com.alibaba.druid.pool.DruidDataSource
+        username: @c.mes.task.mysql3.username@
+        #druid数据源专有配置
+        initialSize: 5
+        minIdle: 5
+        maxActive: 20
+        maxWait: 60000
+        timeBetweenEvictionRunsMillis: 60000
+        minEvictableIdleTimeMillis: 300000
+        validationQuery: SELECT 1
+        testWhileIdle: true
+        testOnBorrow: false
+        testOnReturn: false
+        poolPreparedStatements: true
+        #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+        #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+        #则导入log4j 依赖就行
+        #filters: stat,wall,log4j
+        maxPoolPreparedStatementPerConnectionSize: 20
+        useGlobalDataSourceStat: true
+        connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+      - key: c-mes-task
+        password: @c.mes.task.mysql2.password@
+        url: @c.mes.task.mysql2.url@
+        idle-timeout: 20000
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        type: com.alibaba.druid.pool.DruidDataSource
+        username: @c.mes.task.mysql2.username@
+        #druid数据源专有配置
+        initialSize: 5
+        minIdle: 5
+        maxActive: 20
+        maxWait: 60000
+        timeBetweenEvictionRunsMillis: 60000
+        minEvictableIdleTimeMillis: 300000
+        validationQuery: SELECT 1
+        testWhileIdle: true
+        testOnBorrow: false
+        testOnReturn: false
+        poolPreparedStatements: true
+        #配置监控统计拦截的filters，stat：监控统计、log4j：日志记录、wall：防御sql注入
+        #如果允许报错，java.lang.ClassNotFoundException: org.apache.Log4j.Properity
+        #则导入log4j 依赖就行
+        #filters: stat,wall,log4j
+        maxPoolPreparedStatementPerConnectionSize: 20
+        useGlobalDataSourceStat: true
+        connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+  thymeleaf:
+    mode: LEGACYHTML5
+    encoding: UTF-8
+    cache: false
+    servlet:
+      content-type: text/html
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  redis:
+    host: @c.mes.task.redis.ip@
+    port: @c.mes.task.redis.port@
+    database: 2
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+    redisson:
+      file: classpath:redisson.yml
+report:
+  path: @c.mes.task.log.path@
+
+sso:
+  secret: www.chr-group.net
+  url: @c.mes.auth.url@
+  antmatchers:
+    - /authentication/request
+    - /favicon.ico
+    - /code/image
+    - /swagger-ui.html
+    - /v2/**
+    - /v3/**
+    - /swagger-resources/configuration/ui
+    - /swagger-resources
+    - /swagger-resources/configuration/security
+    - /webjars/**
+    - /csrf
+    - /mydemo/**
+    - /*/guest/**
+    - /v3/api-docs/**
+    - /springdoc/**
+    - /constant/**
+    - /esb/api/result
+    - /v3/api-docs/**
+    - /springdoc/**
+    - /esb/api/result
+    - /bus/ws/result
+    - /doc.html
+springdoc:
+  swagger-ui:
+    path: /springdoc/docs.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+logging:
+  config: classpath:log4j2-spring.xml
+  file:
+    path: @c.mes.task.log.path@
+RSA:
+  privateKey: MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAJM/VGFtMRw1xoGCHB5LaZ+JfNXYhuoUEwLUVoq7Tn01MwtWMqFwd6LmBUyGw5LbNY/oLTvpAsXl1v2iWUSPJKZi2vtTQUvwf7Js1XsgSb4kvSu8xdDqSrTMZ0+a/GC1WcIXOG0o+scJ7o7ZDd7K4GQ5N2N33YrgujSWkxUe8zoPAgMBAAECgYB/aaxVRYvaUjn7tJ8qI6047FpGHL/ZaxdsOlrMXvmy5EbQB312LoCHR6zMJEy1FdQKOyhxD9ZjcdePz1yZM5fMw0z14haxjDV1OOmEf86zNcT2C7EOEmcC3kqcjYB/vv/9UWGiHJgQlexgwTB84q44szO1DVe5pOW3IVzNuWmZ2QJBANxCCq5z0RTMz6oCBsWwSM4ccTl6aGyNMx8r1TsiJrI2hjdqHY0pdfzuIG/oKiuggKAzxhjpaYimTHsAglx0mU0CQQCrJEgDR4CdRVX/8QDKoRnXSK2we2Q2zp1LLPTQiHQ0GcQZjqcoUIqmAjhsBZO+bLbOH2rAi1KIhfkmE9txb1LLAkEAkjPMP0xlZrckySabNDH1wcqjZZHZKuT3ICPKYHwkz3rd0H7Bqufwh7nREjc7dsYNW0nCntqg0LICZktKPPCwqQJBAIWodTFSc2jgULTtlK+rt9HBqhytkWuYW5Htj1kZaJ+UC+nl1jiPBml2THhYtrU+lFpQgP/VD2UeNKH/Wh+yUJcCQH6sMp0BqYAdjUmFzXciXRsMtsi912Con05QZnpfIDE1PycbemZHAzVlS/6FwDJjDjl6b6oT4sGTHCisLF+R8Zc=
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCTP1RhbTEcNcaBghweS2mfiXzV2IbqFBMC1FaKu059NTMLVjKhcHei5gVMhsOS2zWP6C076QLF5db9ollEjySmYtr7U0FL8H+ybNV7IEm+JL0rvMXQ6kq0zGdPmvxgtVnCFzhtKPrHCe6O2Q3eyuBkOTdjd92K4Lo0lpMVHvM6DwIDAQAB
+
+ext-datasource-code: bak-mes-task
+redis-datasource-code: redis-custom-source
+cxf:
+  path: /bus/ws/

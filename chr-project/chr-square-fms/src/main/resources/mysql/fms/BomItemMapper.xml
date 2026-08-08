@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.BomItemMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.BomItem">
+    <id column="BomItem_Id" jdbcType="CHAR" property="id" />
+    <result column="BomItem_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="BomItem_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="BomItem_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="BomItem_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="BomItem_Status" jdbcType="INTEGER" property="status" />
+    <result column="BomItem_ProductName" jdbcType="VARCHAR" property="productName" />
+    <result column="BomItem_ProductRevision" jdbcType="VARCHAR" property="productRevision" />
+    <result column="BomItem_SpecName" jdbcType="VARCHAR" property="specName" />
+    <result column="BomItem_SpecRevision" jdbcType="VARCHAR" property="specRevision" />
+    <result column="BomItem_IssueControl" jdbcType="VARCHAR" property="issueControl" />
+    <result column="BomItem_QuantityRequired" jdbcType="DECIMAL" property="quantityRequired" />
+    <result column="BomItem_UomName" jdbcType="VARCHAR" property="uomName" />
+    <result column="BomItem_BomId" jdbcType="CHAR" property="bomId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    BomItem.Id as BomItem_Id, BomItem.CreateTime as BomItem_CreateTime, BomItem.`CreateUser` as `BomItem_CreateUser`, 
+    BomItem.LastModifyTime as BomItem_LastModifyTime, BomItem.LastModifyUser as BomItem_LastModifyUser, 
+    BomItem.`Status` as `BomItem_Status`, BomItem.ProductName as BomItem_ProductName, 
+    BomItem.ProductRevision as BomItem_ProductRevision, BomItem.SpecName as BomItem_SpecName, 
+    BomItem.SpecRevision as BomItem_SpecRevision, BomItem.IssueControl as BomItem_IssueControl, 
+    BomItem.QuantityRequired as BomItem_QuantityRequired, BomItem.UomName as BomItem_UomName, 
+    BomItem.BomId as BomItem_BomId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from BomItem BomItem
+    where BomItem.Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from BomItem
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+  <select id="getDataByBomId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from BomItem BomItem
+    where BomItem.BomId = #{bomId,jdbcType=CHAR}
+  </select>
+
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.entity.PointsForResult">
+    insert into BomItem (Id,CreateTime, `CreateUser`, LastModifyTime,
+    LastModifyUser, `Status`, ProductName,
+    ProductRevision, SpecName, SpecRevision,
+    IssueControl, QuantityRequired, UomName,
+    BomId)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=CHAR},#{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.productName,jdbcType=VARCHAR},
+      #{item.productRevision,jdbcType=VARCHAR}, #{item.specName,jdbcType=VARCHAR}, #{item.specRevision,jdbcType=VARCHAR},
+      #{item.issueControl,jdbcType=VARCHAR}, #{item.quantityRequired,jdbcType=DECIMAL}, #{item.uomName,jdbcType=VARCHAR},
+      #{item.bomId,jdbcType=CHAR})
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomItem" useGeneratedKeys="true">
+    insert into BomItem (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, ProductName, 
+      ProductRevision, SpecName, SpecRevision, 
+      IssueControl, QuantityRequired, UomName, 
+      BomId)
+    values ( #{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{productName,jdbcType=VARCHAR}, 
+      #{productRevision,jdbcType=VARCHAR}, #{specName,jdbcType=VARCHAR}, #{specRevision,jdbcType=VARCHAR}, 
+      #{issueControl,jdbcType=VARCHAR}, #{quantityRequired,jdbcType=DECIMAL}, #{uomName,jdbcType=VARCHAR}, 
+      #{bomId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomItem" useGeneratedKeys="true">
+    insert into BomItem
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="productName != null">
+        ProductName,
+      </if>
+      <if test="productRevision != null">
+        ProductRevision,
+      </if>
+      <if test="specName != null">
+        SpecName,
+      </if>
+      <if test="specRevision != null">
+        SpecRevision,
+      </if>
+      <if test="issueControl != null">
+        IssueControl,
+      </if>
+      <if test="quantityRequired != null">
+        QuantityRequired,
+      </if>
+      <if test="uomName != null">
+        UomName,
+      </if>
+      <if test="bomId != null">
+        BomId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="specName != null">
+        #{specName,jdbcType=VARCHAR},
+      </if>
+      <if test="specRevision != null">
+        #{specRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="issueControl != null">
+        #{issueControl,jdbcType=VARCHAR},
+      </if>
+      <if test="quantityRequired != null">
+        #{quantityRequired,jdbcType=DECIMAL},
+      </if>
+      <if test="uomName != null">
+        #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="bomId != null">
+        #{bomId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.BomItem">
+    update BomItem
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="productName != null">
+        ProductName = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="specName != null">
+        SpecName = #{specName,jdbcType=VARCHAR},
+      </if>
+      <if test="specRevision != null">
+        SpecRevision = #{specRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="issueControl != null">
+        IssueControl = #{issueControl,jdbcType=VARCHAR},
+      </if>
+      <if test="quantityRequired != null">
+        QuantityRequired = #{quantityRequired,jdbcType=DECIMAL},
+      </if>
+      <if test="uomName != null">
+        UomName = #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="bomId != null">
+        BomId = #{bomId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.BomItem">
+    update BomItem
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProductName = #{productName,jdbcType=VARCHAR},
+      ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      SpecName = #{specName,jdbcType=VARCHAR},
+      SpecRevision = #{specRevision,jdbcType=VARCHAR},
+      IssueControl = #{issueControl,jdbcType=VARCHAR},
+      QuantityRequired = #{quantityRequired,jdbcType=DECIMAL},
+      UomName = #{uomName,jdbcType=VARCHAR},
+      BomId = #{bomId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

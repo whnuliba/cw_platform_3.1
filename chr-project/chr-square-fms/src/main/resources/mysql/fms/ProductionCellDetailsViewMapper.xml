@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.ProductionCellDetailsViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.ProductionCellDetailsView">
+    <id column="ProductionCellDetailsView_Id" jdbcType="CHAR" property="id" />
+    <result column="ProductionCellDetailsView_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProductionCellDetailsView_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProductionCellDetailsView_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ProductionCellDetailsView_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ProductionCellDetailsView_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProductionCellDetailsView_OrderId" jdbcType="CHAR" property="orderId" />
+    <result column="ProductionCellDetailsView_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="ProductionCellDetailsView_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="ProductionCellDetailsView_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="ProductionCellDetailsView_CellTypeId" jdbcType="CHAR" property="cellTypeId" />
+    <result column="ProductionCellDetailsView_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="ProductionCellDetailsView_LineId" jdbcType="CHAR" property="lineId" />
+    <result column="ProductionCellDetailsView_StopProcessId" jdbcType="CHAR" property="stopProcessId" />
+    <result column="ProductionCellDetailsView_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="ProductionCellDetailsView_LineState" jdbcType="INTEGER" property="lineState" />
+    <result column="ProductionCellDetailsView_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ProductionCellDetailsView_TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="ProductionCellDetailsView_Channel" jdbcType="INTEGER" property="channel" />
+    <result column="ProductionCellDetailsView_FirstInjectWeight" jdbcType="DECIMAL" property="firstInjectWeight" />
+    <result column="ProductionCellDetailsView_Reason" jdbcType="VARCHAR" property="reason" />
+    <result column="ProductionCellDetailsView_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="ProductionCellDetailsView_L2InStation" jdbcType="TIMESTAMP" property="l2InStation" />
+    <result column="ProductionCellDetailsView_L2OutStation" jdbcType="TIMESTAMP" property="l2OutStation" />
+    <result column="ProductionCellDetailsView_L2CellState" jdbcType="INTEGER" property="l2CellState" />
+    <result column="ProductionCellDetailsView_L2LiquidRate" jdbcType="REAL" property="l2LiquidRate" />
+    <result column="ProductionCellDetailsView_PFRInStation" jdbcType="TIMESTAMP" property="PFRInStation" />
+    <result column="ProductionCellDetailsView_PFROutStation" jdbcType="TIMESTAMP" property="PFROutStation" />
+    <result column="ProductionCellDetailsView_PFRCellState" jdbcType="INTEGER" property="PFRCellState" />
+    <result column="ProductionCellDetailsView_PFRTotalCapacity" jdbcType="DECIMAL" property="PFRTotalCapacity" />
+    <result column="ProductionCellDetailsView_PFREndVoltage" jdbcType="DECIMAL" property="PFREndVoltage" />
+    <result column="ProductionCellDetailsView_OCV1InStation" jdbcType="TIMESTAMP" property="OCV1InStation" />
+    <result column="ProductionCellDetailsView_OCV1OutStation" jdbcType="TIMESTAMP" property="OCV1OutStation" />
+    <result column="ProductionCellDetailsView_OCV1CellState" jdbcType="INTEGER" property="OCV1CellState" />
+    <result column="ProductionCellDetailsView_OCV1" jdbcType="DECIMAL" property="OCV1" />
+    <result column="ProductionCellDetailsView_OCV1IMP" jdbcType="DECIMAL" property="OCV1IMP" />
+    <result column="ProductionCellDetailsView_OCV2InStation" jdbcType="TIMESTAMP" property="OCV2InStation" />
+    <result column="ProductionCellDetailsView_OCV2OutStation" jdbcType="TIMESTAMP" property="OCV2OutStation" />
+    <result column="ProductionCellDetailsView_OCV2CellState" jdbcType="INTEGER" property="OCV2CellState" />
+    <result column="ProductionCellDetailsView_OCV2" jdbcType="DECIMAL" property="OCV2" />
+    <result column="ProductionCellDetailsView_OCV2IMP" jdbcType="DECIMAL" property="OCV2IMP" />
+    <result column="ProductionCellDetailsView_OCV3InStation" jdbcType="TIMESTAMP" property="OCV3InStation" />
+    <result column="ProductionCellDetailsView_OCV3OutStation" jdbcType="TIMESTAMP" property="OCV3OutStation" />
+    <result column="ProductionCellDetailsView_OCV3CellState" jdbcType="INTEGER" property="OCV3CellState" />
+    <result column="ProductionCellDetailsView_OCV3" jdbcType="DECIMAL" property="OCV3" />
+    <result column="ProductionCellDetailsView_OCV3IMP" jdbcType="DECIMAL" property="OCV3IMP" />
+    <result column="ProductionCellDetailsView_DCIRInStation" jdbcType="TIMESTAMP" property="DCIRInStation" />
+    <result column="ProductionCellDetailsView_DCIROutStation" jdbcType="TIMESTAMP" property="DCIROutStation" />
+    <result column="ProductionCellDetailsView_DCIRCellState" jdbcType="INTEGER" property="DCIRCellState" />
+    <result column="ProductionCellDetailsView_DCIROCV" jdbcType="DECIMAL" property="DCIROCV" />
+    <result column="ProductionCellDetailsView_DCIRIMP" jdbcType="DECIMAL" property="DCIRIMP" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ProductionCellDetailsView.Id as ProductionCellDetailsView_Id, ProductionCellDetailsView.CreateTime as ProductionCellDetailsView_CreateTime, 
+    ProductionCellDetailsView.`CreateUser` as `ProductionCellDetailsView_CreateUser`, 
+    ProductionCellDetailsView.LastModifyTime as ProductionCellDetailsView_LastModifyTime, 
+    ProductionCellDetailsView.LastModifyUser as ProductionCellDetailsView_LastModifyUser, 
+    ProductionCellDetailsView.`Status` as `ProductionCellDetailsView_Status`, ProductionCellDetailsView.OrderId as ProductionCellDetailsView_OrderId, 
+    ProductionCellDetailsView.LotNo as ProductionCellDetailsView_LotNo, ProductionCellDetailsView.StartTime as ProductionCellDetailsView_StartTime, 
+    ProductionCellDetailsView.StopTime as ProductionCellDetailsView_StopTime, ProductionCellDetailsView.CellTypeId as ProductionCellDetailsView_CellTypeId, 
+    ProductionCellDetailsView.CellBarCode as ProductionCellDetailsView_CellBarCode, 
+    ProductionCellDetailsView.LineId as ProductionCellDetailsView_LineId, ProductionCellDetailsView.StopProcessId as ProductionCellDetailsView_StopProcessId, 
+    ProductionCellDetailsView.ProcessId as ProductionCellDetailsView_ProcessId, ProductionCellDetailsView.LineState as ProductionCellDetailsView_LineState, 
+    ProductionCellDetailsView.CellState as ProductionCellDetailsView_CellState, ProductionCellDetailsView.TrayId as ProductionCellDetailsView_TrayId, 
+    ProductionCellDetailsView.Channel as ProductionCellDetailsView_Channel, ProductionCellDetailsView.FirstInjectWeight as ProductionCellDetailsView_FirstInjectWeight, 
+    ProductionCellDetailsView.Reason as ProductionCellDetailsView_Reason, ProductionCellDetailsView.TrayNo as ProductionCellDetailsView_TrayNo, 
+    ProductionCellDetailsView.L2InStation as ProductionCellDetailsView_L2InStation, 
+    ProductionCellDetailsView.L2OutStation as ProductionCellDetailsView_L2OutStation, 
+    ProductionCellDetailsView.L2CellState as ProductionCellDetailsView_L2CellState, 
+    ProductionCellDetailsView.L2LiquidRate as ProductionCellDetailsView_L2LiquidRate, 
+    ProductionCellDetailsView.PFRInStation as ProductionCellDetailsView_PFRInStation, 
+    ProductionCellDetailsView.PFROutStation as ProductionCellDetailsView_PFROutStation, 
+    ProductionCellDetailsView.PFRCellState as ProductionCellDetailsView_PFRCellState, 
+    ProductionCellDetailsView.PFRTotalCapacity as ProductionCellDetailsView_PFRTotalCapacity, 
+    ProductionCellDetailsView.PFREndVoltage as ProductionCellDetailsView_PFREndVoltage, 
+    ProductionCellDetailsView.OCV1InStation as ProductionCellDetailsView_OCV1InStation, 
+    ProductionCellDetailsView.OCV1OutStation as ProductionCellDetailsView_OCV1OutStation, 
+    ProductionCellDetailsView.OCV1CellState as ProductionCellDetailsView_OCV1CellState, 
+    ProductionCellDetailsView.OCV1 as ProductionCellDetailsView_OCV1, ProductionCellDetailsView.OCV1IMP as ProductionCellDetailsView_OCV1IMP, 
+    ProductionCellDetailsView.OCV2InStation as ProductionCellDetailsView_OCV2InStation, 
+    ProductionCellDetailsView.OCV2OutStation as ProductionCellDetailsView_OCV2OutStation, 
+    ProductionCellDetailsView.OCV2CellState as ProductionCellDetailsView_OCV2CellState, 
+    ProductionCellDetailsView.OCV2 as ProductionCellDetailsView_OCV2, ProductionCellDetailsView.OCV2IMP as ProductionCellDetailsView_OCV2IMP, 
+    ProductionCellDetailsView.OCV3InStation as ProductionCellDetailsView_OCV3InStation, 
+    ProductionCellDetailsView.OCV3OutStation as ProductionCellDetailsView_OCV3OutStation, 
+    ProductionCellDetailsView.OCV3CellState as ProductionCellDetailsView_OCV3CellState, 
+    ProductionCellDetailsView.OCV3 as ProductionCellDetailsView_OCV3, ProductionCellDetailsView.OCV3IMP as ProductionCellDetailsView_OCV3IMP, 
+    ProductionCellDetailsView.DCIRInStation as ProductionCellDetailsView_DCIRInStation, 
+    ProductionCellDetailsView.DCIROutStation as ProductionCellDetailsView_DCIROutStation, 
+    ProductionCellDetailsView.DCIRCellState as ProductionCellDetailsView_DCIRCellState, 
+    ProductionCellDetailsView.DCIROCV as ProductionCellDetailsView_DCIROCV, ProductionCellDetailsView.DCIRIMP as ProductionCellDetailsView_DCIRIMP
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ProductionCellDetailsView ProductionCellDetailsView
+    where ProductionCellDetailsView.Id = #{id,jdbcType=CHAR}
+  </select>
+</mapper>

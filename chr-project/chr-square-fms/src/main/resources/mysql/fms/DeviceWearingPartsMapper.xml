@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DeviceWearingPartsMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DeviceWearingParts">
+    <id column="DeviceWearingParts_Id" jdbcType="CHAR" property="id" />
+    <result column="DeviceWearingParts_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DeviceWearingParts_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="DeviceWearingParts_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="DeviceWearingParts_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="DeviceWearingParts_Status" jdbcType="INTEGER" property="status" />
+    <result column="DeviceWearingParts_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="DeviceWearingParts_InventoryQty" jdbcType="INTEGER" property="inventoryQty" />
+    <result column="DeviceWearingParts_PartName" jdbcType="VARCHAR" property="partName" />
+    <result column="DeviceWearingParts_PartCode" jdbcType="VARCHAR" property="partCode" />
+    <result column="DeviceWearingParts_UseQty" jdbcType="INTEGER" property="useQty" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    DeviceWearingParts.Id as DeviceWearingParts_Id, DeviceWearingParts.CreateTime as DeviceWearingParts_CreateTime, 
+    DeviceWearingParts.`CreateUser` as `DeviceWearingParts_CreateUser`, DeviceWearingParts.LastModifyTime as DeviceWearingParts_LastModifyTime, 
+    DeviceWearingParts.LastModifyUser as DeviceWearingParts_LastModifyUser, DeviceWearingParts.`Status` as `DeviceWearingParts_Status`, 
+    DeviceWearingParts.DeviceNo as DeviceWearingParts_DeviceNo, DeviceWearingParts.InventoryQty as DeviceWearingParts_InventoryQty, 
+    DeviceWearingParts.PartName as DeviceWearingParts_PartName, DeviceWearingParts.PartCode as DeviceWearingParts_PartCode, 
+    DeviceWearingParts.UseQty as DeviceWearingParts_UseQty
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DeviceWearingParts DeviceWearingParts
+    where DeviceWearingParts.Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DeviceWearingParts
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceWearingParts" useGeneratedKeys="true">
+    insert into DeviceWearingParts (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, DeviceNo, 
+      InventoryQty, PartName, PartCode, 
+      UseQty)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{inventoryQty,jdbcType=INTEGER}, #{partName,jdbcType=VARCHAR}, #{partCode,jdbcType=VARCHAR}, 
+      #{useQty,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceWearingParts" useGeneratedKeys="true">
+    insert into DeviceWearingParts
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="inventoryQty != null">
+        InventoryQty,
+      </if>
+      <if test="partName != null">
+        PartName,
+      </if>
+      <if test="partCode != null">
+        PartCode,
+      </if>
+      <if test="useQty != null">
+        UseQty,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inventoryQty != null">
+        #{inventoryQty,jdbcType=INTEGER},
+      </if>
+      <if test="partName != null">
+        #{partName,jdbcType=VARCHAR},
+      </if>
+      <if test="partCode != null">
+        #{partCode,jdbcType=VARCHAR},
+      </if>
+      <if test="useQty != null">
+        #{useQty,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DeviceWearingParts">
+    update DeviceWearingParts
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inventoryQty != null">
+        InventoryQty = #{inventoryQty,jdbcType=INTEGER},
+      </if>
+      <if test="partName != null">
+        PartName = #{partName,jdbcType=VARCHAR},
+      </if>
+      <if test="partCode != null">
+        PartCode = #{partCode,jdbcType=VARCHAR},
+      </if>
+      <if test="useQty != null">
+        UseQty = #{useQty,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DeviceWearingParts">
+    update DeviceWearingParts
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      InventoryQty = #{inventoryQty,jdbcType=INTEGER},
+      PartName = #{partName,jdbcType=VARCHAR},
+      PartCode = #{partCode,jdbcType=VARCHAR},
+      UseQty = #{useQty,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

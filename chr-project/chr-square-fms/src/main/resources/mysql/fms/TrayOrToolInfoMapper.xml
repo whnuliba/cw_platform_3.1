@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.TrayOrToolInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.TrayOrToolInfo">
+    <id column="TrayOrToolInfo_Id" jdbcType="BIGINT" property="id" />
+    <result column="TrayOrToolInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="TrayOrToolInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="TrayOrToolInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="TrayOrToolInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="TrayOrToolInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="TrayOrToolInfo_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="TrayOrToolInfo_TrayType" jdbcType="VARCHAR" property="trayType" />
+    <result column="TrayOrToolInfo_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="TrayOrToolInfo_CellNumber" jdbcType="INTEGER" property="cellNumber" />
+    <result column="TrayOrToolInfo_Length" jdbcType="INTEGER" property="length" />
+    <result column="TrayOrToolInfo_Width" jdbcType="INTEGER" property="width" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    TrayOrToolInfo.Id as TrayOrToolInfo_Id, TrayOrToolInfo.CreateTime as TrayOrToolInfo_CreateTime, 
+    TrayOrToolInfo.`CreateUser` as `TrayOrToolInfo_CreateUser`, TrayOrToolInfo.LastModifyTime as TrayOrToolInfo_LastModifyTime, 
+    TrayOrToolInfo.LastModifyUser as TrayOrToolInfo_LastModifyUser, TrayOrToolInfo.`Status` as `TrayOrToolInfo_Status`, 
+    TrayOrToolInfo.TrayNo as TrayOrToolInfo_TrayNo, TrayOrToolInfo.TrayType as TrayOrToolInfo_TrayType, 
+    TrayOrToolInfo.UseState as TrayOrToolInfo_UseState,TrayOrToolInfo.CellNumber as TrayOrToolInfo_CellNumber,
+    TrayOrToolInfo.Length as TrayOrToolInfo_Length,TrayOrToolInfo.Width as TrayOrToolInfo_Width
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.id != null ">and Id like concat(#{requestData.id},'%')</if>
+      <if test="requestData.createDate != null ">and CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test="requestData.createUser != null ">and CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test="requestData.lastModifyDate != null ">and LastModifyDate like concat(#{requestData.lastModifyDate},'%')</if>
+      <if test="requestData.lastModifyUser != null ">and LastModifyUser like concat(#{requestData.lastModifyUser},'%')</if>
+      <if test="requestData.status != null ">and Status =#{requestData.status}</if>
+      <if test="requestData.trayNo != null ">and TrayNo like concat(#{requestData.trayNo},'%')</if>
+      <if test="requestData.trayType != null ">and TrayType like concat(#{requestData.trayType},'%')</if>
+      <if test="requestData.useState != null or requestData.useState == 0">and UseState = #{requestData.useState}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from TrayOrToolInfo TrayOrToolInfo
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from TrayOrToolInfo TrayOrToolInfo
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from TrayOrToolInfo TrayOrToolInfo
+    where TrayOrToolInfo.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByTrayNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from TrayOrToolInfo TrayOrToolInfo
+    where TrayOrToolInfo.TrayNo = #{trayNo,jdbcType=VARCHAR}
+  </select>
+  <select id="queryByBatchTrayNo" resultType="java.lang.String" parameterType="java.util.List">
+    select
+    <include refid="Base_Column_List" />
+    from TrayOrToolInfo TrayOrToolInfo
+    where TrayOrToolInfo.TrayNo in
+    <foreach collection="list" item="valueList" open="(" close=")" separator=",">
+      #{valueList}
+    </foreach>
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from TrayOrToolInfo
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.TrayOrToolInfo" useGeneratedKeys="true">
+    insert into TrayOrToolInfo (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, TrayNo, 
+      TrayType, UseState,CellNumber,Length,Width)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{trayNo,jdbcType=VARCHAR}, 
+      #{trayType,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{cellNumber,jdbcType=INTEGER}, #{length,jdbcType=INTEGER}, #{width,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.TrayOrToolInfo" useGeneratedKeys="true">
+    insert into TrayOrToolInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="trayType != null">
+        TrayType,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="cellNumber != null">
+        CellNumber,
+      </if>
+      <if test="length != null">
+        Length,
+      </if>
+      <if test="width != null">
+        Width,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayType != null">
+        #{trayType,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="cellNumber != null">
+        #{cellNumber,jdbcType=INTEGER},
+      </if>
+      <if test="length != null">
+        #{length,jdbcType=INTEGER},
+      </if>
+      <if test="width != null">
+        #{width,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.TrayOrToolInfo">
+    update TrayOrToolInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayType != null">
+        TrayType = #{trayType,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="cellNumber != null">
+        CellNumber = #{cellNumber,jdbcType=INTEGER},
+      </if>
+      <if test="length != null">
+        Length = #{length,jdbcType=INTEGER},
+      </if>
+      <if test="width != null">
+        Width = #{width,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.TrayOrToolInfo">
+    update TrayOrToolInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      TrayType = #{trayType,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      CellNumber = #{cellNumber,jdbcType=INTEGER},
+       Length = #{length,jdbcType=INTEGER},
+       Width = #{width,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

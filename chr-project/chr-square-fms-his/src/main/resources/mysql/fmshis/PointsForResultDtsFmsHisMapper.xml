@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.PointsForResultDtsFmsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.PointsForResultDtsFmsHis">
+    <result column="Id" jdbcType="CHAR" property="id" />
+    <result column="HedId" jdbcType="CHAR" property="hedId" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="StartCapacity" jdbcType="DECIMAL" property="startCapacity" />
+    <result column="StopCapacity" jdbcType="DECIMAL" property="stopCapacity" />
+    <result column="StartVoltage" jdbcType="DECIMAL" property="startVoltage" />
+    <result column="StopVoltage" jdbcType="DECIMAL" property="stopVoltage" />
+    <result column="StartCurrent" jdbcType="DECIMAL" property="startCurrent" />
+    <result column="StopCurrent" jdbcType="DECIMAL" property="stopCurrent" />
+    <result column="StartEnergy" jdbcType="DECIMAL" property="startEnergy" />
+    <result column="StopEnergy" jdbcType="DECIMAL" property="stopEnergy" />
+    <result column="Temperature" jdbcType="DECIMAL" property="temperature" />
+    <result column="Sequence" jdbcType="INTEGER" property="sequence" />
+    <result column="Vacuum" jdbcType="DECIMAL" property="vacuum" />
+    <result column="SettingStepName" jdbcType="VARCHAR" property="settingStepName" />
+    <result column="SettingTime" jdbcType="VARCHAR" property="settingTime" />
+    <result column="SettingCurrent" jdbcType="DECIMAL" property="settingCurrent" />
+    <result column="SettingVoltage" jdbcType="DECIMAL" property="settingVoltage" />
+    <result column="SettingEndCurrent" jdbcType="DECIMAL" property="settingEndCurrent" />
+    <result column="SettingCycleFrequency" jdbcType="INTEGER" property="settingCycleFrequency" />
+    <result column="SettingStartStepName" jdbcType="VARCHAR" property="settingStartStepName" />
+    <result column="SettingEndStepName" jdbcType="VARCHAR" property="settingEndStepName" />
+    <result column="ActualStepName" jdbcType="VARCHAR" property="actualStepName" />
+    <result column="ActualTime" jdbcType="VARCHAR" property="actualTime" />
+    <result column="ActualCurrent" jdbcType="DECIMAL" property="actualCurrent" />
+    <result column="ActualVoltage" jdbcType="DECIMAL" property="actualVoltage" />
+    <result column="ActualEndCurrent" jdbcType="DECIMAL" property="actualEndCurrent" />
+    <result column="ActualCycleFrequency" jdbcType="DECIMAL" property="actualCycleFrequency" />
+    <result column="ActualStartStepName" jdbcType="VARCHAR" property="actualStartStepName" />
+    <result column="ActualEndStepName" jdbcType="VARCHAR" property="actualEndStepName" />
+  </resultMap>
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from PointsForResultDts
+    <include refid="whereSql"></include>
+    order by id desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="int">
+    select count(1) from PointsForResultDts
+    <include refid="whereSql"></include>
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.hedId != null and requestData.hedId != ""'> and hedId like concat('%',#{requestData.hedId},'%') </if>
+      <if test='requestData.flowCode != null and requestData.flowCode != ""'> and flowCode like concat('%',#{requestData.flowCode},'%') </if>
+      <if test="requestData.startTime != null "> and startTime = #{requestData.startTime} </if>
+      <if test="requestData.stopTime != null "> and stopTime = #{requestData.stopTime} </if>
+      <if test="requestData.startCapacity != null "> and startCapacity = #{requestData.startCapacity} </if>
+      <if test="requestData.stopCapacity != null "> and stopCapacity = #{requestData.stopCapacity} </if>
+      <if test="requestData.startVoltage != null "> and startVoltage = #{requestData.startVoltage} </if>
+      <if test="requestData.stopVoltage != null "> and stopVoltage = #{requestData.stopVoltage} </if>
+      <if test="requestData.startCurrent != null "> and startCurrent = #{requestData.startCurrent} </if>
+      <if test="requestData.stopCurrent != null "> and stopCurrent = #{requestData.stopCurrent} </if>
+      <if test="requestData.startEnergy != null "> and startEnergy = #{requestData.startEnergy} </if>
+      <if test="requestData.stopEnergy != null "> and stopEnergy = #{requestData.stopEnergy} </if>
+      <if test="requestData.temperature != null "> and temperature = #{requestData.temperature} </if>
+      <if test="requestData.sequence != null "> and sequence = #{requestData.sequence} </if>
+      <if test="requestData.vacuum != null "> and vacuum = #{requestData.vacuum} </if>
+      <if test='requestData.settingStepName != null and requestData.settingStepName != ""'> and settingStepName like concat('%',#{requestData.settingStepName},'%') </if>
+      <if test='requestData.settingTime != null and requestData.settingTime != ""'> and settingTime like concat('%',#{requestData.settingTime},'%') </if>
+      <if test="requestData.settingCurrent != null "> and settingCurrent = #{requestData.settingCurrent} </if>
+      <if test="requestData.settingVoltage != null "> and settingVoltage = #{requestData.settingVoltage} </if>
+      <if test="requestData.settingEndCurrent != null "> and settingEndCurrent = #{requestData.settingEndCurrent} </if>
+      <if test="requestData.settingCycleFrequency != null "> and settingCycleFrequency = #{requestData.settingCycleFrequency} </if>
+      <if test='requestData.settingStartStepName != null and requestData.settingStartStepName != ""'> and settingStartStepName like concat('%',#{requestData.settingStartStepName},'%') </if>
+      <if test='requestData.settingEndStepName != null and requestData.settingEndStepName != ""'> and settingEndStepName like concat('%',#{requestData.settingEndStepName},'%') </if>
+      <if test='requestData.actualStepName != null and requestData.actualStepName != ""'> and actualStepName like concat('%',#{requestData.actualStepName},'%') </if>
+      <if test='requestData.actualTime != null and requestData.actualTime != ""'> and actualTime like concat('%',#{requestData.actualTime},'%') </if>
+      <if test="requestData.actualCurrent != null "> and actualCurrent = #{requestData.actualCurrent} </if>
+      <if test="requestData.actualVoltage != null "> and actualVoltage = #{requestData.actualVoltage} </if>
+      <if test="requestData.actualEndCurrent != null "> and actualEndCurrent = #{requestData.actualEndCurrent} </if>
+      <if test="requestData.actualCycleFrequency != null "> and actualCycleFrequency = #{requestData.actualCycleFrequency} </if>
+      <if test='requestData.actualStartStepName != null and requestData.actualStartStepName != ""'> and actualStartStepName like concat('%',#{requestData.actualStartStepName},'%') </if>
+      <if test='requestData.actualEndStepName != null and requestData.actualEndStepName != ""'> and actualEndStepName like concat('%',#{requestData.actualEndStepName},'%') </if>
+    </where>
+  </sql>
+
+  <sql id="Base_Column_List">
+Id, HedId, FlowCode,
+      StartTime, StopTime, StartCapacity,
+      StopCapacity, StartVoltage, StopVoltage,
+      StartCurrent, StopCurrent, StartEnergy,
+      StopEnergy, Temperature, `Sequence`,
+      `Vacuum`, SettingStepName, SettingTime,
+      SettingCurrent, SettingVoltage, SettingEndCurrent,
+      SettingCycleFrequency, SettingStartStepName,
+      SettingEndStepName, ActualStepName, ActualTime,
+      ActualCurrent, ActualVoltage, ActualEndCurrent,
+      ActualCycleFrequency, ActualStartStepName,
+      ActualEndStepName
+  </sql>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.PointsForResultDtsFmsHis">
+    insert into PointsForResultDts (Id, HedId, FlowCode, 
+      StartTime, StopTime, StartCapacity, 
+      StopCapacity, StartVoltage, StopVoltage, 
+      StartCurrent, StopCurrent, StartEnergy, 
+      StopEnergy, Temperature, `Sequence`, 
+      `Vacuum`, SettingStepName, SettingTime, 
+      SettingCurrent, SettingVoltage, SettingEndCurrent, 
+      SettingCycleFrequency, SettingStartStepName, 
+      SettingEndStepName, ActualStepName, ActualTime, 
+      ActualCurrent, ActualVoltage, ActualEndCurrent, 
+      ActualCycleFrequency, ActualStartStepName, 
+      ActualEndStepName)
+    values (#{id,jdbcType=CHAR}, #{hedId,jdbcType=CHAR}, #{flowCode,jdbcType=VARCHAR}, 
+      #{startTime,jdbcType=TIMESTAMP}, #{stopTime,jdbcType=TIMESTAMP}, #{startCapacity,jdbcType=DECIMAL}, 
+      #{stopCapacity,jdbcType=DECIMAL}, #{startVoltage,jdbcType=DECIMAL}, #{stopVoltage,jdbcType=DECIMAL}, 
+      #{startCurrent,jdbcType=DECIMAL}, #{stopCurrent,jdbcType=DECIMAL}, #{startEnergy,jdbcType=DECIMAL}, 
+      #{stopEnergy,jdbcType=DECIMAL}, #{temperature,jdbcType=DECIMAL}, #{sequence,jdbcType=INTEGER}, 
+      #{vacuum,jdbcType=DECIMAL}, #{settingStepName,jdbcType=VARCHAR}, #{settingTime,jdbcType=VARCHAR}, 
+      #{settingCurrent,jdbcType=DECIMAL}, #{settingVoltage,jdbcType=DECIMAL}, #{settingEndCurrent,jdbcType=DECIMAL}, 
+      #{settingCycleFrequency,jdbcType=INTEGER}, #{settingStartStepName,jdbcType=VARCHAR}, 
+      #{settingEndStepName,jdbcType=VARCHAR}, #{actualStepName,jdbcType=VARCHAR}, #{actualTime,jdbcType=VARCHAR}, 
+      #{actualCurrent,jdbcType=DECIMAL}, #{actualVoltage,jdbcType=DECIMAL}, #{actualEndCurrent,jdbcType=DECIMAL}, 
+      #{actualCycleFrequency,jdbcType=DECIMAL}, #{actualStartStepName,jdbcType=VARCHAR}, 
+      #{actualEndStepName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.PointsForResultDtsFmsHis">
+    insert into PointsForResultDts
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="hedId != null">
+        HedId,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="stopTime != null">
+        StopTime,
+      </if>
+      <if test="startCapacity != null">
+        StartCapacity,
+      </if>
+      <if test="stopCapacity != null">
+        StopCapacity,
+      </if>
+      <if test="startVoltage != null">
+        StartVoltage,
+      </if>
+      <if test="stopVoltage != null">
+        StopVoltage,
+      </if>
+      <if test="startCurrent != null">
+        StartCurrent,
+      </if>
+      <if test="stopCurrent != null">
+        StopCurrent,
+      </if>
+      <if test="startEnergy != null">
+        StartEnergy,
+      </if>
+      <if test="stopEnergy != null">
+        StopEnergy,
+      </if>
+      <if test="temperature != null">
+        Temperature,
+      </if>
+      <if test="sequence != null">
+        `Sequence`,
+      </if>
+      <if test="vacuum != null">
+        `Vacuum`,
+      </if>
+      <if test="settingStepName != null">
+        SettingStepName,
+      </if>
+      <if test="settingTime != null">
+        SettingTime,
+      </if>
+      <if test="settingCurrent != null">
+        SettingCurrent,
+      </if>
+      <if test="settingVoltage != null">
+        SettingVoltage,
+      </if>
+      <if test="settingEndCurrent != null">
+        SettingEndCurrent,
+      </if>
+      <if test="settingCycleFrequency != null">
+        SettingCycleFrequency,
+      </if>
+      <if test="settingStartStepName != null">
+        SettingStartStepName,
+      </if>
+      <if test="settingEndStepName != null">
+        SettingEndStepName,
+      </if>
+      <if test="actualStepName != null">
+        ActualStepName,
+      </if>
+      <if test="actualTime != null">
+        ActualTime,
+      </if>
+      <if test="actualCurrent != null">
+        ActualCurrent,
+      </if>
+      <if test="actualVoltage != null">
+        ActualVoltage,
+      </if>
+      <if test="actualEndCurrent != null">
+        ActualEndCurrent,
+      </if>
+      <if test="actualCycleFrequency != null">
+        ActualCycleFrequency,
+      </if>
+      <if test="actualStartStepName != null">
+        ActualStartStepName,
+      </if>
+      <if test="actualEndStepName != null">
+        ActualEndStepName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="hedId != null">
+        #{hedId,jdbcType=CHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="startCapacity != null">
+        #{startCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCapacity != null">
+        #{stopCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="startVoltage != null">
+        #{startVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="stopVoltage != null">
+        #{stopVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="startCurrent != null">
+        #{startCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="stopCurrent != null">
+        #{stopCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="startEnergy != null">
+        #{startEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="stopEnergy != null">
+        #{stopEnergy,jdbcType=DECIMAL},
+      </if>
+      <if test="temperature != null">
+        #{temperature,jdbcType=DECIMAL},
+      </if>
+      <if test="sequence != null">
+        #{sequence,jdbcType=INTEGER},
+      </if>
+      <if test="vacuum != null">
+        #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="settingStepName != null">
+        #{settingStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingTime != null">
+        #{settingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="settingCurrent != null">
+        #{settingCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingVoltage != null">
+        #{settingVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="settingEndCurrent != null">
+        #{settingEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="settingCycleFrequency != null">
+        #{settingCycleFrequency,jdbcType=INTEGER},
+      </if>
+      <if test="settingStartStepName != null">
+        #{settingStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="settingEndStepName != null">
+        #{settingEndStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualStepName != null">
+        #{actualStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualTime != null">
+        #{actualTime,jdbcType=VARCHAR},
+      </if>
+      <if test="actualCurrent != null">
+        #{actualCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualVoltage != null">
+        #{actualVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="actualEndCurrent != null">
+        #{actualEndCurrent,jdbcType=DECIMAL},
+      </if>
+      <if test="actualCycleFrequency != null">
+        #{actualCycleFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="actualStartStepName != null">
+        #{actualStartStepName,jdbcType=VARCHAR},
+      </if>
+      <if test="actualEndStepName != null">
+        #{actualEndStepName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

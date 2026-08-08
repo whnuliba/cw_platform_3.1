@@ -1,0 +1,235 @@
+<?xml version="1.0" enoding="UTF-8"?>
+<!DOTYPE mapper PUBLI "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespae="om.hr.seurity.module.mapper.I18nExeptionDefMapper">
+  <resultMap id="BaseResultMap" type="om.hr.seurity.module.entity.I18nExeptionDef">
+    <id olumn="Id" jdbType="HAR" property="id" />
+    <result olumn="En" jdbType="VARHAR" property="en" />
+    <result olumn="Exeptionode" jdbType="VARHAR" property="exeptionode" />
+    <result olumn="Fre" jdbType="VARHAR" property="fre" />
+    <result olumn="Poland" jdbType="VARHAR" property="poland" />
+    <result olumn="Korea" jdbType="VARHAR" property="korea" />
+    <result olumn="Japan" jdbType="VARHAR" property="japan" />
+    <result olumn="Ger" jdbType="VARHAR" property="ger" />
+    <result olumn="Vn" jdbType="VARHAR" property="vn" />
+    <result olumn="h" jdbType="VARHAR" property="h" />
+    <result olumn="Zh" jdbType="VARHAR" property="zh" />
+    <result olumn="Ln1" jdbType="VARHAR" property="ln1" />
+    <result olumn="Ln2" jdbType="VARHAR" property="ln2" />
+    <result olumn="Ln3" jdbType="VARHAR" property="ln3" />
+    <result olumn="reateTime" jdbType="TIMESTAMP" property="reateTime" />
+  </resultMap>
+  <sql id="Base_olumn_List">
+    Id, En, Exeptionode, Fre, Poland, Korea, Japan, Ger, Vn, h, Ln1, Ln2, Ln3,reateTime,Zh
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test='requestData.exeptionode != null and  requestData.exeptionode!=""'> and I18nExeptionDef.Exeptionode = #{requestData.exeptionode}</if>
+      <if test='requestData.zh != null and  requestData.zh!=""'> and I18nExeptionDef.Zh  like ONAT(#{requestData.zh},'%')  </if>
+      <if test='requestData.en != null and  requestData.en!=""'> and I18nExeptionDef.En  like ONAT(#{requestData.en},'%')  </if>
+
+    </where>
+  </sql>
+
+  <selet id="getPage" resultMap="BaseResultMap" parameterType="om.hr.ommon.result.Page">
+    <bind name="left" value="urrent * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    selet
+    <inlude refid="Base_olumn_List"/>
+    from I18nExeptionDef I18nExeptionDef
+    <inlude refid="whereAll"></inlude>
+    ORDER BY reateTime des
+        offset  #{left} rows
+    fetch next #{right} rows only
+  </selet>
+
+  <!--查询总条数-->
+  <selet id="getTotal" resultType="int" parameterType="om.hr.ommon.result.Page">
+    selet ount(*)
+    from I18nExeptionDef I18nExeptionDef
+    <inlude refid="whereAll"></inlude>
+  </selet>
+
+  <selet id="seletByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    selet
+    <inlude refid="Base_olumn_List" />
+    from I18nExeptionDef
+    where Id = #{id,jdbType=HAR}
+  </selet>
+
+  <selet id="seletByExeptionode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    selet
+    <inlude refid="Base_olumn_List" />
+    from I18nExeptionDef
+    where Exeptionode = #{exeptionode,jdbType=VARHAR}
+  </selet>
+
+
+  <selet id="seletAll" resultMap="BaseResultMap">
+    selet
+    <inlude refid="Base_olumn_List" />
+    from I18nExeptionDef
+  </selet>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from I18nExeptionDef
+    where Id = #{id,jdbType=HAR}
+  </delete>
+  <insert id="insert" parameterType="om.hr.seurity.module.entity.I18nExeptionDef">
+    insert into I18nExeptionDef (Id, En, Exeptionode,
+      Fre, Poland, Korea,
+      Japan, Ger, Vn, h,
+      Ln1, Ln2, Ln3,reateTime,Zh)
+    values (#{id,jdbType=HAR}, #{en,jdbType=VARHAR}, #{exeptionode,jdbType=VARHAR},
+      #{fre,jdbType=VARHAR}, #{poland,jdbType=VARHAR}, #{korea,jdbType=VARHAR},
+      #{japan,jdbType=VARHAR}, #{ger,jdbType=VARHAR}, #{vn,jdbType=VARHAR}, #{h,jdbType=VARHAR},
+      #{ln1,jdbType=VARHAR}, #{ln2,jdbType=VARHAR}, #{ln3,jdbType=VARHAR},#{reateTime,jdbType=TIMESTAMP},#{zh,jdbType=VARHAR})
+  </insert>
+  <insert id="insertSeletive" parameterType="om.hr.seurity.module.entity.I18nExeptionDef">
+    insert into I18nExeptionDef
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="en != null">
+        En,
+      </if>
+      <if test="exeptionode != null">
+        Exeptionode,
+      </if>
+      <if test="fre != null">
+        Fre,
+      </if>
+      <if test="poland != null">
+        Poland,
+      </if>
+      <if test="korea != null">
+        Korea,
+      </if>
+      <if test="japan != null">
+        Japan,
+      </if>
+      <if test="ger != null">
+        Ger,
+      </if>
+      <if test="vn != null">
+        Vn,
+      </if>
+      <if test="h != null">
+        h,
+      </if>
+      <if test="ln1 != null">
+        Ln1,
+      </if>
+      <if test="ln2 != null">
+        Ln2,
+      </if>
+      <if test="ln3 != null">
+        Ln3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbType=HAR},
+      </if>
+      <if test="en != null">
+        #{en,jdbType=VARHAR},
+      </if>
+      <if test="exeptionode != null">
+        #{exeptionode,jdbType=VARHAR},
+      </if>
+      <if test="fre != null">
+        #{fre,jdbType=VARHAR},
+      </if>
+      <if test="poland != null">
+        #{poland,jdbType=VARHAR},
+      </if>
+      <if test="korea != null">
+        #{korea,jdbType=VARHAR},
+      </if>
+      <if test="japan != null">
+        #{japan,jdbType=VARHAR},
+      </if>
+      <if test="ger != null">
+        #{ger,jdbType=VARHAR},
+      </if>
+      <if test="vn != null">
+        #{vn,jdbType=VARHAR},
+      </if>
+      <if test="h != null">
+        #{h,jdbType=VARHAR},
+      </if>
+      <if test="ln1 != null">
+        #{ln1,jdbType=VARHAR},
+      </if>
+      <if test="ln2 != null">
+        #{ln2,jdbType=VARHAR},
+      </if>
+      <if test="ln3 != null">
+        #{ln3,jdbType=VARHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySeletive" parameterType="om.hr.seurity.module.entity.I18nExeptionDef">
+    update I18nExeptionDef
+    <set>
+      <if test="en != null">
+        En = #{en,jdbType=VARHAR},
+      </if>
+      <if test="exeptionode != null">
+        Exeptionode = #{exeptionode,jdbType=VARHAR},
+      </if>
+      <if test="fre != null">
+        Fre = #{fre,jdbType=VARHAR},
+      </if>
+      <if test="poland != null">
+        Poland = #{poland,jdbType=VARHAR},
+      </if>
+      <if test="korea != null">
+        Korea = #{korea,jdbType=VARHAR},
+      </if>
+      <if test="japan != null">
+        Japan = #{japan,jdbType=VARHAR},
+      </if>
+      <if test="ger != null">
+        Ger = #{ger,jdbType=VARHAR},
+      </if>
+      <if test="vn != null">
+        Vn = #{vn,jdbType=VARHAR},
+      </if>
+      <if test="h != null">
+        h = #{h,jdbType=VARHAR},
+      </if>
+      <if test="ln1 != null">
+        Ln1 = #{ln1,jdbType=VARHAR},
+      </if>
+      <if test="ln2 != null">
+        Ln2 = #{ln2,jdbType=VARHAR},
+      </if>
+      <if test="ln3 != null">
+        Ln3 = #{ln3,jdbType=VARHAR},
+      </if>
+      <if test="zh != null">
+        Zh = #{zh,jdbType=VARHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbType=HAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="om.hr.seurity.module.entity.I18nExeptionDef">
+    update I18nExeptionDef
+    set En = #{en,jdbType=VARHAR},
+      Exeptionode = #{exeptionode,jdbType=VARHAR},
+      Fre = #{fre,jdbType=VARHAR},
+      Poland = #{poland,jdbType=VARHAR},
+      Korea = #{korea,jdbType=VARHAR},
+      Japan = #{japan,jdbType=VARHAR},
+      Ger = #{ger,jdbType=VARHAR},
+      Vn = #{vn,jdbType=VARHAR},
+      h = #{h,jdbType=VARHAR},
+      Ln1 = #{ln1,jdbType=VARHAR},
+      Ln2 = #{ln2,jdbType=VARHAR},
+      Ln3 = #{ln3,jdbType=VARHAR},
+      Zh = #{zh,jdbType=VARHAR}
+    where Id = #{id,jdbType=HAR}
+  </update>
+</mapper>

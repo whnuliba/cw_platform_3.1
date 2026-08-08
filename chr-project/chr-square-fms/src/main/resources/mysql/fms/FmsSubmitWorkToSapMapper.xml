@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.FmsSubmitWorkToSapMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+    <id column="FmsSubmitWorkToSap_Id" jdbcType="BIGINT" property="id" />
+    <result column="FmsSubmitWorkToSap_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="FmsSubmitWorkToSap_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="FmsSubmitWorkToSap_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="FmsSubmitWorkToSap_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="FmsSubmitWorkToSap_Status" jdbcType="INTEGER" property="status" />
+    <result column="FmsSubmitWorkToSap_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="FmsSubmitWorkToSap_WorkHour1" jdbcType="DECIMAL" property="workHour1" />
+    <result column="FmsSubmitWorkToSap_WorkHour2" jdbcType="DECIMAL" property="workHour2" />
+    <result column="FmsSubmitWorkToSap_WorkHour3" jdbcType="DECIMAL" property="workHour3" />
+    <result column="FmsSubmitWorkToSap_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="FmsSubmitWorkToSap_LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="FmsSubmitWorkToSap_WorkSpace" jdbcType="VARCHAR" property="workSpace" />
+    <result column="FmsSubmitWorkToSap_OrderTypeName" jdbcType="VARCHAR" property="orderTypeName" />
+    <result column="FmsSubmitWorkToSap_WorkHour4" jdbcType="DECIMAL" property="workHour4" />
+    <result column="FmsSubmitWorkToSap_WorkHour5" jdbcType="DECIMAL" property="workHour5" />
+    <result column="FmsSubmitWorkToSap_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="FmsSubmitWorkToSap_SubState" jdbcType="INTEGER" property="subState" />
+    <result column="FmsSubmitWorkToSap_RowNo" jdbcType="INTEGER" property="rowNo" />
+    <result column="FmsSubmitWorkToSap_MoveType" jdbcType="VARCHAR" property="moveType" />
+    <result column="FmsSubmitWorkToSap_Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="FmsSubmitWorkToSap_WipSpace" jdbcType="VARCHAR" property="wipSpace" />
+    <result column="FmsSubmitWorkToSap_RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="FmsSubmitWorkToSap_OrderNo" jdbcType="VARCHAR" property="orderNo" />
+    <result column="FmsSubmitWorkToSap_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="FmsSubmitWorkToSap_Message" jdbcType="VARCHAR" property="message" />
+
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    FmsSubmitWorkToSap.Id as FmsSubmitWorkToSap_Id, FmsSubmitWorkToSap.CreateTime as FmsSubmitWorkToSap_CreateTime, 
+    FmsSubmitWorkToSap.`CreateUser` as `FmsSubmitWorkToSap_CreateUser`, FmsSubmitWorkToSap.LastModifyTime as FmsSubmitWorkToSap_LastModifyTime, 
+    FmsSubmitWorkToSap.LastModifyUser as FmsSubmitWorkToSap_LastModifyUser, FmsSubmitWorkToSap.`Status` as `FmsSubmitWorkToSap_Status`, 
+    FmsSubmitWorkToSap.CellBarCode as FmsSubmitWorkToSap_CellBarCode, FmsSubmitWorkToSap.WorkHour1 as FmsSubmitWorkToSap_WorkHour1, 
+    FmsSubmitWorkToSap.WorkHour2 as FmsSubmitWorkToSap_WorkHour2, FmsSubmitWorkToSap.WorkHour3 as FmsSubmitWorkToSap_WorkHour3, 
+    FmsSubmitWorkToSap.ProcessCode as FmsSubmitWorkToSap_ProcessCode, FmsSubmitWorkToSap.`LineNo` as `FmsSubmitWorkToSap_LineNo`, 
+    FmsSubmitWorkToSap.WorkSpace as FmsSubmitWorkToSap_WorkSpace, FmsSubmitWorkToSap.OrderTypeName as FmsSubmitWorkToSap_OrderTypeName, 
+    FmsSubmitWorkToSap.WorkHour4 as FmsSubmitWorkToSap_WorkHour4, FmsSubmitWorkToSap.WorkHour5 as FmsSubmitWorkToSap_WorkHour5, 
+    FmsSubmitWorkToSap.LotNo as FmsSubmitWorkToSap_LotNo, FmsSubmitWorkToSap.SubState as FmsSubmitWorkToSap_SubState, 
+    FmsSubmitWorkToSap.RowNo as FmsSubmitWorkToSap_RowNo, FmsSubmitWorkToSap.MoveType as FmsSubmitWorkToSap_MoveType, 
+    FmsSubmitWorkToSap.Unit as FmsSubmitWorkToSap_Unit, FmsSubmitWorkToSap.WipSpace as FmsSubmitWorkToSap_WipSpace, 
+    FmsSubmitWorkToSap.RackCode as FmsSubmitWorkToSap_RackCode,FmsSubmitWorkToSap.OrderNo as FmsSubmitWorkToSap_OrderNo
+    ,FmsSubmitWorkToSap.CellState as FmsSubmitWorkToSap_cellState,FmsSubmitWorkToSap.Message as FmsSubmitWorkToSap_Message
+  </sql>
+
+
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from FmsSubmitWorkToSap FmsSubmitWorkToSap
+    <include refid="whereSql"></include>
+    order by LastModifyTime desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="java.lang.Integer">
+    select
+    count(1)
+    from FmsSubmitWorkToSap FmsSubmitWorkToSap
+    <include refid="whereSql"></include>
+  </select>
+
+
+
+
+
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.cellBarCode != null and requestData.cellBarCode != "" '>
+        and CellBarCode like concat('%',#{requestData.cellBarCode},'%')
+      </if>
+
+      <if test='requestData.lineNo != null and requestData.lineNo != "" '>
+        and `LineNo` like concat('%',#{requestData.lineNo},'%')
+      </if>
+
+      <if test='requestData.orderNo != null and requestData.orderNo != "" '>
+        and OrderNo like concat('%',#{requestData.orderNo},'%')
+      </if>
+
+      <if test='requestData.orderTypeName != null and requestData.orderTypeName != "" '>
+        and OrderTypeName like concat('%',#{requestData.orderTypeName},'%')
+      </if>
+
+      <if test='requestData.startTime != null and requestData.startTime != "" '>
+        and CreateTime &gt;= #{requestData.startTime}
+      </if>
+
+      <if test='requestData.endTime != null and requestData.endTime != "" '>
+        and CreateTime &lt;= #{requestData.endTime}
+      </if>
+
+    </where>
+  </sql>
+  <select id="selectOrderNo" parameterType="Object" resultType="String" >
+      select OrderNo from FmsSubmitWorkToSap FmsSubmitWorkToSap
+      where FmsSubmitWorkToSap.SubState = #{subState,jdbcType=INTEGER}
+            order by CreateTime asc
+            limit 0,1
+  </select>
+  <select id="selectBySubState" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from FmsSubmitWorkToSap FmsSubmitWorkToSap
+    where FmsSubmitWorkToSap.OrderNo=#{orderNo,jdbcType=VARCHAR} and FmsSubmitWorkToSap.SubState = #{subState,jdbcType=INTEGER}
+    order by CreateTime asc
+    limit 0,500
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from FmsSubmitWorkToSap FmsSubmitWorkToSap
+    where FmsSubmitWorkToSap.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FmsSubmitWorkToSap
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insertBatch" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+        insert into FmsSubmitWorkToSap (Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      CellBarCode, WorkHour1, WorkHour2,
+      WorkHour3, ProcessCode, `LineNo`,
+      WorkSpace, OrderTypeName, WorkHour4,
+      WorkHour5, LotNo, SubState,
+      RowNo, MoveType, Unit,
+      WipSpace, RackCode,OrderNo,CellState) values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workHour1,jdbcType=DECIMAL}, #{item.workHour2,jdbcType=DECIMAL},
+      #{item.workHour3,jdbcType=DECIMAL}, #{item.processCode,jdbcType=VARCHAR}, #{item.lineNo,jdbcType=VARCHAR},
+      #{item.workSpace,jdbcType=VARCHAR}, #{item.orderTypeName,jdbcType=VARCHAR}, #{item.workHour4,jdbcType=DECIMAL},
+      #{item.workHour5,jdbcType=DECIMAL}, #{item.lotNo,jdbcType=VARCHAR}, #{item.subState,jdbcType=INTEGER},
+      #{item.rowNo,jdbcType=INTEGER}, #{item.moveType,jdbcType=VARCHAR}, #{item.unit,jdbcType=VARCHAR},
+      #{item.wipSpace,jdbcType=VARCHAR}, #{item.rackCode,jdbcType=VARCHAR}, #{item.orderNo,jdbcType=VARCHAR}
+      , #{item.cellState,jdbcType=INTEGER})
+    </foreach>
+  </insert>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+    insert into FmsSubmitWorkToSap (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      CellBarCode, WorkHour1, WorkHour2, 
+      WorkHour3, ProcessCode, `LineNo`, 
+      WorkSpace, OrderTypeName, WorkHour4, 
+      WorkHour5, LotNo, SubState, 
+      RowNo, MoveType, Unit, 
+      WipSpace, RackCode,OrderNo,CellState)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{workHour1,jdbcType=DECIMAL}, #{workHour2,jdbcType=DECIMAL}, 
+      #{workHour3,jdbcType=DECIMAL}, #{processCode,jdbcType=VARCHAR}, #{lineNo,jdbcType=VARCHAR}, 
+      #{workSpace,jdbcType=VARCHAR}, #{orderTypeName,jdbcType=VARCHAR}, #{workHour4,jdbcType=DECIMAL}, 
+      #{workHour5,jdbcType=DECIMAL}, #{lotNo,jdbcType=VARCHAR}, #{subState,jdbcType=INTEGER}, 
+      #{rowNo,jdbcType=INTEGER}, #{moveType,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, 
+      #{wipSpace,jdbcType=VARCHAR}, #{rackCode,jdbcType=VARCHAR}, #{orderNo,jdbcType=VARCHAR}
+      , #{cellState,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+    insert into FmsSubmitWorkToSap
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workHour1 != null">
+        WorkHour1,
+      </if>
+      <if test="workHour2 != null">
+        WorkHour2,
+      </if>
+      <if test="workHour3 != null">
+        WorkHour3,
+      </if>
+      <if test="processCode != null">
+        ProcessCode,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="workSpace != null">
+        WorkSpace,
+      </if>
+      <if test="orderTypeName != null">
+        OrderTypeName,
+      </if>
+      <if test="workHour4 != null">
+        WorkHour4,
+      </if>
+      <if test="workHour5 != null">
+        WorkHour5,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="subState != null">
+        SubState,
+      </if>
+      <if test="rowNo != null">
+        RowNo,
+      </if>
+      <if test="moveType != null">
+        MoveType,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="wipSpace != null">
+        WipSpace,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="orderNo != null">
+        OrderNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workHour1 != null">
+        #{workHour1,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour2 != null">
+        #{workHour2,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour3 != null">
+        #{workHour3,jdbcType=DECIMAL},
+      </if>
+      <if test="processCode != null">
+        #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workSpace != null">
+        #{workSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="orderTypeName != null">
+        #{orderTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="workHour4 != null">
+        #{workHour4,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour5 != null">
+        #{workHour5,jdbcType=DECIMAL},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="subState != null">
+        #{subState,jdbcType=INTEGER},
+      </if>
+      <if test="rowNo != null">
+        #{rowNo,jdbcType=INTEGER},
+      </if>
+      <if test="moveType != null">
+        #{moveType,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="wipSpace != null">
+        #{wipSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+    update FmsSubmitWorkToSap
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workHour1 != null">
+        WorkHour1 = #{workHour1,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour2 != null">
+        WorkHour2 = #{workHour2,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour3 != null">
+        WorkHour3 = #{workHour3,jdbcType=DECIMAL},
+      </if>
+      <if test="processCode != null">
+        ProcessCode = #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workSpace != null">
+        WorkSpace = #{workSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="orderTypeName != null">
+        OrderTypeName = #{orderTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="workHour4 != null">
+        WorkHour4 = #{workHour4,jdbcType=DECIMAL},
+      </if>
+      <if test="workHour5 != null">
+        WorkHour5 = #{workHour5,jdbcType=DECIMAL},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="subState != null">
+        SubState = #{subState,jdbcType=INTEGER},
+      </if>
+      <if test="rowNo != null">
+        RowNo = #{rowNo,jdbcType=INTEGER},
+      </if>
+      <if test="moveType != null">
+        MoveType = #{moveType,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="wipSpace != null">
+        WipSpace = #{wipSpace,jdbcType=VARCHAR},
+      </if>
+      <if test="rackCode != null">
+        RackCode = #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="orderNo != null">
+        OrderNo = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.FmsSubmitWorkToSap">
+    update FmsSubmitWorkToSap
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkHour1 = #{workHour1,jdbcType=DECIMAL},
+      WorkHour2 = #{workHour2,jdbcType=DECIMAL},
+      WorkHour3 = #{workHour3,jdbcType=DECIMAL},
+      ProcessCode = #{processCode,jdbcType=VARCHAR},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      WorkSpace = #{workSpace,jdbcType=VARCHAR},
+      OrderTypeName = #{orderTypeName,jdbcType=VARCHAR},
+      WorkHour4 = #{workHour4,jdbcType=DECIMAL},
+      WorkHour5 = #{workHour5,jdbcType=DECIMAL},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      SubState = #{subState,jdbcType=INTEGER},
+      RowNo = #{rowNo,jdbcType=INTEGER},
+      MoveType = #{moveType,jdbcType=VARCHAR},
+      Unit = #{unit,jdbcType=VARCHAR},
+      WipSpace = #{wipSpace,jdbcType=VARCHAR},
+      OrderNo = #{orderNo,jdbcType=VARCHAR},
+      RackCode = #{rackCode,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateSubByCells" parameterType="Object">
+    update FmsSubmitWorkToSap set SubState = #{subState,jdbcType=INTEGER} WHERE
+    CellBarCode in
+    <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+
+  <update id="updateStatusByCells" parameterType="Object">
+    update FmsSubmitWorkToSap set Status = #{status,jdbcType=INTEGER},Message=#{message,jdbcType=VARCHAR} WHERE
+    CellBarCode in
+    <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+      #{item,jdbcType=VARCHAR}
+    </foreach>
+  </update>
+
+  <delete id="deleteByCreateTime">
+     delete from FmsSubmitWorkToSap WHERE CreateTime &lt;= #{time}
+  </delete>
+
+</mapper>

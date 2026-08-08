@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>用户新增</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="../../layui/css/layui.css" media="all" />
+    <link rel="stylesheet" href="../../css/public.css" media="all" />
+</head>
+<style>
+    /*.my-layui-table-edit{position:absolute;left:0;top:0;width:100%;height:100%;padding:0 14px 1px;border-radius:0;box-shadow:1px 1px 20px rgba(0,0,0,.15)}*/
+    /*.my-layui-table-edit:focus{border-color:#5FB878!important}*/
+</style>
+<style>
+    .layui-table-main{
+        overflow-x: hidden;
+    }
+    .divCellList::-webkit-scrollbar{
+        width:5px;
+        border-radius: 5px;
+    }
+    .divCellList::-webkit-scrollbar-thumb{
+        background-color:  #aaaaaa;
+    }
+</style>
+<body class="childrenBody">
+<div style="padding: 0 20px;">
+<form class="layui-form" style="width:100%;">
+    <input type="hidden" class="layui-input id"  name="id" id="id"  placeholder="">
+    <input type="hidden" class="layui-input trayType1"  name="trayType1" id="trayType1"  placeholder="">
+    <div class="layui-row">
+        <div class="magb15 layui-col-md4 layui-col-xs12">
+            <label class="layui-form-label">托盘编码</label>
+            <div class="layui-input-block">
+                <input type="text" class="layui-input trayNo"  name="trayNo" id="trayNo" lay-verify="required" placeholder="">
+            </div>
+        </div>
+        <div class="magb15 layui-col-md4 layui-col-xs12">
+            <label class="layui-form-label">工序</label>
+            <div class="layui-input-block">
+                <select name="processId" class="layui-input processId" lay-filter="processId">
+                </select>
+            </div>
+        </div>
+        <div class="magb15 layui-col-md4 layui-col-xs12">
+            <label class="layui-form-label">电芯状态</label>
+            <div class="layui-input-block">
+                <select name="cellState" class="layui-input cellState" lay-filter="cellState">
+                </select>
+           </div>
+    </div>
+    <div class="layui-row divCellList" style="height: 400px;overflow: hidden;overflow-y:auto;border: 1px solid #ECECEC;padding: 0">
+        <table class="layui-hide" style="display: none" lay-filter="createCellList"  id="createCellList"  >
+        </table>
+    </div>
+    <div class="layui-form-item layui-row layui-col-xs12" >
+        <div class="layui-input-block" style="text-align: center;margin-top:15px">
+            <a class="layui-btn layui-btn-sm" lay-submit="" lay-filter="addCellBind" id="addCellBind">立即添加</a>
+            <a class="layui-btn layui-btn-sm"  lay-filter="dataParting" id="dataParting">数据分割</a>
+            <a type="cancel" class="layui-btn layui-btn-sm layui-btn-primary chr-cancel">取消</a>
+        </div>
+    </div>
+    </div>
+</form>
+</div>
+<script type="text/javascript" src="../../layui/layui.js"></script>
+<script type="text/javascript" src="../../layui/config.js"></script>
+<script type="text/javascript" src="createPltInfo.js"></script>
+</body>
+</html>

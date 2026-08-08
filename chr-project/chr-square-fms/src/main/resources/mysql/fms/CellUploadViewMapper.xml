@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellUploadViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellUploadView">
+    <result column="CellUploadView_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellUploadView_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellUploadView_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CellUploadView_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CellUploadView_Status" jdbcType="INTEGER" property="status" />
+    <result column="CellUploadView_LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellUploadView_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="CellUploadView_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="CellUploadView_LineState" jdbcType="INTEGER" property="lineState" />
+    <result column="CellUploadView_CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="CellUploadView_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CellUploadView_Channel" jdbcType="INTEGER" property="channel" />
+    <result column="CellUploadView_CellTypeId" jdbcType="BIGINT" property="cellTypeId" />
+    <result column="CellUploadView_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="CellUploadView_StopProcessId" jdbcType="CHAR" property="stopProcessId" />
+    <result column="CellUploadView_FirstInjectWeight" jdbcType="DECIMAL" property="firstInjectWeight" />
+    <result column="CellUploadView_Reason" jdbcType="VARCHAR" property="reason" />
+    <result column="CellUploadView_Grade" jdbcType="INTEGER" property="grade" />
+    <result column="CellUploadView_ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+    <result column="CellUploadView_Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="CellUploadView_K1" jdbcType="DECIMAL" property="k1" />
+    <result column="CellUploadView_K2" jdbcType="DECIMAL" property="k2" />
+    <result column="CellUploadView_K3" jdbcType="DECIMAL" property="k3" />
+    <result column="CellUploadView_K4" jdbcType="DECIMAL" property="k4" />
+    <result column="CellUploadView_K5" jdbcType="DECIMAL" property="k5" />
+    <result column="CellUploadView_K6" jdbcType="DECIMAL" property="k6" />
+    <result column="CellUploadView_K7" jdbcType="DECIMAL" property="k7" />
+    <result column="CellUploadView_K8" jdbcType="DECIMAL" property="k8" />
+    <result column="CellUploadView_Ir" jdbcType="DECIMAL" property="ir" />
+    <result column="CellUploadView_Ocv1" jdbcType="DECIMAL" property="ocv1" />
+    <result column="CellUploadView_Ocv2" jdbcType="DECIMAL" property="ocv2" />
+    <result column="CellUploadView_Ocv3" jdbcType="DECIMAL" property="ocv3" />
+    <result column="CellUploadView_Ocv4" jdbcType="DECIMAL" property="ocv4" />
+    <result column="CellUploadView_Ocv5" jdbcType="DECIMAL" property="ocv5" />
+    <result column="CellUploadView_Ocv6" jdbcType="DECIMAL" property="ocv6" />
+    <result column="CellUploadView_Ocv7" jdbcType="DECIMAL" property="ocv7" />
+    <result column="CellUploadView_Ocv8" jdbcType="DECIMAL" property="ocv8" />
+    <result column="CellUploadView_Ir1" jdbcType="DECIMAL" property="ir1" />
+    <result column="CellUploadView_Ir2" jdbcType="DECIMAL" property="ir2" />
+    <result column="CellUploadView_Ir3" jdbcType="DECIMAL" property="ir3" />
+    <result column="CellUploadView_Ir4" jdbcType="DECIMAL" property="ir4" />
+    <result column="CellUploadView_Ir5" jdbcType="DECIMAL" property="ir5" />
+    <result column="CellUploadView_Ir6" jdbcType="DECIMAL" property="ir6" />
+    <result column="CellUploadView_Ir7" jdbcType="DECIMAL" property="ir7" />
+    <result column="CellUploadView_Ir8" jdbcType="DECIMAL" property="ir8" />
+    <result column="CellUploadView_Dcr1" jdbcType="DECIMAL" property="dcr1" />
+    <result column="CellUploadView_DcrOcv1" jdbcType="DECIMAL" property="dcrOcv1" />
+    <result column="CellUploadView_Voltage" jdbcType="DECIMAL" property="voltage" />
+    <result column="CellUploadView_Capacity" jdbcType="DECIMAL" property="capacity" />
+    <result column="CellUploadView_Voltage1" jdbcType="DECIMAL" property="voltage1" />
+    <result column="CellUploadView_Capacity1" jdbcType="DECIMAL" property="capacity1" />
+    <result column="CellUploadView_Voltage3" jdbcType="DECIMAL" property="voltage3" />
+    <result column="CellUploadView_Capacity3" jdbcType="DECIMAL" property="capacity3" />
+    <result column="CellUploadView_SecondInjectWeight" jdbcType="DECIMAL" property="secondInjectWeight" />
+    <result column="CellUploadView_Udf1" jdbcType="VARCHAR" property="udf1" />
+    <result column="CellUploadView_Udf2" jdbcType="VARCHAR" property="udf2" />
+    <result column="CellUploadView_Udf3" jdbcType="VARCHAR" property="udf3" />
+    <result column="CellUploadView_Udf4" jdbcType="VARCHAR" property="udf4" />
+    <result column="CellUploadView_OrderNo" jdbcType="VARCHAR" property="orderNo" />
+    <result column="CellUploadView_OrderTypeName" jdbcType="VARCHAR" property="orderTypeName" />
+    <result column="CellUploadView_MfgOrderName" jdbcType="VARCHAR" property="mfgOrderName" />
+    <result column="CellUploadView_OrderId" jdbcType="BIGINT" property="orderId" />
+    <result column="CellUploadView_LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="CellUploadView_LineId" jdbcType="BIGINT" property="lineId" />
+    <result column="CellUploadView_LineName" jdbcType="VARCHAR" property="lineName" />
+    <result column="CellUploadView_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="CellUploadView_CellTypeName" jdbcType="VARCHAR" property="cellTypeName" />
+    <result column="CellUploadView_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="CellUploadView_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="CellUploadView_StopProcessCode" jdbcType="VARCHAR" property="stopProcessCode" />
+    <result column="CellUploadView_StopProcessName" jdbcType="VARCHAR" property="stopProcessName" />
+    <result column="CellUploadView_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="CellUploadView_TrayId" jdbcType="BIGINT" property="trayId" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellUploadView.Id as CellUploadView_Id, CellUploadView.CreateTime as CellUploadView_CreateTime,
+    CellUploadView.`CreateUser` as `CellUploadView_CreateUser`, CellUploadView.LastModifyTime as CellUploadView_LastModifyTime,
+    CellUploadView.`Status` as `CellUploadView_Status`, CellUploadView.LotNo as CellUploadView_LotNo,
+    CellUploadView.StartTime as CellUploadView_StartTime, CellUploadView.StopTime as CellUploadView_StopTime,
+    CellUploadView.LineState as CellUploadView_LineState, CellUploadView.CellState as CellUploadView_CellState,
+    CellUploadView.CellBarCode as CellUploadView_CellBarCode, CellUploadView.Channel as CellUploadView_Channel,
+    CellUploadView.CellTypeId as CellUploadView_CellTypeId, CellUploadView.ProcessId as CellUploadView_ProcessId,
+    CellUploadView.StopProcessId as CellUploadView_StopProcessId, CellUploadView.FirstInjectWeight as CellUploadView_FirstInjectWeight,
+    CellUploadView.Reason as CellUploadView_Reason, CellUploadView.Grade as CellUploadView_Grade,
+    CellUploadView.ErrorCode as CellUploadView_ErrorCode, CellUploadView.Remark as CellUploadView_Remark,
+    CellUploadView.K1 as CellUploadView_K1, CellUploadView.K2 as CellUploadView_K2,
+    CellUploadView.K3 as CellUploadView_K3, CellUploadView.K4 as CellUploadView_K4,
+    CellUploadView.K5 as CellUploadView_K5, CellUploadView.K6 as CellUploadView_K6,
+    CellUploadView.K7 as CellUploadView_K7, CellUploadView.K8 as CellUploadView_K8,
+    CellUploadView.Ir as CellUploadView_Ir, CellUploadView.Ocv1 as CellUploadView_Ocv1,
+    CellUploadView.Ocv2 as CellUploadView_Ocv2, CellUploadView.Ocv3 as CellUploadView_Ocv3,
+    CellUploadView.Ocv4 as CellUploadView_Ocv4, CellUploadView.Ocv5 as CellUploadView_Ocv5,
+    CellUploadView.Ocv6 as CellUploadView_Ocv6, CellUploadView.Ocv7 as CellUploadView_Ocv7,
+    CellUploadView.Ocv8 as CellUploadView_Ocv8, CellUploadView.Ir1 as CellUploadView_Ir1,
+    CellUploadView.Ir2 as CellUploadView_Ir2, CellUploadView.Ir3 as CellUploadView_Ir3,
+    CellUploadView.Ir4 as CellUploadView_Ir4, CellUploadView.Ir5 as CellUploadView_Ir5,
+    CellUploadView.Ir6 as CellUploadView_Ir6, CellUploadView.Ir7 as CellUploadView_Ir7,
+    CellUploadView.Ir8 as CellUploadView_Ir8, CellUploadView.Dcr1 as CellUploadView_Dcr1,
+    CellUploadView.DcrOcv1 as CellUploadView_DcrOcv1, CellUploadView.Voltage as CellUploadView_Voltage,
+    CellUploadView.Capacity as CellUploadView_Capacity, CellUploadView.Voltage1 as CellUploadView_Voltage1,
+    CellUploadView.Capacity1 as CellUploadView_Capacity1, CellUploadView.Voltage3 as CellUploadView_Voltage3,
+    CellUploadView.Capacity3 as CellUploadView_Capacity3, CellUploadView.SecondInjectWeight as CellUploadView_SecondInjectWeight,
+    CellUploadView.Udf1 as CellUploadView_Udf1, CellUploadView.Udf2 as CellUploadView_Udf2,
+    CellUploadView.Udf3 as CellUploadView_Udf3, CellUploadView.Udf4 as CellUploadView_Udf4,
+    CellUploadView.OrderNo as CellUploadView_OrderNo, CellUploadView.OrderTypeName as CellUploadView_OrderTypeName,
+    CellUploadView.MfgOrderName as CellUploadView_MfgOrderName, CellUploadView.OrderId as CellUploadView_OrderId,
+    CellUploadView.`LineNo` as `CellUploadView_LineNo`, CellUploadView.LineId as CellUploadView_LineId,
+    CellUploadView.LineName as CellUploadView_LineName, CellUploadView.CellType as CellUploadView_CellType,
+    CellUploadView.CellTypeName as CellUploadView_CellTypeName, CellUploadView.ProcessCode as CellUploadView_ProcessCode,
+    CellUploadView.ProcessName as CellUploadView_ProcessName, CellUploadView.StopProcessCode as CellUploadView_StopProcessCode,
+    CellUploadView.StopProcessName as CellUploadView_StopProcessName, CellUploadView.TrayNo as CellUploadView_TrayNo,
+    CellUploadView.TrayId as CellUploadView_TrayId
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.cellState != null ">and CellState = #{requestData.cellState}</if>
+      <if test="requestData.lineState != null ">and LineState = #{requestData.lineState}</if>
+      <if test='requestData.orderNo != null and  requestData.orderNo != ""'>and OrderNo = #{requestData.orderNo}</if>
+      <if test='requestData.lotNo != null and  requestData.lotNo != ""'>and LotNo = #{requestData.lotNo}</if>
+      <if test='requestData.lineNo != null and  requestData.lineNo!=""'>and LineNo = #{requestData.lineNo}</if>
+      <if test='requestData.cellType != null and  requestData.cellType!=""'>and CellType = #{requestData.cellType}</if>
+<!--      <if test='requestData.cellBarCode != null and  requestData.cellBarCode!=""'>and CellBarCode = #{requestData.cellBarCode}</if>-->
+      <if test='requestData.cellBarCodes != null'>
+      and CellBarCode in
+      <foreach collection="requestData.cellBarCodes" close=")" index="index" open="(" item="item" separator=",">
+        #{item}
+      </foreach>
+      </if>
+      <if test='requestData.processCode != null and  requestData.processCode!=""'>and ProcessCode = #{requestData.processCode}</if>
+      <if test='requestData.processId != null and  requestData.processId!=""'>and ProcessId = #{requestData.processId}</if>
+      <if test='requestData.trayNo != null and requestData.trayNo!=""'>and TrayNo = #{requestData.trayNo}</if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+    </where>
+  </sql>
+  <select id="getCells" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CellUploadView CellUploadView
+    <include refid="Where_page"/>
+    order by CreateTime Desc,Channel ASC
+    limit #{left},#{right}
+  </select>
+  <select id="getCellsTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from CellUploadView CellUploadView
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUploadView CellUploadView
+    where CellUploadView.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByTrayTrayNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUploadView CellUploadView
+    where CellUploadView.TrayNo= #{trayNo,jdbcType=VARCHAR} order by channel asc
+  </select>
+
+  <select id="selectByCellList" resultMap="BaseResultMap"  parameterType="java.util.List">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM CellUploadView CellUploadView WHERE CellBarCode IN
+    <foreach collection="list" index="index" item="item" open="(" separator="," close=")">
+      #{item}
+    </foreach>
+  </select>
+  <select id="selectByCellBarCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellUploadView CellUploadView
+    where CellUploadView.CellBarCode = #{cellBarCode}
+  </select>
+  <select id="selectTrayCellByTrayNo"  parameterType="java.lang.String" resultType="com.chr.project.square.fms.dto.TrayCellDto">
+select piv.*,cu.OrderNo,cu.LineNo,cu.ProcessCode,cu.ProcessName,cu.CellBarCode,cu.cellType,cu.CellState,cu.Channel from PltInfoView piv
+left join CellUploadView cu on cu.TrayId=piv.TrayId
+where piv.TrayNo= #{trayNo,jdbcType=VARCHAR}  order by Channel asc
+   </select>
+
+
+  <select id="selectCellStateByTrayId"  resultType="com.chr.project.square.fms.pojo.CellUploadPo" parameterType="Object">
+    SELECT pif.ProcessCode,cu.ProcessId,attr.CellState,cu.CellBarCode,cu.Channel,cu.CellTypeId,cu.LotNo,cu.TrayId,li.LineNo,cu.lineId FROM CellUpload cu
+     INNER JOIN CellAttribute attr ON cu.Id = attr.Id
+      LEFT JOIN ProcessInfo pif ON pif.Id=cu.processId
+     LEFT JOIN LineInfo li ON li.Id = cu.LineId
+    WHERE cu.TrayId=#{trayId,jdbcType=BIGINT}
+  </select>
+
+
+  <select id="selectCellStateByCells"  resultType="com.chr.project.square.fms.pojo.CellUploadPo" parameterType="Object">
+    SELECT pif.ProcessCode,cu.ProcessId,attr.CellState,cu.CellBarCode,cu.Channel,cu.CellTypeId,cu.LotNo,cu.TrayId,li.LineNo,cu.lineId FROM CellUpload cu
+    INNER JOIN CellAttribute attr ON cu.Id = attr.Id
+      LEFT JOIN ProcessInfo pif ON pif.Id=cu.processId
+    LEFT JOIN LineInfo li ON li.Id = cu.LineId
+      WHERE cu.CellBarCode in
+      <foreach collection="list" index="index" item="item" close=")" open="(" separator=",">
+         #{item}
+      </foreach>
+  </select>
+
+</mapper>

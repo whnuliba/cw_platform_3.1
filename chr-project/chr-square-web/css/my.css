@@ -1,0 +1,365 @@
+.cell-top{
+    width: 100%;
+    height: 55px;
+}
+.cell-top .cell-nav-query{
+   height: 55px;
+    width: 100%;
+    display: none;
+}
+.cell-top .cell-nav-where{
+    height: 55px;
+    width: 100%;
+}
+.cell-main{
+     width: calc(100% - 405px);
+     height: calc(100vh - 105px);
+     margin-top: 30px;
+     left: 0;
+    padding-top: 15px;
+    float: left;
+}
+
+.cell-main .cell-dts-row_1{
+    width: 100%;
+    height: 200px;
+    position: relative;
+    margin-top: 3px;
+}
+.cell-main .cell-dts-row_2{
+    width: 100%;
+    height: 50px;
+    position: relative;
+    margin-top: 3px;
+}
+
+.cell-main .cell-dts-row{
+    width: 100%;
+    position: relative;
+    margin-top: 5px;
+}
+
+.cell-main  .cell-dts-col{
+    position: relative;
+    float: left;
+    margin-left: 3px;
+    /*background: #CDCDCD;*/
+    background: rgba(205,205,205,0.8);
+    cursor: pointer;
+    border-radius: 5px;
+}
+.cell-main .cell-dts-col :hover{
+    background-color: rgba(0,0,0,0.5);
+}
+.cell-main .cell-dts-col .cell-dts-col_barcode{
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    bottom: 2px;
+    font-size: 16px;
+    color: #009f95;
+    font-weight: bold;
+}
+.cell-main .cell-dts-col .cell-dts-col_data{
+    width: calc(100% - 10px);
+    left:5px;
+    padding-top:2px ;
+    padding-bottom: 2px;
+    text-align: center;
+    position: relative;
+    margin-top: 5px;
+    border-radius: 5px;
+}
+.cell-main  .cell-dts-col_12{
+    position: relative;
+    width: 100px;
+    height: 50px;
+    float: left;
+    margin-left: 3px;
+    background: #1AA094;
+}
+
+
+.cell-main  .cell-dts-col_18{
+    position: relative;
+    width: 80px;
+    height: 50px;
+    float: left;
+    margin-left: 3px;
+    background: #1AA094;
+}
+
+.cell-main  .cell-dts-col_24{
+    position: relative;
+    height: 200px;
+    float: left;
+    margin-left: 3px;
+    background: #1AA094;
+}
+
+.cell-right{
+    width: 400px;
+    height: calc(100vh - 90px);
+    position: relative;
+    margin-left: 5px;
+    background: #F2F2F2;
+    margin-top: 20px;
+    float: left;
+    overflow-y: auto;
+}
+.cell-right .cell-right-top{
+    width:100%;
+    margin-top: 5px;
+}
+.cell-right .cell-right-bottom{
+    width:100%;
+    margin-top: 5px;
+}
+
+.layui-form-checkbox {
+    position: relative;
+    height: 30px;
+    line-height: 30px;
+    margin-right: 10px;
+    padding-right: 30px;
+    cursor: pointer;
+    font-size: 0;
+    -webkit-transition: .1s linear;
+    transition: .1s linear;
+    box-sizing: border-box
+}
+
+.layui-form-checkbox span {
+    padding: 0 10px;
+    height: 100%;
+    font-size: 14px;
+    border-radius: 2px 0 0 2px;
+    background-color: #d2d2d2;
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis
+}
+
+.layui-form-checkbox:hover span {
+    background-color: #c2c2c2
+}
+
+.layui-form-checkbox i {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30px;
+    height: 28px;
+    border: 1px solid #d2d2d2;
+    border-left: none;
+    border-radius: 0 2px 2px 0;
+    color: #fff;
+    font-size: 20px;
+    text-align: center
+}
+
+.layui-form-checkbox:hover i {
+    border-color: #c2c2c2;
+    color: #c2c2c2
+}
+.layui-form-checked,.layui-form-checked:hover {
+    border-color: #5FB878
+}
+
+.layui-form-checked span,.layui-form-checked:hover span {
+    background-color: #5FB878
+}
+
+.layui-form-checked i,.layui-form-checked:hover i {
+    color:#5FB878
+}
+/*处理checkbox按钮的颜色*/
+.layui-form-checked[lay-skin=K1] span,.layui-form-checked[lay-skin=K1] :hover span{
+    background-color:#13BBB0 !important;
+}
+.layui-form-checked[lay-skin=K1] i,.layui-form-checked[lay-skin=K1] :hover i{
+    color:#13BBB0 !important
+}
+.cell-main .cell-dts-col .cell-dts-col_K1{
+    background-color:#13BBB0 !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=OCV1] span,.layui-form-checked[lay-skin=OCV1] :hover span{
+    background-color:#5FB878 !important;
+}
+.cell-main .cell-dts-col .cell-dts-col_OCV1{
+    background-color:#5FB878 !important;
+    color:#FFF !important
+}
+.layui-form-checked[lay-skin=OCV1] i,.layui-form-checked[lay-skin=OCV1] :hover i{
+    color:#5FB878 !important
+}
+.layui-form-checked[lay-skin=OCV2] span,.layui-form-checked[lay-skin=OCV2] :hover span{
+    background-color:#0B8685 !important;
+}
+.layui-form-checked[lay-skin=OCV2] i,.layui-form-checked[lay-skin=OCV2] :hover i{
+    color:#0B8685 !important
+}
+.cell-main .cell-dts-col .cell-dts-col_OCV2{
+    background-color:#0B8685 !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=OCV3] span,.layui-form-checked[lay-skin=OCV3] :hover span{
+    background-color:#076362 !important;
+}
+
+.layui-form-checked[lay-skin=OCV3] i,.layui-form-checked[lay-skin=OCV3] :hover i{
+    color:#076362 !important
+}
+.cell-main .cell-dts-col .cell-dts-col_OCV3{
+    background-color:#076362  !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=CAP] span,.layui-form-checked[lay-skin=CAP] :hover span{
+    background-color:#E27611 !important;
+}
+.layui-form-checked[lay-skin=CAP] i,.layui-form-checked[lay-skin=CAP] :hover i{
+    color:#E27611 !important
+}
+
+.cell-main .cell-dts-col .cell-dts-col_CAP{
+    background-color:#E27611 !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=voltage] span,.layui-form-checked[lay-skin=voltage] :hover span{
+    background-color:#E2BB11 !important;
+}
+.layui-form-checked[lay-skin=voltage] i,.layui-form-checked[lay-skin=voltage] :hover i{
+    color:#E2BB11 !important
+}
+
+.cell-main .cell-dts-col .cell-dts-col_voltage{
+    background-color:#E2BB11 !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=IR1] span,.layui-form-checked[lay-skin=IR1] :hover span{
+    background-color:#696313 !important;
+}
+.layui-form-checked[lay-skin=IR1] i,.layui-form-checked[lay-skin=IR1] :hover i{
+    color:#696313 !important
+}
+
+.cell-main .cell-dts-col .cell-dts-col_IR1{
+    background-color:#696313  !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=firstLiquid] span,.layui-form-checked[lay-skin=firstLiquid] :hover span{
+    background-color:#1397D5 !important;
+}
+.layui-form-checked[lay-skin=firstLiquid] i,.layui-form-checked[lay-skin=firstLiquid] :hover i{
+    color:#1397D5 !important
+}
+
+.cell-main .cell-dts-col .cell-dts-col_firstLiquid{
+    background-color:#1397D5  !important;
+    color:#FFF !important
+}
+
+.layui-form-checked[lay-skin=secondLiquid] span,.layui-form-checked[lay-skin=secondLiquid] :hover span{
+    background-color:#0A6590 !important;
+}
+.layui-form-checked[lay-skin=secondLiquid] i,.layui-form-checked[lay-skin=secondLiquid] :hover i{
+    color:#0A6590 !important
+}
+.cell-main .cell-dts-col .cell-dts-col_secondLiquid{
+    background-color:#0A6590  !important;
+    color:#FFF !important
+}
+.layui-form-checked[lay-skin=energy] span,.layui-form-checked[lay-skin=energy] :hover span{
+    background-color:#FF0000 !important;
+}
+.layui-form-checked[lay-skin=energy] i,.layui-form-checked[lay-skin=energy] :hover i{
+    color:#FF0000 !important
+}
+.cell-main .cell-dts-col .cell-dts-col_energy{
+    background-color:#FF0000 !important;
+    color:#FFF !important
+}
+
+/*处理checkbox按钮的颜色*/
+.layui-form-item .layui-form-checkbox {
+    margin-top: 4px
+}
+
+.layui-form-checkbox[lay-skin=primary] {
+    height: auto!important;
+    line-height: normal!important;
+    min-width: 18px;
+    min-height: 18px;
+    border: none!important;
+    margin-right: 0;
+    padding-left: 28px;
+    padding-right: 0;
+    background: 0 0
+}
+
+.layui-form-checkbox[lay-skin=primary] span {
+    padding-left: 0;
+    padding-right: 15px;
+    line-height: 18px;
+    background: 0 0;
+    color: #666
+}
+
+.layui-form-checkbox[lay-skin=primary] i {
+    right: auto;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    border: 1px solid #d2d2d2;
+    font-size: 12px;
+    border-radius: 2px;
+    background-color: #fff;
+    -webkit-transition: .1s linear;
+    transition: .1s linear
+}
+
+.layui-form-checkbox[lay-skin=primary]:hover i {
+    border-color: #5FB878;
+    color: #fff
+}
+
+.layui-form-checked[lay-skin=primary] i {
+    border-color: #5FB878!important;
+    background-color: #5FB878;
+    color: #fff
+}
+
+.layui-checkbox-disabled[lay-skin=primary] span {
+    background: 0 0!important;
+    color: #c2c2c2!important
+}
+
+.layui-checkbox-disabled[lay-skin=primary]:hover i {
+    border-color: #d2d2d2
+}
+
+.layui-form-item .layui-form-checkbox[lay-skin=primary] {
+    margin-top: 10px
+}
+
+
+/*调整TABLE样式*/
+.layui-table-view .layui-table td, .layui-table-view .layui-table th {
+    padding: 5px 0;
+    border-top: none;
+    border-left: none;
+}
+.layui-table[lay-size=sm] td, .layui-table[lay-size=sm] th {
+    font-size: 8px;
+    /* padding: 5px 10px; */
+}
+

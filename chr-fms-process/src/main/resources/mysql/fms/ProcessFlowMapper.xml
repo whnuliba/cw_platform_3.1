@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.fms.process.mapper.ProcessFlowMapper">
+  <resultMap id="BaseResultMap" type="com.chr.fms.process.entity.ProcessFlow">
+    <id column="ProcessFlow_Id" jdbcType="CHAR" property="id" />
+    <result column="ProcessFlow_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProcessFlow_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProcessFlow_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ProcessFlow_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ProcessFlow_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessFlow_FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="ProcessFlow_FlowName" jdbcType="VARCHAR" property="flowName" />
+    <result column="ProcessFlow_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="ProcessFlow_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="ProcessFlow_CellId" jdbcType="CHAR" property="cellId" />
+    <result column="ProcessFlow_FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="ProcessFlow_ChangeType" jdbcType="INTEGER" property="changeType" />
+    <result column="ProcessFlow_FlowType" jdbcType="INTEGER" property="flowType" />
+    <result column="ProcessFlow_Graph" jdbcType="LONGVARCHAR" property="graph" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ProcessFlow.Id as ProcessFlow_Id, ProcessFlow.CreateTime as ProcessFlow_CreateTime, 
+    ProcessFlow.`CreateUser` as `ProcessFlow_CreateUser`, ProcessFlow.LastModifyTime as ProcessFlow_LastModifyTime, 
+    ProcessFlow.LastModifyUser as ProcessFlow_LastModifyUser, ProcessFlow.`Status` as `ProcessFlow_Status`, 
+    ProcessFlow.FlowCode as ProcessFlow_FlowCode, ProcessFlow.FlowName as ProcessFlow_FlowName, 
+    ProcessFlow.UseState as ProcessFlow_UseState, ProcessFlow.CellType as ProcessFlow_CellType,
+    ProcessFlow.CellId as ProcessFlow_CellId,ProcessFlow.FlowVersion as ProcessFlow_FlowVersion,
+    ProcessFlow.ChangeType as ProcessFlow_ChangeType,ProcessFlow.FlowType as ProcessFlow_FlowType,
+    ProcessFlow.Graph as ProcessFlow_Graph
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.createTime != null  and requestData.createTime != ""'>and p.CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test='requestData.createUser != null and requestData.createUser != ""'>and p.CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test='requestData.status != null and requestData.status != "" '>and p.Status =#{requestData.status}</if>
+      <if test='requestData.UseState != null  '>and p.UseState =#{requestData.useState}</if>
+      <if test='requestData.flowCode != null and requestData.flowCode != ""  '>and p.FlowCode like concat(#{requestData.flowCode},'%')</if>
+      <if test='requestData.flowName != null and requestData.flowName != "" '>and p.FlowName like concat(#{requestData.flowName},'%')</if>
+      <if test='requestData.cellType != null and requestData.cellType !="" '>and c.CellType like concat(#{requestData.cellType},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultType="com.chr.fms.process.entity.ProcessFlow" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    SELECT p.Id,p.CreateTime,p.CreateUser,p.LastModifyTime,p.LastModifyUser,p.Status,p.FlowCode,p.FlowName,p.UseState,c.CellType,p.CellId,p.FlowVersion,p.ChangeType,p.FlowType,p.Graph
+    FROM ProcessFlow p
+    LEFT JOIN CellMainData c ON p.CellId=c.Id
+    <include refid="Where_page"/>
+    order by p.CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    FROM ProcessFlow p
+    LEFT JOIN CellMainData c ON p.CellId=c.Id
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ProcessFlow ProcessFlow
+    where ProcessFlow.Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="selectByCellTypeId" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlow ProcessFlow
+    where ProcessFlow.CellId = #{cellId,jdbcType=CHAR} and ProcessFlow.FlowType=#{flowType,jdbcType=INTEGER}  and ProcessFlow.UseState= 1
+  </select>
+  <select id="selectByFlowCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlow ProcessFlow
+    where ProcessFlow.FlowCode = #{flowCode,jdbcType=VARCHAR}
+  </select>
+  <select id="findProcessContentByFlow" parameterType="Object" resultType="String">
+    SELECT pd.ProcessContent FROM ProcessDetails pd
+                                                   INNER JOIN ProcessFlowDetails pfd ON pfd.Id = pd.flowDtId
+                                                   INNER JOIN ProcessFlow pf ON pf.Id = pfd.FlowId
+                                                   INNER JOIN ProcessInfo po ON po.Id = pfd.ProcessId
+    WHERE pf.FlowCode=#{flowCode,jdbcType=VARCHAR} AND po.ProcessCode=#{processCode,jdbcType=VARCHAR}
+  </select>
+
+  <resultMap id="ProcessDetailsDtoBaseMap" type="com.chr.fms.process.dto.ProcessDetailsDto">
+  <result column="ProcessContent" jdbcType="VARCHAR" property="processContent"/>
+    <result column="ProcessCode" jdbcType="VARCHAR" property="processCode"/>
+  </resultMap>
+
+  <select id="findProcessContentByMultiProcessAndFlow" resultMap="ProcessDetailsDtoBaseMap">
+    SELECT pd.ProcessContent,po.ProcessCode FROM ProcessDetails pd
+                                                   INNER JOIN ProcessFlowDetails pfd ON pfd.Id = pd.flowDtId
+                                                   INNER JOIN ProcessFlow pf ON pf.Id = pfd.FlowId
+                                                   INNER JOIN ProcessInfo po ON po.Id = pfd.ProcessId
+    WHERE pf.FlowCode=#{flowCode,jdbcType=VARCHAR} AND po.ProcessCode in
+    <foreach collection="list" item="item" open="(" close=")" separator=",">#{item}</foreach>
+
+  </select>
+
+
+  <select id="findProcessFlowCellType" parameterType="Object"  resultType="com.chr.fms.process.entity.ProcessFlow" >
+    select pf.* from ProcessFlow pf
+    inner join CellMainData cmd on cmd.Id=pf.CellId
+    where cmd.CellType=#{cellType,jdbcType=VARCHAR} AND pf.FlowType = #{flowType,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ProcessFlow
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessFlow" useGeneratedKeys="true">
+    insert into ProcessFlow (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, FlowCode, 
+      FlowName, UseState, CellType,CellId,FlowVersion,ChangeType,FlowType,Graph
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{flowCode,jdbcType=VARCHAR}, 
+      #{flowName,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER}, #{cellType,jdbcType=VARCHAR}, #{cellId,jdbcType=CHAR}, #{flowVersion,jdbcType=VARCHAR},
+       #{changeType,jdbcType=INTEGER}, #{flowType,jdbcType=INTEGER},#{graph,jdbcType=LONGVARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.fms.process.entity.ProcessFlow" useGeneratedKeys="true">
+    insert into ProcessFlow
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="flowName != null">
+        FlowName,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="cellId != null">
+        CellId,
+      </if>
+      <if test="flowVersion != null">
+         FlowVersion,
+      </if>
+      <if test="changeType != null">
+        ChangeType,
+      </if>
+      <if test="flowType != null">
+        FlowType,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="flowName != null">
+        #{flowName,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="cellId != null">
+        #{cellId,jdbcType=CHAR},
+      </if>
+      <if test="flowVersion != null">
+         #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="changeType != null">
+        #{changeType,jdbcType=INTEGER},
+      </if>
+      <if test="flowType != null">
+        #{flowType,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.fms.process.entity.ProcessFlow">
+    update ProcessFlow
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="flowName != null">
+        FlowName = #{flowName,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="cellId != null">
+        CellId = #{cellId,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion=  #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="changeType != null">
+        ChangeType=  #{changeType,jdbcType=INTEGER},
+      </if>
+      <if test="flowType != null">
+        FlowType=  #{flowType,jdbcType=INTEGER},
+      </if>
+      <if test="graph != null">
+        Graph =  #{graph,jdbcType=LONGVARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.fms.process.entity.ProcessFlow">
+    update ProcessFlow
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      FlowName = #{flowName,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      FlowVersion=  #{flowVersion,jdbcType=VARCHAR},
+      CellId = #{cellId,jdbcType=CHAR},
+      ChangeType=  #{changeType,jdbcType=INTEGER},
+      FlowType=  #{flowType,jdbcType=INTEGER},
+      Graph =  #{graph,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+
+  <update id="updateProcessFlowChangeTypeById" parameterType="Object">
+    update ProcessFlow set ChangeType = #{changeType,jdbcType=INTEGER} where Id = #{id,jdbcType=CHAR} AND changeType=0
+  </update>
+  <update id="updateProcessFlowStatusById" parameterType="Object">
+    update ProcessFlow set ChangeType = #{changeType,jdbcType=INTEGER} where Id = #{id,jdbcType=CHAR} AND Status=#{state,jdbcType=INTEGER}
+  </update>
+</mapper>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.I18nExceptionDefMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.I18nExceptionDef">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="En" jdbcType="VARCHAR" property="en" />
+    <result column="ExceptionCode" jdbcType="VARCHAR" property="exceptionCode" />
+    <result column="Fre" jdbcType="VARCHAR" property="fre" />
+    <result column="Poland" jdbcType="VARCHAR" property="poland" />
+    <result column="Korea" jdbcType="VARCHAR" property="korea" />
+    <result column="Japan" jdbcType="VARCHAR" property="japan" />
+    <result column="Ger" jdbcType="VARCHAR" property="ger" />
+    <result column="Vn" jdbcType="VARCHAR" property="vn" />
+    <result column="Ch" jdbcType="VARCHAR" property="ch" />
+    <result column="Zh" jdbcType="VARCHAR" property="zh" />
+    <result column="Ln1" jdbcType="VARCHAR" property="ln1" />
+    <result column="Ln2" jdbcType="VARCHAR" property="ln2" />
+    <result column="Ln3" jdbcType="VARCHAR" property="ln3" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, En, ExceptionCode, Fre, Poland, Korea, Japan, Ger, Vn, Ch, Ln1, Ln2, Ln3,CreateTime,Zh
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test='requestData.exceptionCode != null and  requestData.exceptionCode!=""'> and I18nExceptionDef.ExceptionCode = #{requestData.exceptionCode}</if>
+      <if test='requestData.zh != null and  requestData.zh!=""'> and I18nExceptionDef.Zh  like CONCAT(#{requestData.zh},'%')  </if>
+      <if test='requestData.en != null and  requestData.en!=""'> and I18nExceptionDef.En  like CONCAT(#{requestData.en},'%')  </if>
+
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from I18N_EXCEPTION_DEF I18nExceptionDef
+    <include refid="whereAll"></include>
+    ORDER BY CreateTime desc
+    limit #{left},#{right}
+  </select>
+
+  <!--查询总条数-->
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from I18N_EXCEPTION_DEF I18nExceptionDef
+    <include refid="whereAll"></include>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from I18N_EXCEPTION_DEF I18nExceptionDef
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByExceptionCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from I18N_EXCEPTION_DEF I18nExceptionDef
+    where ExceptionCode = #{exceptionCode,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="selectAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from I18N_EXCEPTION_DEF I18nExceptionDef
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from I18N_EXCEPTION_DEF
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.security.module.entity.I18nExceptionDef">
+    insert into I18N_EXCEPTION_DEF (Id, En, ExceptionCode,
+      Fre, Poland, Korea, 
+      Japan, Ger, Vn, Ch, 
+      Ln1, Ln2, Ln3,CreateTime,Zh)
+    values (#{id,jdbcType=CHAR}, #{en,jdbcType=VARCHAR}, #{exceptionCode,jdbcType=VARCHAR}, 
+      #{fre,jdbcType=VARCHAR}, #{poland,jdbcType=VARCHAR}, #{korea,jdbcType=VARCHAR}, 
+      #{japan,jdbcType=VARCHAR}, #{ger,jdbcType=VARCHAR}, #{vn,jdbcType=VARCHAR}, #{ch,jdbcType=VARCHAR}, 
+      #{ln1,jdbcType=VARCHAR}, #{ln2,jdbcType=VARCHAR}, #{ln3,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP},#{zh,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.I18nExceptionDef">
+    insert into I18N_EXCEPTION_DEF
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="en != null">
+        En,
+      </if>
+      <if test="exceptionCode != null">
+        ExceptionCode,
+      </if>
+      <if test="fre != null">
+        Fre,
+      </if>
+      <if test="poland != null">
+        Poland,
+      </if>
+      <if test="korea != null">
+        Korea,
+      </if>
+      <if test="japan != null">
+        Japan,
+      </if>
+      <if test="ger != null">
+        Ger,
+      </if>
+      <if test="vn != null">
+        Vn,
+      </if>
+      <if test="ch != null">
+        Ch,
+      </if>
+      <if test="ln1 != null">
+        Ln1,
+      </if>
+      <if test="ln2 != null">
+        Ln2,
+      </if>
+      <if test="ln3 != null">
+        Ln3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="en != null">
+        #{en,jdbcType=VARCHAR},
+      </if>
+      <if test="exceptionCode != null">
+        #{exceptionCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fre != null">
+        #{fre,jdbcType=VARCHAR},
+      </if>
+      <if test="poland != null">
+        #{poland,jdbcType=VARCHAR},
+      </if>
+      <if test="korea != null">
+        #{korea,jdbcType=VARCHAR},
+      </if>
+      <if test="japan != null">
+        #{japan,jdbcType=VARCHAR},
+      </if>
+      <if test="ger != null">
+        #{ger,jdbcType=VARCHAR},
+      </if>
+      <if test="vn != null">
+        #{vn,jdbcType=VARCHAR},
+      </if>
+      <if test="ch != null">
+        #{ch,jdbcType=VARCHAR},
+      </if>
+      <if test="ln1 != null">
+        #{ln1,jdbcType=VARCHAR},
+      </if>
+      <if test="ln2 != null">
+        #{ln2,jdbcType=VARCHAR},
+      </if>
+      <if test="ln3 != null">
+        #{ln3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.I18nExceptionDef">
+    update I18N_EXCEPTION_DEF
+    <set>
+      <if test="en != null">
+        En = #{en,jdbcType=VARCHAR},
+      </if>
+      <if test="exceptionCode != null">
+        ExceptionCode = #{exceptionCode,jdbcType=VARCHAR},
+      </if>
+      <if test="fre != null">
+        Fre = #{fre,jdbcType=VARCHAR},
+      </if>
+      <if test="poland != null">
+        Poland = #{poland,jdbcType=VARCHAR},
+      </if>
+      <if test="korea != null">
+        Korea = #{korea,jdbcType=VARCHAR},
+      </if>
+      <if test="japan != null">
+        Japan = #{japan,jdbcType=VARCHAR},
+      </if>
+      <if test="ger != null">
+        Ger = #{ger,jdbcType=VARCHAR},
+      </if>
+      <if test="vn != null">
+        Vn = #{vn,jdbcType=VARCHAR},
+      </if>
+      <if test="ch != null">
+        Ch = #{ch,jdbcType=VARCHAR},
+      </if>
+      <if test="ln1 != null">
+        Ln1 = #{ln1,jdbcType=VARCHAR},
+      </if>
+      <if test="ln2 != null">
+        Ln2 = #{ln2,jdbcType=VARCHAR},
+      </if>
+      <if test="ln3 != null">
+        Ln3 = #{ln3,jdbcType=VARCHAR},
+      </if>
+      <if test="zh != null">
+        Zh = #{zh,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.I18nExceptionDef">
+    update I18N_EXCEPTION_DEF
+    set En = #{en,jdbcType=VARCHAR},
+      ExceptionCode = #{exceptionCode,jdbcType=VARCHAR},
+      Fre = #{fre,jdbcType=VARCHAR},
+      Poland = #{poland,jdbcType=VARCHAR},
+      Korea = #{korea,jdbcType=VARCHAR},
+      Japan = #{japan,jdbcType=VARCHAR},
+      Ger = #{ger,jdbcType=VARCHAR},
+      Vn = #{vn,jdbcType=VARCHAR},
+      Ch = #{ch,jdbcType=VARCHAR},
+      Ln1 = #{ln1,jdbcType=VARCHAR},
+      Ln2 = #{ln2,jdbcType=VARCHAR},
+      Ln3 = #{ln3,jdbcType=VARCHAR},
+      Zh = #{zh,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

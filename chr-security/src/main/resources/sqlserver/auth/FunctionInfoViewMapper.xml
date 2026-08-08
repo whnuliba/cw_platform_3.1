@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.FunctionInfoViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.FunctionInfoView">
+    <result column="FunctionInfoView_Id" jdbcType="CHAR" property="id" />
+    <result column="FunctionInfoView_CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="FunctionInfoView_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="FunctionInfoView_LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="FunctionInfoView_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="FunctionInfoView_Status" jdbcType="INTEGER" property="status" />
+    <result column="FunctionInfoView_FuncCode" jdbcType="VARCHAR" property="funcCode" />
+    <result column="FunctionInfoView_FuncName" jdbcType="VARCHAR" property="funcName" />
+    <result column="FunctionInfoView_MenuName" jdbcType="VARCHAR" property="menuName" />
+    <result column="FunctionInfoView_MenuRoute" jdbcType="VARCHAR" property="menuRoute" />
+    <result column="FunctionInfoView_Pid" jdbcType="VARCHAR" property="pid" />
+    <result column="FunctionInfoView_Sort" jdbcType="INTEGER" property="sort" />
+    <result column="FunctionInfoView_MenuType" jdbcType="INTEGER" property="menuType" />
+    <result column="FunctionInfoView_TextIcon" jdbcType="VARCHAR" property="textIcon" />
+    <result column="FunctionInfoView_OrgId" jdbcType="VARCHAR" property="orgId" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    FunctionInfoView.Id as FunctionInfoView_Id, FunctionInfoView.CreateDate as FunctionInfoView_CreateDate,
+    FunctionInfoView.CreateUser as FunctionInfoView_CreateUser, FunctionInfoView.LastModifyDate as FunctionInfoView_LastModifyDate,
+    FunctionInfoView.LastModifyUser as FunctionInfoView_LastModifyUser, FunctionInfoView.Status as FunctionInfoView_Status,
+    FunctionInfoView.FuncCode as FunctionInfoView_FuncCode, FunctionInfoView.FuncName as FunctionInfoView_FuncName,
+    FunctionInfoView.MenuRoute as FunctionInfoView_MenuRoute,FunctionInfoView.MenuNameEn as FunctionInfoView_MenuNameEn,
+    FunctionInfoView.Pid as FunctionInfoView_Pid,
+    FunctionInfoView.Sort as FunctionInfoView_Sort,  FunctionInfoView.MenuType as FunctionInfoView_MenuType, FunctionInfoView.TextIcon as FunctionInfoView_TextIcon,
+    FunctionInfoView.OrgId as FunctionInfoView_OrgId
+  </sql>
+
+  <select id="queryAllFuncViewAll" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List" />
+    from FunctionInfoView FunctionInfoView
+     WHERE ((FunctionInfoView.Scope = '0' AND FunctionInfoView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName=  #{username,jdbcType=VARCHAR}  )) OR FunctionInfoView.Scope = '1')
+  </select>
+
+  <select id="queryAllFuncViewAllByAdmin" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List" />
+    from FunctionInfoView FunctionInfoView
+  </select>
+  <select id="queryAllFuncView" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List" />
+    from FunctionInfoView FunctionInfoView
+    inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  FunctionInfoView.Id
+    WHERE ((FunctionInfoView.Scope = '0' AND FunctionInfoView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod where uod.UserName=  #{username,jdbcType=VARCHAR}  )) OR FunctionInfoView.Scope = '1')
+  </select>
+
+
+  <select id="queryAllFuncViewByAdmin" resultMap="BaseResultMap" >
+    select
+    <include refid="Base_Column_List" />
+    from FunctionInfoView FunctionInfoView
+    inner join AllowAuthorized AllowAuthorized on AllowAuthorized.FuncId =  FunctionInfoView.Id
+  </select>
+
+  <select id="queryAllFuncsByStatus" parameterType="int" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from FunctionInfoView
+    where Status=#{status} and FunctionInfoView.MenuType=0
+  </select>
+  <select id="queryAllFuncViewByUserName" parameterType="java.lang.String" resultType="com.chr.security.module.entity.FunctionInfoView">
+    select FunctionInfoView.*,ur.Add,ur.Edit,ur.Del,ur.Upd from FunctionInfoView
+                                                                  left join (
+      select RoleFunction.*,UserInfo.UserName from RoleFunction
+      left join UserRole on UserRole.RoleId = RoleFunction.RoleId
+      left join UserInfo on UserInfo.Id=UserRole.UserId
+    ) ur on FunctionInfoView.Id = ur.FuncId where ur.UserName = #{userName,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="queryAllFuncViewByUserNameAndRoute" parameterType="java.lang.String" resultType="com.chr.security.module.entity.FunctionInfoView">
+    SELECT DISTINCT Id,CreateDate,CreateUser,LastModifyDate,LastModifyUser,Status,MenuRoute,
+                    FuncName AS MenuName,MenuNameEn,FuncCode AS MenuCode,Pid,Sort,MenuType,TextIcon,MenuGroup,Href,Component,OrgId FROM UserRoleFuncView
+    INNER JOIN AllowAuthorized AllowAuthorized ON AllowAuthorized.FuncId =  UserRoleFuncView.Id
+    WHERE UserRoleFuncView.Status=1 AND UserRoleFuncView.MenuType IN(1) AND UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR}
+      AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod WHERE uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+      AND MenuRoute = #{menuRoute,jdbcType=VARCHAR}
+  </select>
+
+  <select id="queryAllFuncViewByUserNameAndRouteAndAppCode" parameterType="java.lang.String" resultType="com.chr.security.module.entity.FunctionInfoView">
+    SELECT DISTINCT Id,CreateDate,CreateUser,LastModifyDate,LastModifyUser,Status,MenuRoute,
+                    FuncName AS MenuName,MenuNameEn,FuncCode AS MenuCode,Pid,Sort,MenuType,TextIcon,MenuGroup,Href,Component,OrgId FROM UserRoleFuncView
+      INNER JOIN AllowAuthorized AllowAuthorized ON AllowAuthorized.FuncId =  UserRoleFuncView.Id
+    WHERE UserRoleFuncView.Status=1 AND UserRoleFuncView.MenuType IN(1) AND UserRoleFuncView.UserName = #{username,jdbcType=VARCHAR}
+      AND ((UserRoleFuncView.Scope = '0' AND UserRoleFuncView.OrgId IN (SELECT uod.OrgId FROM UserOrgDepartmentView uod WHERE uod.UserName= #{username,jdbcType=VARCHAR} )) OR UserRoleFuncView.Scope = '1')
+      AND MenuRoute = #{menuRoute,jdbcType=VARCHAR} and MenuGroup = #{appCode,jdbcType=VARCHAR}
+  </select>
+</mapper>

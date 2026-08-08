@@ -1,0 +1,65 @@
+server:
+  port: 7808
+  servlet:
+    context-path: /fms
+  max-http-header-size: 10000000
+  debug: true
+spring:
+  application:
+      name: /fms
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 5000
+        response-timeout: 5s
+      locator:
+        enabled: true
+      routes:
+        - id: c-mes-server
+          uri: http://10.2.104.24:8085
+          order: 0
+          predicates:
+            #- Method=GET
+            - Path=/c-mes-server/**
+          filters:
+          #  - SwaggerHeaderFilter
+            - StripPrefix=1
+        - id: self
+          uri: http://localhost:7808
+          order: -1100
+          predicates:
+            #- Method=GET
+            #- Path=${spring.application.name}/**
+            - Header=ww,11
+          #metadata:
+           # response-timeout: 200
+           # connect-timeout: 200
+          filters:
+          #  - SwaggerHeaderFilter
+            - StripPrefix=2
+
+  main:
+    allow-bean-definition-overriding: true
+  redis:
+    host: 10.2.200.206
+    port: 6380
+    database: 2
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+    redisson:
+      file: classpath:redisson.yml
+RSA:
+  privateKey: MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAIM52A6Nm1UoZBJUl+mPXPGPnHOeR5x+Yuuwbgf2BjXnsBp7t1yvk+TkcPUsfderUwMWoNIWJAG9p2RvbNTYhlHpq45gjfzpYEhLXmWls9F9TRbJF9x4QxlypWmffOQ8OcRxaCmSBBj1y5oyrDbGDIPJBtafxO6x5VVnTPIZecxHAgMBAAECgYACEYJXUGIXaIiTRWQTmV/kqtfTdrY4QEG8504EsBsO9HTxJewQ+O+C1xr0slvVb2ziipPEW/b7VAr0aVE01ajgUbbqBP1fe6pXotECYUDwMGQFZjiz1Ok3RxLPwBBwVlY1cq04Ij/1JjvVPPKjctNywdtI7t68hTXbzE6mGWI+KQJBAOgjl89uWvSJv6+ecSawbObOpKhu4yx44M1QReSEN5osm3Fc7HiAO6nqbFqQtsEiPresAKJtqsfp6n5SfLJP0kUCQQCQtt4ObJaMDXmzIgs7B/3oeIzVDJXEd6Zb9IhgeDP/1zA3JJBAZoXEksAdCFHPKdDDhz+F+P8IXsrGqw4NnZMbAkB24juN7MtB7wWvD+qM0M+EyJFE/Tz0epdOLm0M4bWEDJIy1U75S1rC4x5Ip1IgyMPr1negt589sIr51I6t1vktAkAalx9SMy2uakN0YMsDe8Jx1sS52OgkA4Az4Ui1wSB84ANh/nvq+WuW5QgbzY2KrTpI0y8e5NOnrBNCUefxJIUFAkBx1htU3F64tzNcxJCRPWpWlC7GARc3M1w6zCkOcQHeHDw4XckvIrXET1psyHrPjGtK/m2MODSZ2J+6CVmKZEeA
+  publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCDOdgOjZtVKGQSVJfpj1zxj5xznkecfmLrsG4H9gY157Aae7dcr5Pk5HD1LH3Xq1MDFqDSFiQBvadkb2zU2IZR6auOYI386WBIS15lpbPRfU0WyRfceEMZcqVpn3zkPDnEcWgpkgQY9cuaMqw2xgyDyQbWn8TuseVVZ0zyGXnMRwIDAQAB
+INNER-SIGN: 123456789 #微服务之间调用的证书凭证 #微服务内部签名证书 网关和服务的通信凭证
+
+#开启监控中心
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        exclude: env

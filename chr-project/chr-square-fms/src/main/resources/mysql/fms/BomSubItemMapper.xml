@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.BomSubItemMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.BomSubItem">
+    <id column="BomSubItem_Id" jdbcType="CHAR" property="id" />
+    <result column="BomSubItem_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="BomSubItem_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="BomSubItem_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="BomSubItem_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="BomSubItem_Status" jdbcType="INTEGER" property="status" />
+    <result column="BomSubItem_AlternateMaterialName" jdbcType="VARCHAR" property="alternateMaterialName" />
+    <result column="BomSubItem_AlternateMaterialRevision" jdbcType="VARCHAR" property="alternateMaterialRevision" />
+    <result column="BomSubItem_ItemId" jdbcType="CHAR" property="itemId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    BomSubItem.Id as BomSubItem_Id, BomSubItem.CreateTime as BomSubItem_CreateTime, BomSubItem.`CreateUser` as `BomSubItem_CreateUser`, 
+    BomSubItem.LastModifyTime as BomSubItem_LastModifyTime, BomSubItem.LastModifyUser as BomSubItem_LastModifyUser, 
+    BomSubItem.`Status` as `BomSubItem_Status`, BomSubItem.AlternateMaterialName as BomSubItem_AlternateMaterialName, 
+    BomSubItem.AlternateMaterialRevision as BomSubItem_AlternateMaterialRevision, BomSubItem.ItemId as BomSubItem_ItemId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from BomSubItem BomSubItem
+    where BomSubItem.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="getDataByBomItemId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from BomSubItem BomSubItem
+    where BomSubItem.ItemId = #{bomItemId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from BomSubItem
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.entity.PointsForResult">
+    insert into BomSubItem (Id,CreateTime, `CreateUser`, LastModifyTime,
+    LastModifyUser, `Status`, AlternateMaterialName,
+    AlternateMaterialRevision, ItemId)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=VARCHAR},#{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.alternateMaterialName,jdbcType=VARCHAR},
+      #{item.alternateMaterialRevision,jdbcType=VARCHAR}, #{item.itemId,jdbcType=CHAR})
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomSubItem" useGeneratedKeys="true">
+    insert into BomSubItem (CreateTime, `CreateUser`, LastModifyTime, 
+      LastModifyUser, `Status`, AlternateMaterialName, 
+      AlternateMaterialRevision, ItemId)
+    values (#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{alternateMaterialName,jdbcType=VARCHAR}, 
+      #{alternateMaterialRevision,jdbcType=VARCHAR}, #{itemId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.BomSubItem" useGeneratedKeys="true">
+    insert into BomSubItem
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="alternateMaterialName != null">
+        AlternateMaterialName,
+      </if>
+      <if test="alternateMaterialRevision != null">
+        AlternateMaterialRevision,
+      </if>
+      <if test="itemId != null">
+        ItemId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="alternateMaterialName != null">
+        #{alternateMaterialName,jdbcType=VARCHAR},
+      </if>
+      <if test="alternateMaterialRevision != null">
+        #{alternateMaterialRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="itemId != null">
+        #{itemId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.BomSubItem">
+    update BomSubItem
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="alternateMaterialName != null">
+        AlternateMaterialName = #{alternateMaterialName,jdbcType=VARCHAR},
+      </if>
+      <if test="alternateMaterialRevision != null">
+        AlternateMaterialRevision = #{alternateMaterialRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="itemId != null">
+        ItemId = #{itemId,jdbcType=CHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.BomSubItem">
+    update BomSubItem
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      AlternateMaterialName = #{alternateMaterialName,jdbcType=VARCHAR},
+      AlternateMaterialRevision = #{alternateMaterialRevision,jdbcType=VARCHAR},
+      ItemId = #{itemId,jdbcType=CHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

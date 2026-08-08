@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellFlowMappingMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellFlowMapping">
+    <id column="CellFlowMapping_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellFlowMapping_ExtId" jdbcType="CHAR" property="extId" />
+    <result column="CellFlowMapping_CellId" jdbcType="CHAR" property="cellId" />
+    <result column="CellFlowMapping_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellFlowMapping_CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CellFlowMapping_TrayId" jdbcType="CHAR" property="trayId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellFlowMapping.Id as CellFlowMapping_Id, CellFlowMapping.ExtId as CellFlowMapping_ExtId, 
+    CellFlowMapping.CellId as CellFlowMapping_CellId, CellFlowMapping.CreateTime as CellFlowMapping_CreateTime, 
+    CellFlowMapping.CellBarCode as CellFlowMapping_CellBarCode, CellFlowMapping.TrayId as CellFlowMapping_TrayId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellFlowMapping" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellFlowMapping CellFlowMapping
+    where CellFlowMapping.Id = #{id,jdbcType=BIGINT}
+      and CellFlowMapping.ExtId = #{extId,jdbcType=CHAR}
+      and CellFlowMapping.CellId = #{cellId,jdbcType=CHAR}
+      and CellFlowMapping.CreateTime = #{createTime,jdbcType=TIMESTAMP}
+  </select>
+
+  <select id="selectByExtOrCellId" parameterType="com.chr.project.square.fms.entity.CellFlowMapping" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellFlowMapping CellFlowMapping
+    where  CellFlowMapping.ExtId = #{extId,jdbcType=CHAR}
+    and CellFlowMapping.CellId = #{cellId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellFlowMapping">
+    delete from CellFlowMapping
+    where Id = #{id,jdbcType=BIGINT}
+      and ExtId = #{extId,jdbcType=CHAR}
+      and CellId = #{cellId,jdbcType=CHAR}
+      and CreateTime = #{createTime,jdbcType=TIMESTAMP}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.CellFlowMapping">
+    insert into CellFlowMapping (Id, ExtId, CellId, CreateTime, 
+      CellBarCode,TrayId)
+    values (#{id,jdbcType=BIGINT}, #{extId,jdbcType=CHAR}, #{cellId,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{cellBarCode,jdbcType=VARCHAR},  #{trayId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.CellFlowMapping">
+    insert into CellFlowMapping
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="extId != null">
+        ExtId,
+      </if>
+      <if test="cellId != null">
+        CellId,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="trayId != null">
+        TrayId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="extId != null">
+        #{extId,jdbcType=CHAR},
+      </if>
+      <if test="cellId != null">
+        #{cellId,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="trayId != null">
+        #{trayId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellFlowMapping">
+    update CellFlowMapping
+    <set>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+      and ExtId = #{extId,jdbcType=CHAR}
+      and CellId = #{cellId,jdbcType=CHAR}
+      and CreateTime = #{createTime,jdbcType=TIMESTAMP}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellFlowMapping">
+    update CellFlowMapping
+    set CellBarCode = #{cellBarCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+      and ExtId = #{extId,jdbcType=CHAR}
+      and CellId = #{cellId,jdbcType=CHAR}
+      and CreateTime = #{createTime,jdbcType=TIMESTAMP}
+  </update>
+</mapper>

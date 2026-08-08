@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DeviceAlarmMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DeviceAlarm">
+    <id column="DeviceAlarm_Id" jdbcType="CHAR" property="id" />
+    <result column="DeviceAlarm_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DeviceAlarm_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="DeviceAlarm_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="DeviceAlarm_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="DeviceAlarm_Status" jdbcType="INTEGER" property="status" />
+    <result column="DeviceAlarm_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="DeviceAlarm_DeviceId" jdbcType="CHAR" property="deviceId" />
+    <result column="DeviceAlarm_AlarmCode" jdbcType="VARCHAR" property="alarmCode" />
+    <result column="DeviceAlarm_AlarmType" jdbcType="VARCHAR" property="alarmType" />
+    <result column="DeviceAlarm_AlarmName" jdbcType="VARCHAR" property="alarmName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    DeviceAlarm.Id as DeviceAlarm_Id, DeviceAlarm.CreateTime as DeviceAlarm_CreateTime, 
+    DeviceAlarm.`CreateUser` as `DeviceAlarm_CreateUser`, DeviceAlarm.LastModifyTime as DeviceAlarm_LastModifyTime, 
+    DeviceAlarm.LastModifyUser as DeviceAlarm_LastModifyUser, DeviceAlarm.`Status` as `DeviceAlarm_Status`, 
+    DeviceAlarm.DeviceNo as DeviceAlarm_DeviceNo, DeviceAlarm.DeviceId as DeviceAlarm_DeviceId, 
+    DeviceAlarm.AlarmCode as DeviceAlarm_AlarmCode, DeviceAlarm.AlarmType as DeviceAlarm_AlarmType, 
+    DeviceAlarm.AlarmName as DeviceAlarm_AlarmName
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.deviceNo != null and  requestData.deviceNo != ""'>and DeviceNo = #{requestData.deviceNo}</if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+    </where>
+  </sql>
+  <select id="getDeviceAlarm" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from DeviceAlarm
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getDeviceAlarmTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from DeviceAlarm
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DeviceAlarm DeviceAlarm
+    where DeviceAlarm.Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DeviceAlarm
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceAlarm" useGeneratedKeys="true">
+    insert into DeviceAlarm (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, DeviceNo, 
+      DeviceId, AlarmCode, AlarmType, 
+      AlarmName)
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{deviceId,jdbcType=CHAR}, #{alarmCode,jdbcType=VARCHAR}, #{alarmType,jdbcType=VARCHAR}, 
+      #{alarmName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DeviceAlarm" useGeneratedKeys="true">
+    insert into DeviceAlarm
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="deviceId != null">
+        DeviceId,
+      </if>
+      <if test="alarmCode != null">
+        AlarmCode,
+      </if>
+      <if test="alarmType != null">
+        AlarmType,
+      </if>
+      <if test="alarmName != null">
+        AlarmName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        #{deviceId,jdbcType=CHAR},
+      </if>
+      <if test="alarmCode != null">
+        #{alarmCode,jdbcType=VARCHAR},
+      </if>
+      <if test="alarmType != null">
+        #{alarmType,jdbcType=VARCHAR},
+      </if>
+      <if test="alarmName != null">
+        #{alarmName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DeviceAlarm">
+    update DeviceAlarm
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        DeviceId = #{deviceId,jdbcType=CHAR},
+      </if>
+      <if test="alarmCode != null">
+        AlarmCode = #{alarmCode,jdbcType=VARCHAR},
+      </if>
+      <if test="alarmType != null">
+        AlarmType = #{alarmType,jdbcType=VARCHAR},
+      </if>
+      <if test="alarmName != null">
+        AlarmName = #{alarmName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DeviceAlarm">
+    update DeviceAlarm
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      DeviceId = #{deviceId,jdbcType=CHAR},
+      AlarmCode = #{alarmCode,jdbcType=VARCHAR},
+      AlarmType = #{alarmType,jdbcType=VARCHAR},
+      AlarmName = #{alarmName,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

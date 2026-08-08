@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwDynTableDatasourceMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwDynTableDatasource">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="JDBC_URI" jdbcType="VARCHAR" property="jdbcUri" />
+    <result column="JDBC_USERNAME" jdbcType="VARCHAR" property="jdbcUsername" />
+    <result column="JDBC_PASSWORD" jdbcType="VARCHAR" property="jdbcPassword" />
+    <result column="JDBC_DRIVER" jdbcType="VARCHAR" property="jdbcDriver" />
+    <result column="DS_TYPE" jdbcType="VARCHAR" property="dsType" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DS_NAME" jdbcType="VARCHAR" property="dsName" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, JDBC_URI, JDBC_USERNAME, JDBC_PASSWORD, JDBC_DRIVER, DS_TYPE, CREATE_USER, CREATE_TIME, 
+    DS_NAME, `STATUS`
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_DATASOURCE
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <select id="selectByDsName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_DATASOURCE
+    where DS_NAME = #{dsName,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_DYN_TABLE_DATASOURCE
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwDynTableDatasource">
+    insert into CW_DYN_TABLE_DATASOURCE (ID, JDBC_URI, JDBC_USERNAME, 
+      JDBC_PASSWORD, JDBC_DRIVER, DS_TYPE, 
+      CREATE_USER, CREATE_TIME, DS_NAME, 
+      `STATUS`)
+    values (#{id,jdbcType=CHAR}, #{jdbcUri,jdbcType=VARCHAR}, #{jdbcUsername,jdbcType=VARCHAR}, 
+      #{jdbcPassword,jdbcType=VARCHAR}, #{jdbcDriver,jdbcType=VARCHAR}, #{dsType,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{dsName,jdbcType=VARCHAR}, 
+      #{status,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwDynTableDatasource">
+    insert into CW_DYN_TABLE_DATASOURCE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="jdbcUri != null">
+        JDBC_URI,
+      </if>
+      <if test="jdbcUsername != null">
+        JDBC_USERNAME,
+      </if>
+      <if test="jdbcPassword != null">
+        JDBC_PASSWORD,
+      </if>
+      <if test="jdbcDriver != null">
+        JDBC_DRIVER,
+      </if>
+      <if test="dsType != null">
+        DS_TYPE,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="dsName != null">
+        DS_NAME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="jdbcUri != null">
+        #{jdbcUri,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUsername != null">
+        #{jdbcUsername,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcPassword != null">
+        #{jdbcPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcDriver != null">
+        #{jdbcDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="dsType != null">
+        #{dsType,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dsName != null">
+        #{dsName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwDynTableDatasource">
+    update CW_DYN_TABLE_DATASOURCE
+    <set>
+      <if test="jdbcUri != null">
+        JDBC_URI = #{jdbcUri,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUsername != null">
+        JDBC_USERNAME = #{jdbcUsername,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcPassword != null">
+        JDBC_PASSWORD = #{jdbcPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcDriver != null">
+        JDBC_DRIVER = #{jdbcDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="dsType != null">
+        DS_TYPE = #{dsType,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="dsName != null">
+        DS_NAME = #{dsName,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwDynTableDatasource">
+    update CW_DYN_TABLE_DATASOURCE
+    set JDBC_URI = #{jdbcUri,jdbcType=VARCHAR},
+      JDBC_USERNAME = #{jdbcUsername,jdbcType=VARCHAR},
+      JDBC_PASSWORD = #{jdbcPassword,jdbcType=VARCHAR},
+      JDBC_DRIVER = #{jdbcDriver,jdbcType=VARCHAR},
+      DS_TYPE = #{dsType,jdbcType=VARCHAR},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      DS_NAME = #{dsName,jdbcType=VARCHAR},
+      `STATUS` = #{status,jdbcType=INTEGER}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

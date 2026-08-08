@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.wcs.mapper.CarryTaskPostDetailMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.wcs.entity.CarryTaskPostDetail">
+    <id column="CarryTaskPostDetail_DetailId" jdbcType="CHAR" property="detailId" />
+    <result column="CarryTaskPostDetail_GroupId" jdbcType="CHAR" property="groupId" />
+    <result column="CarryTaskPostDetail_TaskSortNum" jdbcType="INTEGER" property="taskSortNum" />
+    <result column="CarryTaskPostDetail_TaskNum" jdbcType="INTEGER" property="taskNum" />
+    <result column="CarryTaskPostDetail_CarryType" jdbcType="INTEGER" property="carryType" />
+    <result column="CarryTaskPostDetail_CarryPriority" jdbcType="INTEGER" property="carryPriority" />
+    <result column="CarryTaskPostDetail_IsFire" jdbcType="BIT" property="isFire" />
+    <result column="CarryTaskPostDetail_TaskState" jdbcType="INTEGER" property="taskState" />
+    <result column="CarryTaskPostDetail_CmdType" jdbcType="INTEGER" property="cmdType" />
+    <result column="CarryTaskPostDetail_ForkNum" jdbcType="INTEGER" property="forkNum" />
+    <result column="CarryTaskPostDetail_FromLocType" jdbcType="INTEGER" property="fromLocType" />
+    <result column="CarryTaskPostDetail_FromLocCtrlCode" jdbcType="VARCHAR" property="fromLocCtrlCode" />
+    <result column="CarryTaskPostDetail_ToLocType" jdbcType="INTEGER" property="toLocType" />
+    <result column="CarryTaskPostDetail_ToLocCtrlCode" jdbcType="VARCHAR" property="toLocCtrlCode" />
+    <result column="CarryTaskPostDetail_Fork1TaskId" jdbcType="CHAR" property="fork1TaskId" />
+    <result column="CarryTaskPostDetail_Fork2TaskId" jdbcType="CHAR" property="fork2TaskId" />
+    <result column="CarryTaskPostDetail_Fork1StateBefore" jdbcType="INTEGER" property="fork1StateBefore" />
+    <result column="CarryTaskPostDetail_Fork2StateBefore" jdbcType="INTEGER" property="fork2StateBefore" />
+    <result column="CarryTaskPostDetail_Fork1StateAfter" jdbcType="INTEGER" property="fork1StateAfter" />
+    <result column="CarryTaskPostDetail_Fork2StateAfter" jdbcType="INTEGER" property="fork2StateAfter" />
+    <result column="CarryTaskPostDetail_PostState" jdbcType="INTEGER" property="postState" />
+    <result column="CarryTaskPostDetail_PostCount" jdbcType="INTEGER" property="postCount" />
+    <result column="CarryTaskPostDetail_ExecState" jdbcType="INTEGER" property="execState" />
+    <result column="CarryTaskPostDetail_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CarryTaskPostDetail_PostTime" jdbcType="TIMESTAMP" property="postTime" />
+    <result column="CarryTaskPostDetail_FinishTime" jdbcType="TIMESTAMP" property="finishTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CarryTaskPostDetail.DetailId as CarryTaskPostDetail_DetailId, CarryTaskPostDetail.GroupId as CarryTaskPostDetail_GroupId, 
+    CarryTaskPostDetail.TaskSortNum as CarryTaskPostDetail_TaskSortNum, CarryTaskPostDetail.TaskNum as CarryTaskPostDetail_TaskNum, 
+    CarryTaskPostDetail.CarryType as CarryTaskPostDetail_CarryType, CarryTaskPostDetail.CarryPriority as CarryTaskPostDetail_CarryPriority, 
+    CarryTaskPostDetail.IsFire as CarryTaskPostDetail_IsFire, CarryTaskPostDetail.TaskState as CarryTaskPostDetail_TaskState, 
+    CarryTaskPostDetail.CmdType as CarryTaskPostDetail_CmdType, CarryTaskPostDetail.ForkNum as CarryTaskPostDetail_ForkNum, 
+    CarryTaskPostDetail.FromLocType as CarryTaskPostDetail_FromLocType, CarryTaskPostDetail.FromLocCtrlCode as CarryTaskPostDetail_FromLocCtrlCode, 
+    CarryTaskPostDetail.ToLocType as CarryTaskPostDetail_ToLocType, CarryTaskPostDetail.ToLocCtrlCode as CarryTaskPostDetail_ToLocCtrlCode, 
+    CarryTaskPostDetail.Fork1TaskId as CarryTaskPostDetail_Fork1TaskId, CarryTaskPostDetail.Fork2TaskId as CarryTaskPostDetail_Fork2TaskId, 
+    CarryTaskPostDetail.Fork1StateBefore as CarryTaskPostDetail_Fork1StateBefore, CarryTaskPostDetail.Fork2StateBefore as CarryTaskPostDetail_Fork2StateBefore, 
+    CarryTaskPostDetail.Fork1StateAfter as CarryTaskPostDetail_Fork1StateAfter, CarryTaskPostDetail.Fork2StateAfter as CarryTaskPostDetail_Fork2StateAfter, 
+    CarryTaskPostDetail.PostState as CarryTaskPostDetail_PostState, CarryTaskPostDetail.PostCount as CarryTaskPostDetail_PostCount, 
+    CarryTaskPostDetail.ExecState as CarryTaskPostDetail_ExecState, CarryTaskPostDetail.CreateTime as CarryTaskPostDetail_CreateTime, 
+    CarryTaskPostDetail.PostTime as CarryTaskPostDetail_PostTime, CarryTaskPostDetail.FinishTime as CarryTaskPostDetail_FinishTime
+  </sql>
+  <select id="selectByTaskGroupId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CarryTaskPostDetail CarryTaskPostDetail
+    where CarryTaskPostDetail.GroupId = #{groupId,jdbcType=CHAR} order by TaskSortNum asc
+  </select>
+</mapper>

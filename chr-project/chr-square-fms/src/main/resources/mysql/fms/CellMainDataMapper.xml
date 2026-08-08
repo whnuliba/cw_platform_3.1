@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellMainDataMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellMainData">
+    <id column="CellMainData_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellMainData_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellMainData_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CellMainData_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CellMainData_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CellMainData_Status" jdbcType="INTEGER" property="status" />
+    <result column="CellMainData_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="CellMainData_CellTypeName" jdbcType="VARCHAR" property="cellTypeName" />
+    <result column="CellMainData_LineId" jdbcType="BIGINT" property="lineId" />
+    <result column="CellMainData_ProductName" jdbcType="VARCHAR" property="productName" />
+    <result column="CellMainData_ProductRevision" jdbcType="VARCHAR" property="productRevision" />
+    <result column="CellMainData_Description" jdbcType="VARCHAR" property="description" />
+    <result column="CellMainData_ProductTypeName" jdbcType="VARCHAR" property="productTypeName" />
+    <result column="CellMainData_ProductFamilyName" jdbcType="VARCHAR" property="productFamilyName" />
+    <result column="CellMainData_MaterialTypeName" jdbcType="VARCHAR" property="materialTypeName" />
+    <result column="CellMainData_UomName" jdbcType="VARCHAR" property="uomName" />
+    <result column="CellMainData_Pole" jdbcType="VARCHAR" property="pole" />
+    <result column="CellMainData_WorkSection" jdbcType="VARCHAR" property="workSection" />
+    <result column="CellMainData_InDate" jdbcType="DECIMAL" property="inDate" />
+    <result column="CellMainData_StdStartQty" jdbcType="DECIMAL" property="stdStartQty" />
+    <result column="CellMainData_TopLevel" jdbcType="DECIMAL" property="topLevel" />
+    <result column="CellMainData_BottomLevel" jdbcType="DECIMAL" property="bottomLevel" />
+    <result column="CellMainData_Inventory" jdbcType="DECIMAL" property="inventory" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellMainData.Id as CellMainData_Id, CellMainData.CreateTime as CellMainData_CreateTime,
+    CellMainData.`CreateUser` as `CellMainData_CreateUser`, CellMainData.LastModifyTime as CellMainData_LastModifyTime,
+    CellMainData.LastModifyUser as CellMainData_LastModifyUser, CellMainData.`Status` as `CellMainData_Status`,
+    CellMainData.CellType as CellMainData_CellType, CellMainData.CellTypeName as CellMainData_CellTypeName,
+    CellMainData.LineId as CellMainData_LineId, CellMainData.ProductName as CellMainData_ProductName,
+    CellMainData.ProductRevision as CellMainData_ProductRevision, CellMainData.Description as CellMainData_Description,
+    CellMainData.ProductTypeName as CellMainData_ProductTypeName, CellMainData.ProductFamilyName as CellMainData_ProductFamilyName,
+    CellMainData.MaterialTypeName as CellMainData_MaterialTypeName, CellMainData.UomName as CellMainData_UomName,
+    CellMainData.Pole as CellMainData_Pole, CellMainData.WorkSection as CellMainData_WorkSection,
+    CellMainData.InDate as CellMainData_InDate, CellMainData.StdStartQty as CellMainData_StdStartQty,
+    CellMainData.TopLevel as CellMainData_TopLevel, CellMainData.BottomLevel as CellMainData_BottomLevel,
+    CellMainData.Inventory as CellMainData_Inventory
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.id != null ">and Id like concat(#{requestData.id},'%')</if>
+      <if test="requestData.createDate != null ">and CreateDate like concat(#{requestData.createDate},'%')</if>
+      <if test="requestData.createUser != null ">and CreateUser like concat(#{requestData.createUser},'%')</if>
+      <if test="requestData.lastModifyDate != null ">and LastModifyDate like concat(#{requestData.lastModifyDate},'%')</if>
+      <if test="requestData.lastModifyUser != null ">and LastModifyUser like concat(#{requestData.lastModifyUser},'%')</if>
+      <if test="requestData.status != null ">and Status =#{requestData.status}</if>
+      <if test="requestData.cellType != null ">and CellType like concat(#{requestData.cellType},'%')</if>
+      <if test="requestData.cellTypeName != null ">and CellTypeName like concat(#{requestData.cellTypeName},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CellMainData
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CellMainData
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellMainData CellMainData
+    where CellMainData.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByCellType" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellMainData CellMainData
+    where CellMainData.CellType = #{cellType,jdbcType=VARCHAR}
+  </select>
+  <select id="selectCellAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CellMainData CellMainData
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CellMainData
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CellMainData" useGeneratedKeys="true">
+    insert into CellMainData (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, CellType,
+      CellTypeName, LineId, ProductName,
+      ProductRevision, Description, ProductTypeName,
+      ProductFamilyName, MaterialTypeName, UomName,
+      Pole, WorkSection, InDate,
+      StdStartQty, TopLevel, BottomLevel,
+      Inventory)
+    values (#{id,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{cellType,jdbcType=VARCHAR},
+      #{cellTypeName,jdbcType=VARCHAR}, #{lineId,jdbcType=BIGINT}, #{productName,jdbcType=VARCHAR},
+      #{productRevision,jdbcType=VARCHAR}, #{description,jdbcType=VARCHAR}, #{productTypeName,jdbcType=VARCHAR},
+      #{productFamilyName,jdbcType=VARCHAR}, #{materialTypeName,jdbcType=VARCHAR}, #{uomName,jdbcType=VARCHAR},
+      #{pole,jdbcType=VARCHAR}, #{workSection,jdbcType=VARCHAR}, #{inDate,jdbcType=DECIMAL},
+      #{stdStartQty,jdbcType=DECIMAL}, #{topLevel,jdbcType=DECIMAL}, #{bottomLevel,jdbcType=DECIMAL},
+      #{inventory,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CellMainData" useGeneratedKeys="true">
+    insert into CellMainData
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="cellTypeName != null">
+        CellTypeName,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="productName != null">
+        ProductName,
+      </if>
+      <if test="productRevision != null">
+        ProductRevision,
+      </if>
+      <if test="description != null">
+        Description,
+      </if>
+      <if test="productTypeName != null">
+        ProductTypeName,
+      </if>
+      <if test="productFamilyName != null">
+        ProductFamilyName,
+      </if>
+      <if test="materialTypeName != null">
+        MaterialTypeName,
+      </if>
+      <if test="uomName != null">
+        UomName,
+      </if>
+      <if test="pole != null">
+        Pole,
+      </if>
+      <if test="workSection != null">
+        WorkSection,
+      </if>
+      <if test="inDate != null">
+        InDate,
+      </if>
+      <if test="stdStartQty != null">
+        StdStartQty,
+      </if>
+      <if test="topLevel != null">
+        TopLevel,
+      </if>
+      <if test="bottomLevel != null">
+        BottomLevel,
+      </if>
+      <if test="inventory != null">
+        Inventory,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="cellTypeName != null">
+        #{cellTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="productTypeName != null">
+        #{productTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="productFamilyName != null">
+        #{productFamilyName,jdbcType=VARCHAR},
+      </if>
+      <if test="materialTypeName != null">
+        #{materialTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="uomName != null">
+        #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="pole != null">
+        #{pole,jdbcType=VARCHAR},
+      </if>
+      <if test="workSection != null">
+        #{workSection,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        #{inDate,jdbcType=DECIMAL},
+      </if>
+      <if test="stdStartQty != null">
+        #{stdStartQty,jdbcType=DECIMAL},
+      </if>
+      <if test="topLevel != null">
+        #{topLevel,jdbcType=DECIMAL},
+      </if>
+      <if test="bottomLevel != null">
+        #{bottomLevel,jdbcType=DECIMAL},
+      </if>
+      <if test="inventory != null">
+        #{inventory,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellMainData">
+    update CellMainData
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="cellTypeName != null">
+        CellTypeName = #{cellTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=BIGINT},
+      </if>
+      <if test="productName != null">
+        ProductName = #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productRevision != null">
+        ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        Description = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="productTypeName != null">
+        ProductTypeName = #{productTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="productFamilyName != null">
+        ProductFamilyName = #{productFamilyName,jdbcType=VARCHAR},
+      </if>
+      <if test="materialTypeName != null">
+        MaterialTypeName = #{materialTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="uomName != null">
+        UomName = #{uomName,jdbcType=VARCHAR},
+      </if>
+      <if test="pole != null">
+        Pole = #{pole,jdbcType=VARCHAR},
+      </if>
+      <if test="workSection != null">
+        WorkSection = #{workSection,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        InDate = #{inDate,jdbcType=DECIMAL},
+      </if>
+      <if test="stdStartQty != null">
+        StdStartQty = #{stdStartQty,jdbcType=DECIMAL},
+      </if>
+      <if test="topLevel != null">
+        TopLevel = #{topLevel,jdbcType=DECIMAL},
+      </if>
+      <if test="bottomLevel != null">
+        BottomLevel = #{bottomLevel,jdbcType=DECIMAL},
+      </if>
+      <if test="inventory != null">
+        Inventory = #{inventory,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellMainData">
+    update CellMainData
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      CellTypeName = #{cellTypeName,jdbcType=VARCHAR},
+      LineId = #{lineId,jdbcType=BIGINT},
+      ProductName = #{productName,jdbcType=VARCHAR},
+      ProductRevision = #{productRevision,jdbcType=VARCHAR},
+      Description = #{description,jdbcType=VARCHAR},
+      ProductTypeName = #{productTypeName,jdbcType=VARCHAR},
+      ProductFamilyName = #{productFamilyName,jdbcType=VARCHAR},
+      MaterialTypeName = #{materialTypeName,jdbcType=VARCHAR},
+      UomName = #{uomName,jdbcType=VARCHAR},
+      Pole = #{pole,jdbcType=VARCHAR},
+      WorkSection = #{workSection,jdbcType=VARCHAR},
+      InDate = #{inDate,jdbcType=DECIMAL},
+      StdStartQty = #{stdStartQty,jdbcType=DECIMAL},
+      TopLevel = #{topLevel,jdbcType=DECIMAL},
+      BottomLevel = #{bottomLevel,jdbcType=DECIMAL},
+      Inventory = #{inventory,jdbcType=DECIMAL}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

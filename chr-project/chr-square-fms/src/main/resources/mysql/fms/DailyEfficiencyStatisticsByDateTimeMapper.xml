@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DailyEfficiencyStatisticsByDateTimeMapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DailyEfficiencyStatisticsByDateTime">
+        <result column="DateTime" jdbcType="TIMESTAMP" property="dateTime"/>
+        <result column="Id" jdbcType="VARCHAR" property="id"/>
+        <result column="LineId" jdbcType="VARCHAR" property="lineId"/>
+        <result column="LineNo" jdbcType="VARCHAR" property="lineNo"/>
+        <result column="LineName" jdbcType="VARCHAR" property="lineName"/>
+        <result column="OkIncrease" jdbcType="INTEGER" property="okIncrease"/>
+        <result column="NGIncrease" jdbcType="INTEGER" property="NGIncrease"/>
+        <result column="ProcessCode" jdbcType="VARCHAR" property="processCode"/>
+        <result column="ProcessName" jdbcType="VARCHAR" property="processName"/>
+        <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+        <result column="OkReIncrease" jdbcType="INTEGER" property="okReIncrease"/>
+        <result column="NGReIncrease" jdbcType="INTEGER" property="NGReIncrease"/>
+        <result column="ReIncrease" jdbcType="BIGINT" property="reIncrease"/>
+        <result column="AllIncrease" jdbcType="INTEGER" property="allIncrease"/>
+        <result column="RejectRatio" jdbcType="VARCHAR" property="rejectRatio"/>
+        <result column="Remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="CellState" jdbcType="VARCHAR" property="cellState"/>
+        <result column="NgName" jdbcType="VARCHAR" property="ngName"/>
+        <result column="Total" jdbcType="VARCHAR" property="total"/>
+    </resultMap>
+
+    <select id="getDailyEfficiencyStatisticsByDateTime"
+            resultType="com.chr.project.square.fms.entity.DailyEfficiencyStatisticsByDateTime">
+        SELECT LineNo,LineName,ProcessCode,ProcessName,
+        SUM(OkIncrease) AS OkIncrease,SUM(NGIncrease) NGIncrease,
+        SUM(OkIncrease)+SUM(NGIncrease) AS AllIncrease,
+        SUM(OkReIncrease) AS OkReIncrease,
+        SUM(NGReIncrease) AS NGReIncrease,
+        SUM(ReIncrease) AS ReIncrease,
+        ROUND((SUM(NGIncrease)/(SUM(NGIncrease)+SUM(OkIncrease))),4) RejectRatio
+        FROM `DailyEfficiencyStatisticsByDateTime`
+        WHERE `DateTime` &gt;= #{bTime} AND `DateTime`
+        &lt;
+        #{eTime} and LineNo=#{lineNo}
+        GROUP BY LineNo,LineName,ProcessCode,ProcessName
+        ORDER BY ProcessCode ASC
+    </select>
+
+    <select id="getNg" resultMap="BaseResultMap">
+        SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total
+         FROM  ${tableName} c
+         left join LineInfo l on l.Id = c.LineId
+         where c.OutStation &gt;= #{bTime} and c.OutStation &lt; #{eTime}
+         and l.LineNo=#{lineNo} and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100
+         GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo
+    </select>
+    <select id="getRetestNg"
+            resultMap="BaseResultMap">
+        SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total
+         FROM  ${tableName} c
+         left join LineInfo l on l.Id = c.LineId
+         where c.OutStation &gt;= #{bTime} and c.OutStation &lt; #{eTime}
+         and l.LineNo=#{lineNo} and IFNULL(c.Retest,0)=1 and c.CellState!=100
+         GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo
+    </select>
+
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatisticsByDateTime">
+    insert into DailyEfficiencyStatisticsByDateTime (`DateTime`, Id, LineId, 
+      `LineNo`, LineName, OkIncrease, 
+      NGIncrease, ProcessCode, ProcessName, 
+      DeviceNo, OkReIncrease, NGReIncrease, 
+      ReIncrease)
+    values (#{dateTime,jdbcType=TIMESTAMP}, #{id,jdbcType=VARCHAR}, #{lineId,jdbcType=VARCHAR}, 
+      #{lineNo,jdbcType=VARCHAR}, #{lineName,jdbcType=VARCHAR}, #{okIncrease,jdbcType=INTEGER}, 
+      #{NGIncrease,jdbcType=INTEGER}, #{processCode,jdbcType=VARCHAR}, #{processName,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{okReIncrease,jdbcType=INTEGER}, #{NGReIncrease,jdbcType=INTEGER}, 
+      #{reIncrease,jdbcType=BIGINT})
+  </insert>
+    <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.DailyEfficiencyStatisticsByDateTime">
+        insert into DailyEfficiencyStatisticsByDateTime
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dateTime != null">
+                `DateTime`,
+            </if>
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="lineId != null">
+                LineId,
+            </if>
+            <if test="lineNo != null">
+                `LineNo`,
+            </if>
+            <if test="lineName != null">
+                LineName,
+            </if>
+            <if test="okIncrease != null">
+                OkIncrease,
+            </if>
+            <if test="NGIncrease != null">
+                NGIncrease,
+            </if>
+            <if test="processCode != null">
+                ProcessCode,
+            </if>
+            <if test="processName != null">
+                ProcessName,
+            </if>
+            <if test="deviceNo != null">
+                DeviceNo,
+            </if>
+            <if test="okReIncrease != null">
+                OkReIncrease,
+            </if>
+            <if test="NGReIncrease != null">
+                NGReIncrease,
+            </if>
+            <if test="reIncrease != null">
+                ReIncrease,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dateTime != null">
+                #{dateTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="id != null">
+                #{id,jdbcType=VARCHAR},
+            </if>
+            <if test="lineId != null">
+                #{lineId,jdbcType=VARCHAR},
+            </if>
+            <if test="lineNo != null">
+                #{lineNo,jdbcType=VARCHAR},
+            </if>
+            <if test="lineName != null">
+                #{lineName,jdbcType=VARCHAR},
+            </if>
+            <if test="okIncrease != null">
+                #{okIncrease,jdbcType=INTEGER},
+            </if>
+            <if test="NGIncrease != null">
+                #{NGIncrease,jdbcType=INTEGER},
+            </if>
+            <if test="processCode != null">
+                #{processCode,jdbcType=VARCHAR},
+            </if>
+            <if test="processName != null">
+                #{processName,jdbcType=VARCHAR},
+            </if>
+            <if test="deviceNo != null">
+                #{deviceNo,jdbcType=VARCHAR},
+            </if>
+            <if test="okReIncrease != null">
+                #{okReIncrease,jdbcType=INTEGER},
+            </if>
+            <if test="NGReIncrease != null">
+                #{NGReIncrease,jdbcType=INTEGER},
+            </if>
+            <if test="reIncrease != null">
+                #{reIncrease,jdbcType=BIGINT},
+            </if>
+        </trim>
+    </insert>
+</mapper>

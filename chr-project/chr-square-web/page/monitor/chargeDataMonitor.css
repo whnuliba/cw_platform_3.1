@@ -1,0 +1,194 @@
+body{
+    padding: 0;
+    margin: 0;
+    background: #fff;
+}
+div{
+    padding: 0;
+    margin: 0;
+}
+.monitor-main{
+   min-width: 1890px;
+}
+.monitor-main-area {
+    height: 450px;
+    padding-left: 30px;
+    position: relative;
+}
+.monitor-main-area-btm{
+    padding-top: 20px;
+    padding-left: 30px;
+    height: 450px;
+    position: relative;
+}
+.monitor-left,.monitor-center,.monitor-right{
+    position: relative;
+    width: 550px;
+    float: left;
+}
+.monitor-center,.monitor-right{
+    float: left;
+    margin-left: 100px;
+}
+
+.monitor-left-btm,.monitor-center-btm,.monitor-right-btm{
+    position: relative;
+    width: 550px;
+    float: left;
+}
+.monitor-center-btm,.monitor-right-btm{
+    float: left;
+    margin-left: 100px;
+}
+.monitor-row-header{
+    margin-top: 2px;
+    width: calc(100% - 4px);
+    height: 20px;
+    padding-right: 2px;
+    padding-left: 2px;
+}
+.monitor-row{
+    margin-top: 2px;
+    width: calc(100% - 4px);
+    height:40px;
+    padding-right: 2px;
+    padding-left: 2px;
+}
+.monitor-data{
+    position: relative;
+    margin-left: 2px;
+    float: left;
+
+}
+.monitor-data-1{
+    float: left;
+    position: relative;
+    background: #D9D8D8;
+}
+.monitor-row-col-header{
+    height: 20px;
+    text-align: center;
+}
+.monitor-row-col-header span{
+    display: block;
+    margin-top:2px;
+    color: #bd6a08;
+}
+.monitor-row-col-main{
+    height: 40px;
+}
+.monitor-top-left-scale{
+    width: 20px;
+
+}
+/*头长度*/
+.monitor-top-right-scale{
+    width: 40px;
+    background: #D9D8D8;
+}
+.monitor-col-scale{
+    width: 20px;
+    text-align: center;
+}
+.monitor-col-scale span{
+    display: block;
+    margin-top:15px;
+    color: #bd6a08;
+}
+/*内容长度*/
+.monitor-row-col{
+    width: 40px;
+    position: relative;
+    background: #88D2A6;
+}
+.monitor-icon{
+    text-align: center;
+    margin-top: 10px;
+    margin-left: 5px;
+    display: inline;
+    float: left;
+    width: 30px;
+    height: 30px;
+}
+.my-monitor-icon svg{
+}
+.my-monitor-icon path{
+    fill:none;
+}
+/*压合状态*/
+.my-monitor-icon-ps-y path{
+    fill: #125A05;
+}
+/*压合状态*/
+.my-monitor-icon-ps-n path{
+    fill: #908E8E;
+}
+
+/*运行状态*/
+.my-monitor-icon-ru-start path{
+    fill: #125A05;
+}
+/*运行状态*/
+.my-monitor-icon-ru-wait path{
+    fill: #908E8E;
+}
+/*运行状态*/
+.my-monitor-icon-ru-stop path{
+    fill: none;
+}
+.div-icon-bottom{
+    padding: 0;
+    margin-top: 11px;
+    height: 38px;
+    width: 38px;
+}
+.icon path{
+    height: 35px;
+    width: 35px;
+}
+.icon-left{
+    transform:rotate(90deg);
+    -ms-transform:rotate(90deg); /* Internet Explorer */
+    -moz-transform:rotate(90deg); /* Firefox */
+    -webkit-transform:rotate(90deg); /* Safari 和 Chrome */
+    -o-transform:rotate(90deg); /* Opera */
+}
+.icon-top{
+    padding: 0;
+}
+.div-icon-top{
+    position: relative;
+    margin-top:-58px;
+    height: 38px;
+    width: 38px;
+}
+.div-icon-left{
+    position: relative;
+    margin-top:-27px;
+    margin-left: -8px;
+    height: 35px;
+    width: 35px;
+}
+.icon-right{
+    transform:rotate(-90deg);
+    -ms-transform:rotate(-90deg); /* Internet Explorer */
+    -moz-transform:rotate(-90deg); /* Firefox */
+    -webkit-transform:rotate(-90deg); /* Safari 和 Chrome */
+    -o-transform:rotate(-90deg); /* Opera */
+}
+.div-icon-right{
+    position: relative;
+    margin-top:-34px;
+    margin-left: 12px;
+    height: 35px;
+    width: 35px;
+}
+
+.div-icon-left-lab{
+    text-align: center;
+    width: 100%;
+    font-family: "Microsoft YaHei UI";
+    color: #994a2b;
+    font-size: 16px;
+    text-align: center;
+}

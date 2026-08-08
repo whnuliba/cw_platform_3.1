@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.DevicePerformanceMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.DevicePerformance">
+    <id column="DevicePerformance_Id" jdbcType="CHAR" property="id" />
+    <result column="DevicePerformance_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="DevicePerformance_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="DevicePerformance_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="DevicePerformance_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="DevicePerformance_Status" jdbcType="INTEGER" property="status" />
+    <result column="DevicePerformance_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="DevicePerformance_DeviceId" jdbcType="VARCHAR" property="deviceId" />
+    <result column="DevicePerformance_StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="DevicePerformance_StopTime" jdbcType="TIMESTAMP" property="stopTime" />
+    <result column="DevicePerformance_CP" jdbcType="DECIMAL" property="CP" />
+    <result column="DevicePerformance_CPK" jdbcType="DECIMAL" property="CPK" />
+    <result column="DevicePerformance_CA" jdbcType="DECIMAL" property="CA" />
+    <result column="DevicePerformance_MTBF" jdbcType="DECIMAL" property="MTBF" />
+    <result column="DevicePerformance_MTTR" jdbcType="DECIMAL" property="MTTR" />
+    <result column="DevicePerformance_Sigma" jdbcType="DECIMAL" property="sigma" />
+    <result column="DevicePerformance_SixSigma" jdbcType="DECIMAL" property="sixSigma" />
+    <result column="DevicePerformance_UCL" jdbcType="DECIMAL" property="UCL" />
+    <result column="DevicePerformance_LCL" jdbcType="DECIMAL" property="LCL" />
+    <result column="DevicePerformance_USL" jdbcType="DECIMAL" property="USL" />
+    <result column="DevicePerformance_LSL" jdbcType="DECIMAL" property="LSL" />
+    <result column="DevicePerformance_OEE" jdbcType="DECIMAL" property="OEE" />
+    <result column="DevicePerformance_OEE1" jdbcType="DECIMAL" property="OEE1" />
+    <result column="DevicePerformance_OEE2" jdbcType="DECIMAL" property="OEE2" />
+    <result column="DevicePerformance_OEE3" jdbcType="DECIMAL" property="OEE3" />
+    <result column="DevicePerformance_OPE" jdbcType="DECIMAL" property="OPE" />
+    <result column="DevicePerformance_OPE1" jdbcType="DECIMAL" property="OPE1" />
+    <result column="DevicePerformance_OPE2" jdbcType="DECIMAL" property="OPE2" />
+    <result column="DevicePerformance_OPE3" jdbcType="DECIMAL" property="OPE3" />
+    <result column="DevicePerformance_Plant" jdbcType="VARCHAR" property="plant" />
+    <result column="DevicePerformance_LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="DevicePerformance_StatisticalTime" jdbcType="REAL" property="statisticalTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    DevicePerformance.Id as DevicePerformance_Id, DevicePerformance.CreateTime as DevicePerformance_CreateTime, 
+    DevicePerformance.`CreateUser` as `DevicePerformance_CreateUser`, DevicePerformance.LastModifyTime as DevicePerformance_LastModifyTime, 
+    DevicePerformance.LastModifyUser as DevicePerformance_LastModifyUser, DevicePerformance.`Status` as `DevicePerformance_Status`, 
+    DevicePerformance.DeviceNo as DevicePerformance_DeviceNo, DevicePerformance.DeviceId as DevicePerformance_DeviceId, 
+    DevicePerformance.StartTime as DevicePerformance_StartTime, DevicePerformance.StopTime as DevicePerformance_StopTime, 
+    DevicePerformance.CP as DevicePerformance_CP, DevicePerformance.CPK as DevicePerformance_CPK, 
+    DevicePerformance.CA as DevicePerformance_CA, DevicePerformance.MTBF as DevicePerformance_MTBF, 
+    DevicePerformance.MTTR as DevicePerformance_MTTR, DevicePerformance.Sigma as DevicePerformance_Sigma, 
+    DevicePerformance.SixSigma as DevicePerformance_SixSigma, DevicePerformance.UCL as DevicePerformance_UCL, 
+    DevicePerformance.LCL as DevicePerformance_LCL, DevicePerformance.USL as DevicePerformance_USL, 
+    DevicePerformance.LSL as DevicePerformance_LSL, DevicePerformance.OEE as DevicePerformance_OEE, 
+    DevicePerformance.OEE1 as DevicePerformance_OEE1, DevicePerformance.OEE2 as DevicePerformance_OEE2, 
+    DevicePerformance.OEE3 as DevicePerformance_OEE3, DevicePerformance.OPE as DevicePerformance_OPE, 
+    DevicePerformance.OPE1 as DevicePerformance_OPE1, DevicePerformance.OPE2 as DevicePerformance_OPE2, 
+    DevicePerformance.OPE3 as DevicePerformance_OPE3, DevicePerformance.Plant as DevicePerformance_Plant, 
+    DevicePerformance.`LineNo` as `DevicePerformance_LineNo`, DevicePerformance.StatisticalTime as DevicePerformance_StatisticalTime
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.deviceNo != null and  requestData.deviceNo != ""'>and DeviceNo = #{requestData.deviceNo}</if>
+    </where>
+  </sql>
+  <select id="getDevicePerformance" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from DevicePerformance
+    <include refid="Where_page"/>
+    order by CreateTime desc
+  </select>
+  <select id="getDevicePerformanceTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from DevicePerformance
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByDeviceNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from DevicePerformance
+    where DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from DevicePerformance DevicePerformance
+    where DevicePerformance.Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from DevicePerformance
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DevicePerformance" useGeneratedKeys="true">
+    insert into DevicePerformance (Id,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, DeviceNo, 
+      DeviceId, StartTime, StopTime, 
+      CP, CPK, CA, MTBF, 
+      MTTR, Sigma, SixSigma, 
+      UCL, LCL, USL, LSL, 
+      OEE, OEE1, OEE2, OEE3, 
+      OPE, OPE1, OPE2, OPE3, 
+      Plant, `LineNo`, StatisticalTime
+      )
+    values (#{id,jdbcType=CHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{deviceId,jdbcType=VARCHAR}, #{startTime,jdbcType=TIMESTAMP}, #{stopTime,jdbcType=TIMESTAMP}, 
+      #{CP,jdbcType=DECIMAL}, #{CPK,jdbcType=DECIMAL}, #{CA,jdbcType=DECIMAL}, #{MTBF,jdbcType=DECIMAL}, 
+      #{MTTR,jdbcType=DECIMAL}, #{sigma,jdbcType=DECIMAL}, #{sixSigma,jdbcType=DECIMAL}, 
+      #{UCL,jdbcType=DECIMAL}, #{LCL,jdbcType=DECIMAL}, #{USL,jdbcType=DECIMAL}, #{LSL,jdbcType=DECIMAL}, 
+      #{OEE,jdbcType=DECIMAL}, #{OEE1,jdbcType=DECIMAL}, #{OEE2,jdbcType=DECIMAL}, #{OEE3,jdbcType=DECIMAL}, 
+      #{OPE,jdbcType=DECIMAL}, #{OPE1,jdbcType=DECIMAL}, #{OPE2,jdbcType=DECIMAL}, #{OPE3,jdbcType=DECIMAL}, 
+      #{plant,jdbcType=VARCHAR}, #{lineNo,jdbcType=VARCHAR}, #{statisticalTime,jdbcType=REAL}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.DevicePerformance" useGeneratedKeys="true">
+    insert into DevicePerformance
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="deviceId != null">
+        DeviceId,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="stopTime != null">
+        StopTime,
+      </if>
+      <if test="CP != null">
+        CP,
+      </if>
+      <if test="CPK != null">
+        CPK,
+      </if>
+      <if test="CA != null">
+        CA,
+      </if>
+      <if test="MTBF != null">
+        MTBF,
+      </if>
+      <if test="MTTR != null">
+        MTTR,
+      </if>
+      <if test="sigma != null">
+        Sigma,
+      </if>
+      <if test="sixSigma != null">
+        SixSigma,
+      </if>
+      <if test="UCL != null">
+        UCL,
+      </if>
+      <if test="LCL != null">
+        LCL,
+      </if>
+      <if test="USL != null">
+        USL,
+      </if>
+      <if test="LSL != null">
+        LSL,
+      </if>
+      <if test="OEE != null">
+        OEE,
+      </if>
+      <if test="OEE1 != null">
+        OEE1,
+      </if>
+      <if test="OEE2 != null">
+        OEE2,
+      </if>
+      <if test="OEE3 != null">
+        OEE3,
+      </if>
+      <if test="OPE != null">
+        OPE,
+      </if>
+      <if test="OPE1 != null">
+        OPE1,
+      </if>
+      <if test="OPE2 != null">
+        OPE2,
+      </if>
+      <if test="OPE3 != null">
+        OPE3,
+      </if>
+      <if test="plant != null">
+        Plant,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="statisticalTime != null">
+        StatisticalTime,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        #{deviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="CP != null">
+        #{CP,jdbcType=DECIMAL},
+      </if>
+      <if test="CPK != null">
+        #{CPK,jdbcType=DECIMAL},
+      </if>
+      <if test="CA != null">
+        #{CA,jdbcType=DECIMAL},
+      </if>
+      <if test="MTBF != null">
+        #{MTBF,jdbcType=DECIMAL},
+      </if>
+      <if test="MTTR != null">
+        #{MTTR,jdbcType=DECIMAL},
+      </if>
+      <if test="sigma != null">
+        #{sigma,jdbcType=DECIMAL},
+      </if>
+      <if test="sixSigma != null">
+        #{sixSigma,jdbcType=DECIMAL},
+      </if>
+      <if test="UCL != null">
+        #{UCL,jdbcType=DECIMAL},
+      </if>
+      <if test="LCL != null">
+        #{LCL,jdbcType=DECIMAL},
+      </if>
+      <if test="USL != null">
+        #{USL,jdbcType=DECIMAL},
+      </if>
+      <if test="LSL != null">
+        #{LSL,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE != null">
+        #{OEE,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE1 != null">
+        #{OEE1,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE2 != null">
+        #{OEE2,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE3 != null">
+        #{OEE3,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE != null">
+        #{OPE,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE1 != null">
+        #{OPE1,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE2 != null">
+        #{OPE2,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE3 != null">
+        #{OPE3,jdbcType=DECIMAL},
+      </if>
+      <if test="plant != null">
+        #{plant,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="statisticalTime != null">
+        #{statisticalTime,jdbcType=REAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.DevicePerformance">
+    update DevicePerformance
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        DeviceId = #{deviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null">
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopTime != null">
+        StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="CP != null">
+        CP = #{CP,jdbcType=DECIMAL},
+      </if>
+      <if test="CPK != null">
+        CPK = #{CPK,jdbcType=DECIMAL},
+      </if>
+      <if test="CA != null">
+        CA = #{CA,jdbcType=DECIMAL},
+      </if>
+      <if test="MTBF != null">
+        MTBF = #{MTBF,jdbcType=DECIMAL},
+      </if>
+      <if test="MTTR != null">
+        MTTR = #{MTTR,jdbcType=DECIMAL},
+      </if>
+      <if test="sigma != null">
+        Sigma = #{sigma,jdbcType=DECIMAL},
+      </if>
+      <if test="sixSigma != null">
+        SixSigma = #{sixSigma,jdbcType=DECIMAL},
+      </if>
+      <if test="UCL != null">
+        UCL = #{UCL,jdbcType=DECIMAL},
+      </if>
+      <if test="LCL != null">
+        LCL = #{LCL,jdbcType=DECIMAL},
+      </if>
+      <if test="USL != null">
+        USL = #{USL,jdbcType=DECIMAL},
+      </if>
+      <if test="LSL != null">
+        LSL = #{LSL,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE != null">
+        OEE = #{OEE,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE1 != null">
+        OEE1 = #{OEE1,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE2 != null">
+        OEE2 = #{OEE2,jdbcType=DECIMAL},
+      </if>
+      <if test="OEE3 != null">
+        OEE3 = #{OEE3,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE != null">
+        OPE = #{OPE,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE1 != null">
+        OPE1 = #{OPE1,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE2 != null">
+        OPE2 = #{OPE2,jdbcType=DECIMAL},
+      </if>
+      <if test="OPE3 != null">
+        OPE3 = #{OPE3,jdbcType=DECIMAL},
+      </if>
+      <if test="plant != null">
+        Plant = #{plant,jdbcType=VARCHAR},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="statisticalTime != null">
+        StatisticalTime = #{statisticalTime,jdbcType=REAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.DevicePerformance">
+    update DevicePerformance
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      DeviceId = #{deviceId,jdbcType=VARCHAR},
+      StartTime = #{startTime,jdbcType=TIMESTAMP},
+      StopTime = #{stopTime,jdbcType=TIMESTAMP},
+      CP = #{CP,jdbcType=DECIMAL},
+      CPK = #{CPK,jdbcType=DECIMAL},
+      CA = #{CA,jdbcType=DECIMAL},
+      MTBF = #{MTBF,jdbcType=DECIMAL},
+      MTTR = #{MTTR,jdbcType=DECIMAL},
+      Sigma = #{sigma,jdbcType=DECIMAL},
+      SixSigma = #{sixSigma,jdbcType=DECIMAL},
+      UCL = #{UCL,jdbcType=DECIMAL},
+      LCL = #{LCL,jdbcType=DECIMAL},
+      USL = #{USL,jdbcType=DECIMAL},
+      LSL = #{LSL,jdbcType=DECIMAL},
+      OEE = #{OEE,jdbcType=DECIMAL},
+      OEE1 = #{OEE1,jdbcType=DECIMAL},
+      OEE2 = #{OEE2,jdbcType=DECIMAL},
+      OEE3 = #{OEE3,jdbcType=DECIMAL},
+      OPE = #{OPE,jdbcType=DECIMAL},
+      OPE1 = #{OPE1,jdbcType=DECIMAL},
+      OPE2 = #{OPE2,jdbcType=DECIMAL},
+      OPE3 = #{OPE3,jdbcType=DECIMAL},
+      Plant = #{plant,jdbcType=VARCHAR},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      StatisticalTime = #{statisticalTime,jdbcType=REAL}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

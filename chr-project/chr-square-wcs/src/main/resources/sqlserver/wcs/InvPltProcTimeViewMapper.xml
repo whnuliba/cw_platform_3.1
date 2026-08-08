@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.wcs.mapper.InvPltProcTimeViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.wcs.entity.InvPltProcTimeView">
+    <result column="PltId" jdbcType="CHAR" property="pltId" />
+    <result column="PltCode" jdbcType="VARCHAR" property="pltCode" />
+    <result column="PltCtrlCode" jdbcType="VARCHAR" property="pltCtrlCode" />
+    <result column="PltCateId" jdbcType="CHAR" property="pltCateId" />
+    <result column="PltCateName" jdbcType="NVARCHAR" property="pltCateName" />
+    <result column="PltCateCode" jdbcType="VARCHAR" property="pltCateCode" />
+    <result column="Capacity" jdbcType="INTEGER" property="capacity" />
+    <result column="CarryState" jdbcType="INTEGER" property="carryState" />
+    <result column="MatlState" jdbcType="INTEGER" property="matlState" />
+    <result column="ReWorkFlag" jdbcType="INTEGER" property="reWorkFlag" />
+    <result column="LoadState" jdbcType="INTEGER" property="loadState" />
+    <result column="MesState" jdbcType="INTEGER" property="mesState" />
+    <result column="MatlCount" jdbcType="INTEGER" property="matlCount" />
+    <result column="ReadyTime" jdbcType="TIMESTAMP" property="readyTime" />
+    <result column="LocId" jdbcType="VARCHAR" property="locId" />
+    <result column="LocName" jdbcType="NVARCHAR" property="locName" />
+    <result column="LocCode" jdbcType="VARCHAR" property="locCode" />
+    <result column="LaneId" jdbcType="CHAR" property="laneId" />
+    <result column="LaneCode" jdbcType="VARCHAR" property="laneCode" />
+    <result column="LaneName" jdbcType="NVARCHAR" property="laneName" />
+    <result column="WareId" jdbcType="CHAR" property="wareId" />
+    <result column="WareCode" jdbcType="VARCHAR" property="wareCode" />
+    <result column="WareName" jdbcType="NVARCHAR" property="wareName" />
+    <result column="ToMatlState" jdbcType="INTEGER" property="toMatlState" />
+    <result column="FinishTime" jdbcType="TIMESTAMP" property="finishTime" />
+    <result column="TimeOut" jdbcType="TIMESTAMP" property="timeOut" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    PltId, PltCode, PltCtrlCode,
+      PltCateId, PltCateName, PltCateCode,
+      Capacity, CarryState, MatlState,
+      ReWorkFlag, LoadState, MesState,
+      MatlCount, ReadyTime, LocId,
+      LocName, LocCode, LaneId,
+      LaneCode, LaneName, WareId,
+      WareCode, WareName, ToMatlState,
+      FinishTime, TimeOut
+  </sql>
+
+  <!--条件查询-->
+  <select id="getPage" resultMap="BaseResultMap" >
+    select
+    <include refid="Base_Column_List"/>
+    from InvPltProcTimeView WITH(NOLOCK)
+    <include refid="whereSql"/>
+    order by FinishTime asc
+    offset #{current} * #{pageSize} rows
+    fetch next #{pageSize} rows only
+  </select>
+
+  <!--查询总条数-->
+  <select id="getTotal" resultType="int"  >
+    select count(1) from InvPltProcTimeView WITH(NOLOCK)
+    <include refid="whereSql"/>
+  </select>
+
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.pltId != null and requestData.pltId != ""'> and pltId like concat('%',#{requestData.pltId},'%') </if>
+      <if test='requestData.pltCode != null and requestData.pltCode != ""'> and pltCode like concat('%',#{requestData.pltCode},'%') </if>
+      <if test='requestData.pltCtrlCode != null and requestData.pltCtrlCode != ""'> and pltCtrlCode like concat('%',#{requestData.pltCtrlCode},'%') </if>
+      <if test='requestData.pltCateId != null and requestData.pltCateId != ""'> and pltCateId like concat('%',#{requestData.pltCateId},'%') </if>
+      <if test='requestData.pltCateName != null and requestData.pltCateName != ""'> and pltCateName like concat('%',#{requestData.pltCateName},'%') </if>
+      <if test='requestData.pltCateCode != null and requestData.pltCateCode != ""'> and pltCateCode like concat('%',#{requestData.pltCateCode},'%') </if>
+      <if test="requestData.capacity != null "> and capacity = #{requestData.capacity} </if>
+      <if test="requestData.carryState != null "> and carryState = #{requestData.carryState} </if>
+      <if test="requestData.matlState != null "> and matlState = #{requestData.matlState} </if>
+      <if test="requestData.reWorkFlag != null "> and reWorkFlag = #{requestData.reWorkFlag} </if>
+      <if test="requestData.loadState != null "> and loadState = #{requestData.loadState} </if>
+      <if test="requestData.mesState != null "> and mesState = #{requestData.mesState} </if>
+      <if test="requestData.matlCount != null "> and matlCount = #{requestData.matlCount} </if>
+      <if test="requestData.readyTime != null "> and readyTime = #{requestData.readyTime} </if>
+      <if test='requestData.locId != null and requestData.locId != ""'> and locId like concat('%',#{requestData.locId},'%') </if>
+      <if test='requestData.locName != null and requestData.locName != ""'> and locName like concat('%',#{requestData.locName},'%') </if>
+      <if test='requestData.locCode != null and requestData.locCode != ""'> and locCode like concat('%',#{requestData.locCode},'%') </if>
+      <if test='requestData.laneId != null and requestData.laneId != ""'> and laneId like concat('%',#{requestData.laneId},'%') </if>
+      <if test='requestData.laneCode != null and requestData.laneCode != ""'> and laneCode like concat('%',#{requestData.laneCode},'%') </if>
+      <if test='requestData.laneName != null and requestData.laneName != ""'> and laneName like concat('%',#{requestData.laneName},'%') </if>
+      <if test='requestData.wareId != null and requestData.wareId != ""'> and wareId like concat('%',#{requestData.wareId},'%') </if>
+      <if test='requestData.wareCode != null and requestData.wareCode != ""'> and wareCode like concat('%',#{requestData.wareCode},'%') </if>
+      <if test='requestData.wareName != null and requestData.wareName != ""'> and wareName like concat('%',#{requestData.wareName},'%') </if>
+      <if test="requestData.toMatlState != null "> and toMatlState = #{requestData.toMatlState} </if>
+      <if test="requestData.finishTime != null "> and finishTime = #{requestData.finishTime} </if>
+      <if test="requestData.timeOut != null "> and timeOut = #{requestData.timeOut} </if>
+      <if test="requestData.bTime != null "> and finishTime &gt;= #{requestData.bTime} </if>
+      <if test="requestData.eTime != null "> and finishTime &lt;= #{requestData.eTime} </if>
+    </where>
+  </sql>
+
+</mapper>

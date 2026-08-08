@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.SplitPltApplyMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.SplitPltApply">
+    <id column="SplitPltApply_Id" jdbcType="BIGINT" property="id" />
+    <result column="SplitPltApply_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="SplitPltApply_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="SplitPltApply_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="SplitPltApply_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="SplitPltApply_Status" jdbcType="INTEGER" property="status" />
+    <result column="SplitPltApply_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="SplitPltApply_TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="SplitPltApply_ActId" jdbcType="CHAR" property="actId" />
+    <result column="SplitPltApply_DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="SplitPltApply_Content" jdbcType="VARCHAR" property="content" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    SplitPltApply.Id as SplitPltApply_Id, SplitPltApply.CreateTime as SplitPltApply_CreateTime, 
+    SplitPltApply.`CreateUser` as `SplitPltApply_CreateUser`, SplitPltApply.LastModifyTime as SplitPltApply_LastModifyTime, 
+    SplitPltApply.LastModifyUser as SplitPltApply_LastModifyUser, SplitPltApply.`Status` as `SplitPltApply_Status`, 
+    SplitPltApply.TrayNo as SplitPltApply_TrayNo, SplitPltApply.TrayId as SplitPltApply_TrayId, 
+    SplitPltApply.ActId as SplitPltApply_ActId, SplitPltApply.DeviceNo as SplitPltApply_DeviceNo,
+    SplitPltApply.Content as SplitPltApply_Content
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.trayNo != null and  requestData.trayNo != ''">and TrayNo like concat(#{requestData.trayNo},'%')</if>
+      <if test="requestData.content != null and requestData.content != ''">and Content like concat('%',#{requestData.content},'%')</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from SplitPltApply
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from SplitPltApply
+    <include refid="Where_page"/>
+  </select>
+
+
+
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from SplitPltApply SplitPltApply
+    where SplitPltApply.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByTrayNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM SplitPltApply SplitPltApply
+    LEFT JOIN PltInfo PltInfo ON SplitPltApply.ActId=PltInfo.ActId WHERE PltInfo.TrayNo=#{trayNo,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from SplitPltApply
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.SplitPltApply">
+    insert into SplitPltApply (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      TrayNo, TrayId, ActId, DeviceNo,Content
+      )
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{trayNo,jdbcType=VARCHAR}, #{trayId,jdbcType=BIGINT}, #{actId,jdbcType=BIGINT}, #{deviceNo,jdbcType=VARCHAR},
+      #{content,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.SplitPltApply">
+    insert into SplitPltApply
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="trayId != null">
+        TrayId,
+      </if>
+      <if test="actId != null">
+        ActId,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="content != null">
+        Content,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayId != null">
+        #{trayId,jdbcType=BIGINT},
+      </if>
+      <if test="actId != null">
+        #{actId,jdbcType=BIGINT},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.SplitPltApply">
+    update SplitPltApply
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayId != null">
+        TrayId = #{trayId,jdbcType=BIGINT},
+      </if>
+      <if test="actId != null">
+        ActId = #{actId,jdbcType=BIGINT},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        Content = #{content,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.SplitPltApply">
+    update SplitPltApply
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      TrayId = #{trayId,jdbcType=BIGINT},
+      ActId = #{actId,jdbcType=BIGINT},
+      Content = #{content,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

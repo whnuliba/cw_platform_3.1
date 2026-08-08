@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.task.mapper.HisCapReportViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.task.entity.HisCapReportView">
+    <result column="StatTime" jdbcType="VARCHAR" property="statTime" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="CellSum" jdbcType="BIGINT" property="cellSum" />
+  </resultMap>
+  <sql id="col">
+    StatTime, CellState, CellType,
+      LineId, ProcessCode, CellSum
+  </sql>
+ <select id="getAll" resultMap="BaseResultMap">
+   select <include refid="col"></include>
+   from HisCapReportView
+ </select>
+</mapper>

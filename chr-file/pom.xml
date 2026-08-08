@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>platform</artifactId>
+        <groupId>com.chr</groupId>
+        <version>3.0.0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>chr-file</artifactId>
+
+    <properties>
+<!--        <maven.compiler.source>8</maven.compiler.source>-->
+<!--        <maven.compiler.target>8</maven.compiler.target>-->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jaxb-version>4.0.1</jaxb-version>
+        <project.revision>11.4.8</project.revision>
+    </properties>
+   <dependencies>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-communication</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-common</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-base</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+       </dependency>
+       <dependency>
+           <groupId>org.apache.poi</groupId>
+           <artifactId>poi-ooxml</artifactId>
+           <version>5.2.3</version>
+       </dependency>
+       <dependency>
+           <groupId>org.apache.poi</groupId>
+           <artifactId>poi</artifactId>
+           <version>5.2.3</version>
+       </dependency>
+       <!-- https://mvnrepository.com/artifact/fr.opensagres.xdocreport/fr.opensagres.poi.xwpf.converter.pdf -->
+       <dependency>
+           <groupId>fr.opensagres.xdocreport</groupId>
+           <artifactId>fr.opensagres.poi.xwpf.converter.pdf</artifactId>
+           <version>2.0.4</version>
+       </dependency>
+
+       <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-scratchpad -->
+       <dependency>
+           <groupId>org.apache.poi</groupId>
+           <artifactId>poi-scratchpad</artifactId>
+           <version>5.2.3</version>
+       </dependency>
+
+       <dependency>
+           <groupId>org.apache.poi</groupId>
+           <artifactId>poi-ooxml-schemas</artifactId>
+           <version>4.1.2</version>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-ssoslient</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+           <scope>compile</scope>
+       </dependency>
+       <dependency>
+           <groupId>com.chr</groupId>
+           <artifactId>chr-ssoslient</artifactId>
+           <version>3.0.0-SNAPSHOT</version>
+           <scope>compile</scope>
+       </dependency>
+       <!--       <dependency>-->
+<!--           <groupId>org.docx4j</groupId>-->
+<!--           <artifactId>docx4j-JAXB-ReferenceImpl</artifactId>-->
+<!--           <version>${project.revision}</version>-->
+<!--       </dependency>-->
+
+<!--       <dependency>-->
+<!--           <groupId>org.docx4j</groupId>-->
+<!--           <artifactId>docx4j-documents4j-local</artifactId>-->
+<!--           <version>${project.revision}</version>-->
+<!--       </dependency>-->
+<!--       <dependency>-->
+<!--           <groupId>jakarta.xml.bind</groupId>-->
+<!--           <artifactId>jakarta.xml.bind-api</artifactId>-->
+<!--           <version>3.0.1</version>-->
+<!--       </dependency>-->
+<!--       <dependency>-->
+<!--           <groupId>xerces</groupId>-->
+<!--           <artifactId>xercesImpl</artifactId>-->
+<!--           <version>2.12.0</version>-->
+<!--           &lt;!&ndash;-->
+<!--           <exclusions>-->
+<!--               <exclusion>-->
+<!--               <groupId>xml-apis</groupId>-->
+<!--               <artifactId>xml-apis</artifactId>-->
+<!--               </exclusion>-->
+<!--           </exclusions>-->
+<!--            &ndash;&gt;-->
+<!--       </dependency>-->
+
+<!--       <dependency>-->
+<!--           <groupId>org.slf4j</groupId>-->
+<!--           <artifactId>slf4j-log4j12</artifactId>-->
+<!--           <version>2.0.0-alpha4</version>-->
+<!--       </dependency>-->
+<!--       &lt;!&ndash; https://mvnrepository.com/artifact/com.sun.activation/jakarta.activation &ndash;&gt;-->
+<!--       <dependency>-->
+<!--           <groupId>com.sun.activation</groupId>-->
+<!--           <artifactId>jakarta.activation</artifactId>-->
+<!--           <version>2.0.1</version>-->
+<!--       </dependency>-->
+
+<!--       <dependency>-->
+<!--           <groupId>org.glassfish.jaxb</groupId>-->
+<!--           <artifactId>jaxb-runtime</artifactId>-->
+<!--           <version>3.0.2</version>-->
+<!--       </dependency>-->
+       <dependency>
+           <groupId>io.minio</groupId>
+           <artifactId>minio</artifactId>
+           <version>8.5.9</version>
+       </dependency>
+   </dependencies>
+</project>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwBizDefinedRelationMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwBizDefinedRelation">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="PERMISSION" jdbcType="VARCHAR" property="permission" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="BIZ_ID" jdbcType="VARCHAR" property="bizId" />
+    <result column="REF_MODEL" jdbcType="VARCHAR" property="refModel" />
+    <result column="RELATION_ID" jdbcType="VARCHAR" property="relationId" />
+    <result column="BIZ_NAME" jdbcType="VARCHAR" property="bizName" />
+    <result column="BIZ_CODE" jdbcType="VARCHAR" property="bizCode" />
+    <result column="BIZ_COMMENT" jdbcType="VARCHAR" property="bizComment" />
+    <result column="PARENT_COLUMN" jdbcType="VARCHAR" property="parentColumn" />
+    <result column="SON_COLUMN" jdbcType="VARCHAR" property="sonColumn" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="SCRIPT" jdbcType="VARCHAR" property="script" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, PERMISSION, `STATUS`,
+    BIZ_ID, REF_MODEL, RELATION_ID, BIZ_NAME, BIZ_CODE, BIZ_COMMENT, PARENT_COLUMN, SON_COLUMN,
+    UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, UDF7,SCRIPT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_BIZ_DEFINED_RELATION
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_BIZ_DEFINED_RELATION
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwBizDefinedRelation">
+    insert into CW_BIZ_DEFINED_RELATION (ID, CREATE_TIME, CREATE_USER,
+                                         LAST_MODIFY_TIME, LAST_MODIFY_USER, PERMISSION,
+                                         `STATUS`, BIZ_ID, REF_MODEL,
+                                         RELATION_ID, BIZ_NAME, BIZ_CODE,
+                                         BIZ_COMMENT, PARENT_COLUMN, SON_COLUMN,
+                                         UDF1, UDF2, UDF3, UDF4,
+                                         UDF5, UDF6, UDF7,SCRIPT)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{permission,jdbcType=VARCHAR},
+            #{status,jdbcType=INTEGER}, #{bizId,jdbcType=VARCHAR}, #{refModel,jdbcType=VARCHAR},
+            #{relationId,jdbcType=VARCHAR}, #{bizName,jdbcType=VARCHAR}, #{bizCode,jdbcType=VARCHAR},
+            #{bizComment,jdbcType=VARCHAR}, #{parentColumn,jdbcType=VARCHAR}, #{sonColumn,jdbcType=VARCHAR},
+            #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR},
+            #{udf5,jdbcType=VARCHAR}, #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR},#{script,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwBizDefinedRelation">
+    insert into CW_BIZ_DEFINED_RELATION
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="permission != null">
+        PERMISSION,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="bizId != null">
+        BIZ_ID,
+      </if>
+      <if test="refModel != null">
+        REF_MODEL,
+      </if>
+      <if test="relationId != null">
+        RELATION_ID,
+      </if>
+      <if test="bizName != null">
+        BIZ_NAME,
+      </if>
+      <if test="bizCode != null">
+        BIZ_CODE,
+      </if>
+      <if test="bizComment != null">
+        BIZ_COMMENT,
+      </if>
+      <if test="parentColumn != null">
+        PARENT_COLUMN,
+      </if>
+      <if test="sonColumn != null">
+        SON_COLUMN,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        #{permission,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizId != null">
+        #{bizId,jdbcType=VARCHAR},
+      </if>
+      <if test="refModel != null">
+        #{refModel,jdbcType=VARCHAR},
+      </if>
+      <if test="relationId != null">
+        #{relationId,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizComment != null">
+        #{bizComment,jdbcType=VARCHAR},
+      </if>
+      <if test="parentColumn != null">
+        #{parentColumn,jdbcType=VARCHAR},
+      </if>
+      <if test="sonColumn != null">
+        #{sonColumn,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwBizDefinedRelation">
+    update CW_BIZ_DEFINED_RELATION
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="permission != null">
+        PERMISSION = #{permission,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizId != null">
+        BIZ_ID = #{bizId,jdbcType=VARCHAR},
+      </if>
+      <if test="refModel != null">
+        REF_MODEL = #{refModel,jdbcType=VARCHAR},
+      </if>
+      <if test="relationId != null">
+        RELATION_ID = #{relationId,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        BIZ_NAME = #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        BIZ_CODE = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizComment != null">
+        BIZ_COMMENT = #{bizComment,jdbcType=VARCHAR},
+      </if>
+      <if test="parentColumn != null">
+        PARENT_COLUMN = #{parentColumn,jdbcType=VARCHAR},
+      </if>
+      <if test="sonColumn != null">
+        SON_COLUMN = #{sonColumn,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwBizDefinedRelation">
+    update CW_BIZ_DEFINED_RELATION
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+        PERMISSION = #{permission,jdbcType=VARCHAR},
+        `STATUS` = #{status,jdbcType=INTEGER},
+        BIZ_ID = #{bizId,jdbcType=VARCHAR},
+        REF_MODEL = #{refModel,jdbcType=VARCHAR},
+        RELATION_ID = #{relationId,jdbcType=VARCHAR},
+        BIZ_NAME = #{bizName,jdbcType=VARCHAR},
+        BIZ_CODE = #{bizCode,jdbcType=VARCHAR},
+        BIZ_COMMENT = #{bizComment,jdbcType=VARCHAR},
+        PARENT_COLUMN = #{parentColumn,jdbcType=VARCHAR},
+        SON_COLUMN = #{sonColumn,jdbcType=VARCHAR},
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+        UDF7 = #{udf7,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

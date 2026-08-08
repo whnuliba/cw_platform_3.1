@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.CoatingProcessHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ThickPressure" jdbcType="VARCHAR" property="thickPressure" />
+    <result column="Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="Thick" jdbcType="DECIMAL" property="thick" />
+    <result column="Width" jdbcType="DECIMAL" property="width" />
+    <result column="Height1" jdbcType="DECIMAL" property="height1" />
+    <result column="Height2" jdbcType="DECIMAL" property="height2" />
+    <result column="Height3" jdbcType="DECIMAL" property="height3" />
+    <result column="Height4" jdbcType="DECIMAL" property="height4" />
+    <result column="Flatness" jdbcType="DECIMAL" property="flatness" />
+    <result column="LeakageCurrent" jdbcType="VARCHAR" property="leakageCurrent" />
+    <result column="Voltage" jdbcType="VARCHAR" property="voltage" />
+    <result column="Current" jdbcType="VARCHAR" property="current" />
+    <result column="TestTime" jdbcType="REAL" property="testTime" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="BtmBlueWidth" jdbcType="DECIMAL" property="btmBlueWidth" />
+    <result column="SideBlueWidth" jdbcType="DECIMAL" property="sideBlueWidth" />
+    <result column="TopOffset" jdbcType="DECIMAL" property="topOffset" />
+    <result column="StartTime" jdbcType="TIMESTAMP" property="startTime" />
+    <result column="SizePress" jdbcType="DECIMAL" property="sizePress" />
+    <result column="InsulationPress" jdbcType="DECIMAL" property="insulationPress" />
+    <result column="SizeResult" jdbcType="DECIMAL" property="sizeResult" />
+    <result column="InsulationResult" jdbcType="DECIMAL" property="insulationResult" />
+    <result column="WeightResult" jdbcType="DECIMAL" property="weightResult" />
+    <result column="Weight" jdbcType="DECIMAL" property="weight" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+    <result column="Width1" jdbcType="DECIMAL" property="width1" />
+    <result column="Width2" jdbcType="DECIMAL" property="width2" />
+    <result column="Width3" jdbcType="DECIMAL" property="width3" />
+    <result column="Width4" jdbcType="DECIMAL" property="width4" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, LotNo, CellType, 
+    WorkNo, WorkShift, DeviceState, InStation, OutStation, CellBarCode, WorkPeople, DeviceNo, 
+    CellState, ProcessName, ThickPressure, Unit, Thick, Width, Height1, Height2, Height3, 
+    Height4, Flatness, LeakageCurrent, Voltage, `Current`, TestTime, LineId, ProcessId, 
+    FlowVersion, FlowCode, Remark, BtmBlueWidth, SideBlueWidth, TopOffset, StartTime, 
+    SizePress, InsulationPress, SizeResult, InsulationResult, WeightResult, Weight, ErrorCode, 
+    Width1, Width2, Width3, Width4
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CoatingProcess_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CoatingProcess_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    insert into CoatingProcess_${tbSuffix} (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      LotNo, CellType, WorkNo, 
+      WorkShift, DeviceState, InStation, 
+      OutStation, CellBarCode, WorkPeople, 
+      DeviceNo, CellState, ProcessName, 
+      ThickPressure, Unit, Thick, 
+      Width, Height1, Height2, 
+      Height3, Height4, Flatness, 
+      LeakageCurrent, Voltage, `Current`, 
+      TestTime, LineId, ProcessId, 
+      FlowVersion, FlowCode, Remark, 
+      BtmBlueWidth, SideBlueWidth, TopOffset, 
+      StartTime, SizePress, InsulationPress, 
+      SizeResult, InsulationResult, WeightResult, 
+      Weight, ErrorCode, Width1, 
+      Width2, Width3, Width4
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, 
+      #{thickPressure,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, #{thick,jdbcType=DECIMAL}, 
+      #{width,jdbcType=DECIMAL}, #{height1,jdbcType=DECIMAL}, #{height2,jdbcType=DECIMAL}, 
+      #{height3,jdbcType=DECIMAL}, #{height4,jdbcType=DECIMAL}, #{flatness,jdbcType=DECIMAL}, 
+      #{leakageCurrent,jdbcType=VARCHAR}, #{voltage,jdbcType=VARCHAR}, #{current,jdbcType=VARCHAR}, 
+      #{testTime,jdbcType=REAL}, #{lineId,jdbcType=CHAR}, #{processId,jdbcType=CHAR}, 
+      #{flowVersion,jdbcType=VARCHAR}, #{flowCode,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{btmBlueWidth,jdbcType=DECIMAL}, #{sideBlueWidth,jdbcType=DECIMAL}, #{topOffset,jdbcType=DECIMAL}, 
+      #{startTime,jdbcType=TIMESTAMP}, #{sizePress,jdbcType=DECIMAL}, #{insulationPress,jdbcType=DECIMAL}, 
+      #{sizeResult,jdbcType=DECIMAL}, #{insulationResult,jdbcType=DECIMAL}, #{weightResult,jdbcType=DECIMAL}, 
+      #{weight,jdbcType=DECIMAL}, #{errorCode,jdbcType=VARCHAR}, #{width1,jdbcType=DECIMAL}, 
+      #{width2,jdbcType=DECIMAL}, #{width3,jdbcType=DECIMAL}, #{width4,jdbcType=DECIMAL}
+      )
+  </insert>
+
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    insert into CoatingProcess_${tbSuffix} (Id, CreateTime, `CreateUser`,
+                                            LastModifyTime, LastModifyUser, `Status`,
+                                            LotNo, CellType, WorkNo,
+                                            WorkShift, DeviceState, InStation,
+                                            OutStation, CellBarCode, WorkPeople,
+                                            DeviceNo, CellState, ProcessName,
+                                            ThickPressure, Unit, Thick,
+                                            Width, Height1, Height2,
+                                            Height3, Height4, Flatness,
+                                            LeakageCurrent, Voltage, `Current`,
+                                            TestTime, LineId, ProcessId,
+                                            FlowVersion, FlowCode, Remark,
+                                            BtmBlueWidth, SideBlueWidth, TopOffset,
+                                            StartTime, SizePress, InsulationPress,
+                                            SizeResult, InsulationResult, WeightResult,
+                                            Weight, ErrorCode, Width1,
+                                            Width2, Width3, Width4
+    )
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+    (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+            #{item.lotNo,jdbcType=VARCHAR}, #{item.cellType,jdbcType=VARCHAR}, #{item.workNo,jdbcType=VARCHAR},
+            #{item.workShift,jdbcType=VARCHAR}, #{item.deviceState,jdbcType=INTEGER}, #{item.inStation,jdbcType=TIMESTAMP},
+            #{item.outStation,jdbcType=TIMESTAMP}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workPeople,jdbcType=VARCHAR},
+            #{item.deviceNo,jdbcType=VARCHAR}, #{item.cellState,jdbcType=INTEGER}, #{item.processName,jdbcType=VARCHAR},
+            #{item.thickPressure,jdbcType=VARCHAR}, #{item.unit,jdbcType=VARCHAR}, #{item.thick,jdbcType=DECIMAL},
+            #{item.width,jdbcType=DECIMAL}, #{item.height1,jdbcType=DECIMAL}, #{item.height2,jdbcType=DECIMAL},
+            #{item.height3,jdbcType=DECIMAL}, #{item.height4,jdbcType=DECIMAL}, #{item.flatness,jdbcType=DECIMAL},
+            #{item.leakageCurrent,jdbcType=VARCHAR}, #{item.voltage,jdbcType=VARCHAR}, #{item.current,jdbcType=VARCHAR},
+            #{item.testTime,jdbcType=REAL}, #{item.lineId,jdbcType=CHAR}, #{item.processId,jdbcType=CHAR},
+            #{item.flowVersion,jdbcType=VARCHAR}, #{item.flowCode,jdbcType=VARCHAR}, #{item.remark,jdbcType=VARCHAR},
+            #{item.btmBlueWidth,jdbcType=DECIMAL}, #{item.sideBlueWidth,jdbcType=DECIMAL}, #{item.topOffset,jdbcType=DECIMAL},
+            #{item.startTime,jdbcType=TIMESTAMP}, #{item.sizePress,jdbcType=DECIMAL}, #{item.insulationPress,jdbcType=DECIMAL},
+            #{item.sizeResult,jdbcType=DECIMAL}, #{item.insulationResult,jdbcType=DECIMAL}, #{item.weightResult,jdbcType=DECIMAL},
+            #{item.weight,jdbcType=DECIMAL}, #{item.errorCode,jdbcType=VARCHAR}, #{item.width1,jdbcType=DECIMAL},
+            #{item.width2,jdbcType=DECIMAL}, #{item.width3,jdbcType=DECIMAL}, #{item.width4,jdbcType=DECIMAL}
+           )
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    insert into CoatingProcess_${tbSuffix}
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="thickPressure != null">
+        ThickPressure,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="thick != null">
+        Thick,
+      </if>
+      <if test="width != null">
+        Width,
+      </if>
+      <if test="height1 != null">
+        Height1,
+      </if>
+      <if test="height2 != null">
+        Height2,
+      </if>
+      <if test="height3 != null">
+        Height3,
+      </if>
+      <if test="height4 != null">
+        Height4,
+      </if>
+      <if test="flatness != null">
+        Flatness,
+      </if>
+      <if test="leakageCurrent != null">
+        LeakageCurrent,
+      </if>
+      <if test="voltage != null">
+        Voltage,
+      </if>
+      <if test="current != null">
+        `Current`,
+      </if>
+      <if test="testTime != null">
+        TestTime,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="btmBlueWidth != null">
+        BtmBlueWidth,
+      </if>
+      <if test="sideBlueWidth != null">
+        SideBlueWidth,
+      </if>
+      <if test="topOffset != null">
+        TopOffset,
+      </if>
+      <if test="startTime != null">
+        StartTime,
+      </if>
+      <if test="sizePress != null">
+        SizePress,
+      </if>
+      <if test="insulationPress != null">
+        InsulationPress,
+      </if>
+      <if test="sizeResult != null">
+        SizeResult,
+      </if>
+      <if test="insulationResult != null">
+        InsulationResult,
+      </if>
+      <if test="weightResult != null">
+        WeightResult,
+      </if>
+      <if test="weight != null">
+        Weight,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+      <if test="width1 != null">
+        Width1,
+      </if>
+      <if test="width2 != null">
+        Width2,
+      </if>
+      <if test="width3 != null">
+        Width3,
+      </if>
+      <if test="width4 != null">
+        Width4,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="thickPressure != null">
+        #{thickPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="thick != null">
+        #{thick,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="height1 != null">
+        #{height1,jdbcType=DECIMAL},
+      </if>
+      <if test="height2 != null">
+        #{height2,jdbcType=DECIMAL},
+      </if>
+      <if test="height3 != null">
+        #{height3,jdbcType=DECIMAL},
+      </if>
+      <if test="height4 != null">
+        #{height4,jdbcType=DECIMAL},
+      </if>
+      <if test="flatness != null">
+        #{flatness,jdbcType=DECIMAL},
+      </if>
+      <if test="leakageCurrent != null">
+        #{leakageCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="voltage != null">
+        #{voltage,jdbcType=VARCHAR},
+      </if>
+      <if test="current != null">
+        #{current,jdbcType=VARCHAR},
+      </if>
+      <if test="testTime != null">
+        #{testTime,jdbcType=REAL},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="btmBlueWidth != null">
+        #{btmBlueWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="sideBlueWidth != null">
+        #{sideBlueWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="topOffset != null">
+        #{topOffset,jdbcType=DECIMAL},
+      </if>
+      <if test="startTime != null">
+        #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sizePress != null">
+        #{sizePress,jdbcType=DECIMAL},
+      </if>
+      <if test="insulationPress != null">
+        #{insulationPress,jdbcType=DECIMAL},
+      </if>
+      <if test="sizeResult != null">
+        #{sizeResult,jdbcType=DECIMAL},
+      </if>
+      <if test="insulationResult != null">
+        #{insulationResult,jdbcType=DECIMAL},
+      </if>
+      <if test="weightResult != null">
+        #{weightResult,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="width1 != null">
+        #{width1,jdbcType=DECIMAL},
+      </if>
+      <if test="width2 != null">
+        #{width2,jdbcType=DECIMAL},
+      </if>
+      <if test="width3 != null">
+        #{width3,jdbcType=DECIMAL},
+      </if>
+      <if test="width4 != null">
+        #{width4,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    update CoatingProcess_${tbSuffix}
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="thickPressure != null">
+        ThickPressure = #{thickPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="thick != null">
+        Thick = #{thick,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        Width = #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="height1 != null">
+        Height1 = #{height1,jdbcType=DECIMAL},
+      </if>
+      <if test="height2 != null">
+        Height2 = #{height2,jdbcType=DECIMAL},
+      </if>
+      <if test="height3 != null">
+        Height3 = #{height3,jdbcType=DECIMAL},
+      </if>
+      <if test="height4 != null">
+        Height4 = #{height4,jdbcType=DECIMAL},
+      </if>
+      <if test="flatness != null">
+        Flatness = #{flatness,jdbcType=DECIMAL},
+      </if>
+      <if test="leakageCurrent != null">
+        LeakageCurrent = #{leakageCurrent,jdbcType=VARCHAR},
+      </if>
+      <if test="voltage != null">
+        Voltage = #{voltage,jdbcType=VARCHAR},
+      </if>
+      <if test="current != null">
+        `Current` = #{current,jdbcType=VARCHAR},
+      </if>
+      <if test="testTime != null">
+        TestTime = #{testTime,jdbcType=REAL},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="btmBlueWidth != null">
+        BtmBlueWidth = #{btmBlueWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="sideBlueWidth != null">
+        SideBlueWidth = #{sideBlueWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="topOffset != null">
+        TopOffset = #{topOffset,jdbcType=DECIMAL},
+      </if>
+      <if test="startTime != null">
+        StartTime = #{startTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sizePress != null">
+        SizePress = #{sizePress,jdbcType=DECIMAL},
+      </if>
+      <if test="insulationPress != null">
+        InsulationPress = #{insulationPress,jdbcType=DECIMAL},
+      </if>
+      <if test="sizeResult != null">
+        SizeResult = #{sizeResult,jdbcType=DECIMAL},
+      </if>
+      <if test="insulationResult != null">
+        InsulationResult = #{insulationResult,jdbcType=DECIMAL},
+      </if>
+      <if test="weightResult != null">
+        WeightResult = #{weightResult,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        Weight = #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="width1 != null">
+        Width1 = #{width1,jdbcType=DECIMAL},
+      </if>
+      <if test="width2 != null">
+        Width2 = #{width2,jdbcType=DECIMAL},
+      </if>
+      <if test="width3 != null">
+        Width3 = #{width3,jdbcType=DECIMAL},
+      </if>
+      <if test="width4 != null">
+        Width4 = #{width4,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.his.entity.CoatingProcessHis">
+    update CoatingProcess_${tbSuffix}
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      ThickPressure = #{thickPressure,jdbcType=VARCHAR},
+      Unit = #{unit,jdbcType=VARCHAR},
+      Thick = #{thick,jdbcType=DECIMAL},
+      Width = #{width,jdbcType=DECIMAL},
+      Height1 = #{height1,jdbcType=DECIMAL},
+      Height2 = #{height2,jdbcType=DECIMAL},
+      Height3 = #{height3,jdbcType=DECIMAL},
+      Height4 = #{height4,jdbcType=DECIMAL},
+      Flatness = #{flatness,jdbcType=DECIMAL},
+      LeakageCurrent = #{leakageCurrent,jdbcType=VARCHAR},
+      Voltage = #{voltage,jdbcType=VARCHAR},
+      `Current` = #{current,jdbcType=VARCHAR},
+      TestTime = #{testTime,jdbcType=REAL},
+      LineId = #{lineId,jdbcType=CHAR},
+      ProcessId = #{processId,jdbcType=CHAR},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      Remark = #{remark,jdbcType=VARCHAR},
+      BtmBlueWidth = #{btmBlueWidth,jdbcType=DECIMAL},
+      SideBlueWidth = #{sideBlueWidth,jdbcType=DECIMAL},
+      TopOffset = #{topOffset,jdbcType=DECIMAL},
+      StartTime = #{startTime,jdbcType=TIMESTAMP},
+      SizePress = #{sizePress,jdbcType=DECIMAL},
+      InsulationPress = #{insulationPress,jdbcType=DECIMAL},
+      SizeResult = #{sizeResult,jdbcType=DECIMAL},
+      InsulationResult = #{insulationResult,jdbcType=DECIMAL},
+      WeightResult = #{weightResult,jdbcType=DECIMAL},
+      Weight = #{weight,jdbcType=DECIMAL},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      Width1 = #{width1,jdbcType=DECIMAL},
+      Width2 = #{width2,jdbcType=DECIMAL},
+      Width3 = #{width3,jdbcType=DECIMAL},
+      Width4 = #{width4,jdbcType=DECIMAL}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

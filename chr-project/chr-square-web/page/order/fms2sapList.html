@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>用户列表</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="../../layui/css/layui.css" media="all" />
+    <link rel="stylesheet" href="../../css/public.css" media="all" />
+    <link rel="stylesheet" href="../../layui/css/soulTable.css" media="all" />
+</head>
+<style>
+    body{overflow-x: scroll;} /* 禁止刷新后出现横向滚动条 */
+</style>
+
+<body class="childrenBody">
+<form class="layui-form" lay-filter="example">
+    <blockquote class="layui-elem-quote quoteBox">
+        <form class="layui-form">
+            <div class="layui-inline">
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input orderNo"  lay-filter="orderNo" name="orderNo" placeholder="请输入工单" />
+                </div>
+            </div>
+
+            <div class="layui-inline">
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input lineNo"  lay-filter="lineNo" name="lineNo" placeholder="请输入线体" />
+                </div>
+            </div>
+
+            <div class="layui-inline">
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input orderTypeName"  lay-filter="orderTypeName" name="orderTypeName" placeholder="请输入工单类型" />
+                </div>
+            </div>
+
+            <div class="layui-inline">
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input cellBarCode"  lay-filter="cellBarCode" name="cellBarCode" placeholder="请输入电芯" />
+                </div>
+            </div>
+
+            <div class="layui-inline">
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input startTime" id="startTime"  lay-filter="startTime" name="startTime" placeholder="请选择开始时间" />
+                </div>
+                -
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input endTime" id="endTime" lay-filter="endTime" name="endTime" placeholder="请选择结束时间" />
+                </div>
+            </div>
+            <a class="layui-btn search_btn" data-type="reload">查询</a>
+            <div class="layui-inline">
+
+                <a class="layui-btn layui-btn-danger layui-btn-normal delAll_btn">重置</a>
+            </div>
+        </form>
+    </blockquote>
+</form>
+<table id="fms2sapList"  lay-filter="fms2sapList" ></table>
+<script type="text/javascript" src="../../layui/layui.js"></script>
+<script type="text/javascript" src="../../layui/config.js"></script>
+<script type="text/javascript" src="./fms2sapList.js"></script>
+</body>
+</html>

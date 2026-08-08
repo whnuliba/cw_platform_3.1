@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.ProcessFlowDetailsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.ProcessFlowDetailsHis">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="FlowId" jdbcType="CHAR" property="flowId" />
+    <result column="FlowSort" jdbcType="INTEGER" property="flowSort" />
+    <result column="ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="TemplateCode" jdbcType="VARCHAR" property="templateCode" />
+    <result column="Version" jdbcType="VARCHAR" property="version" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `STATUS`, FlowId, FlowSort, 
+    ProcessId, TemplateCode, Version
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlowDetails ProcessFlowDetailsHis
+    where ProcessFlowDetails.Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="queryProcessFlowDtsByProcessId" parameterType="java.lang.String" resultType="com.chr.project.square.fms.dto.ProcessDtsDto">
+    SELECT pfd.Id,pfd.FlowSort,pfd.FlowId,pfd.ProcessId,pfd.CreateUser,pfd.Status,pfd.CreateTime,pfd.LastModifyTime,pfd.LastModifyUser,pfd.TemplateCode,p.ProcessName,p.ProcessCode,p.Template FROM ProcessFlowDetailsHis pfd
+    INNER JOIN  ProcessInfo  p  ON pfd.ProcessId=p.Id
+    WHERE pfd.FlowId= #{flowId,jdbcType=CHAR} order by pfd.FlowSort
+  </select>
+
+  <select id="queryFlowDtsMaxSortByProcessId" parameterType="java.lang.String" resultType="int">
+    select MAX(FlowSort) FROM ProcessFlowDetailsHis
+    WHERE FlowId= #{flowId,jdbcType=CHAR}
+  </select>
+
+  <select id="queryFlowDtsCountByProcessId" parameterType="java.lang.String" resultType="int">
+    select count(*) FROM ProcessFlowDetailsHis
+    WHERE FlowId= #{flowId,jdbcType=CHAR}
+  </select>
+  <select id="queryFlowDtsByFlowId"  parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlowDetailsHis ProcessFlowDetails
+    where ProcessFlowDetails.FlowId = #{flowId,jdbcType=CHAR}
+  </select>
+
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from ProcessFlowDetailsHis
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.entity.ProcessFlowDetails">
+    insert into ProcessFlowDetailsHis (Id,CreateTime, `CreateUser`, LastModifyTime,
+    LastModifyUser, `Status`, FlowId,
+    FlowSort, ProcessId,TemplateCode,Version)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      ( #{item.id,jdbcType=CHAR},#{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR}, #{item.lastModifyTime,jdbcType=TIMESTAMP},
+      #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER}, #{item.flowId,jdbcType=CHAR},
+      #{item.flowSort,jdbcType=INTEGER}, #{item.processId,jdbcType=CHAR}, #{item.templateCode,jdbcType=VARCHAR}, #{item.version,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.ProcessFlowDetailsHis" useGeneratedKeys="true">
+    insert into ProcessFlowDetailsHis (CreateTime, `CreateUser`, LastModifyTime, 
+      LastModifyUser, `STATUS`, FlowId, 
+      FlowSort, ProcessId, TemplateCode, 
+      Version)
+    values (#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{STATUS,jdbcType=INTEGER}, #{flowId,jdbcType=CHAR}, 
+      #{flowSort,jdbcType=INTEGER}, #{processId,jdbcType=CHAR}, #{templateCode,jdbcType=VARCHAR}, 
+      #{version,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.ProcessFlowDetailsHis" useGeneratedKeys="true">
+    insert into ProcessFlowDetailsHis
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="STATUS != null">
+        `STATUS`,
+      </if>
+      <if test="flowId != null">
+        FlowId,
+      </if>
+      <if test="flowSort != null">
+        FlowSort,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="templateCode != null">
+        TemplateCode,
+      </if>
+      <if test="Version != null">
+        Version,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="STATUS != null">
+        #{STATUS,jdbcType=INTEGER},
+      </if>
+      <if test="flowId != null">
+        #{flowId,jdbcType=CHAR},
+      </if>
+      <if test="flowSort != null">
+        #{flowSort,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="templateCode != null">
+        #{templateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="Version != null">
+        #{version,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.ProcessFlowDetailsHis">
+    update ProcessFlowDetailsHis
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="STATUS != null">
+        `STATUS` = #{STATUS,jdbcType=INTEGER},
+      </if>
+      <if test="flowId != null">
+        FlowId = #{flowId,jdbcType=CHAR},
+      </if>
+      <if test="flowSort != null">
+        FlowSort = #{flowSort,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="templateCode != null">
+        TemplateCode = #{templateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="Version != null">
+        Version = #{version,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.ProcessFlowDetailsHis">
+    update ProcessFlowDetailsHis
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `STATUS` = #{STATUS,jdbcType=INTEGER},
+      FlowId = #{flowId,jdbcType=CHAR},
+      FlowSort = #{flowSort,jdbcType=INTEGER},
+      ProcessId = #{processId,jdbcType=CHAR},
+      TemplateCode = #{templateCode,jdbcType=VARCHAR},
+      Version = #{version,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+
+
+</mapper>

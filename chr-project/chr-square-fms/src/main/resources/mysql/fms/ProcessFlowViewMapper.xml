@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.ProcessFlowViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.ProcessFlowView">
+    <id column="ProcessFlowView_Id" jdbcType="CHAR" property="id" />
+    <result column="ProcessFlowView_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProcessFlowView_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProcessFlowView_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessFlowView_TemplateCode" jdbcType="VARCHAR" property="templateCode" />
+    <result column="ProcessFlowView_FlowSort" jdbcType="INTEGER" property="flowSort" />
+    <result column="ProcessFlowView_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="ProcessFlowView_FlowId" jdbcType="CHAR" property="flowId" />
+    <result column="ProcessFlowView_FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="ProcessFlowView_FlowName" jdbcType="VARCHAR" property="flowName" />
+    <result column="ProcessFlowView_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="ProcessFlowView_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ProcessFlowView_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="ProcessFlowView_CellTypeName" jdbcType="VARCHAR" property="cellTypeName" />
+    <result column="ProcessFlowView_CellTypeId" jdbcType="CHAR" property="cellTypeId" />
+    <result column="ProcessFlowView_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="ProcessFlowView_FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="ProcessFlowView_FlowType" jdbcType="INTEGER" property="flowType" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ProcessFlowView.Id as ProcessFlowView_Id, ProcessFlowView.CreateTime as ProcessFlowView_CreateTime, 
+    ProcessFlowView.`CreateUser` as `ProcessFlowView_CreateUser`, ProcessFlowView.`Status` as `ProcessFlowView_Status`, 
+    ProcessFlowView.TemplateCode as ProcessFlowView_TemplateCode, ProcessFlowView.FlowSort as ProcessFlowView_FlowSort, 
+    ProcessFlowView.ProcessId as ProcessFlowView_ProcessId, ProcessFlowView.FlowId as ProcessFlowView_FlowId, 
+    ProcessFlowView.FlowCode as ProcessFlowView_FlowCode, ProcessFlowView.FlowName as ProcessFlowView_FlowName, 
+    ProcessFlowView.ProcessCode as ProcessFlowView_ProcessCode, ProcessFlowView.ProcessName as ProcessFlowView_ProcessName, 
+    ProcessFlowView.CellType as ProcessFlowView_CellType, ProcessFlowView.CellTypeName as ProcessFlowView_CellTypeName,
+   ProcessFlowView.CellTypeId as ProcessFlowView_CellTypeId,ProcessFlowView.UseState as ProcessFlowView_UseState,
+   ProcessFlowView.FlowVersion as ProcessFlowView_FlowVersion,ProcessFlowView.FlowType as ProcessFlowView_FlowType
+  </sql>
+  <select id="selectByCellTypeId" parameterType="Object" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from ProcessFlowView ProcessFlowView
+    where ProcessFlowView.CellTypeId = #{cellTypeId,jdbcType=CHAR} and ProcessFlowView.FlowType=#{flowType,jdbcType=INTEGER} order by ProcessFlowView.FlowSort asc
+  </select>
+
+  <select id="selectByCellType" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlowView ProcessFlowView
+    where ProcessFlowView.CellType = #{cellType,jdbcType=VARCHAR} and ProcessFlowView.FlowType=#{flowType,jdbcType=INTEGER} order by ProcessFlowView.FlowSort asc
+  </select>
+
+  <select id="selectTmpByCellTypeId" parameterType="Object" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from ProcessFlowTmpView ProcessFlowView
+    where ProcessFlowView.CellTypeId = #{cellTypeId,jdbcType=CHAR} and ProcessFlowView.FlowType=#{flowType,jdbcType=INTEGER} order by ProcessFlowView.FlowSort asc
+  </select>
+</mapper>

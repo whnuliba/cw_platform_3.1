@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.InoutFlowInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.InoutFlowInfo">
+    <id column="InoutFlowInfo_Id" jdbcType="BIGINT" property="id" />
+    <result column="InoutFlowInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="InoutFlowInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="InoutFlowInfo_ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="InoutFlowInfo_InStationTime" jdbcType="TIMESTAMP" property="inStationTime" />
+    <result column="InoutFlowInfo_OutStationTime" jdbcType="TIMESTAMP" property="outStationTime" />
+    <result column="InoutFlowInfo_TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="InoutFlowInfo_ActId" jdbcType="CHAR" property="actId" />
+    <result column="InoutFlowInfo_RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="InoutFlowInfo_RackType" jdbcType="INTEGER" property="rackType" />
+    <result column="InoutFlowInfo_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    InoutFlowInfo.Id as InoutFlowInfo_Id, InoutFlowInfo.CreateTime as InoutFlowInfo_CreateTime, 
+    InoutFlowInfo.`Status` as `InoutFlowInfo_Status`, InoutFlowInfo.ProcessId as InoutFlowInfo_ProcessId, 
+    InoutFlowInfo.InStationTime as InoutFlowInfo_InStationTime, InoutFlowInfo.OutStationTime as InoutFlowInfo_OutStationTime, 
+    InoutFlowInfo.TrayId as InoutFlowInfo_TrayId, InoutFlowInfo.ActId as InoutFlowInfo_ActId, 
+    InoutFlowInfo.RackCode as InoutFlowInfo_RackCode, InoutFlowInfo.RackType as InoutFlowInfo_RackType, 
+    InoutFlowInfo.TrayNo as InoutFlowInfo_TrayNo
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from InoutFlowInfo InoutFlowInfo
+    where InoutFlowInfo.Id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from InoutFlowInfo
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.InoutFlowInfo">
+    insert into InoutFlowInfo (Id, CreateTime, `Status`, 
+      ProcessId, InStationTime, OutStationTime, 
+      TrayId, ActId, RackCode, 
+      RackType, TrayNo)
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{processId,jdbcType=CHAR}, #{inStationTime,jdbcType=TIMESTAMP}, #{outStationTime,jdbcType=TIMESTAMP}, 
+      #{trayId,jdbcType=BIGINT}, #{actId,jdbcType=BIGINT}, #{rackCode,jdbcType=VARCHAR}, 
+      #{rackType,jdbcType=INTEGER}, #{trayNo,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.InoutFlowInfo">
+    insert into InoutFlowInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="inStationTime != null">
+        InStationTime,
+      </if>
+      <if test="outStationTime != null">
+        OutStationTime,
+      </if>
+      <if test="trayId != null">
+        TrayId,
+      </if>
+      <if test="actId != null">
+        ActId,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="rackType != null">
+        RackType,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="inStationTime != null">
+        #{inStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStationTime != null">
+        #{outStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="trayId != null">
+        #{trayId,jdbcType=BIGINT},
+      </if>
+      <if test="actId != null">
+        #{actId,jdbcType=BIGINT},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="rackType != null">
+        #{rackType,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.InoutFlowInfo">
+    update InoutFlowInfo
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="inStationTime != null">
+        InStationTime = #{inStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStationTime != null">
+        OutStationTime = #{outStationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="trayId != null">
+        TrayId = #{trayId,jdbcType=BIGINT},
+      </if>
+      <if test="actId != null">
+        ActId = #{actId,jdbcType=BIGINT},
+      </if>
+      <if test="rackCode != null">
+        RackCode = #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="rackType != null">
+        RackType = #{rackType,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.InoutFlowInfo">
+    update InoutFlowInfo
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `Status` = #{status,jdbcType=INTEGER},
+      ProcessId = #{processId,jdbcType=CHAR},
+      InStationTime = #{inStationTime,jdbcType=TIMESTAMP},
+      OutStationTime = #{outStationTime,jdbcType=TIMESTAMP},
+      TrayId = #{trayId,jdbcType=BIGINT},
+      ActId = #{actId,jdbcType=BIGINT},
+      RackCode = #{rackCode,jdbcType=VARCHAR},
+      RackType = #{rackType,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

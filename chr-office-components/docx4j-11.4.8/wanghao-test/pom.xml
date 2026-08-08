@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>docx4j-parent</artifactId>
+        <groupId>org.docx4j</groupId>
+        <version>11.4.8</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>wanghao-test</artifactId>
+   <dependencies>
+
+       <dependency>
+           <groupId>org.docx4j</groupId>
+           <artifactId>docx4j-export-fo</artifactId>
+           <version>${project.version}</version>
+       </dependency>
+
+       <!--  choose a docx4j-JAXB implementation, one ONLY of the 3 following :-->
+
+       <dependency>
+           <groupId>org.docx4j</groupId>
+           <artifactId>docx4j-JAXB-ReferenceImpl</artifactId>
+           <version>${project.version}</version>
+       </dependency>
+
+       <!--
+               <dependency>
+                   <groupId>org.docx4j</groupId>
+                   <artifactId>docx4j-JAXB-ReferenceImpl</artifactId>
+                   <version>${project.version}</version>
+               </dependency>
+
+               <dependency>
+                   <groupId>org.docx4j</groupId>
+                   <artifactId>docx4j-JAXB-MOXy</artifactId>
+                   <version>${project.version}</version>
+               </dependency>
+            -->
+
+       <dependency>
+           <groupId>xerces</groupId>
+           <artifactId>xercesImpl</artifactId>
+           <version>2.12.0</version>
+           <!--
+           <exclusions>
+               <exclusion>
+               <groupId>xml-apis</groupId>
+               <artifactId>xml-apis</artifactId>
+               </exclusion>
+           </exclusions>
+            -->
+       </dependency>
+
+       <!--  choose your preferred logging implementation, for example: -->
+
+       <dependency>
+           <groupId>ch.qos.logback</groupId>
+           <artifactId>logback-classic</artifactId>
+           <version>${version.logback-classic}</version>
+       </dependency>
+
+       <!--
+       <dependency>
+           <groupId>org.apache.logging.log4j</groupId>
+           <artifactId>log4j-slf4j-impl</artifactId>
+           <version>2.17.1</version>
+       </dependency>
+        -->
+       <!--  log4j-slf4j18-impl does not play nice with slf4j-api-1.7.26, only 1.8.0-beta2 -->
+
+       <!--  logging config files for log4j2 and logback can be found in:-->
+       <dependency>
+           <groupId>org.docx4j</groupId>
+           <artifactId>docx4j-samples-resources</artifactId>
+           <version>${project.version}</version>
+       </dependency>
+       <dependency>
+           <groupId>org.docx4j</groupId>
+           <artifactId>docx4j-samples-docx-export-fo</artifactId>
+           <version>11.4.8</version>
+           <scope>compile</scope>
+       </dependency>
+
+       <!-- Uncomment if javax.xml.stream is missing from your env (shouldn't be necessary in Java 8).  This provides that via META-INF/services.
+            Or you can use: System.setProperty("javax.xml.stream.XMLInputFactory", "com.ctc.wstx.stax.WstxInputFactory");
+
+               <dependency>
+                   <groupId>com.fasterxml.woodstox</groupId>
+                   <artifactId>woodstox-core</artifactId>
+                   <version>5.2.0</version>
+               </dependency>
+             -->
+   </dependencies>
+
+</project>

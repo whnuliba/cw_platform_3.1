@@ -1,0 +1,715 @@
+<div>
+    <input type="hidden" class="layui-input id" id="id">
+    <form class="layui-form" lay-filter="pointsForModel-form-data-role" id="pointsForModel-form-data-role">
+        <div class="pointsForModel-bottom">
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">过压(mV)</label>
+                    <!--overpressure-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input voltgeUp"
+                               value="4350"
+                               name="voltgeUp" id="voltgeUp"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">过流(mA) </label>
+                    <!--Over current-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input currentUp" name="currentUp" id="currentUp"
+                               value="122000"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电流下限(mA)</label>
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input currentLow" name="currentLow" id="currentLow"
+                               value="0"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">电流线过压(mV) </label>
+                    <!--Current line overvoltage-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input lineVoltUp" name="lineVoltUp" id="lineVoltUp"
+                               value="4800"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">电流线电压差(mV)</label>
+                    <!--Current line voltage difference-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input lineVoltDiffLow" name="lineVoltDiffLow"
+                               value="500"
+                               id="lineVoltDiffLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">阻抗上限(mΩ)</label>
+                    <!--Impedance of the lower limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input resistanceUp" name="resistanceUp" id="resistanceUp"
+                               value="50"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">阻抗检测下限电流(mA)</label>
+                    <!--Lower current for impedance detection-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input resistanceCurrentLow" name="resistanceCurrentLow"
+                               value="1000"
+                               id="resistanceCurrentLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电压波动(mV|n)</label>
+                    <!--Voltage fluctuation-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input voltageOffset" name="voltageOffset" id="voltageOffset"
+                               value="50"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;">电流波动(mA|n)</label>
+                    <!--Current fluctuations-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input currentOffset" name="currentOffset" id="currentOffset"
+                               value="100"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">充电电压上限(mV)</label>
+                    <!--Charging voltage upper limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeVoltUp" name="chargeVoltUp" id="chargeVoltUp"
+                               value="4200"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">充电容量下限(mAH)</label>
+                    <!--Lower charge capacity-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeCapacityDown" name="chargeCapacityDown"
+                               value="0"
+                               id="chargeCapacityDown" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">充电容量上限(mAH)</label>
+                    <!--Charging capacity upper limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeCapacityUp" name="chargeCapacityUp"
+                               value="300000"
+                               id="chargeCapacityUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">充电电压下降(mV|n)</label>
+                    <!--Charge voltage drop-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeVoltLow" name="chargeVoltLow" id="chargeVoltLow"
+                               value="10"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">充电时间上限(min)</label>
+                    <!--Charging time upper limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeTimeUp" name="chargeTimeUp" id="chargeTimeUp"
+                               value="1000"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label ">充电电压检测下限(mV)</label>
+                    <!--Lower limit of charging voltage detection-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeVoltSample" name="chargeVoltSample"
+                               value="500"
+                               id="chargeVoltSample" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label "
+                           style="padding-left: 0 ;padding-right: 0; ">充电电压检测时间(s)</label>
+                    <!--Charging voltage detection time-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input chargeVoltSampleT" name="chargeVoltSampleT"
+                               value="30"
+                               id="chargeVoltSampleT" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">放电电压下限(mV)</label>
+                    <!--Lower discharge voltage-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))"
+                               class="layui-input dischargeVoltLow" name="dischargeVoltLow"
+                               value="1950"
+                               id="dischargeVoltLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+
+
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">放电时间上限(min)</label>
+                    <!--Upper discharge time limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input dischargeTimeUp" name="dischargeTimeUp"
+                               value="1000"
+                               id="dischargeTimeUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">放电容量下限(mAH)</label>
+                    <!--Lower discharge capacity-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input dischargeCapacityLow"
+                               name="dischargeCapacityLow"
+                               value="300000"
+                               id="dischargeCapacityLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+
+
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">放电容量上限(mAH)</label>
+                    <!--Discharge capacity upper limit-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input dischargeCapacityUp"
+                               name="dischargeCapacityUp"
+                               value="0"
+                               id="dischargeCapacityUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">放电电压上升(mV|n)</label>
+                    <!--Rise of discharge voltage-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input dischargeVoltNegative"
+                               name="dischargeVoltNegative"
+                               value="100"
+                               id="dischargeVoltNegative" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">恒压电流上限(mA)</label>
+                    <!--Upper limit of constant voltage current-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input CVCCurrentNegative"
+                               name="CVCCurrentNegative"
+                               value="500"
+                               id="CVCCurrentNegative" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">驱动板温度下限(℃)</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input boardTemperaLow" name="boardTemperaLow"
+                               value="0"
+                               id="boardTemperaLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">驱动板温度上限(℃)</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input boardTemperaUp" name="boardTemperaUp"
+                               id="boardTemperaUp"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">通道温度下限(℃)</label>
+                    <!--Lower limit of channel temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input channelTemperaLow"
+                               name="channelTemperaLow"
+                               value="0"
+                               id="channelTemperaLow" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">通道温度上限(℃)</label>
+                    <!--Upper limit of channel temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input channelTemperaUp" name="channelTemperaUp"
+                               value="0"
+                               id="channelTemperaUp" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+
+            </div>
+            <hr style="border: 2px">
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">结束容量选择步次[1]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapacityStep" name="endCapacityStep"
+                               value="0"
+                               id="endCapacityStep" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">结束电压选择步次[1]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltgeStep" name="endVoltgeStep"
+                               id="endVoltgeStep"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格电压下限[1]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltLowOK" name="endVoltLowOK"
+                               value="0"
+                               id="endVoltLowOK" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格电压上限[1]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltUpOK" name="endVoltUpOK"
+                               id="endVoltUpOK"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格容量下限[1]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapaLowOK" name="endCapaLowOK"
+                               value="0"
+                               id="endCapaLowOK" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格容量上限[1]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapaUpOK" name="endCapaUpOK"
+                               id="endCapaUpOK"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <!--==============================================第二组======================================================-->
+            <hr style="border: 2px">
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">结束容量选择步次[2]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapacityStep2" name="endCapacityStep2"
+                               value="0"
+                               id="endCapacityStep2" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">结束电压选择步次[2]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltgeStep2" name="endVoltgeStep2"
+                               id="endVoltgeStep2"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格电压下限[2]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltLowOK2" name="endVoltLowOK2"
+                               value="0"
+                               id="endVoltLowOK2" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格电压上限[2]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endVoltUpOK2" name="endVoltUpOK2"
+                               id="endVoltUpOK2"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-row" style="">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格容量下限[2]</label>
+                    <!--Lower limit of driving board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapaLowOK2" name="endCapaLowOK2"
+                               value="0"
+                               id="endCapaLowOK2" lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <label class="layui-form-label"
+                           style="padding-left: 0 ;padding-right: 0;">合格容量上限[2]</label>
+                    <!--Upper limit of drive board temperature-->
+                    <div class="layui-input-block">
+                        <input type="number"
+                               oninput="checkNum($(this))" class="layui-input endCapaUpOK2" name="endCapaUpOK2"
+                               id="endCapaUpOK2"
+                               value="80"
+                               lay-verify="required" placeholder="">
+                    </div>
+                </div>
+                <!--===============================================第二组结束=====================================================-->
+
+                <!--==============================================三组======================================================-->
+                <hr style="border: 2px">
+                <div class="layui-row" style="">
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">结束容量选择步次[3]</label>
+                        <!--Lower limit of driving board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endCapacityStep3"
+                                   name="endCapacityStep3"
+                                   value="0"
+                                   id="endCapacityStep3" lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">结束电压选择步次[3]</label>
+                        <!--Upper limit of drive board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endVoltgeStep3" name="endVoltgeStep3"
+                                   id="endVoltgeStep3"
+                                   value="80"
+                                   lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-row" style="">
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">合格电压下限[3]</label>
+                        <!--Lower limit of driving board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endVoltLowOK3" name="endVoltLowOK3"
+                                   value="0"
+                                   id="endVoltLowOK3" lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">合格电压上限[3]</label>
+                        <!--Upper limit of drive board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endVoltUpOK3" name="endVoltUpOK3"
+                                   id="endVoltUpOK3"
+                                   value="80"
+                                   lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-row" style="">
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">合格容量下限[3]</label>
+                        <!--Lower limit of driving board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endCapaLowOK3" name="endCapaLowOK3"
+                                   value="0"
+                                   id="endCapaLowOK3" lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">合格容量上限[3]</label>
+                        <!--Upper limit of drive board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endCapaUpOK3" name="endCapaUpOK3"
+                                   id="endCapaUpOK3"
+                                   value="80"
+                                   lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <!--===============================================第三组结束=====================================================-->
+                <hr style="border: 2px">
+                <div class="layui-row" style="">
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">复测电压下限</label>
+                        <!--Lower limit of driving board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endVoltLowRE" name="endVoltLowRE"
+                                   value="0"
+                                   id="endVoltLowRE" lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">复测电压上限</label>
+                        <!--Upper limit of drive board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endVoltUpRE" name="endVoltUpRE"
+                                   id="endVoltUpRE"
+                                   value="80"
+                                   lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-row" style="">
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">复测容量下限</label>
+                        <!--Lower limit of driving board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endCapaLowRE" name="endCapaLowRE"
+                                   value="0"
+                                   id="endCapaLowRE" lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                    <div class="magb15 layui-col-md5 layui-col-xs12">
+                        <label class="layui-form-label"
+                               style="padding-left: 0 ;padding-right: 0;">复测容量上限</label>
+                        <!--Upper limit of drive board temperature-->
+                        <div class="layui-input-block">
+                            <input type="number"
+                                   oninput="checkNum($(this))" class="layui-input endCapaUpRE" name="endCapaUpRE"
+                                   id="endCapaUpRE"
+                                   value="80"
+                                   lay-verify="required" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <!--<div class="layui-row" style="">-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">充电保护电流</label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input pc"  name="pc" id="pc" lay-verify="required" placeholder="充电保护电流">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">充电保护电压 </label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input pv"  name="pv" id="pv" lay-verify="required" placeholder="充电保护电压">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="layui-row">-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">急停电压</label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input sv"  name="sv" id="sv" lay-verify="required" placeholder="急停电压">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">保护上限温度 </label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input ut"  name="ut" id="ut" lay-verify="required" placeholder="保护上限温度">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="layui-row">-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">保护下限温度</label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input lt"  name="lt" id="lt" lay-verify="required" placeholder="保护下限温度">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">电流超差保护 </label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input cop"  name="cop" id="cop" lay-verify="required" placeholder="电流超差保护">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--<div class="layui-row">-->
+                <!--<div class="magb15 layui-col-md5 layui-col-xs12">-->
+                <!--<label class="layui-form-label" style="padding-left: 0 ;padding-right: 0;width: 100px">电压超差保护</label>-->
+                <!--<div class="layui-input-block">-->
+                <!--<input type="number"
+                       oninput="checkNum($(this))" class="layui-input vop"  name="vop" id="vop" lay-verify="required" placeholder="电压超差保护">-->
+                <!--</div>-->
+                <!--</div>-->
+                <!--</div>-->
+            </div>
+
+
+            <div style="overflow-y: scroll;margin-top: 10px;overflow:visible">
+                <div style="min-height: 300px;max-height: 800px;width: auto;overflow:visible">
+                    <table class="layui-table" style="z-index: 999" lay-size="sm" id="pointsForModelList"
+                           lay-filter="pointsForModelList">
+                    </table>
+                </div>
+            </div>
+
+            <div class="layui-row process-flow-save">
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                </div>
+                <div class="magb15 layui-col-md5 layui-col-xs12">
+                    <button class="layui-btn layui-btn-sm" lay-submit="" lay-filter="addPointsForStepAndParam">立即添加
+                    </button>
+                    <button type="reset" class="layui-btn layui-btn-sm layui-btn-primary">重置</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>

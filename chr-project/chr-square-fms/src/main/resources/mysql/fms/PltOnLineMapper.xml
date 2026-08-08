@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.PltOnLineMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.PltOnLine">
+    <id column="Id" jdbcType="BIGINT" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="TrayType" jdbcType="VARCHAR" property="trayType" />
+    <result column="ActId" jdbcType="CHAR" property="actId" />
+    <result column="TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="OrderId" jdbcType="VARCHAR" property="orderId" />
+    <result column="ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="NextProcessId" jdbcType="CHAR" property="nextProcessId" />
+    <result column="OnTime" jdbcType="TIMESTAMP" property="onTime" />
+    <result column="LoadState" jdbcType="INTEGER" property="loadState" />
+    <result column="LineNo" jdbcType="VARCHAR" property="lineNo" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CtnId" jdbcType="BIGINT" property="ctnId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, TrayNo, TrayType, 
+    ActId, TrayId, OrderId, ProcessId, NextProcessId, OnTime, LoadState, `LineNo`, LotNo, 
+    CtnId
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from PltOnLine
+    where Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from PltOnLine
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.entity.PltOnLine">
+    insert into PltOnLine (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      TrayNo, TrayType, ActId, 
+      TrayId, OrderId, ProcessId, 
+      NextProcessId, OnTime, LoadState, 
+      `LineNo`, LotNo, CtnId
+      )
+    values (#{id,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{trayNo,jdbcType=VARCHAR}, #{trayType,jdbcType=VARCHAR}, #{actId,jdbcType=CHAR}, 
+      #{trayId,jdbcType=CHAR}, #{orderId,jdbcType=VARCHAR}, #{processId,jdbcType=CHAR}, 
+      #{nextProcessId,jdbcType=CHAR}, #{onTime,jdbcType=TIMESTAMP}, #{loadState,jdbcType=INTEGER}, 
+      #{lineNo,jdbcType=VARCHAR}, #{lotNo,jdbcType=VARCHAR}, #{ctnId,jdbcType=BIGINT}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.PltOnLine">
+    insert into PltOnLine
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="trayType != null">
+        TrayType,
+      </if>
+      <if test="actId != null">
+        ActId,
+      </if>
+      <if test="trayId != null">
+        TrayId,
+      </if>
+      <if test="orderId != null">
+        OrderId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="nextProcessId != null">
+        NextProcessId,
+      </if>
+      <if test="onTime != null">
+        OnTime,
+      </if>
+      <if test="loadState != null">
+        LoadState,
+      </if>
+      <if test="lineNo != null">
+        `LineNo`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="ctnId != null">
+        CtnId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayType != null">
+        #{trayType,jdbcType=VARCHAR},
+      </if>
+      <if test="actId != null">
+        #{actId,jdbcType=CHAR},
+      </if>
+      <if test="trayId != null">
+        #{trayId,jdbcType=CHAR},
+      </if>
+      <if test="orderId != null">
+        #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="nextProcessId != null">
+        #{nextProcessId,jdbcType=CHAR},
+      </if>
+      <if test="onTime != null">
+        #{onTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="loadState != null">
+        #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ctnId != null">
+        #{ctnId,jdbcType=BIGINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.PltOnLine">
+    update PltOnLine
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="trayType != null">
+        TrayType = #{trayType,jdbcType=VARCHAR},
+      </if>
+      <if test="actId != null">
+        ActId = #{actId,jdbcType=CHAR},
+      </if>
+      <if test="trayId != null">
+        TrayId = #{trayId,jdbcType=CHAR},
+      </if>
+      <if test="orderId != null">
+        OrderId = #{orderId,jdbcType=VARCHAR},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="nextProcessId != null">
+        NextProcessId = #{nextProcessId,jdbcType=CHAR},
+      </if>
+      <if test="onTime != null">
+        OnTime = #{onTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="loadState != null">
+        LoadState = #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="lineNo != null">
+        `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ctnId != null">
+        CtnId = #{ctnId,jdbcType=BIGINT},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.PltOnLine">
+    update PltOnLine
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      TrayType = #{trayType,jdbcType=VARCHAR},
+      ActId = #{actId,jdbcType=CHAR},
+      TrayId = #{trayId,jdbcType=CHAR},
+      OrderId = #{orderId,jdbcType=VARCHAR},
+      ProcessId = #{processId,jdbcType=CHAR},
+      NextProcessId = #{nextProcessId,jdbcType=CHAR},
+      OnTime = #{onTime,jdbcType=TIMESTAMP},
+      LoadState = #{loadState,jdbcType=INTEGER},
+      `LineNo` = #{lineNo,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CtnId = #{ctnId,jdbcType=BIGINT}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

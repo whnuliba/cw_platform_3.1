@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.OutFlowInfo5FmsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.OutFlowInfo5FmsHis">
+    <result column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="InOutTime" jdbcType="TIMESTAMP" property="inOutTime" />
+    <result column="TrayId" jdbcType="CHAR" property="trayId" />
+    <result column="ActId" jdbcType="CHAR" property="actId" />
+    <result column="RackCode" jdbcType="VARCHAR" property="rackCode" />
+    <result column="RackType" jdbcType="INTEGER" property="rackType" />
+    <result column="TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="IOFlag" jdbcType="INTEGER" property="IOFlag" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="Channel" jdbcType="INTEGER" property="channel" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="InId" jdbcType="CHAR" property="inId" />
+  </resultMap>
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from OutFlowInfo5
+    <include refid="whereSql"></include>
+    order by id desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="int">
+    select count(1) from OutFlowInfo5
+    <include refid="whereSql"></include>
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.processCode != null and requestData.processCode != ""'> and processCode like concat('%',#{requestData.processCode},'%') </if>
+      <if test="requestData.inOutTime != null "> and inOutTime = #{requestData.inOutTime} </if>
+      <if test='requestData.trayId != null and requestData.trayId != ""'> and trayId like concat('%',#{requestData.trayId},'%') </if>
+      <if test='requestData.actId != null and requestData.actId != ""'> and actId like concat('%',#{requestData.actId},'%') </if>
+      <if test='requestData.rackCode != null and requestData.rackCode != ""'> and rackCode like concat('%',#{requestData.rackCode},'%') </if>
+      <if test="requestData.rackType != null "> and rackType = #{requestData.rackType} </if>
+      <if test='requestData.trayNo != null and requestData.trayNo != ""'> and trayNo like concat('%',#{requestData.trayNo},'%') </if>
+      <if test='requestData.deviceNo != null and requestData.deviceNo != ""'> and deviceNo like concat('%',#{requestData.deviceNo},'%') </if>
+      <if test="requestData.IOFlag != null "> and IOFlag = #{requestData.IOFlag} </if>
+      <if test='requestData.cellBarCode != null and requestData.cellBarCode != ""'> and cellBarCode like concat('%',#{requestData.cellBarCode},'%') </if>
+      <if test="requestData.channel != null "> and channel = #{requestData.channel} </if>
+      <if test='requestData.flowVersion != null and requestData.flowVersion != ""'> and flowVersion like concat('%',#{requestData.flowVersion},'%') </if>
+      <if test='requestData.inId != null and requestData.inId != ""'> and inId like concat('%',#{requestData.inId},'%') </if>
+    </where>
+  </sql>
+
+  <sql id="Base_Column_List">
+Id, `CreateUser`, LastModifyTime,
+      LastModifyUser, CreateTime, `Status`,
+      ProcessCode, InOutTime, TrayId,
+      ActId, RackCode, RackType,
+      TrayNo, DeviceNo, IOFlag,
+      CellBarCode, Channel, FlowVersion,
+      FlowCode, InId
+  </sql>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.OutFlowInfo5FmsHis">
+    insert into OutFlowInfo5 (Id, `CreateUser`, LastModifyTime, 
+      LastModifyUser, CreateTime, `Status`, 
+      ProcessCode, InOutTime, TrayId, 
+      ActId, RackCode, RackType, 
+      TrayNo, DeviceNo, IOFlag, 
+      CellBarCode, Channel, FlowVersion, 
+      FlowCode, InId)
+    values (#{id,jdbcType=CHAR}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{processCode,jdbcType=VARCHAR}, #{inOutTime,jdbcType=TIMESTAMP}, #{trayId,jdbcType=CHAR}, 
+      #{actId,jdbcType=CHAR}, #{rackCode,jdbcType=VARCHAR}, #{rackType,jdbcType=INTEGER}, 
+      #{trayNo,jdbcType=VARCHAR}, #{deviceNo,jdbcType=VARCHAR}, #{IOFlag,jdbcType=INTEGER}, 
+      #{cellBarCode,jdbcType=VARCHAR}, #{channel,jdbcType=INTEGER}, #{flowVersion,jdbcType=VARCHAR}, 
+      #{flowCode,jdbcType=VARCHAR}, #{inId,jdbcType=CHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.OutFlowInfo5FmsHis">
+    insert into OutFlowInfo5
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="processCode != null">
+        ProcessCode,
+      </if>
+      <if test="inOutTime != null">
+        InOutTime,
+      </if>
+      <if test="trayId != null">
+        TrayId,
+      </if>
+      <if test="actId != null">
+        ActId,
+      </if>
+      <if test="rackCode != null">
+        RackCode,
+      </if>
+      <if test="rackType != null">
+        RackType,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="IOFlag != null">
+        IOFlag,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="channel != null">
+        Channel,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="inId != null">
+        InId,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="processCode != null">
+        #{processCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inOutTime != null">
+        #{inOutTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="trayId != null">
+        #{trayId,jdbcType=CHAR},
+      </if>
+      <if test="actId != null">
+        #{actId,jdbcType=CHAR},
+      </if>
+      <if test="rackCode != null">
+        #{rackCode,jdbcType=VARCHAR},
+      </if>
+      <if test="rackType != null">
+        #{rackType,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="IOFlag != null">
+        #{IOFlag,jdbcType=INTEGER},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="channel != null">
+        #{channel,jdbcType=INTEGER},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inId != null">
+        #{inId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

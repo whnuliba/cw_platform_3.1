@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.TaskResourceCalcMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.TaskResourceCalc">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="INPUT_DATA" jdbcType="VARCHAR" property="inputData" />
+    <result column="OUTPUT_DATA" jdbcType="VARCHAR" property="outputData" />
+    <result column="URL" jdbcType="VARCHAR" property="url" />
+    <result column="TITLE" jdbcType="VARCHAR" property="title" />
+    <result column="CALC_NO" jdbcType="VARCHAR" property="calcNo" />
+    <result column="VIEW_TYPE" jdbcType="VARCHAR" property="viewType" />
+
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.schedule.entity.TaskResourceCalc">
+    <result column="FIELD_TEXT" jdbcType="LONGVARCHAR" property="fieldText" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`, INPUT_DATA, 
+    OUTPUT_DATA, URL, TITLE, CALC_NO,VIEW_TYPE
+  </sql>
+  <sql id="Blob_Column_List">
+    FIELD_TEXT
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.title != null and requestData.title != '' ">and TITLE like concat(#{requestData.title},'%')</if>
+      <if test="requestData.createUser != null and requestData.createUser != '' ">and CREATE_USER =#{requestData.createUser}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from TASK_RESOURCE_CALC TASK_RESOURCE_CALC
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from TASK_RESOURCE_CALC TASK_RESOURCE_CALC
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_RESOURCE_CALC
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByCalcNo" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_RESOURCE_CALC
+    where CALC_NO = #{calcNo,jdbcType=VARCHAR}
+  </select>
+
+
+  <select id="selectByCreateUser" parameterType="Object" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_RESOURCE_CALC
+    where VIEW_TYPE=#{viewType,jdbcType=VARCHAR}
+    <if test="status != 1">
+      and CREATE_USER = #{createUser,jdbcType=VARCHAR}
+    </if>
+  </select>
+
+  <select id="selectAll" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from TASK_RESOURCE_CALC
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from TASK_RESOURCE_CALC
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.schedule.entity.TaskResourceCalc">
+    insert into TASK_RESOURCE_CALC (ID, CREATE_TIME, CREATE_USER, 
+      LAST_MODIFY_USER, LAST_MODIFY_TIME, `STATUS`, 
+      INPUT_DATA, OUTPUT_DATA, URL, 
+      TITLE, CALC_NO, FIELD_TEXT,VIEW_TYPE
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, 
+      #{inputData,jdbcType=VARCHAR}, #{outputData,jdbcType=VARCHAR}, #{url,jdbcType=VARCHAR}, 
+      #{title,jdbcType=VARCHAR}, #{calcNo,jdbcType=VARCHAR}, #{fieldText,jdbcType=LONGVARCHAR}, #{viewType,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.TaskResourceCalc">
+    insert into TASK_RESOURCE_CALC
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="inputData != null">
+        INPUT_DATA,
+      </if>
+      <if test="outputData != null">
+        OUTPUT_DATA,
+      </if>
+      <if test="url != null">
+        URL,
+      </if>
+      <if test="title != null">
+        TITLE,
+      </if>
+      <if test="calcNo != null">
+        CALC_NO,
+      </if>
+      <if test="fieldText != null">
+        FIELD_TEXT,
+      </if>
+      <if test="viewType != null">
+        VIEW_TYPE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="inputData != null">
+        #{inputData,jdbcType=VARCHAR},
+      </if>
+      <if test="outputData != null">
+        #{outputData,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null">
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="calcNo != null">
+        #{calcNo,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldText != null">
+        #{fieldText,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="viewType != null">
+        #{viewType,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.TaskResourceCalc">
+    update TASK_RESOURCE_CALC
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="inputData != null">
+        INPUT_DATA = #{inputData,jdbcType=VARCHAR},
+      </if>
+      <if test="outputData != null">
+        OUTPUT_DATA = #{outputData,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null">
+        URL = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="title != null">
+        TITLE = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="calcNo != null">
+        CALC_NO = #{calcNo,jdbcType=VARCHAR},
+      </if>
+      <if test="fieldText != null">
+        FIELD_TEXT = #{fieldText,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="viewType != null">
+        VIEW_TYPE = #{viewType,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.schedule.entity.TaskResourceCalc">
+    update TASK_RESOURCE_CALC
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      INPUT_DATA = #{inputData,jdbcType=VARCHAR},
+      OUTPUT_DATA = #{outputData,jdbcType=VARCHAR},
+      URL = #{url,jdbcType=VARCHAR},
+      TITLE = #{title,jdbcType=VARCHAR},
+      CALC_NO = #{calcNo,jdbcType=VARCHAR},
+      FIELD_TEXT = #{fieldText,jdbcType=LONGVARCHAR},
+      VIEW_TYPE = #{viewType,jdbcType=VARCHAR}
+
+        where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.TaskResourceCalc">
+    update TASK_RESOURCE_CALC
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      `STATUS` = #{status,jdbcType=INTEGER},
+      INPUT_DATA = #{inputData,jdbcType=VARCHAR},
+      OUTPUT_DATA = #{outputData,jdbcType=VARCHAR},
+      URL = #{url,jdbcType=VARCHAR},
+      TITLE = #{title,jdbcType=VARCHAR},
+      CALC_NO = #{calcNo,jdbcType=VARCHAR},
+        VIEW_TYPE = #{viewType,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

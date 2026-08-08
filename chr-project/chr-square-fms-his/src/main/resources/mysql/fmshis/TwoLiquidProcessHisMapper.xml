@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.TwoLiquidProcessHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="ElectrolyteContent" jdbcType="DECIMAL" property="electrolyteContent" />
+    <result column="WaterRate" jdbcType="DECIMAL" property="waterRate" />
+    <result column="VacuumBeforeInjection" jdbcType="VARCHAR" property="vacuumBeforeInjection" />
+    <result column="RackHeRate" jdbcType="DECIMAL" property="rackHeRate" />
+    <result column="LiquidTime" jdbcType="DECIMAL" property="liquidTime" />
+    <result column="CellBeforeWeight" jdbcType="DECIMAL" property="cellBeforeWeight" />
+    <result column="CellAfterWeight" jdbcType="DECIMAL" property="cellAfterWeight" />
+    <result column="ElecRate" jdbcType="DECIMAL" property="elecRate" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="LiquidRate" jdbcType="DECIMAL" property="liquidRate" />
+    <result column="HoldingTime" jdbcType="DECIMAL" property="holdingTime" />
+    <result column="CupNo" jdbcType="VARCHAR" property="cupNo" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="BnNo" jdbcType="VARCHAR" property="bnNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="BackHeTime" jdbcType="DECIMAL" property="backHeTime" />
+    <result column="Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="ProcessId" jdbcType="CHAR" property="processId" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="ProdTime" jdbcType="DECIMAL" property="prodTime" />
+    <result column="Temp" jdbcType="DECIMAL" property="temp" />
+    <result column="Humidity" jdbcType="DECIMAL" property="humidity" />
+    <result column="AirClean" jdbcType="DECIMAL" property="airClean" />
+    <result column="StandSta" jdbcType="VARCHAR" property="standSta" />
+    <result column="LiquidSta" jdbcType="VARCHAR" property="liquidSta" />
+    <result column="Vacuum" jdbcType="DECIMAL" property="vacuum" />
+    <result column="LiquidNozzle" jdbcType="DECIMAL" property="liquidNozzle" />
+    <result column="PumpNum" jdbcType="DECIMAL" property="pumpNum" />
+    <result column="ElecStorageTime" jdbcType="DECIMAL" property="elecStorageTime" />
+    <result column="PumpSpeed" jdbcType="DECIMAL" property="pumpSpeed" />
+    <result column="RollePress" jdbcType="DECIMAL" property="rollePress" />
+    <result column="RolleUpLimit" jdbcType="DECIMAL" property="rolleUpLimit" />
+    <result column="PumpVacuum" jdbcType="DECIMAL" property="pumpVacuum" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, ElectrolyteContent, 
+    WaterRate, VacuumBeforeInjection, RackHeRate, LiquidTime, CellBeforeWeight, CellAfterWeight, 
+    ElecRate, ProcessName, LotNo, CellType, WorkNo, InStation, OutStation, CellBarCode, 
+    LiquidRate, HoldingTime, CupNo, CellState, WorkPeople, DeviceNo, BnNo, WorkShift, 
+    DeviceState, BackHeTime, Unit, LineId, ProcessId, FlowVersion, FlowCode, ProdTime, 
+    `Temp`, Humidity, AirClean, StandSta, LiquidSta, `Vacuum`, LiquidNozzle, PumpNum, 
+    ElecStorageTime, PumpSpeed, RollePress, RolleUpLimit, PumpVacuum, Remark, ErrorCode
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from TwoLiquidProcess_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from TwoLiquidProcess_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    insert into TwoLiquidProcess_${tbSuffix} (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      ElectrolyteContent, WaterRate, VacuumBeforeInjection, 
+      RackHeRate, LiquidTime, CellBeforeWeight, 
+      CellAfterWeight, ElecRate, ProcessName, 
+      LotNo, CellType, WorkNo, 
+      InStation, OutStation, CellBarCode, 
+      LiquidRate, HoldingTime, CupNo, 
+      CellState, WorkPeople, DeviceNo, 
+      BnNo, WorkShift, DeviceState, 
+      BackHeTime, Unit, LineId, 
+      ProcessId, FlowVersion, FlowCode, 
+      ProdTime, `Temp`, Humidity, 
+      AirClean, StandSta, LiquidSta, 
+      `Vacuum`, LiquidNozzle, PumpNum, 
+      ElecStorageTime, PumpSpeed, RollePress, 
+      RolleUpLimit, PumpVacuum, Remark, 
+      ErrorCode)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{electrolyteContent,jdbcType=DECIMAL}, #{waterRate,jdbcType=DECIMAL}, #{vacuumBeforeInjection,jdbcType=VARCHAR}, 
+      #{rackHeRate,jdbcType=DECIMAL}, #{liquidTime,jdbcType=DECIMAL}, #{cellBeforeWeight,jdbcType=DECIMAL}, 
+      #{cellAfterWeight,jdbcType=DECIMAL}, #{elecRate,jdbcType=DECIMAL}, #{processName,jdbcType=VARCHAR}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, 
+      #{liquidRate,jdbcType=DECIMAL}, #{holdingTime,jdbcType=DECIMAL}, #{cupNo,jdbcType=VARCHAR}, 
+      #{cellState,jdbcType=INTEGER}, #{workPeople,jdbcType=VARCHAR}, #{deviceNo,jdbcType=VARCHAR}, 
+      #{bnNo,jdbcType=VARCHAR}, #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, 
+      #{backHeTime,jdbcType=DECIMAL}, #{unit,jdbcType=VARCHAR}, #{lineId,jdbcType=CHAR}, 
+      #{processId,jdbcType=CHAR}, #{flowVersion,jdbcType=VARCHAR}, #{flowCode,jdbcType=VARCHAR}, 
+      #{prodTime,jdbcType=DECIMAL}, #{temp,jdbcType=DECIMAL}, #{humidity,jdbcType=DECIMAL}, 
+      #{airClean,jdbcType=DECIMAL}, #{standSta,jdbcType=VARCHAR}, #{liquidSta,jdbcType=VARCHAR}, 
+      #{vacuum,jdbcType=DECIMAL}, #{liquidNozzle,jdbcType=DECIMAL}, #{pumpNum,jdbcType=DECIMAL}, 
+      #{elecStorageTime,jdbcType=DECIMAL}, #{pumpSpeed,jdbcType=DECIMAL}, #{rollePress,jdbcType=DECIMAL}, 
+      #{rolleUpLimit,jdbcType=DECIMAL}, #{pumpVacuum,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR}, 
+      #{errorCode,jdbcType=VARCHAR})
+  </insert>
+
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    insert into TwoLiquidProcess_${tbSuffix} (Id, CreateTime, `CreateUser`,
+                                              LastModifyTime, LastModifyUser, `Status`,
+                                              ElectrolyteContent, WaterRate, VacuumBeforeInjection,
+                                              RackHeRate, LiquidTime, CellBeforeWeight,
+                                              CellAfterWeight, ElecRate, ProcessName,
+                                              LotNo, CellType, WorkNo,
+                                              InStation, OutStation, CellBarCode,
+                                              LiquidRate, HoldingTime, CupNo,
+                                              CellState, WorkPeople, DeviceNo,
+                                              BnNo, WorkShift, DeviceState,
+                                              BackHeTime, Unit, LineId,
+                                              ProcessId, FlowVersion, FlowCode,
+                                              ProdTime, `Temp`, Humidity,
+                                              AirClean, StandSta, LiquidSta,
+                                              `Vacuum`, LiquidNozzle, PumpNum,
+                                              ElecStorageTime, PumpSpeed, RollePress,
+                                              RolleUpLimit, PumpVacuum, Remark,
+                                              ErrorCode)
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+    (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+            #{item.electrolyteContent,jdbcType=DECIMAL}, #{item.waterRate,jdbcType=DECIMAL}, #{item.vacuumBeforeInjection,jdbcType=VARCHAR},
+            #{item.rackHeRate,jdbcType=DECIMAL}, #{item.liquidTime,jdbcType=DECIMAL}, #{item.cellBeforeWeight,jdbcType=DECIMAL},
+            #{item.cellAfterWeight,jdbcType=DECIMAL}, #{item.elecRate,jdbcType=DECIMAL}, #{item.processName,jdbcType=VARCHAR},
+            #{item.lotNo,jdbcType=VARCHAR}, #{item.cellType,jdbcType=VARCHAR}, #{item.workNo,jdbcType=VARCHAR},
+            #{item.inStation,jdbcType=TIMESTAMP}, #{item.outStation,jdbcType=TIMESTAMP}, #{item.cellBarCode,jdbcType=VARCHAR},
+            #{item.liquidRate,jdbcType=DECIMAL}, #{item.holdingTime,jdbcType=DECIMAL}, #{item.cupNo,jdbcType=VARCHAR},
+            #{item.cellState,jdbcType=INTEGER}, #{item.workPeople,jdbcType=VARCHAR}, #{item.deviceNo,jdbcType=VARCHAR},
+            #{item.bnNo,jdbcType=VARCHAR}, #{item.workShift,jdbcType=VARCHAR}, #{item.deviceState,jdbcType=INTEGER},
+            #{item.backHeTime,jdbcType=DECIMAL}, #{item.unit,jdbcType=VARCHAR}, #{item.lineId,jdbcType=CHAR},
+            #{item.processId,jdbcType=CHAR}, #{item.flowVersion,jdbcType=VARCHAR}, #{item.flowCode,jdbcType=VARCHAR},
+            #{item.prodTime,jdbcType=DECIMAL}, #{item.temp,jdbcType=DECIMAL}, #{item.humidity,jdbcType=DECIMAL},
+            #{item.airClean,jdbcType=DECIMAL}, #{item.standSta,jdbcType=VARCHAR}, #{item.liquidSta,jdbcType=VARCHAR},
+            #{item.vacuum,jdbcType=DECIMAL}, #{item.liquidNozzle,jdbcType=DECIMAL}, #{item.pumpNum,jdbcType=DECIMAL},
+            #{item.elecStorageTime,jdbcType=DECIMAL}, #{item.pumpSpeed,jdbcType=DECIMAL}, #{item.rollePress,jdbcType=DECIMAL},
+            #{item.rolleUpLimit,jdbcType=DECIMAL}, #{item.pumpVacuum,jdbcType=DECIMAL}, #{item.remark,jdbcType=VARCHAR},
+            #{item.errorCode,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    insert into TwoLiquidProcess_${tbSuffix}
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="electrolyteContent != null">
+        ElectrolyteContent,
+      </if>
+      <if test="waterRate != null">
+        WaterRate,
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        VacuumBeforeInjection,
+      </if>
+      <if test="rackHeRate != null">
+        RackHeRate,
+      </if>
+      <if test="liquidTime != null">
+        LiquidTime,
+      </if>
+      <if test="cellBeforeWeight != null">
+        CellBeforeWeight,
+      </if>
+      <if test="cellAfterWeight != null">
+        CellAfterWeight,
+      </if>
+      <if test="elecRate != null">
+        ElecRate,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="liquidRate != null">
+        LiquidRate,
+      </if>
+      <if test="holdingTime != null">
+        HoldingTime,
+      </if>
+      <if test="cupNo != null">
+        CupNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="bnNo != null">
+        BnNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="backHeTime != null">
+        BackHeTime,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="processId != null">
+        ProcessId,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="prodTime != null">
+        ProdTime,
+      </if>
+      <if test="temp != null">
+        `Temp`,
+      </if>
+      <if test="humidity != null">
+        Humidity,
+      </if>
+      <if test="airClean != null">
+        AirClean,
+      </if>
+      <if test="standSta != null">
+        StandSta,
+      </if>
+      <if test="liquidSta != null">
+        LiquidSta,
+      </if>
+      <if test="vacuum != null">
+        `Vacuum`,
+      </if>
+      <if test="liquidNozzle != null">
+        LiquidNozzle,
+      </if>
+      <if test="pumpNum != null">
+        PumpNum,
+      </if>
+      <if test="elecStorageTime != null">
+        ElecStorageTime,
+      </if>
+      <if test="pumpSpeed != null">
+        PumpSpeed,
+      </if>
+      <if test="rollePress != null">
+        RollePress,
+      </if>
+      <if test="rolleUpLimit != null">
+        RolleUpLimit,
+      </if>
+      <if test="pumpVacuum != null">
+        PumpVacuum,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="electrolyteContent != null">
+        #{electrolyteContent,jdbcType=DECIMAL},
+      </if>
+      <if test="waterRate != null">
+        #{waterRate,jdbcType=DECIMAL},
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      </if>
+      <if test="rackHeRate != null">
+        #{rackHeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="liquidTime != null">
+        #{liquidTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cellBeforeWeight != null">
+        #{cellBeforeWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="cellAfterWeight != null">
+        #{cellAfterWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="elecRate != null">
+        #{elecRate,jdbcType=DECIMAL},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidRate != null">
+        #{liquidRate,jdbcType=DECIMAL},
+      </if>
+      <if test="holdingTime != null">
+        #{holdingTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cupNo != null">
+        #{cupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="backHeTime != null">
+        #{backHeTime,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        #{processId,jdbcType=CHAR},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="prodTime != null">
+        #{prodTime,jdbcType=DECIMAL},
+      </if>
+      <if test="temp != null">
+        #{temp,jdbcType=DECIMAL},
+      </if>
+      <if test="humidity != null">
+        #{humidity,jdbcType=DECIMAL},
+      </if>
+      <if test="airClean != null">
+        #{airClean,jdbcType=DECIMAL},
+      </if>
+      <if test="standSta != null">
+        #{standSta,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidSta != null">
+        #{liquidSta,jdbcType=VARCHAR},
+      </if>
+      <if test="vacuum != null">
+        #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="liquidNozzle != null">
+        #{liquidNozzle,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpNum != null">
+        #{pumpNum,jdbcType=DECIMAL},
+      </if>
+      <if test="elecStorageTime != null">
+        #{elecStorageTime,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpSpeed != null">
+        #{pumpSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="rollePress != null">
+        #{rollePress,jdbcType=DECIMAL},
+      </if>
+      <if test="rolleUpLimit != null">
+        #{rolleUpLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpVacuum != null">
+        #{pumpVacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    update TwoLiquidProcess_${tbSuffix}
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="electrolyteContent != null">
+        ElectrolyteContent = #{electrolyteContent,jdbcType=DECIMAL},
+      </if>
+      <if test="waterRate != null">
+        WaterRate = #{waterRate,jdbcType=DECIMAL},
+      </if>
+      <if test="vacuumBeforeInjection != null">
+        VacuumBeforeInjection = #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      </if>
+      <if test="rackHeRate != null">
+        RackHeRate = #{rackHeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="liquidTime != null">
+        LiquidTime = #{liquidTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cellBeforeWeight != null">
+        CellBeforeWeight = #{cellBeforeWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="cellAfterWeight != null">
+        CellAfterWeight = #{cellAfterWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="elecRate != null">
+        ElecRate = #{elecRate,jdbcType=DECIMAL},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidRate != null">
+        LiquidRate = #{liquidRate,jdbcType=DECIMAL},
+      </if>
+      <if test="holdingTime != null">
+        HoldingTime = #{holdingTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cupNo != null">
+        CupNo = #{cupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        BnNo = #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="backHeTime != null">
+        BackHeTime = #{backHeTime,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="processId != null">
+        ProcessId = #{processId,jdbcType=CHAR},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="prodTime != null">
+        ProdTime = #{prodTime,jdbcType=DECIMAL},
+      </if>
+      <if test="temp != null">
+        `Temp` = #{temp,jdbcType=DECIMAL},
+      </if>
+      <if test="humidity != null">
+        Humidity = #{humidity,jdbcType=DECIMAL},
+      </if>
+      <if test="airClean != null">
+        AirClean = #{airClean,jdbcType=DECIMAL},
+      </if>
+      <if test="standSta != null">
+        StandSta = #{standSta,jdbcType=VARCHAR},
+      </if>
+      <if test="liquidSta != null">
+        LiquidSta = #{liquidSta,jdbcType=VARCHAR},
+      </if>
+      <if test="vacuum != null">
+        `Vacuum` = #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="liquidNozzle != null">
+        LiquidNozzle = #{liquidNozzle,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpNum != null">
+        PumpNum = #{pumpNum,jdbcType=DECIMAL},
+      </if>
+      <if test="elecStorageTime != null">
+        ElecStorageTime = #{elecStorageTime,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpSpeed != null">
+        PumpSpeed = #{pumpSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="rollePress != null">
+        RollePress = #{rollePress,jdbcType=DECIMAL},
+      </if>
+      <if test="rolleUpLimit != null">
+        RolleUpLimit = #{rolleUpLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="pumpVacuum != null">
+        PumpVacuum = #{pumpVacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.his.entity.TwoLiquidProcessHis">
+    update TwoLiquidProcess_${tbSuffix}
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      ElectrolyteContent = #{electrolyteContent,jdbcType=DECIMAL},
+      WaterRate = #{waterRate,jdbcType=DECIMAL},
+      VacuumBeforeInjection = #{vacuumBeforeInjection,jdbcType=VARCHAR},
+      RackHeRate = #{rackHeRate,jdbcType=DECIMAL},
+      LiquidTime = #{liquidTime,jdbcType=DECIMAL},
+      CellBeforeWeight = #{cellBeforeWeight,jdbcType=DECIMAL},
+      CellAfterWeight = #{cellAfterWeight,jdbcType=DECIMAL},
+      ElecRate = #{elecRate,jdbcType=DECIMAL},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      LiquidRate = #{liquidRate,jdbcType=DECIMAL},
+      HoldingTime = #{holdingTime,jdbcType=DECIMAL},
+      CupNo = #{cupNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      BnNo = #{bnNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      BackHeTime = #{backHeTime,jdbcType=DECIMAL},
+      Unit = #{unit,jdbcType=VARCHAR},
+      LineId = #{lineId,jdbcType=CHAR},
+      ProcessId = #{processId,jdbcType=CHAR},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      ProdTime = #{prodTime,jdbcType=DECIMAL},
+      `Temp` = #{temp,jdbcType=DECIMAL},
+      Humidity = #{humidity,jdbcType=DECIMAL},
+      AirClean = #{airClean,jdbcType=DECIMAL},
+      StandSta = #{standSta,jdbcType=VARCHAR},
+      LiquidSta = #{liquidSta,jdbcType=VARCHAR},
+      `Vacuum` = #{vacuum,jdbcType=DECIMAL},
+      LiquidNozzle = #{liquidNozzle,jdbcType=DECIMAL},
+      PumpNum = #{pumpNum,jdbcType=DECIMAL},
+      ElecStorageTime = #{elecStorageTime,jdbcType=DECIMAL},
+      PumpSpeed = #{pumpSpeed,jdbcType=DECIMAL},
+      RollePress = #{rollePress,jdbcType=DECIMAL},
+      RolleUpLimit = #{rolleUpLimit,jdbcType=DECIMAL},
+      PumpVacuum = #{pumpVacuum,jdbcType=DECIMAL},
+      Remark = #{remark,jdbcType=VARCHAR},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

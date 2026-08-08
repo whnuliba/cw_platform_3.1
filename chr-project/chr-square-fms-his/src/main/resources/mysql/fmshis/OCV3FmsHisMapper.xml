@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.OCV3FmsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.OCV3FmsHis">
+    <result column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceCode" jdbcType="VARCHAR" property="deviceCode" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="PltId" jdbcType="CHAR" property="pltId" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="OCV" jdbcType="DECIMAL" property="OCV" />
+    <result column="IMP" jdbcType="DECIMAL" property="IMP" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="PPSV" jdbcType="DECIMAL" property="PPSV" />
+    <result column="TrayCode" jdbcType="VARCHAR" property="trayCode" />
+    <result column="NPCV" jdbcType="DECIMAL" property="NPCV" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+  </resultMap>
+  <select id="getPage" resultMap="BaseResultMap">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from OCV3
+    <include refid="whereSql"></include>
+    order by id desc
+    limit #{left},#{right}
+  </select>
+
+  <select id="getTotal" resultType="int">
+    select count(1) from OCV3
+    <include refid="whereSql"></include>
+  </select>
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.lotNo != null and requestData.lotNo != ""'> and lotNo like concat('%',#{requestData.lotNo},'%') </if>
+      <if test='requestData.cellType != null and requestData.cellType != ""'> and cellType like concat('%',#{requestData.cellType},'%') </if>
+      <if test='requestData.workNo != null and requestData.workNo != ""'> and workNo like concat('%',#{requestData.workNo},'%') </if>
+      <if test='requestData.workShift != null and requestData.workShift != ""'> and workShift like concat('%',#{requestData.workShift},'%') </if>
+      <if test="requestData.deviceState != null "> and deviceState = #{requestData.deviceState} </if>
+      <if test="requestData.inStation != null "> and inStation = #{requestData.inStation} </if>
+      <if test="requestData.outStation != null "> and outStation = #{requestData.outStation} </if>
+      <if test='requestData.cellBarCode != null and requestData.cellBarCode != ""'> and cellBarCode like concat('%',#{requestData.cellBarCode},'%') </if>
+      <if test='requestData.workPeople != null and requestData.workPeople != ""'> and workPeople like concat('%',#{requestData.workPeople},'%') </if>
+      <if test='requestData.deviceCode != null and requestData.deviceCode != ""'> and deviceCode like concat('%',#{requestData.deviceCode},'%') </if>
+      <if test="requestData.cellState != null "> and cellState = #{requestData.cellState} </if>
+      <if test="requestData.channelNo != null "> and channelNo = #{requestData.channelNo} </if>
+      <if test='requestData.pltId != null and requestData.pltId != ""'> and pltId like concat('%',#{requestData.pltId},'%') </if>
+      <if test='requestData.lineId != null and requestData.lineId != ""'> and lineId like concat('%',#{requestData.lineId},'%') </if>
+      <if test="requestData.OCV != null "> and OCV = #{requestData.OCV} </if>
+      <if test="requestData.IMP != null "> and IMP = #{requestData.IMP} </if>
+      <if test='requestData.deviceNo != null and requestData.deviceNo != ""'> and deviceNo like concat('%',#{requestData.deviceNo},'%') </if>
+      <if test='requestData.processName != null and requestData.processName != ""'> and processName like concat('%',#{requestData.processName},'%') </if>
+      <if test="requestData.PPSV != null "> and PPSV = #{requestData.PPSV} </if>
+      <if test='requestData.trayCode != null and requestData.trayCode != ""'> and trayCode like concat('%',#{requestData.trayCode},'%') </if>
+      <if test="requestData.NPCV != null "> and NPCV = #{requestData.NPCV} </if>
+      <if test='requestData.flowVersion != null and requestData.flowVersion != ""'> and flowVersion like concat('%',#{requestData.flowVersion},'%') </if>
+      <if test='requestData.remark != null and requestData.remark != ""'> and remark like concat('%',#{requestData.remark},'%') </if>
+      <if test='requestData.errorCode != null and requestData.errorCode != ""'> and errorCode like concat('%',#{requestData.errorCode},'%') </if>
+      <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+      <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+    </where>
+  </sql>
+
+  <sql id="Base_Column_List">
+Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      LotNo, CellType, WorkNo,
+      WorkShift, DeviceState, InStation,
+      OutStation, CellBarCode, WorkPeople,
+      DeviceCode, CellState, ChannelNo,
+      PltId, LineId, OCV, IMP,
+      DeviceNo, ProcessName, PPSV,
+      TrayCode, NPCV, FlowVersion,
+      Remark, ErrorCode
+  </sql>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.OCV3FmsHis">
+    insert into OCV3 (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      LotNo, CellType, WorkNo, 
+      WorkShift, DeviceState, InStation, 
+      OutStation, CellBarCode, WorkPeople, 
+      DeviceCode, CellState, ChannelNo, 
+      PltId, LineId, OCV, IMP, 
+      DeviceNo, ProcessName, PPSV, 
+      TrayCode, NPCV, FlowVersion, 
+      Remark, ErrorCode)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceCode,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{channelNo,jdbcType=INTEGER}, 
+      #{pltId,jdbcType=CHAR}, #{lineId,jdbcType=CHAR}, #{OCV,jdbcType=DECIMAL}, #{IMP,jdbcType=DECIMAL}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{processName,jdbcType=VARCHAR}, #{PPSV,jdbcType=DECIMAL}, 
+      #{trayCode,jdbcType=VARCHAR}, #{NPCV,jdbcType=DECIMAL}, #{flowVersion,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{errorCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.OCV3FmsHis">
+    insert into OCV3
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceCode != null">
+        DeviceCode,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="OCV != null">
+        OCV,
+      </if>
+      <if test="IMP != null">
+        IMP,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="PPSV != null">
+        PPSV,
+      </if>
+      <if test="trayCode != null">
+        TrayCode,
+      </if>
+      <if test="NPCV != null">
+        NPCV,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceCode != null">
+        #{deviceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="OCV != null">
+        #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="PPSV != null">
+        #{PPSV,jdbcType=DECIMAL},
+      </if>
+      <if test="trayCode != null">
+        #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="NPCV != null">
+        #{NPCV,jdbcType=DECIMAL},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

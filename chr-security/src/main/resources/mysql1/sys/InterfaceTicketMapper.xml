@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.InterfaceTicketMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.InterfaceTicket">
+    <id column="InterfaceTicket_Id" jdbcType="CHAR" property="id" />
+    <result column="InterfaceTicket_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="InterfaceTicket_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="InterfaceTicket_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="InterfaceTicket_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="InterfaceTicket_Status" jdbcType="INTEGER" property="status" />
+    <result column="InterfaceTicket_Ip" jdbcType="CHAR" property="ip" />
+    <result column="InterfaceTicket_Code" jdbcType="VARCHAR" property="code" />
+    <result column="InterfaceTicket_Type" jdbcType="INTEGER" property="type" />
+    <result column="InterfaceTicket_Ticket" jdbcType="VARCHAR" property="ticket" />
+    <result column="InterfaceTicket_BizCode" jdbcType="VARCHAR" property="bizCode" />
+    <result column="InterfaceTicket_InterfaceName" jdbcType="VARCHAR" property="interfaceName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    InterfaceTicket.Id as InterfaceTicket_Id, InterfaceTicket.CreateTime as InterfaceTicket_CreateTime, 
+    InterfaceTicket.`CreateUser` as `InterfaceTicket_CreateUser`, InterfaceTicket.LastModifyTime as InterfaceTicket_LastModifyTime, 
+    InterfaceTicket.LastModifyUser as InterfaceTicket_LastModifyUser, InterfaceTicket.`Status` as `InterfaceTicket_Status`, 
+    InterfaceTicket.Ip as InterfaceTicket_Ip, InterfaceTicket.Code as InterfaceTicket_Code, 
+    InterfaceTicket.`Type` as `InterfaceTicket_Type`, InterfaceTicket.Ticket as InterfaceTicket_Ticket,
+   InterfaceTicket.BizCode as InterfaceTicket_BizCode,InterfaceTicket.InterfaceName as InterfaceTicket_InterfaceName
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.ip != null and requestData.ip!=""'>and Ip = #{requestData.ip}</if>
+      <if test='requestData.code != null and requestData.code!=""'>and Code = #{requestData.code}</if>
+      <if test='requestData.bizCode != null and requestData.bizCode!=""'>and BizCode like #{requestData.bizCode}</if>
+      <if test='requestData.type != null'>and Type = #{requestData.type}</if>
+      <if test='requestData.interfaceName != null and requestData.interfaceName!=""'>and InterfaceName = #{requestData.interfaceName}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from InterfaceTicket
+    <include refid="Where_page"/>
+    order by Code ASC
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select
+    count(*)
+    from InterfaceTicket
+    <include refid="Where_page"/>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from InterfaceTicket InterfaceTicket
+    where InterfaceTicket.Id = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByCode" parameterType="com.chr.security.module.entity.InterfaceTicket" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from InterfaceTicket InterfaceTicket
+    where InterfaceTicket.Code = #{code,jdbcType=VARCHAR} and InterfaceTicket.Ip = #{ip,jdbcType=CHAR}
+    and InterfaceTicket.Type = #{type,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectByBizCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from InterfaceTicket InterfaceTicket
+    where InterfaceTicket.BizCode = #{bizCode,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from InterfaceTicket
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.InterfaceTicket" useGeneratedKeys="true">
+    insert into InterfaceTicket (Id,BizCode,CreateTime, `CreateUser`, LastModifyTime,
+      LastModifyUser, `Status`, Ip, 
+      Code, `Type`, Ticket,InterfaceName)
+    values (#{id,jdbcType=CHAR}, #{bizCode,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{ip,jdbcType=CHAR}, 
+      #{code,jdbcType=VARCHAR}, #{type,jdbcType=INTEGER}, #{ticket,jdbcType=VARCHAR}, #{interfaceName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.security.module.entity.InterfaceTicket" useGeneratedKeys="true">
+    insert into InterfaceTicket
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="bizCode != null">
+        BizCode,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="ip != null">
+        Ip,
+      </if>
+      <if test="code != null">
+        Code,
+      </if>
+      <if test="type != null">
+        `Type`,
+      </if>
+      <if test="ticket != null">
+        Ticket,
+      </if>
+      <if test="interfaceName != null">
+        InterfaceName,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{ID,jdbcType=CHAR},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ip != null">
+        #{ip,jdbcType=CHAR},
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="ticket != null">
+        #{ticket,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceName != null">
+        #{interfaceName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.InterfaceTicket">
+    update InterfaceTicket
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="ip != null">
+        Ip = #{ip,jdbcType=CHAR},
+      </if>
+      <if test="code != null">
+        Code = #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null">
+        `Type` = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="ticket != null">
+        Ticket = #{ticket,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="interfaceName != null">
+        InterfaceName = #{interfaceName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.InterfaceTicket">
+    update InterfaceTicket
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      Ip = #{ip,jdbcType=CHAR},
+      Code = #{code,jdbcType=VARCHAR},
+      `Type` = #{type,jdbcType=INTEGER},
+      Ticket = #{ticket,jdbcType=VARCHAR},
+      BizCode = #{bizCode,jdbcType=VARCHAR},
+      InterfaceName = #{interfaceName,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

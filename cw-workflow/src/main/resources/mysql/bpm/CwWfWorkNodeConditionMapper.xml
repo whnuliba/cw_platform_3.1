@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.workflow.mapper.CwWfWorkNodeConditionMapper">
+  <resultMap id="BaseResultMap" type="com.cw.workflow.model.CwWfWorkNodeCondition">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="NODE_ID" jdbcType="VARCHAR" property="nodeId" />
+    <result column="NODE_OUTPUT" jdbcType="VARCHAR" property="nodeOutput" />
+    <result column="NEXT_NODE_ID" jdbcType="VARCHAR" property="nextNodeId" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="NEXT_NODE_NO" jdbcType="VARCHAR" property="nextNodeNo" />
+    <result column="NODE_NO" jdbcType="VARCHAR" property="nodeNo" />
+    <result column="WF_ID" jdbcType="VARCHAR" property="wfId" />
+
+  </resultMap>
+
+  <resultMap id="LinksBaseResultMap" type="com.cw.workflow.model.CwWfWorkNodeLinks">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="LAST_MODIFY_TIME" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LAST_MODIFY_USER" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="NODE_ID" jdbcType="VARCHAR" property="nodeId" />
+    <result column="NODE_OUTPUT" jdbcType="VARCHAR" property="nodeOutput" />
+    <result column="NEXT_NODE_ID" jdbcType="VARCHAR" property="nextNodeId" />
+    <result column="UDF1" jdbcType="VARCHAR" property="udf1" />
+    <result column="UDF2" jdbcType="VARCHAR" property="udf2" />
+    <result column="UDF3" jdbcType="VARCHAR" property="udf3" />
+    <result column="UDF4" jdbcType="VARCHAR" property="udf4" />
+    <result column="UDF5" jdbcType="VARCHAR" property="udf5" />
+    <result column="UDF6" jdbcType="VARCHAR" property="udf6" />
+    <result column="UDF7" jdbcType="VARCHAR" property="udf7" />
+    <result column="FACTORY_NO" jdbcType="VARCHAR" property="factoryNo" />
+    <result column="NEXT_NODE_NO" jdbcType="VARCHAR" property="nextNodeNo" />
+    <result column="NODE_NO" jdbcType="VARCHAR" property="nodeNo" />
+    <result column="WF_ID" jdbcType="VARCHAR" property="wfId" />
+
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    ID, CREATE_TIME, CREATE_USER, LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`, NODE_ID,
+    NODE_OUTPUT, NEXT_NODE_ID, UDF1, UDF2, UDF3, UDF4, UDF5, UDF6, UDF7,FACTORY_NO,NEXT_NODE_NO,NODE_NO,WF_ID
+  </sql>
+  <sql id="Where_page">
+    <where>
+      <if test='requestData.createUser != null and  requestData.createUser!=""'>and CREATE_USER = #{requestData.createUser}</if>
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CW_WF_WORK_NODE_CONDITION
+    <include refid="Where_page"/>
+    order by CREATE_TIME desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CW_WF_WORK_NODE_CONDITION
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_WF_WORK_NODE_CONDITION
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByNodeId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_WF_WORK_NODE_CONDITION
+    where NODE_ID = #{nodeId,jdbcType=CHAR}
+  </select>
+
+  <select id="selectLinksByNodeId" parameterType="java.lang.String" resultMap="LinksBaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_WF_WORK_NODE_LINKS
+    where NODE_ID = #{nodeId,jdbcType=CHAR}
+  </select>
+
+  <select id="selectByWfId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_WF_WORK_NODE_CONDITION
+    where WF_ID = #{wfId,jdbcType=CHAR}
+  </select>
+
+  <delete id="deleteByNodeId" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_CONDITION
+    where NODE_ID = #{nodeId,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteByWfId" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_CONDITION
+    where WF_ID = #{wfId,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteLinksByWfId" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_LINKS
+    where WF_ID = #{wfId,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_WF_WORK_NODE_CONDITION
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.workflow.model.CwWfWorkNodeCondition">
+    insert into CW_WF_WORK_NODE_CONDITION (ID, CREATE_TIME, CREATE_USER,
+                                           LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+                                           NODE_ID, NODE_OUTPUT, NEXT_NODE_ID,
+                                           UDF1, UDF2, UDF3, UDF4,
+                                           UDF5, UDF6, UDF7,FACTORY_NO,NEXT_NODE_NO,NODE_NO,WF_ID)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+            #{nodeId,jdbcType=VARCHAR}, #{nodeOutput,jdbcType=VARCHAR}, #{nextNodeId,jdbcType=VARCHAR},
+            #{udf1,jdbcType=VARCHAR}, #{udf2,jdbcType=VARCHAR}, #{udf3,jdbcType=VARCHAR}, #{udf4,jdbcType=VARCHAR},
+            #{udf5,jdbcType=VARCHAR}, #{udf6,jdbcType=VARCHAR}, #{udf7,jdbcType=VARCHAR},#{factoryNo,jdbcType=VARCHAR},
+            #{nextNodeNo,jdbcType=VARCHAR},#{nodeNo,jdbcType=VARCHAR},#{wfId,jdbcType=VARCHAR}     )
+  </insert>
+
+  <insert id="batchInsert" parameterType="com.cw.workflow.model.CwWfWorkNodeCondition">
+    insert into CW_WF_WORK_NODE_CONDITION (ID, CREATE_TIME, CREATE_USER,
+    LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+    NODE_ID, NODE_OUTPUT, NEXT_NODE_ID,
+    UDF1, UDF2, UDF3, UDF4,
+    UDF5, UDF6, UDF7,FACTORY_NO,NEXT_NODE_NO,NODE_NO,WF_ID)
+    values
+    <foreach collection="list" index="index" item="item" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.nodeId,jdbcType=VARCHAR}, #{item.nodeOutput,jdbcType=VARCHAR}, #{item.nextNodeId,jdbcType=VARCHAR},
+      #{item.udf1,jdbcType=VARCHAR}, #{item.udf2,jdbcType=VARCHAR}, #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR},
+      #{item.udf5,jdbcType=VARCHAR}, #{item.udf6,jdbcType=VARCHAR}, #{item.udf7,jdbcType=VARCHAR},#{item.factoryNo,jdbcType=VARCHAR},
+      #{item.nextNodeNo,jdbcType=VARCHAR},#{item.nodeNo,jdbcType=VARCHAR},#{item.wfId,jdbcType=VARCHAR} )
+    </foreach>
+
+  </insert>
+
+  <insert id="batchInsertLinks" parameterType="com.cw.workflow.model.CwWfWorkNodeLinks">
+    insert into CW_WF_WORK_NODE_LINKS (ID, CREATE_TIME, CREATE_USER,
+    LAST_MODIFY_TIME, LAST_MODIFY_USER, `STATUS`,
+    NODE_ID, NODE_OUTPUT, NEXT_NODE_ID,
+    UDF1, UDF2, UDF3, UDF4,
+    UDF5, UDF6, UDF7,FACTORY_NO,NEXT_NODE_NO,NODE_NO,WF_ID)
+    values
+    <foreach collection="list" index="index" item="item" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.nodeId,jdbcType=VARCHAR}, #{item.nodeOutput,jdbcType=VARCHAR}, #{item.nextNodeId,jdbcType=VARCHAR},
+      #{item.udf1,jdbcType=VARCHAR}, #{item.udf2,jdbcType=VARCHAR}, #{item.udf3,jdbcType=VARCHAR}, #{item.udf4,jdbcType=VARCHAR},
+      #{item.udf5,jdbcType=VARCHAR}, #{item.udf6,jdbcType=VARCHAR}, #{item.udf7,jdbcType=VARCHAR},#{item.factoryNo,jdbcType=VARCHAR},
+      #{item.nextNodeNo,jdbcType=VARCHAR},#{item.nodeNo,jdbcType=VARCHAR},#{item.wfId,jdbcType=VARCHAR} )
+    </foreach>
+
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.cw.workflow.model.CwWfWorkNodeCondition">
+    insert into CW_WF_WORK_NODE_CONDITION
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME,
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="nodeId != null">
+        NODE_ID,
+      </if>
+      <if test="nodeOutput != null">
+        NODE_OUTPUT,
+      </if>
+      <if test="nextNodeId != null">
+        NEXT_NODE_ID,
+      </if>
+      <if test="udf1 != null">
+        UDF1,
+      </if>
+      <if test="udf2 != null">
+        UDF2,
+      </if>
+      <if test="udf3 != null">
+        UDF3,
+      </if>
+      <if test="udf4 != null">
+        UDF4,
+      </if>
+      <if test="udf5 != null">
+        UDF5,
+      </if>
+      <if test="udf6 != null">
+        UDF6,
+      </if>
+      <if test="udf7 != null">
+        UDF7,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeId != null">
+        #{nodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeOutput != null">
+        #{nodeOutput,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeId != null">
+        #{nextNodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        #{udf7,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.workflow.model.CwWfWorkNodeCondition">
+    update CW_WF_WORK_NODE_CONDITION
+    <set>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="nodeId != null">
+        NODE_ID = #{nodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeOutput != null">
+        NODE_OUTPUT = #{nodeOutput,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeId != null">
+        NEXT_NODE_ID = #{nextNodeId,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+      </if>
+      <if test="udf7 != null">
+        UDF7 = #{udf7,jdbcType=VARCHAR},
+      </if>
+      <if test="factoryNo != null">
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nextNodeNo != null">
+        NEXT_NODE_NO = #{nextNodeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nodeNo != null">
+        NODE_NO = #{nodeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="wfId != null">
+        WF_ID = #{wfId,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.workflow.model.CwWfWorkNodeCondition">
+    update CW_WF_WORK_NODE_CONDITION
+    set CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+        LAST_MODIFY_TIME = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LAST_MODIFY_USER = #{lastModifyUser,jdbcType=VARCHAR},
+        `STATUS` = #{status,jdbcType=INTEGER},
+        NODE_ID = #{nodeId,jdbcType=VARCHAR},
+        NODE_OUTPUT = #{nodeOutput,jdbcType=VARCHAR},
+        NEXT_NODE_ID = #{nextNodeId,jdbcType=VARCHAR},
+        UDF1 = #{udf1,jdbcType=VARCHAR},
+        UDF2 = #{udf2,jdbcType=VARCHAR},
+        UDF3 = #{udf3,jdbcType=VARCHAR},
+        UDF4 = #{udf4,jdbcType=VARCHAR},
+        UDF5 = #{udf5,jdbcType=VARCHAR},
+        UDF6 = #{udf6,jdbcType=VARCHAR},
+        FACTORY_NO = #{factoryNo,jdbcType=VARCHAR},
+        NEXT_NODE_NO = #{nextNodeNo,jdbcType=VARCHAR},
+        NODE_NO = #{nodeNo,jdbcType=VARCHAR},
+        WF_ID = #{wfId,jdbcType=VARCHAR},
+        UDF7 = #{udf7,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

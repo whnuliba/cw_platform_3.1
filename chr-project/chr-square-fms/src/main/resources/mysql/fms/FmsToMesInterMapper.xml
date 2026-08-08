@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.FmsToMesInterMapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.FmsToMesInter">
+        <id column="Id" jdbcType="CHAR" property="id"/>
+        <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="CreateUser" jdbcType="VARCHAR" property="createUser"/>
+        <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime"/>
+        <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser"/>
+        <result column="Status" jdbcType="INTEGER" property="status"/>
+        <result column="Type" jdbcType="INTEGER" property="type"/>
+        <result column="BizName" jdbcType="VARCHAR" property="bizName"/>
+        <result column="BizCode" jdbcType="VARCHAR" property="bizCode"/>
+        <result column="SendState" jdbcType="INTEGER" property="sendState"/>
+        <result column="ResourceKey" jdbcType="VARCHAR" property="resourceKey"/>
+        <result column="Message" jdbcType="VARCHAR" property="message"/>
+        <result column="PostCount" jdbcType="INTEGER" property="postCount"/>
+        <result column="PostTime" jdbcType="VARCHAR" property="postTime"/>
+    </resultMap>
+    <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.project.square.fms.entity.FmsToMesInter">
+        <result column="Content" jdbcType="LONGVARCHAR" property="content"/>
+    </resultMap>
+
+
+    <select id="getPage" resultMap="BaseResultMap">
+        <bind name="left" value="current * pageSize"/>
+        <bind name="right" value="pageSize"/>
+        select
+        <include refid="Base_Column_List"/>
+        ,
+        <include refid="Blob_Column_List"/>
+        from FmsToMesInter
+        <include refid="whereSql"></include>
+        order by LastModifyTime desc
+        limit #{left},#{right}
+    </select>
+
+    <select id="getTotal" resultType="java.lang.Integer">
+        select
+        count(1)
+        from FmsToMesInter
+        <include refid="whereSql"></include>
+    </select>
+
+    <sql id="whereSql">
+        <where>
+            <if test='requestData.sendState != null'>and SendState = #{requestData.sendState}</if>
+            <if test='requestData.bizCode != null and requestData.bizCode != "" '>and BizCode like concat('%',#{requestData.bizCode},'%')
+            </if>
+            <if test='requestData.content != null and requestData.content != "" '>and Content like concat('%',#{requestData.content},'%')
+            </if>
+            <if test='requestData.bTime != null'>and CreateTime <![CDATA[>=]]> #{requestData.bTime}</if>
+            <if test='requestData.eTime != null'>and CreateTime <![CDATA[<=]]>  #{requestData.eTime}</if>
+        </where>
+    </sql>
+
+
+    <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, `Type`, BizName,
+    BizCode, SendState, ResourceKey, Message,PostCount,PostTime
+  </sql>
+    <sql id="Blob_Column_List">
+    Content
+  </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+        select
+        <include refid="Base_Column_List"/>
+        ,
+        <include refid="Blob_Column_List"/>
+        from FmsToMesInter
+        where Id = #{id,jdbcType=CHAR}
+    </select>
+
+    <select id="selectByResourceKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from FmsToMesInter
+        where ResourceKey = #{resourceKey,jdbcType=VARCHAR}
+    </select>
+
+    <select id="getAllByBizCode" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        ,
+        <include refid="Blob_Column_List"/>
+        from FmsToMesInter
+        where BizCode = #{bizCode,jdbcType=VARCHAR}
+        and SendState = 2;
+    </select>
+
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from FmsToMesInter
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+    <delete id="deleteByResourceKey" parameterType="java.lang.String">
+    delete from FmsToMesInter
+    where ResourceKey = #{resourceKey,jdbcType=VARCHAR}
+  </delete>
+
+    <insert id="insert" parameterType="com.chr.project.square.fms.entity.FmsToMesInter">
+    insert into FmsToMesInter (Id, CreateTime, `CreateUser`,
+                               LastModifyTime, LastModifyUser, `Status`,
+                               `Type`, BizName, BizCode,
+                               SendState, ResourceKey, Message,
+                               Content,PostCount,PostTime)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+            #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+            #{type,jdbcType=INTEGER}, #{bizName,jdbcType=VARCHAR}, #{bizCode,jdbcType=VARCHAR},
+            #{sendState,jdbcType=INTEGER}, #{resourceKey,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR},
+            #{content,jdbcType=LONGVARCHAR}, #{postCount,jdbcType=INTEGER},#{postTime,jdbcType=VARCHAR})
+  </insert>
+    <insert id="insertSelective" parameterType="com.chr.project.square.fms.entity.FmsToMesInter">
+        insert into FmsToMesInter
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                Id,
+            </if>
+            <if test="createTime != null">
+                CreateTime,
+            </if>
+            <if test="createUser != null">
+                `CreateUser`,
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime,
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser,
+            </if>
+            <if test="status != null">
+                `Status`,
+            </if>
+            <if test="type != null">
+                `Type`,
+            </if>
+            <if test="bizName != null">
+                BizName,
+            </if>
+            <if test="bizCode != null">
+                BizCode,
+            </if>
+            <if test="sendState != null">
+                SendState,
+            </if>
+            <if test="resourceKey != null">
+                ResourceKey,
+            </if>
+            <if test="message != null">
+                Message,
+            </if>
+            <if test="content != null">
+                Content,
+            </if>
+            <if test="postTime != null">
+                PostTime,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=CHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                #{type,jdbcType=INTEGER},
+            </if>
+            <if test="bizName != null">
+                #{bizName,jdbcType=VARCHAR},
+            </if>
+            <if test="bizCode != null">
+                #{bizCode,jdbcType=VARCHAR},
+            </if>
+            <if test="sendState != null">
+                #{sendState,jdbcType=INTEGER},
+            </if>
+            <if test="resourceKey != null">
+                #{resourceKey,jdbcType=VARCHAR},
+            </if>
+            <if test="message != null">
+                #{message,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                #{content,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="postTime != null">
+                #{postTime,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="recordPostCount" parameterType="String">
+     update FmsToMesInter set PostCount=IFNULL(PostCount,0)+1 WHERE ResourceKey=#{resourceKey,jdbcType=VARCHAR}
+  </update>
+    <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.FmsToMesInter">
+        update FmsToMesInter
+        <set>
+            <if test="createTime != null">
+                CreateTime = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="createUser != null">
+                `CreateUser` = #{createUser,jdbcType=VARCHAR},
+            </if>
+            <if test="lastModifyTime != null">
+                LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="lastModifyUser != null">
+                LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                `Status` = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="type != null">
+                `Type` = #{type,jdbcType=INTEGER},
+            </if>
+            <if test="bizName != null">
+                BizName = #{bizName,jdbcType=VARCHAR},
+            </if>
+            <if test="bizCode != null">
+                BizCode = #{bizCode,jdbcType=VARCHAR},
+            </if>
+            <if test="sendState != null">
+                SendState = #{sendState,jdbcType=INTEGER},
+            </if>
+            <if test="resourceKey != null">
+                ResourceKey = #{resourceKey,jdbcType=VARCHAR},
+            </if>
+            <if test="message != null">
+                Message = #{message,jdbcType=VARCHAR},
+            </if>
+            <if test="content != null">
+                Content = #{content,jdbcType=LONGVARCHAR},
+            </if>
+            <if test="postTime != null">
+                PostTime = #{postTime,jdbcType=VARCHAR},
+            </if>
+            PostCount=IFNULL(PostCount,0)+1
+        </set>
+        where Id = #{id,jdbcType=CHAR}
+    </update>
+
+
+
+
+    <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.project.square.fms.entity.FmsToMesInter">
+    update FmsToMesInter
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+        `Status` = #{status,jdbcType=INTEGER},
+        `Type` = #{type,jdbcType=INTEGER},
+        BizName = #{bizName,jdbcType=VARCHAR},
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+        SendState = #{sendState,jdbcType=INTEGER},
+        ResourceKey = #{resourceKey,jdbcType=VARCHAR},
+        Message = #{message,jdbcType=VARCHAR},
+        PostCount=IFNULL(PostCount,0)+1,
+         PostTime = #{postTime,jdbcType=VARCHAR},
+        Content = #{content,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+    <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.FmsToMesInter">
+    update FmsToMesInter
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+        `Status` = #{status,jdbcType=INTEGER},
+        `Type` = #{type,jdbcType=INTEGER},
+        BizName = #{bizName,jdbcType=VARCHAR},
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+        SendState = #{sendState,jdbcType=INTEGER},
+        ResourceKey = #{resourceKey,jdbcType=VARCHAR},
+         PostTime = #{postTime,jdbcType=VARCHAR},
+        Message = #{message,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+    <update id="reloadPostCount">
+        update FmsToMesInter set PostCount = #{postCount} where Id = #{id}
+    </update>
+
+    <update id="updateSendStateByResourceKey" parameterType="Object" >
+        update FmsToMesInter set SendState = #{sendState,jdbcType=INTEGER} where Id = #{id,jdbcType=CHAR}
+    </update>
+
+    <delete id="deleteByCreateTime">
+       delete from FmsToMesInter WHERE CreateTime &lt;= #{time} and SendState = #{sendState}
+    </delete>
+
+    <select id="getAllErrorNotWireRedis" resultMap="BaseResultMap">
+        select
+        <include refid="Blob_Column_List"/>
+        ,
+        <include refid="Base_Column_List"/>
+        from FmsToMesInter where `Type` = #{type} and SendState  in
+        <foreach collection="list" open="(" close=")" item="item" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

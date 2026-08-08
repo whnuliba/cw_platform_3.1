@@ -1,0 +1,755 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.LaserWeldHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="LcSpeed" jdbcType="DECIMAL" property="lcSpeed" />
+    <result column="LcFrequency" jdbcType="DECIMAL" property="lcFrequency" />
+    <result column="WashTime" jdbcType="INTEGER" property="washTime" />
+    <result column="PeakPower" jdbcType="DECIMAL" property="peakPower" />
+    <result column="Frequency" jdbcType="DECIMAL" property="frequency" />
+    <result column="WeldSpeed" jdbcType="DECIMAL" property="weldSpeed" />
+    <result column="Defocus" jdbcType="DECIMAL" property="defocus" />
+    <result column="PulseWidth" jdbcType="DECIMAL" property="pulseWidth" />
+    <result column="OffsetTop" jdbcType="DECIMAL" property="offsetTop" />
+    <result column="WeldOffset" jdbcType="DECIMAL" property="weldOffset" />
+    <result column="ProtFlow" jdbcType="DECIMAL" property="protFlow" />
+    <result column="TecStrength" jdbcType="DECIMAL" property="tecStrength" />
+    <result column="MaxPenetration" jdbcType="DECIMAL" property="maxPenetration" />
+    <result column="MaxWidth" jdbcType="DECIMAL" property="maxWidth" />
+    <result column="EffectivePenetration" jdbcType="DECIMAL" property="effectivePenetration" />
+    <result column="WeldStation" jdbcType="VARCHAR" property="weldStation" />
+    <result column="BnNo" jdbcType="VARCHAR" property="bnNo" />
+    <result column="Result" jdbcType="VARCHAR" property="result" />
+    <result column="WeldCheck" jdbcType="VARCHAR" property="weldCheck" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="LaserZAway" jdbcType="DECIMAL" property="laserZAway" />
+    <result column="LaserDefocus" jdbcType="DECIMAL" property="laserDefocus" />
+    <result column="LaserPower" jdbcType="DECIMAL" property="laserPower" />
+    <result column="ProtectPress" jdbcType="DECIMAL" property="protectPress" />
+    <result column="LaserFullPower" jdbcType="DECIMAL" property="laserFullPower" />
+    <result column="LaserFullSpeed" jdbcType="DECIMAL" property="laserFullSpeed" />
+    <result column="LaserFullPulseWidth" jdbcType="DECIMAL" property="laserFullPulseWidth" />
+    <result column="LaserDefocusAmount" jdbcType="DECIMAL" property="laserDefocusAmount" />
+    <result column="LaserProtFlow" jdbcType="DECIMAL" property="laserProtFlow" />
+    <result column="DustWindSpeed" jdbcType="DECIMAL" property="dustWindSpeed" />
+    <result column="Remark" jdbcType="VARCHAR" property="remark" />
+    <result column="TopCover" jdbcType="VARCHAR" property="topCover" />
+    <result column="JigName" jdbcType="VARCHAR" property="jigName" />
+    <result column="CleanCcdResult" jdbcType="VARCHAR" property="cleanCcdResult" />
+    <result column="NailResult" jdbcType="VARCHAR" property="nailResult" />
+    <result column="WeldCcdResult" jdbcType="VARCHAR" property="weldCcdResult" />
+    <result column="ErrorCode" jdbcType="VARCHAR" property="errorCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, LotNo, CellType, 
+    WorkNo, WorkShift, DeviceState, InStation, OutStation, CellBarCode, WorkPeople, DeviceNo, 
+    CellState, ProcessName, LineId, LcSpeed, LcFrequency, WashTime, PeakPower, Frequency, 
+    WeldSpeed, Defocus, PulseWidth, OffsetTop, WeldOffset, ProtFlow, TecStrength, MaxPenetration, 
+    MaxWidth, EffectivePenetration, WeldStation, BnNo, `Result`, WeldCheck, FlowVersion, 
+    FlowCode, LaserZAway, LaserDefocus, LaserPower, ProtectPress, LaserFullPower, LaserFullSpeed, 
+    LaserFullPulseWidth, LaserDefocusAmount, LaserProtFlow, DustWindSpeed, Remark, TopCover, 
+    JigName, CleanCcdResult, NailResult, WeldCcdResult, ErrorCode
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from LaserWeld_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from LaserWeld_${tbSuffix}
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    insert into LaserWeld_${tbSuffix} (Id, CreateTime, `CreateUser`, 
+      LastModifyTime, LastModifyUser, `Status`, 
+      LotNo, CellType, WorkNo, 
+      WorkShift, DeviceState, InStation, 
+      OutStation, CellBarCode, WorkPeople, 
+      DeviceNo, CellState, ProcessName, 
+      LineId, LcSpeed, LcFrequency, 
+      WashTime, PeakPower, Frequency, 
+      WeldSpeed, Defocus, PulseWidth, 
+      OffsetTop, WeldOffset, ProtFlow, 
+      TecStrength, MaxPenetration, MaxWidth, 
+      EffectivePenetration, WeldStation, BnNo, 
+      `Result`, WeldCheck, FlowVersion, 
+      FlowCode, LaserZAway, LaserDefocus, 
+      LaserPower, ProtectPress, LaserFullPower, 
+      LaserFullSpeed, LaserFullPulseWidth, LaserDefocusAmount, 
+      LaserProtFlow, DustWindSpeed, Remark, 
+      TopCover, JigName, CleanCcdResult, 
+      NailResult, WeldCcdResult, ErrorCode
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, 
+      #{lineId,jdbcType=CHAR}, #{lcSpeed,jdbcType=DECIMAL}, #{lcFrequency,jdbcType=DECIMAL}, 
+      #{washTime,jdbcType=INTEGER}, #{peakPower,jdbcType=DECIMAL}, #{frequency,jdbcType=DECIMAL}, 
+      #{weldSpeed,jdbcType=DECIMAL}, #{defocus,jdbcType=DECIMAL}, #{pulseWidth,jdbcType=DECIMAL}, 
+      #{offsetTop,jdbcType=DECIMAL}, #{weldOffset,jdbcType=DECIMAL}, #{protFlow,jdbcType=DECIMAL}, 
+      #{tecStrength,jdbcType=DECIMAL}, #{maxPenetration,jdbcType=DECIMAL}, #{maxWidth,jdbcType=DECIMAL}, 
+      #{effectivePenetration,jdbcType=DECIMAL}, #{weldStation,jdbcType=VARCHAR}, #{bnNo,jdbcType=VARCHAR}, 
+      #{result,jdbcType=VARCHAR}, #{weldCheck,jdbcType=VARCHAR}, #{flowVersion,jdbcType=VARCHAR}, 
+      #{flowCode,jdbcType=VARCHAR}, #{laserZAway,jdbcType=DECIMAL}, #{laserDefocus,jdbcType=DECIMAL}, 
+      #{laserPower,jdbcType=DECIMAL}, #{protectPress,jdbcType=DECIMAL}, #{laserFullPower,jdbcType=DECIMAL}, 
+      #{laserFullSpeed,jdbcType=DECIMAL}, #{laserFullPulseWidth,jdbcType=DECIMAL}, #{laserDefocusAmount,jdbcType=DECIMAL}, 
+      #{laserProtFlow,jdbcType=DECIMAL}, #{dustWindSpeed,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR}, 
+      #{topCover,jdbcType=VARCHAR}, #{jigName,jdbcType=VARCHAR}, #{cleanCcdResult,jdbcType=VARCHAR}, 
+      #{nailResult,jdbcType=VARCHAR}, #{weldCcdResult,jdbcType=VARCHAR}, #{errorCode,jdbcType=VARCHAR}
+      )
+  </insert>
+
+  <insert id="insertBatch" parameterType="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    insert into LaserWeld_${tbSuffix} (Id, CreateTime, `CreateUser`,
+                                       LastModifyTime, LastModifyUser, `Status`,
+                                       LotNo, CellType, WorkNo,
+                                       WorkShift, DeviceState, InStation,
+                                       OutStation, CellBarCode, WorkPeople,
+                                       DeviceNo, CellState, ProcessName,
+                                       LineId, LcSpeed, LcFrequency,
+                                       WashTime, PeakPower, Frequency,
+                                       WeldSpeed, Defocus, PulseWidth,
+                                       OffsetTop, WeldOffset, ProtFlow,
+                                       TecStrength, MaxPenetration, MaxWidth,
+                                       EffectivePenetration, WeldStation, BnNo,
+                                       `Result`, WeldCheck, FlowVersion,
+                                       FlowCode, LaserZAway, LaserDefocus,
+                                       LaserPower, ProtectPress, LaserFullPower,
+                                       LaserFullSpeed, LaserFullPulseWidth, LaserDefocusAmount,
+                                       LaserProtFlow, DustWindSpeed, Remark,
+                                       TopCover, JigName, CleanCcdResult,
+                                       NailResult, WeldCcdResult, ErrorCode
+    )
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+    (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+            #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+            #{item.lotNo,jdbcType=VARCHAR}, #{item.cellType,jdbcType=VARCHAR}, #{item.workNo,jdbcType=VARCHAR},
+            #{item.workShift,jdbcType=VARCHAR}, #{item.deviceState,jdbcType=INTEGER}, #{item.inStation,jdbcType=TIMESTAMP},
+            #{item.outStation,jdbcType=TIMESTAMP}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workPeople,jdbcType=VARCHAR},
+            #{item.deviceNo,jdbcType=VARCHAR}, #{item.cellState,jdbcType=INTEGER}, #{item.processName,jdbcType=VARCHAR},
+            #{item.lineId,jdbcType=CHAR}, #{item.lcSpeed,jdbcType=DECIMAL}, #{item.lcFrequency,jdbcType=DECIMAL},
+            #{item.washTime,jdbcType=INTEGER}, #{item.peakPower,jdbcType=DECIMAL}, #{item.frequency,jdbcType=DECIMAL},
+            #{item.weldSpeed,jdbcType=DECIMAL}, #{item.defocus,jdbcType=DECIMAL}, #{item.pulseWidth,jdbcType=DECIMAL},
+            #{item.offsetTop,jdbcType=DECIMAL}, #{item.weldOffset,jdbcType=DECIMAL}, #{item.protFlow,jdbcType=DECIMAL},
+            #{item.tecStrength,jdbcType=DECIMAL}, #{item.maxPenetration,jdbcType=DECIMAL}, #{item.maxWidth,jdbcType=DECIMAL},
+            #{item.effectivePenetration,jdbcType=DECIMAL}, #{item.weldStation,jdbcType=VARCHAR}, #{item.bnNo,jdbcType=VARCHAR},
+            #{item.result,jdbcType=VARCHAR}, #{item.weldCheck,jdbcType=VARCHAR}, #{item.flowVersion,jdbcType=VARCHAR},
+            #{item.flowCode,jdbcType=VARCHAR}, #{item.laserZAway,jdbcType=DECIMAL}, #{item.laserDefocus,jdbcType=DECIMAL},
+            #{item.laserPower,jdbcType=DECIMAL}, #{item.protectPress,jdbcType=DECIMAL}, #{item.laserFullPower,jdbcType=DECIMAL},
+            #{item.laserFullSpeed,jdbcType=DECIMAL}, #{item.laserFullPulseWidth,jdbcType=DECIMAL}, #{item.laserDefocusAmount,jdbcType=DECIMAL},
+            #{item.laserProtFlow,jdbcType=DECIMAL}, #{item.dustWindSpeed,jdbcType=DECIMAL}, #{item.remark,jdbcType=VARCHAR},
+            #{item.topCover,jdbcType=VARCHAR}, #{item.jigName,jdbcType=VARCHAR}, #{item.cleanCcdResult,jdbcType=VARCHAR},
+            #{item.nailResult,jdbcType=VARCHAR}, #{item.weldCcdResult,jdbcType=VARCHAR}, #{item.errorCode,jdbcType=VARCHAR}
+           )
+    </foreach>
+  </insert>
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    insert into LaserWeld_${tbSuffix}
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="lcSpeed != null">
+        LcSpeed,
+      </if>
+      <if test="lcFrequency != null">
+        LcFrequency,
+      </if>
+      <if test="washTime != null">
+        WashTime,
+      </if>
+      <if test="peakPower != null">
+        PeakPower,
+      </if>
+      <if test="frequency != null">
+        Frequency,
+      </if>
+      <if test="weldSpeed != null">
+        WeldSpeed,
+      </if>
+      <if test="defocus != null">
+        Defocus,
+      </if>
+      <if test="pulseWidth != null">
+        PulseWidth,
+      </if>
+      <if test="offsetTop != null">
+        OffsetTop,
+      </if>
+      <if test="weldOffset != null">
+        WeldOffset,
+      </if>
+      <if test="protFlow != null">
+        ProtFlow,
+      </if>
+      <if test="tecStrength != null">
+        TecStrength,
+      </if>
+      <if test="maxPenetration != null">
+        MaxPenetration,
+      </if>
+      <if test="maxWidth != null">
+        MaxWidth,
+      </if>
+      <if test="effectivePenetration != null">
+        EffectivePenetration,
+      </if>
+      <if test="weldStation != null">
+        WeldStation,
+      </if>
+      <if test="bnNo != null">
+        BnNo,
+      </if>
+      <if test="result != null">
+        `Result`,
+      </if>
+      <if test="weldCheck != null">
+        WeldCheck,
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="laserZAway != null">
+        LaserZAway,
+      </if>
+      <if test="laserDefocus != null">
+        LaserDefocus,
+      </if>
+      <if test="laserPower != null">
+        LaserPower,
+      </if>
+      <if test="protectPress != null">
+        ProtectPress,
+      </if>
+      <if test="laserFullPower != null">
+        LaserFullPower,
+      </if>
+      <if test="laserFullSpeed != null">
+        LaserFullSpeed,
+      </if>
+      <if test="laserFullPulseWidth != null">
+        LaserFullPulseWidth,
+      </if>
+      <if test="laserDefocusAmount != null">
+        LaserDefocusAmount,
+      </if>
+      <if test="laserProtFlow != null">
+        LaserProtFlow,
+      </if>
+      <if test="dustWindSpeed != null">
+        DustWindSpeed,
+      </if>
+      <if test="remark != null">
+        Remark,
+      </if>
+      <if test="topCover != null">
+        TopCover,
+      </if>
+      <if test="jigName != null">
+        JigName,
+      </if>
+      <if test="cleanCcdResult != null">
+        CleanCcdResult,
+      </if>
+      <if test="nailResult != null">
+        NailResult,
+      </if>
+      <if test="weldCcdResult != null">
+        WeldCcdResult,
+      </if>
+      <if test="errorCode != null">
+        ErrorCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="lcSpeed != null">
+        #{lcSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="lcFrequency != null">
+        #{lcFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="washTime != null">
+        #{washTime,jdbcType=INTEGER},
+      </if>
+      <if test="peakPower != null">
+        #{peakPower,jdbcType=DECIMAL},
+      </if>
+      <if test="frequency != null">
+        #{frequency,jdbcType=DECIMAL},
+      </if>
+      <if test="weldSpeed != null">
+        #{weldSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="defocus != null">
+        #{defocus,jdbcType=DECIMAL},
+      </if>
+      <if test="pulseWidth != null">
+        #{pulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="offsetTop != null">
+        #{offsetTop,jdbcType=DECIMAL},
+      </if>
+      <if test="weldOffset != null">
+        #{weldOffset,jdbcType=DECIMAL},
+      </if>
+      <if test="protFlow != null">
+        #{protFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="tecStrength != null">
+        #{tecStrength,jdbcType=DECIMAL},
+      </if>
+      <if test="maxPenetration != null">
+        #{maxPenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="maxWidth != null">
+        #{maxWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="effectivePenetration != null">
+        #{effectivePenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="weldStation != null">
+        #{weldStation,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="result != null">
+        #{result,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCheck != null">
+        #{weldCheck,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laserZAway != null">
+        #{laserZAway,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocus != null">
+        #{laserDefocus,jdbcType=DECIMAL},
+      </if>
+      <if test="laserPower != null">
+        #{laserPower,jdbcType=DECIMAL},
+      </if>
+      <if test="protectPress != null">
+        #{protectPress,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPower != null">
+        #{laserFullPower,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullSpeed != null">
+        #{laserFullSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPulseWidth != null">
+        #{laserFullPulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocusAmount != null">
+        #{laserDefocusAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="laserProtFlow != null">
+        #{laserProtFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="dustWindSpeed != null">
+        #{dustWindSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="topCover != null">
+        #{topCover,jdbcType=VARCHAR},
+      </if>
+      <if test="jigName != null">
+        #{jigName,jdbcType=VARCHAR},
+      </if>
+      <if test="cleanCcdResult != null">
+        #{cleanCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="nailResult != null">
+        #{nailResult,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCcdResult != null">
+        #{weldCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    update LaserWeld_${tbSuffix}
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="lcSpeed != null">
+        LcSpeed = #{lcSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="lcFrequency != null">
+        LcFrequency = #{lcFrequency,jdbcType=DECIMAL},
+      </if>
+      <if test="washTime != null">
+        WashTime = #{washTime,jdbcType=INTEGER},
+      </if>
+      <if test="peakPower != null">
+        PeakPower = #{peakPower,jdbcType=DECIMAL},
+      </if>
+      <if test="frequency != null">
+        Frequency = #{frequency,jdbcType=DECIMAL},
+      </if>
+      <if test="weldSpeed != null">
+        WeldSpeed = #{weldSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="defocus != null">
+        Defocus = #{defocus,jdbcType=DECIMAL},
+      </if>
+      <if test="pulseWidth != null">
+        PulseWidth = #{pulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="offsetTop != null">
+        OffsetTop = #{offsetTop,jdbcType=DECIMAL},
+      </if>
+      <if test="weldOffset != null">
+        WeldOffset = #{weldOffset,jdbcType=DECIMAL},
+      </if>
+      <if test="protFlow != null">
+        ProtFlow = #{protFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="tecStrength != null">
+        TecStrength = #{tecStrength,jdbcType=DECIMAL},
+      </if>
+      <if test="maxPenetration != null">
+        MaxPenetration = #{maxPenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="maxWidth != null">
+        MaxWidth = #{maxWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="effectivePenetration != null">
+        EffectivePenetration = #{effectivePenetration,jdbcType=DECIMAL},
+      </if>
+      <if test="weldStation != null">
+        WeldStation = #{weldStation,jdbcType=VARCHAR},
+      </if>
+      <if test="bnNo != null">
+        BnNo = #{bnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="result != null">
+        `Result` = #{result,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCheck != null">
+        WeldCheck = #{weldCheck,jdbcType=VARCHAR},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laserZAway != null">
+        LaserZAway = #{laserZAway,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocus != null">
+        LaserDefocus = #{laserDefocus,jdbcType=DECIMAL},
+      </if>
+      <if test="laserPower != null">
+        LaserPower = #{laserPower,jdbcType=DECIMAL},
+      </if>
+      <if test="protectPress != null">
+        ProtectPress = #{protectPress,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPower != null">
+        LaserFullPower = #{laserFullPower,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullSpeed != null">
+        LaserFullSpeed = #{laserFullSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="laserFullPulseWidth != null">
+        LaserFullPulseWidth = #{laserFullPulseWidth,jdbcType=DECIMAL},
+      </if>
+      <if test="laserDefocusAmount != null">
+        LaserDefocusAmount = #{laserDefocusAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="laserProtFlow != null">
+        LaserProtFlow = #{laserProtFlow,jdbcType=DECIMAL},
+      </if>
+      <if test="dustWindSpeed != null">
+        DustWindSpeed = #{dustWindSpeed,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        Remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="topCover != null">
+        TopCover = #{topCover,jdbcType=VARCHAR},
+      </if>
+      <if test="jigName != null">
+        JigName = #{jigName,jdbcType=VARCHAR},
+      </if>
+      <if test="cleanCcdResult != null">
+        CleanCcdResult = #{cleanCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="nailResult != null">
+        NailResult = #{nailResult,jdbcType=VARCHAR},
+      </if>
+      <if test="weldCcdResult != null">
+        WeldCcdResult = #{weldCcdResult,jdbcType=VARCHAR},
+      </if>
+      <if test="errorCode != null">
+        ErrorCode = #{errorCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.his.entity.LaserWeldHis">
+    update LaserWeld_${tbSuffix}
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      LineId = #{lineId,jdbcType=CHAR},
+      LcSpeed = #{lcSpeed,jdbcType=DECIMAL},
+      LcFrequency = #{lcFrequency,jdbcType=DECIMAL},
+      WashTime = #{washTime,jdbcType=INTEGER},
+      PeakPower = #{peakPower,jdbcType=DECIMAL},
+      Frequency = #{frequency,jdbcType=DECIMAL},
+      WeldSpeed = #{weldSpeed,jdbcType=DECIMAL},
+      Defocus = #{defocus,jdbcType=DECIMAL},
+      PulseWidth = #{pulseWidth,jdbcType=DECIMAL},
+      OffsetTop = #{offsetTop,jdbcType=DECIMAL},
+      WeldOffset = #{weldOffset,jdbcType=DECIMAL},
+      ProtFlow = #{protFlow,jdbcType=DECIMAL},
+      TecStrength = #{tecStrength,jdbcType=DECIMAL},
+      MaxPenetration = #{maxPenetration,jdbcType=DECIMAL},
+      MaxWidth = #{maxWidth,jdbcType=DECIMAL},
+      EffectivePenetration = #{effectivePenetration,jdbcType=DECIMAL},
+      WeldStation = #{weldStation,jdbcType=VARCHAR},
+      BnNo = #{bnNo,jdbcType=VARCHAR},
+      `Result` = #{result,jdbcType=VARCHAR},
+      WeldCheck = #{weldCheck,jdbcType=VARCHAR},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      LaserZAway = #{laserZAway,jdbcType=DECIMAL},
+      LaserDefocus = #{laserDefocus,jdbcType=DECIMAL},
+      LaserPower = #{laserPower,jdbcType=DECIMAL},
+      ProtectPress = #{protectPress,jdbcType=DECIMAL},
+      LaserFullPower = #{laserFullPower,jdbcType=DECIMAL},
+      LaserFullSpeed = #{laserFullSpeed,jdbcType=DECIMAL},
+      LaserFullPulseWidth = #{laserFullPulseWidth,jdbcType=DECIMAL},
+      LaserDefocusAmount = #{laserDefocusAmount,jdbcType=DECIMAL},
+      LaserProtFlow = #{laserProtFlow,jdbcType=DECIMAL},
+      DustWindSpeed = #{dustWindSpeed,jdbcType=DECIMAL},
+      Remark = #{remark,jdbcType=VARCHAR},
+      TopCover = #{topCover,jdbcType=VARCHAR},
+      JigName = #{jigName,jdbcType=VARCHAR},
+      CleanCcdResult = #{cleanCcdResult,jdbcType=VARCHAR},
+      NailResult = #{nailResult,jdbcType=VARCHAR},
+      WeldCcdResult = #{weldCcdResult,jdbcType=VARCHAR},
+      ErrorCode = #{errorCode,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

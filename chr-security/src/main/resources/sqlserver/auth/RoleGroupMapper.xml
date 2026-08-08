@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.RoleGroupMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.RoleGroup">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="GroupNo" jdbcType="VARCHAR" property="groupNo" />
+    <result column="GroupName" jdbcType="VARCHAR" property="groupName" />
+    <result column="GroupDesc" jdbcType="VARCHAR" property="groupDesc" />
+    <result column="OrgId" jdbcType="CHAR" property="orgId" />
+    <result column="Scope" jdbcType="VARCHAR" property="scope" />
+    <result column="UseState" jdbcType="INTEGER" property="useState" />
+    <result column="RoleMaxUser" jdbcType="INTEGER" property="roleMaxUser" />
+    <result column="RoleType" jdbcType="INTEGER" property="roleType" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateDate, CreateUser, LastModifyUser, LastModifyDate, Status, GroupNo,
+    GroupName, GroupDesc, OrgId, Scope, UseState, RoleMaxUser, RoleType
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test="requestData.orgId != null and requestData.orgId != '' "> and ((RoleGroup.Scope='0' and RoleGroup.OrgId = #{requestData.orgId}) or Scope='1')</if>
+      <if test='requestData.groupName != null and  requestData.groupName!=""'> and RoleGroup.GroupName = #{requestData.groupName}</if>
+      <if test='requestData.groupNo != null and  requestData.groupNo!=""'> and RoleGroup.GroupNo =#{requestData.groupNo}  </if>
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from RoleGroup RoleGroup
+    <include refid="whereAll"></include>
+        offset  #{left} rows
+    fetch next #{right} rows only
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from RoleGroup RoleGroup
+    <include refid="whereAll"></include>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from RoleGroup
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="queryCountByGroupId" parameterType="String" resultType="int">
+    select count(*) from RoleGroupItem where GroupId = #{groupId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from RoleGroup
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+
+  <delete id="deleteGroupRoleItemByGroupId" parameterType="String">
+    delete from RoleGroupItem where GroupId = #{groupId,jdbcType=CHAR}
+  </delete>
+
+  <insert id="batchInsert" parameterType="Object">
+    insert into RoleGroupItem(Id,GroupId,RoleId) values
+    <foreach collection="list" separator="," index="index" item="item">
+      (
+       #{item.id},#{item.groupId},#{item.roleId}
+      )
+    </foreach>
+  </insert>
+
+  <insert id="insert" parameterType="com.chr.security.module.entity.RoleGroup">
+    insert into RoleGroup (Id, CreateDate, CreateUser,
+      LastModifyUser, LastModifyDate, Status,
+      GroupNo, GroupName, GroupDesc,
+      OrgId, Scope, UseState,
+      RoleMaxUser, RoleType)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyUser,jdbcType=VARCHAR}, #{lastModifyDate,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+      #{groupNo,jdbcType=VARCHAR}, #{groupName,jdbcType=VARCHAR}, #{groupDesc,jdbcType=VARCHAR},
+      #{orgId,jdbcType=CHAR}, #{scope,jdbcType=VARCHAR}, #{useState,jdbcType=INTEGER},
+      #{roleMaxUser,jdbcType=INTEGER}, #{roleType,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.RoleGroup">
+    insert into RoleGroup
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createDate != null">
+        CreateDate,
+      </if>
+      <if test="createUser != null">
+        CreateUser,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate,
+      </if>
+      <if test="status != null">
+        Status,
+      </if>
+      <if test="groupNo != null">
+        GroupNo,
+      </if>
+      <if test="groupName != null">
+        GroupName,
+      </if>
+      <if test="groupDesc != null">
+        GroupDesc,
+      </if>
+      <if test="orgId != null">
+        OrgId,
+      </if>
+      <if test="scope != null">
+        Scope,
+      </if>
+      <if test="useState != null">
+        UseState,
+      </if>
+      <if test="roleMaxUser != null">
+        RoleMaxUser,
+      </if>
+      <if test="roleType != null">
+        RoleType,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="groupNo != null">
+        #{groupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="groupDesc != null">
+        #{groupDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        #{scope,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="roleMaxUser != null">
+        #{roleMaxUser,jdbcType=INTEGER},
+      </if>
+      <if test="roleType != null">
+        #{roleType,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.RoleGroup">
+    update RoleGroup
+    <set>
+      <if test="createDate != null">
+        CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        CreateUser = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        Status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="groupNo != null">
+        GroupNo = #{groupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        GroupName = #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="groupDesc != null">
+        GroupDesc = #{groupDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        OrgId = #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        Scope = #{scope,jdbcType=VARCHAR},
+      </if>
+      <if test="useState != null">
+        UseState = #{useState,jdbcType=INTEGER},
+      </if>
+      <if test="roleMaxUser != null">
+        RoleMaxUser = #{roleMaxUser,jdbcType=INTEGER},
+      </if>
+      <if test="roleType != null">
+        RoleType = #{roleType,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.RoleGroup">
+    update RoleGroup
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      CreateUser = #{createUser,jdbcType=VARCHAR},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      Status = #{status,jdbcType=INTEGER},
+      GroupNo = #{groupNo,jdbcType=VARCHAR},
+      GroupName = #{groupName,jdbcType=VARCHAR},
+      GroupDesc = #{groupDesc,jdbcType=VARCHAR},
+      OrgId = #{orgId,jdbcType=CHAR},
+      Scope = #{scope,jdbcType=VARCHAR},
+      UseState = #{useState,jdbcType=INTEGER},
+      RoleMaxUser = #{roleMaxUser,jdbcType=INTEGER},
+      RoleType = #{roleType,jdbcType=INTEGER}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

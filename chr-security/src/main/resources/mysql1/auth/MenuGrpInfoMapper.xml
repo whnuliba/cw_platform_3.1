@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.security.module.mapper.MenuGrpInfoMapper">
+  <resultMap id="BaseResultMap" type="com.chr.security.module.entity.MenuGrpInfo">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateDate" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyDate" jdbcType="TIMESTAMP" property="lastModifyDate" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="GroupCode" jdbcType="VARCHAR" property="groupCode" />
+    <result column="GroupName" jdbcType="VARCHAR" property="groupName" />
+    <result column="OrgId" jdbcType="CHAR" property="orgId" />
+    <result column="Scope" jdbcType="VARCHAR" property="scope" />
+    <result column="Desc" jdbcType="VARCHAR" property="desc" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="Platform" jdbcType="VARCHAR" property="platform"/>
+    <result column="Udf1" jdbcType="VARCHAR" property="udf1"/>
+    <result column="Udf2" jdbcType="VARCHAR" property="udf2"/>
+    <result column="Udf3" jdbcType="VARCHAR" property="udf3"/>
+    <result column="Udf4" jdbcType="VARCHAR" property="udf4"/>
+    <result column="Udf5" jdbcType="VARCHAR" property="udf5"/>
+    <result column="Udf6" jdbcType="VARCHAR" property="udf6"/>
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateDate, `CreateUser`, LastModifyDate, LastModifyUser, GroupCode, GroupName,
+    OrgId, `Scope`, `Desc`, `Status`,Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6
+  </sql>
+
+  <sql id="whereAll">
+    <where>
+      <if test="requestData.orgId != null and requestData.orgId != '' "> and ((MenuGrpInfo.Scope='0' and MenuGrpInfo.OrgId = #{requestData.orgId}) or Scope='1')</if>
+      <if test='requestData.groupName != null and  requestData.groupName!=""'> and MenuGrpInfo.GroupName = #{requestData.groupName}</if>
+      <if test='requestData.groupCode != null and  requestData.groupCode!=""'> and MenuGrpInfo.GroupCode =#{requestData.groupCode}  </if>
+    </where>
+  </sql>
+
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize"/>
+    select
+    <include refid="Base_Column_List"/>
+    from MenuGrpInfo MenuGrpInfo
+    <include refid="whereAll"></include>
+    limit #{left},#{right}
+  </select>
+
+  <!--查询总条数-->
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(*)
+    from MenuGrpInfo MenuGrpInfo
+    <include refid="whereAll"></include>
+  </select>
+
+
+  <select id="queryMenuGroup" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List"/>
+    from MenuGrpInfo MenuGrpInfo
+    <where>
+      MenuGrpInfo.Status=1
+      <if test="orgId != null and orgId != '' "> and ((MenuGrpInfo.Scope='0' and MenuGrpInfo.OrgId = #{requestData.orgId}) or Scope='1')</if>
+    </where>
+  </select>
+
+  <select id="queryMenuGroups" resultMap="BaseResultMap" parameterType="String">
+    select
+    <include refid="Base_Column_List"/>
+    from MenuGrpInfo MenuGrpInfo
+    where GroupCode in
+    <foreach collection="list" separator="," index="index" open="(" close=")" item="item">
+      #{item}
+    </foreach>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from MenuGrpInfo
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from MenuGrpInfo
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.security.module.entity.MenuGrpInfo">
+    insert into MenuGrpInfo (Id, CreateDate, `CreateUser`,
+      LastModifyDate, LastModifyUser, GroupCode,
+      GroupName, OrgId, `Scope`,
+      `Desc`, `Status`,Platform,Udf1,Udf2,Udf3,Udf4,Udf5,Udf6)
+    values (#{id,jdbcType=CHAR}, #{createDate,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyDate,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{groupCode,jdbcType=VARCHAR},
+      #{groupName,jdbcType=VARCHAR}, #{orgId,jdbcType=CHAR}, #{scope,jdbcType=VARCHAR},
+      #{desc,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER} ,#{platform,jdbcType=VARCHAR},#{udf1,jdbcType=VARCHAR},#{udf2,jdbcType=VARCHAR},#{udf3,jdbcType=VARCHAR},
+            #{udf4,jdbcType=VARCHAR},#{udf5,jdbcType=VARCHAR},#{udf6,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.security.module.entity.MenuGrpInfo">
+    insert into MenuGrpInfo
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createDate != null">
+        CreateDate,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="groupCode != null">
+        GroupCode,
+      </if>
+      <if test="groupName != null">
+        GroupName,
+      </if>
+      <if test="orgId != null">
+        OrgId,
+      </if>
+      <if test="scope != null">
+        `Scope`,
+      </if>
+      <if test="desc != null">
+        `Desc`,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="groupCode != null">
+        #{groupCode,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        #{scope,jdbcType=VARCHAR},
+      </if>
+      <if test="desc != null">
+        #{desc,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.security.module.entity.MenuGrpInfo">
+    update MenuGrpInfo
+    <set>
+      <if test="createDate != null">
+        CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyDate != null">
+        LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="groupCode != null">
+        GroupCode = #{groupCode,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null">
+        GroupName = #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="orgId != null">
+        OrgId = #{orgId,jdbcType=CHAR},
+      </if>
+      <if test="scope != null">
+        `Scope` = #{scope,jdbcType=VARCHAR},
+      </if>
+      <if test="desc != null">
+        `Desc` = #{desc,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="platform != null">
+        Platform =#{platform,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        Udf1 =#{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        Udf2 =#{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="udf3 != null">
+        Udf3 =#{udf3,jdbcType=VARCHAR},
+      </if>
+      <if test="udf4 != null">
+        Udf4 =#{udf4,jdbcType=VARCHAR},
+      </if>
+      <if test="udf5 != null">
+        Udf5 =#{udf5,jdbcType=VARCHAR},
+      </if>
+      <if test="udf6 != null">
+        Udf6 =#{udf6,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.security.module.entity.MenuGrpInfo">
+    update MenuGrpInfo
+    set CreateDate = #{createDate,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyDate = #{lastModifyDate,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      GroupCode = #{groupCode,jdbcType=VARCHAR},
+      GroupName = #{groupName,jdbcType=VARCHAR},
+      OrgId = #{orgId,jdbcType=CHAR},
+      `Scope` = #{scope,jdbcType=VARCHAR},
+      `Desc` = #{desc,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+        Platform =#{platform,jdbcType=VARCHAR},
+        Udf1 =#{udf1,jdbcType=VARCHAR},
+        Udf2 =#{udf2,jdbcType=VARCHAR},
+        Udf3 =#{udf3,jdbcType=VARCHAR},
+        Udf4 =#{udf4,jdbcType=VARCHAR},
+        Udf5 =#{udf5,jdbcType=VARCHAR},
+        Udf6 =#{udf6,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

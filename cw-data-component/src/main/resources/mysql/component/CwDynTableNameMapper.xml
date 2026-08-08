@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cw.data.component.mapper.CwDynTableNameMapper">
+  <resultMap id="BaseResultMap" type="com.cw.data.component.model.CwDynTableName">
+    <id column="ID" jdbcType="CHAR" property="id" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="TABLE_COMMENTS" jdbcType="VARCHAR" property="tableComments" />
+    <result column="TABLE_MAPPER" jdbcType="VARCHAR" property="tableMapper" />
+    <result column="CREATE_TIME" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="STATUS" jdbcType="INTEGER" property="status" />
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser" />
+    <result column="SERVICE_NAME" jdbcType="VARCHAR" property="serviceName" />
+    <result column="DATA_SOURCE" jdbcType="VARCHAR" property="dataSource" />
+    <result column="JDBC_URI" jdbcType="VARCHAR" property="jdbcUri" />
+    <result column="JDBC_USERNAME" jdbcType="VARCHAR" property="jdbcUsername" />
+    <result column="JDBC_PASSWORD" jdbcType="VARCHAR" property="jdbcPassword" />
+    <result column="JDBC_DRIVER" jdbcType="VARCHAR" property="jdbcDriver" />
+    <result column="TABLE_IS_VIEW" jdbcType="VARCHAR" property="tableIsView" />
+    <result column="TABLE_TYPE" jdbcType="VARCHAR" property="tableType" />
+    <result column="DB_ID" jdbcType="CHAR" property="dbId" />
+    <result column="BIZ_CODE" jdbcType="VARCHAR" property="bizCode" />
+    <result column="CTRL_SCRIPT" jdbcType="VARCHAR" property="ctrlScript" />
+
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    ID, `TABLE_NAME`, TABLE_COMMENTS, TABLE_MAPPER, CREATE_TIME, `STATUS`, CREATE_USER,
+    SERVICE_NAME, DATA_SOURCE, JDBC_URI, JDBC_USERNAME, JDBC_PASSWORD, JDBC_DRIVER, TABLE_IS_VIEW,
+    TABLE_TYPE, DB_ID,BIZ_CODE,CTRL_SCRIPT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_NAME
+    where ID = #{id,jdbcType=CHAR}
+  </select>
+  <select id="selectByTableName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_NAME
+    where DB_ID = #{dbId} and TABLE_NAME = #{tableName,jdbcType=VARCHAR}
+  </select>
+  <select id="selectByTableNameByDbId" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CW_DYN_TABLE_NAME
+    where DB_ID = #{dbId}
+  </select>
+  <update id="updateCtrlScript" parameterType="Object">
+    update CW_DYN_TABLE_NAME set CTRL_SCRIPT = #{ctrlScript}  where ID = #{id,jdbcType=CHAR}
+  </update>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CW_DYN_TABLE_NAME
+    where ID = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.cw.data.component.model.CwDynTableName">
+    insert into CW_DYN_TABLE_NAME (ID, `TABLE_NAME`, TABLE_COMMENTS,
+                                   TABLE_MAPPER, CREATE_TIME, `STATUS`,
+                                   CREATE_USER, SERVICE_NAME, DATA_SOURCE,
+                                   JDBC_URI, JDBC_USERNAME, JDBC_PASSWORD,
+                                   JDBC_DRIVER, TABLE_IS_VIEW, TABLE_TYPE,
+                                   DB_ID,BIZ_CODE)
+    values (#{id,jdbcType=CHAR}, #{tableName,jdbcType=VARCHAR}, #{tableComments,jdbcType=VARCHAR},
+            #{tableMapper,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER},
+            #{createUser,jdbcType=VARCHAR}, #{serviceName,jdbcType=VARCHAR}, #{dataSource,jdbcType=VARCHAR},
+            #{jdbcUri,jdbcType=VARCHAR}, #{jdbcUsername,jdbcType=VARCHAR}, #{jdbcPassword,jdbcType=VARCHAR},
+            #{jdbcDriver,jdbcType=VARCHAR}, #{tableIsView,jdbcType=VARCHAR}, #{tableType,jdbcType=VARCHAR},
+            #{dbId,jdbcType=CHAR},#{bizCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.cw.data.component.model.CwDynTableName">
+    insert into CW_DYN_TABLE_NAME
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="tableName != null">
+        `TABLE_NAME`,
+      </if>
+      <if test="tableComments != null">
+        TABLE_COMMENTS,
+      </if>
+      <if test="tableMapper != null">
+        TABLE_MAPPER,
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME,
+      </if>
+      <if test="status != null">
+        `STATUS`,
+      </if>
+      <if test="createUser != null">
+        CREATE_USER,
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME,
+      </if>
+      <if test="dataSource != null">
+        DATA_SOURCE,
+      </if>
+      <if test="jdbcUri != null">
+        JDBC_URI,
+      </if>
+      <if test="jdbcUsername != null">
+        JDBC_USERNAME,
+      </if>
+      <if test="jdbcPassword != null">
+        JDBC_PASSWORD,
+      </if>
+      <if test="jdbcDriver != null">
+        JDBC_DRIVER,
+      </if>
+      <if test="tableIsView != null">
+        TABLE_IS_VIEW,
+      </if>
+      <if test="tableType != null">
+        TABLE_TYPE,
+      </if>
+      <if test="dbId != null">
+        DB_ID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableComments != null">
+        #{tableComments,jdbcType=VARCHAR},
+      </if>
+      <if test="tableMapper != null">
+        #{tableMapper,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceName != null">
+        #{serviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSource != null">
+        #{dataSource,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUri != null">
+        #{jdbcUri,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUsername != null">
+        #{jdbcUsername,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcPassword != null">
+        #{jdbcPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcDriver != null">
+        #{jdbcDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="tableIsView != null">
+        #{tableIsView,jdbcType=VARCHAR},
+      </if>
+      <if test="tableType != null">
+        #{tableType,jdbcType=VARCHAR},
+      </if>
+      <if test="dbId != null">
+        #{dbId,jdbcType=CHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.cw.data.component.model.CwDynTableName">
+    update CW_DYN_TABLE_NAME
+    <set>
+      <if test="tableName != null">
+        `TABLE_NAME` = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="tableComments != null">
+        TABLE_COMMENTS = #{tableComments,jdbcType=VARCHAR},
+      </if>
+      <if test="tableMapper != null">
+        TABLE_MAPPER = #{tableMapper,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `STATUS` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME = #{serviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataSource != null">
+        DATA_SOURCE = #{dataSource,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUri != null">
+        JDBC_URI = #{jdbcUri,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcUsername != null">
+        JDBC_USERNAME = #{jdbcUsername,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcPassword != null">
+        JDBC_PASSWORD = #{jdbcPassword,jdbcType=VARCHAR},
+      </if>
+      <if test="jdbcDriver != null">
+        JDBC_DRIVER = #{jdbcDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="tableIsView != null">
+        TABLE_IS_VIEW = #{tableIsView,jdbcType=VARCHAR},
+      </if>
+      <if test="tableType != null">
+        TABLE_TYPE = #{tableType,jdbcType=VARCHAR},
+      </if>
+      <if test="dbId != null">
+        DB_ID = #{dbId,jdbcType=CHAR},
+      </if>
+      <if test="bizCode != null">
+        BIZ_CODE = #{bizCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.cw.data.component.model.CwDynTableName">
+    update CW_DYN_TABLE_NAME
+    set `TABLE_NAME` = #{tableName,jdbcType=VARCHAR},
+        TABLE_COMMENTS = #{tableComments,jdbcType=VARCHAR},
+        TABLE_MAPPER = #{tableMapper,jdbcType=VARCHAR},
+        CREATE_TIME = #{createTime,jdbcType=TIMESTAMP},
+        `STATUS` = #{status,jdbcType=INTEGER},
+        CREATE_USER = #{createUser,jdbcType=VARCHAR},
+        SERVICE_NAME = #{serviceName,jdbcType=VARCHAR},
+        DATA_SOURCE = #{dataSource,jdbcType=VARCHAR},
+        JDBC_URI = #{jdbcUri,jdbcType=VARCHAR},
+        JDBC_USERNAME = #{jdbcUsername,jdbcType=VARCHAR},
+        JDBC_PASSWORD = #{jdbcPassword,jdbcType=VARCHAR},
+        JDBC_DRIVER = #{jdbcDriver,jdbcType=VARCHAR},
+        TABLE_IS_VIEW = #{tableIsView,jdbcType=VARCHAR},
+        TABLE_TYPE = #{tableType,jdbcType=VARCHAR},
+        BIZ_CODE = #{bizCode,jdbcType=VARCHAR},
+        DB_ID = #{dbId,jdbcType=CHAR}
+    where ID = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

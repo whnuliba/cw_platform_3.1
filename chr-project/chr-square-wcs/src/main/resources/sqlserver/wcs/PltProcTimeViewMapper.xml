@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.wcs.mapper.PltProcTimeViewMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.wcs.entity.PltProcTimeView">
+    <result column="PltId" jdbcType="CHAR" property="pltId" />
+    <result column="PltCateId" jdbcType="CHAR" property="pltCateId" />
+    <result column="PltCateName" jdbcType="NVARCHAR" property="pltCateName" />
+    <result column="Capacity" jdbcType="INTEGER" property="capacity" />
+    <result column="PltCode" jdbcType="VARCHAR" property="pltCode" />
+    <result column="CtrlCode" jdbcType="VARCHAR" property="ctrlCode" />
+    <result column="CarryState" jdbcType="INTEGER" property="carryState" />
+    <result column="MatlState" jdbcType="INTEGER" property="matlState" />
+    <result column="LoadState" jdbcType="INTEGER" property="loadState" />
+    <result column="CodeState" jdbcType="INTEGER" property="codeState" />
+    <result column="MesState" jdbcType="INTEGER" property="mesState" />
+    <result column="CleanState" jdbcType="INTEGER" property="cleanState" />
+    <result column="ErrorState" jdbcType="INTEGER" property="errorState" />
+    <result column="TaskTime" jdbcType="TIMESTAMP" property="taskTime" />
+    <result column="CarryTime" jdbcType="TIMESTAMP" property="carryTime" />
+    <result column="ReadyTime" jdbcType="TIMESTAMP" property="readyTime" />
+    <result column="CleanTime" jdbcType="TIMESTAMP" property="cleanTime" />
+    <result column="LocName" jdbcType="NVARCHAR" property="locName" />
+    <result column="LocCode" jdbcType="VARCHAR" property="locCode" />
+    <result column="CtrlCode1" jdbcType="VARCHAR" property="ctrlCode1" />
+    <result column="CtrlCode2" jdbcType="VARCHAR" property="ctrlCode2" />
+    <result column="SourceCode" jdbcType="VARCHAR" property="sourceCode" />
+    <result column="LaneId" jdbcType="CHAR" property="laneId" />
+    <result column="LaneCode" jdbcType="VARCHAR" property="laneCode" />
+    <result column="LaneName" jdbcType="NVARCHAR" property="laneName" />
+    <result column="WareId" jdbcType="CHAR" property="wareId" />
+    <result column="WareCode" jdbcType="VARCHAR" property="wareCode" />
+    <result column="WareName" jdbcType="NVARCHAR" property="wareName" />
+    <result column="ToMatlState" jdbcType="INTEGER" property="toMatlState" />
+    <result column="FinishTime" jdbcType="TIMESTAMP" property="finishTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    PltId, PltCateId, PltCateName,
+          Capacity, PltCode, CtrlCode,
+          CarryState, MatlState, LoadState,
+          CodeState, MesState, CleanState,
+          ErrorState, TaskTime, CarryTime,
+          ReadyTime, CleanTime, LocName,
+          LocCode, CtrlCode1, CtrlCode2,
+          SourceCode, LaneId, LaneCode,
+          LaneName, WareId, WareCode,
+          WareName, ToMatlState, FinishTime
+  </sql>
+
+  <!--条件查询-->
+  <select id="getPage" resultMap="BaseResultMap" >
+    select
+    <include refid="Base_Column_List"/>
+    from PltProcTimeView WITH(NOLOCK)
+    <include refid="whereSql"/>
+    order by FinishTime asc
+    offset #{current} * #{pageSize} rows
+    fetch next #{pageSize} rows only
+  </select>
+
+  <!--查询总条数-->
+  <select id="getTotal" resultType="int"  >
+    select count(1) from PltProcTimeView WITH(NOLOCK)
+   <include refid="whereSql"/>
+  </select>
+
+
+
+
+  <sql id="whereSql">
+    <where>
+      <if test='requestData.pltId != null and requestData.pltId != ""'> and pltId like concat('%',#{requestData.pltId},'%') </if>
+      <if test='requestData.pltCateId != null and requestData.pltCateId != ""'> and pltCateId like concat('%',#{requestData.pltCateId},'%') </if>
+      <if test='requestData.pltCateName != null and requestData.pltCateName != ""'> and pltCateName like concat('%',#{requestData.pltCateName},'%') </if>
+      <if test="requestData.capacity != null "> and capacity = #{requestData.capacity} </if>
+      <if test='requestData.pltCode != null and requestData.pltCode != ""'> and pltCode like concat('%',#{requestData.pltCode},'%') </if>
+      <if test='requestData.ctrlCode != null and requestData.ctrlCode != ""'> and ctrlCode like concat('%',#{requestData.ctrlCode},'%') </if>
+      <if test="requestData.carryState != null "> and carryState = #{requestData.carryState} </if>
+      <if test="requestData.matlState != null "> and matlState = #{requestData.matlState} </if>
+      <if test="requestData.loadState != null "> and loadState = #{requestData.loadState} </if>
+      <if test="requestData.codeState != null "> and codeState = #{requestData.codeState} </if>
+      <if test="requestData.mesState != null "> and mesState = #{requestData.mesState} </if>
+      <if test="requestData.cleanState != null "> and cleanState = #{requestData.cleanState} </if>
+      <if test="requestData.errorState != null "> and errorState = #{requestData.errorState} </if>
+      <if test="requestData.taskTime != null "> and taskTime = #{requestData.taskTime} </if>
+      <if test="requestData.carryTime != null "> and carryTime = #{requestData.carryTime} </if>
+      <if test="requestData.readyTime != null "> and readyTime = #{requestData.readyTime} </if>
+      <if test="requestData.cleanTime != null "> and cleanTime = #{requestData.cleanTime} </if>
+      <if test='requestData.locName != null and requestData.locName != ""'> and locName like concat('%',#{requestData.locName},'%') </if>
+      <if test='requestData.locCode != null and requestData.locCode != ""'> and locCode like concat('%',#{requestData.locCode},'%') </if>
+      <if test='requestData.ctrlCode1 != null and requestData.ctrlCode1 != ""'> and ctrlCode1 like concat('%',#{requestData.ctrlCode1},'%') </if>
+      <if test='requestData.ctrlCode2 != null and requestData.ctrlCode2 != ""'> and ctrlCode2 like concat('%',#{requestData.ctrlCode2},'%') </if>
+      <if test='requestData.sourceCode != null and requestData.sourceCode != ""'> and sourceCode like concat('%',#{requestData.sourceCode},'%') </if>
+      <if test='requestData.laneId != null and requestData.laneId != ""'> and laneId like concat('%',#{requestData.laneId},'%') </if>
+      <if test='requestData.laneCode != null and requestData.laneCode != ""'> and laneCode like concat('%',#{requestData.laneCode},'%') </if>
+      <if test='requestData.laneName != null and requestData.laneName != ""'> and laneName like concat('%',#{requestData.laneName},'%') </if>
+      <if test='requestData.wareId != null and requestData.wareId != ""'> and wareId like concat('%',#{requestData.wareId},'%') </if>
+      <if test='requestData.wareCode != null and requestData.wareCode != ""'> and wareCode like concat('%',#{requestData.wareCode},'%') </if>
+      <if test='requestData.wareName != null and requestData.wareName != ""'> and wareName like concat('%',#{requestData.wareName},'%') </if>
+      <if test="requestData.toMatlState != null "> and toMatlState = #{requestData.toMatlState} </if>
+      <if test="requestData.finishTime != null "> and finishTime = #{requestData.finishTime} </if>
+    </where>
+  </sql>
+
+
+
+
+
+  <insert id="insert" parameterType="com.chr.project.square.wcs.entity.PltProcTimeView">
+    insert into CHR.YWTH.CORE..PltProcTimeView (PltId, PltCateId, PltCateName, 
+      Capacity, PltCode, CtrlCode, 
+      CarryState, MatlState, LoadState, 
+      CodeState, MesState, CleanState, 
+      ErrorState, TaskTime, CarryTime, 
+      ReadyTime, CleanTime, LocName, 
+      LocCode, CtrlCode1, CtrlCode2, 
+      SourceCode, LaneId, LaneCode, 
+      LaneName, WareId, WareCode, 
+      WareName, ToMatlState, FinishTime
+      )
+    values (#{pltId,jdbcType=CHAR}, #{pltCateId,jdbcType=CHAR}, #{pltCateName,jdbcType=NVARCHAR}, 
+      #{capacity,jdbcType=INTEGER}, #{pltCode,jdbcType=VARCHAR}, #{ctrlCode,jdbcType=VARCHAR}, 
+      #{carryState,jdbcType=INTEGER}, #{matlState,jdbcType=INTEGER}, #{loadState,jdbcType=INTEGER}, 
+      #{codeState,jdbcType=INTEGER}, #{mesState,jdbcType=INTEGER}, #{cleanState,jdbcType=INTEGER}, 
+      #{errorState,jdbcType=INTEGER}, #{taskTime,jdbcType=TIMESTAMP}, #{carryTime,jdbcType=TIMESTAMP}, 
+      #{readyTime,jdbcType=TIMESTAMP}, #{cleanTime,jdbcType=TIMESTAMP}, #{locName,jdbcType=NVARCHAR}, 
+      #{locCode,jdbcType=VARCHAR}, #{ctrlCode1,jdbcType=VARCHAR}, #{ctrlCode2,jdbcType=VARCHAR}, 
+      #{sourceCode,jdbcType=VARCHAR}, #{laneId,jdbcType=CHAR}, #{laneCode,jdbcType=VARCHAR}, 
+      #{laneName,jdbcType=NVARCHAR}, #{wareId,jdbcType=CHAR}, #{wareCode,jdbcType=VARCHAR}, 
+      #{wareName,jdbcType=NVARCHAR}, #{toMatlState,jdbcType=INTEGER}, #{finishTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.wcs.entity.PltProcTimeView">
+    insert into CHR.YWTH.CORE..PltProcTimeView
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="pltCateId != null">
+        PltCateId,
+      </if>
+      <if test="pltCateName != null">
+        PltCateName,
+      </if>
+      <if test="capacity != null">
+        Capacity,
+      </if>
+      <if test="pltCode != null">
+        PltCode,
+      </if>
+      <if test="ctrlCode != null">
+        CtrlCode,
+      </if>
+      <if test="carryState != null">
+        CarryState,
+      </if>
+      <if test="matlState != null">
+        MatlState,
+      </if>
+      <if test="loadState != null">
+        LoadState,
+      </if>
+      <if test="codeState != null">
+        CodeState,
+      </if>
+      <if test="mesState != null">
+        MesState,
+      </if>
+      <if test="cleanState != null">
+        CleanState,
+      </if>
+      <if test="errorState != null">
+        ErrorState,
+      </if>
+      <if test="taskTime != null">
+        TaskTime,
+      </if>
+      <if test="carryTime != null">
+        CarryTime,
+      </if>
+      <if test="readyTime != null">
+        ReadyTime,
+      </if>
+      <if test="cleanTime != null">
+        CleanTime,
+      </if>
+      <if test="locName != null">
+        LocName,
+      </if>
+      <if test="locCode != null">
+        LocCode,
+      </if>
+      <if test="ctrlCode1 != null">
+        CtrlCode1,
+      </if>
+      <if test="ctrlCode2 != null">
+        CtrlCode2,
+      </if>
+      <if test="sourceCode != null">
+        SourceCode,
+      </if>
+      <if test="laneId != null">
+        LaneId,
+      </if>
+      <if test="laneCode != null">
+        LaneCode,
+      </if>
+      <if test="laneName != null">
+        LaneName,
+      </if>
+      <if test="wareId != null">
+        WareId,
+      </if>
+      <if test="wareCode != null">
+        WareCode,
+      </if>
+      <if test="wareName != null">
+        WareName,
+      </if>
+      <if test="toMatlState != null">
+        ToMatlState,
+      </if>
+      <if test="finishTime != null">
+        FinishTime,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="pltCateId != null">
+        #{pltCateId,jdbcType=CHAR},
+      </if>
+      <if test="pltCateName != null">
+        #{pltCateName,jdbcType=NVARCHAR},
+      </if>
+      <if test="capacity != null">
+        #{capacity,jdbcType=INTEGER},
+      </if>
+      <if test="pltCode != null">
+        #{pltCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ctrlCode != null">
+        #{ctrlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="carryState != null">
+        #{carryState,jdbcType=INTEGER},
+      </if>
+      <if test="matlState != null">
+        #{matlState,jdbcType=INTEGER},
+      </if>
+      <if test="loadState != null">
+        #{loadState,jdbcType=INTEGER},
+      </if>
+      <if test="codeState != null">
+        #{codeState,jdbcType=INTEGER},
+      </if>
+      <if test="mesState != null">
+        #{mesState,jdbcType=INTEGER},
+      </if>
+      <if test="cleanState != null">
+        #{cleanState,jdbcType=INTEGER},
+      </if>
+      <if test="errorState != null">
+        #{errorState,jdbcType=INTEGER},
+      </if>
+      <if test="taskTime != null">
+        #{taskTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="carryTime != null">
+        #{carryTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="readyTime != null">
+        #{readyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cleanTime != null">
+        #{cleanTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="locName != null">
+        #{locName,jdbcType=NVARCHAR},
+      </if>
+      <if test="locCode != null">
+        #{locCode,jdbcType=VARCHAR},
+      </if>
+      <if test="ctrlCode1 != null">
+        #{ctrlCode1,jdbcType=VARCHAR},
+      </if>
+      <if test="ctrlCode2 != null">
+        #{ctrlCode2,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceCode != null">
+        #{sourceCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laneId != null">
+        #{laneId,jdbcType=CHAR},
+      </if>
+      <if test="laneCode != null">
+        #{laneCode,jdbcType=VARCHAR},
+      </if>
+      <if test="laneName != null">
+        #{laneName,jdbcType=NVARCHAR},
+      </if>
+      <if test="wareId != null">
+        #{wareId,jdbcType=CHAR},
+      </if>
+      <if test="wareCode != null">
+        #{wareCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wareName != null">
+        #{wareName,jdbcType=NVARCHAR},
+      </if>
+      <if test="toMatlState != null">
+        #{toMatlState,jdbcType=INTEGER},
+      </if>
+      <if test="finishTime != null">
+        #{finishTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

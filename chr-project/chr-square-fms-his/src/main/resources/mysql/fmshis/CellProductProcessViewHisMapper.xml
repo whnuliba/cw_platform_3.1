@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.his.mapper.CellProductProcessViewHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.his.entity.CellProductProcessViewHis">
+    <result column="Id" jdbcType="CHAR" property="id" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="TotalCapacity" jdbcType="DECIMAL" property="totalCapacity" />
+    <result column="EndVoltage" jdbcType="DECIMAL" property="endVoltage" />
+    <result column="OCV" jdbcType="DECIMAL" property="OCV" />
+    <result column="IMP" jdbcType="DECIMAL" property="IMP" />
+    <result column="DCIRValue" jdbcType="DECIMAL" property="DCIRValue" />
+    <result column="RackHeRate" jdbcType="VARCHAR" property="rackHeRate" />
+    <result column="ProcessNameType" jdbcType="VARCHAR" property="processNameType" />
+    <result column="ProcessCode" jdbcType="VARCHAR" property="processCode" />
+  </resultMap>
+  <insert id="insert" parameterType="com.chr.project.square.fms.his.entity.CellProductProcessViewHis">
+    insert into CellProductProcessView (Id, CellBarCode, CellState, 
+      InStation, OutStation, WorkShift, 
+      WorkPeople, DeviceNo, TotalCapacity, 
+      EndVoltage, OCV, IMP, 
+      DCIRValue, RackHeRate, ProcessNameType, 
+      ProcessCode)
+    values (#{id,jdbcType=CHAR}, #{cellBarCode,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, 
+      #{inStation,jdbcType=TIMESTAMP}, #{outStation,jdbcType=TIMESTAMP}, #{workShift,jdbcType=VARCHAR}, 
+      #{workPeople,jdbcType=VARCHAR}, #{deviceNo,jdbcType=VARCHAR}, #{totalCapacity,jdbcType=DECIMAL}, 
+      #{endVoltage,jdbcType=DECIMAL}, #{OCV,jdbcType=DECIMAL}, #{IMP,jdbcType=DECIMAL}, 
+      #{DCIRValue,jdbcType=DECIMAL}, #{rackHeRate,jdbcType=VARCHAR}, #{processNameType,jdbcType=VARCHAR}, 
+      #{processCode,jdbcType=VARCHAR})
+  </insert>
+  <select id="selectCellProcessByCode" resultMap="BaseResultMap" parameterType="String">
+    select * from CellProductProcessView where CellBarCode=#{cellBarCode,jdbcType=VARCHAR} order by InStation
+ </select>
+
+
+  <resultMap id="BaseResultMapProcessInfo" type="com.chr.project.square.fms.his.entity.ProcessInfoHis">
+    <id column="ProcessInfo_Id" jdbcType="CHAR" property="id" />
+    <result column="ProcessInfo_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="ProcessInfo_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="ProcessInfo_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="ProcessInfo_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="ProcessInfo_Status" jdbcType="INTEGER" property="status" />
+    <result column="ProcessInfo_ProcessCode" jdbcType="VARCHAR" property="processCode" />
+    <result column="ProcessInfo_ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ProcessInfo_UseState" jdbcType="INTEGER" property="useState" />
+    <result column="ProcessInfo_Template" jdbcType="VARCHAR" property="template" />
+
+  </resultMap>
+  <sql id="Base_Column_List_Process_Info">
+    ProcessInfo.Id as ProcessInfo_Id, ProcessInfo.CreateTime as ProcessInfo_CreateTime,
+    ProcessInfo.`CreateUser` as `ProcessInfo_CreateUser`, ProcessInfo.LastModifyTime as ProcessInfo_LastModifyTime,
+    ProcessInfo.LastModifyUser as ProcessInfo_LastModifyUser, ProcessInfo.`Status` as `ProcessInfo_Status`,
+    ProcessInfo.ProcessCode as ProcessInfo_ProcessCode, ProcessInfo.ProcessName as ProcessInfo_ProcessName,
+    ProcessInfo.UseState as ProcessInfo_UseState,  ProcessInfo.Template as ProcessInfo_Template
+  </sql>
+
+
+
+  <select id="selectByProcessCodes" parameterType="List" resultMap="BaseResultMapProcessInfo">
+    select
+    <include refid="Base_Column_List_Process_Info" />
+    from ProcessInfo ProcessInfo
+    where ProcessInfo.ProcessCode in
+    <foreach collection="list"  open="(" separator="," close=")" item="item" index="index">
+      #{item,jdbcType=CHAR}
+    </foreach>
+  </select>
+
+
+
+  <insert id="insertSelective" parameterType="com.chr.project.square.fms.his.entity.CellProductProcessViewHis">
+    insert into CellProductProcessView
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="totalCapacity != null">
+        TotalCapacity,
+      </if>
+      <if test="endVoltage != null">
+        EndVoltage,
+      </if>
+      <if test="OCV != null">
+        OCV,
+      </if>
+      <if test="IMP != null">
+        IMP,
+      </if>
+      <if test="DCIRValue != null">
+        DCIRValue,
+      </if>
+      <if test="rackHeRate != null">
+        RackHeRate,
+      </if>
+      <if test="processNameType != null">
+        ProcessNameType,
+      </if>
+      <if test="processCode != null">
+        ProcessCode,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="totalCapacity != null">
+        #{totalCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="endVoltage != null">
+        #{endVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="OCV != null">
+        #{OCV,jdbcType=DECIMAL},
+      </if>
+      <if test="IMP != null">
+        #{IMP,jdbcType=DECIMAL},
+      </if>
+      <if test="DCIRValue != null">
+        #{DCIRValue,jdbcType=DECIMAL},
+      </if>
+      <if test="rackHeRate != null">
+        #{rackHeRate,jdbcType=VARCHAR},
+      </if>
+      <if test="processNameType != null">
+        #{processNameType,jdbcType=VARCHAR},
+      </if>
+      <if test="processCode != null">
+        #{processCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

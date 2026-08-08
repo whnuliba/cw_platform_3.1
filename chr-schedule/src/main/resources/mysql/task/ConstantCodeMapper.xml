@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.ConstantCodeMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.ConstantCode">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="BizCode" jdbcType="VARCHAR" property="bizCode" />
+    <result column="BizName" jdbcType="VARCHAR" property="bizName" />
+    <result column="BizDsc" jdbcType="VARCHAR" property="bizDsc" />
+    <result column="BizType" jdbcType="VARCHAR" property="bizType" />
+    <result column="BizValue" jdbcType="VARCHAR" property="bizValue" />
+    <result column="Udf1" jdbcType="VARCHAR" property="udf1" />
+    <result column="Udf2" jdbcType="VARCHAR" property="udf2" />
+    <result column="Category" jdbcType="INTEGER" property="category" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, `CreateUser`, LastModifyTime, LastModifyUser, `Status`, BizCode,
+    BizName, BizDsc, BizType, BizValue, Udf1, Udf2,Category
+  </sql>
+
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.bizName != null and requestData.bizName != '' ">and BizName like concat(#{requestData.BizName},'%')</if>
+      <if test="requestData.bizCode != null and requestData.bizCode != ''  ">and BizCode like concat(#{requestData.BizCode},'%')</if>
+      <if test="requestData.bizDsc != null and requestData.bizDsc != '' ">and BizType like concat(#{requestData.BizType},'%')</if>
+      <if test="requestData.bizValue != null and requestData.bizValue != '' ">and BizValue like concat(#{requestData.bizValue},'%')</if>
+      <if test="requestData.bizType != null and requestData.bizType != ''  ">and BizType like concat(#{requestData.bizType},'%')</if>
+      <if test="requestData.category != null  "> and Category =#{requestData.category} </if>
+
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize + (current * pageSize)"/>
+    select
+    <include refid="Base_Column_List"/>
+    from CONSTANT_CODE CONSTANT_CODE
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    limit #{left},#{right}
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from CONSTANT_CODE CONSTANT_CODE
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CONSTANT_CODE
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <!--获取一级编码-->
+  <select id="selectNodeByCategory" parameterType="Integer" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CONSTANT_CODE
+    where category = #{id,jdbcType=INTEGER}
+  </select>
+
+  <select id="selectByBizType" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CONSTANT_CODE
+    where BizType = #{bizType,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectByBizTypeAndBizCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from CONSTANT_CODE
+    where BizType = #{bizType,jdbcType=VARCHAR} and BizCode = #{bizCode,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CONSTANT_CODE
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.schedule.entity.ConstantCode">
+    insert into CONSTANT_CODE (Id, CreateTime, `CreateUser`,
+      LastModifyTime, LastModifyUser, `Status`,
+      BizCode, BizName, BizDsc,
+      BizType, BizValue, Udf1,
+      Udf2,Category)
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR},
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER},
+      #{bizCode,jdbcType=VARCHAR}, #{bizName,jdbcType=VARCHAR}, #{bizDsc,jdbcType=VARCHAR},
+      #{bizType,jdbcType=VARCHAR}, #{bizValue,jdbcType=VARCHAR}, #{udf1,jdbcType=VARCHAR},
+      #{udf2,jdbcType=VARCHAR}, #{category,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.schedule.entity.ConstantCode">
+    insert into CONSTANT_CODE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="bizCode != null">
+        BizCode,
+      </if>
+      <if test="bizName != null">
+        BizName,
+      </if>
+      <if test="bizDsc != null">
+        BizDsc,
+      </if>
+      <if test="bizType != null">
+        BizType,
+      </if>
+      <if test="bizValue != null">
+        BizValue,
+      </if>
+      <if test="udf1 != null">
+        Udf1,
+      </if>
+      <if test="udf2 != null">
+        Udf2,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizDsc != null">
+        #{bizDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="bizType != null">
+        #{bizType,jdbcType=VARCHAR},
+      </if>
+      <if test="bizValue != null">
+        #{bizValue,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        #{udf2,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.ConstantCode">
+    update CONSTANT_CODE
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="bizCode != null">
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        BizName = #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizDsc != null">
+        BizDsc = #{bizDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="bizType != null">
+        BizType = #{bizType,jdbcType=VARCHAR},
+      </if>
+      <if test="bizValue != null">
+        BizValue = #{bizValue,jdbcType=VARCHAR},
+      </if>
+      <if test="udf1 != null">
+        Udf1 = #{udf1,jdbcType=VARCHAR},
+      </if>
+      <if test="udf2 != null">
+        Udf2 = #{udf2,jdbcType=VARCHAR},
+      </if>
+      <if test="category != null">
+        `Category` = #{category,jdbcType=INTEGER},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.ConstantCode">
+    update CONSTANT_CODE
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      BizCode = #{bizCode,jdbcType=VARCHAR},
+      BizName = #{bizName,jdbcType=VARCHAR},
+      BizDsc = #{bizDsc,jdbcType=VARCHAR},
+      BizType = #{bizType,jdbcType=VARCHAR},
+      BizValue = #{bizValue,jdbcType=VARCHAR},
+      Udf1 = #{udf1,jdbcType=VARCHAR},
+      Udf2 = #{udf2,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

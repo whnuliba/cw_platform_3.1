@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.schedule.mapper.ReportMetaMapper">
+  <resultMap id="BaseResultMap" type="com.chr.schedule.entity.ReportMeta">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="DsType" jdbcType="INTEGER" property="dsType" />
+    <result column="DsUrl" jdbcType="VARCHAR" property="dsUrl" />
+    <result column="DsUser" jdbcType="VARCHAR" property="dsUser" />
+    <result column="DsPwd" jdbcType="VARCHAR" property="dsPwd" />
+    <result column="BizCode" jdbcType="VARCHAR" property="bizCode" />
+    <result column="BizName" jdbcType="VARCHAR" property="bizName" />
+    <result column="BizDsc" jdbcType="VARCHAR" property="bizDsc" />
+    <result column="DsDriver" jdbcType="VARCHAR" property="dsDriver" />
+    <result column="BizType" jdbcType="VARCHAR" property="bizType" />
+    <result column="BizTypeName" jdbcType="VARCHAR" property="bizTypeName" />
+  </resultMap>
+  <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.chr.schedule.entity.ReportMeta">
+    <result column="Scripts" jdbcType="LONGVARCHAR" property="scripts" />
+  </resultMap>
+  <resultMap extends="ResultMapWithBLOBs" id="DsTextResultMapWithBLOBs" type="com.chr.schedule.entity.ReportMeta">
+    <result column="Scripts" jdbcType="LONGVARCHAR" property="scripts" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateUser, CreateTime, LastModifyUser, LastModifyTime, Status, DsType, DsUrl,
+    DsUser, DsPwd, BizCode, BizName, BizDsc, DsDriver,BizType,BizTypeName
+  </sql>
+  <sql id="Blob_Column_List">
+    Scripts
+  </sql>
+  <sql id="Blob_DsText_Column_List">
+    DsText
+  </sql>
+
+  <sql id="Where_page">
+    <where>
+      <if test="requestData.bizName != null and requestData.bizName != '' ">and BizName like concat(#{requestData.BizName},'%')</if>
+      <if test="requestData.bizCode != null and requestData.bizCode != ''  ">and BizCode like concat(#{requestData.BizCode},'%')</if>
+      <if test="requestData.bizDsc != null and requestData.bizDsc != '' ">and BizType like concat(#{requestData.BizType},'%')</if>
+      <if test="requestData.bizTypeName != null and requestData.bizTypeName != '' ">and BizTypeName like concat(#{requestData.bizTypeName},'%')</if>
+      <if test="requestData.bizType != null and requestData.bizType != ''  ">and BizType like concat(#{requestData.bizType},'%')</if>
+
+    </where>
+  </sql>
+  <select id="getPage" resultMap="BaseResultMap" parameterType="com.chr.common.result.Page">
+    <bind name="left" value="current * pageSize"/>
+    <bind name="right" value="pageSize + (current * pageSize)"/>
+    select
+    <include refid="Base_Column_List"/>
+    from REPORT_META REPORT_META
+    <include refid="Where_page"/>
+    order by CreateTime desc
+    offset  #{left} rows
+    fetch next #{right} rows only
+  </select>
+  <select id="getTotal" resultType="int" parameterType="com.chr.common.result.Page">
+    select count(1)
+    from REPORT_META REPORT_META
+    <include refid="Where_page"/>
+  </select>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="DsTextResultMapWithBLOBs">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+     ,
+    <include refid="Blob_DsText_Column_List" />
+    from REPORT_META
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <select id="queryBizTypes" resultType="com.chr.schedule.entity.ReportBizTypeDto">
+    select distinct BizType,BizTypeName from REPORT_META
+  </select>
+
+  <select id="queryByBizType" resultType="com.chr.schedule.entity.ReportBizTypeDto" parameterType="Object">
+    select
+    BizCode,Id,BizName,BizType,BizTypeName,BizDsc
+    from REPORT_META where BizType = #{bizType}
+  </select>
+
+  <select id="queryByBizTypeAndCode" resultMap="ResultMapWithBLOBs" parameterType="Object">
+    select
+    <include refid="Base_Column_List" />
+    ,
+    <include refid="Blob_Column_List" />
+    from REPORT_META where BizType = #{bizType,jdbcType=VARCHAR} and BizCode=#{bizCode,jdbcType=VARCHAR}
+  </select>
+
+  <select id="queryByAll" resultMap="BaseResultMap">
+    select
+      Id,BizName,BizCode
+    from REPORT_META
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from REPORT_META
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.schedule.entity.ReportMeta" useGeneratedKeys="true">
+    insert into REPORT_META (Id,CreateUser, CreateTime, LastModifyUser,
+      LastModifyTime, Status, DsType,
+      DsUrl, DsUser, DsPwd,
+      BizCode, BizName, BizDsc,
+      DsDriver, Scripts,BizType,BizTypeName)
+    values (#{id,jdbcType=CHAR},#{createUser,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR},
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{status,jdbcType=INTEGER}, #{dsType,jdbcType=INTEGER},
+      #{dsUrl,jdbcType=VARCHAR}, #{dsUser,jdbcType=VARCHAR}, #{dsPwd,jdbcType=VARCHAR},
+      #{bizCode,jdbcType=VARCHAR}, #{bizName,jdbcType=VARCHAR}, #{bizDsc,jdbcType=VARCHAR},
+      #{dsDriver,jdbcType=VARCHAR}, #{scripts,jdbcType=LONGVARCHAR},#{bizType,jdbcType=VARCHAR},#{bizTypeName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.schedule.entity.ReportMeta" useGeneratedKeys="true">
+    insert into REPORT_META
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createUser != null">
+        CreateUser,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="status != null">
+        Status,
+      </if>
+      <if test="dsType != null">
+        DsType,
+      </if>
+      <if test="dsUrl != null">
+        DsUrl,
+      </if>
+      <if test="dsUser != null">
+        DsUser,
+      </if>
+      <if test="dsPwd != null">
+        DsPwd,
+      </if>
+      <if test="bizCode != null">
+        BizCode,
+      </if>
+      <if test="bizName != null">
+        BizName,
+      </if>
+      <if test="bizDsc != null">
+        BizDsc,
+      </if>
+      <if test="dsDriver != null">
+        DsDriver,
+      </if>
+      <if test="scripts != null">
+        Scripts,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="dsType != null">
+        #{dsType,jdbcType=INTEGER},
+      </if>
+      <if test="dsUrl != null">
+        #{dsUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="dsUser != null">
+        #{dsUser,jdbcType=VARCHAR},
+      </if>
+      <if test="dsPwd != null">
+        #{dsPwd,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizDsc != null">
+        #{bizDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="dsDriver != null">
+        #{dsDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="scripts != null">
+        #{scripts,jdbcType=LONGVARCHAR},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateScript" parameterType="Object">
+    update REPORT_META set Scripts = #{scripts,jdbcType=LONGVARCHAR},DsText = #{dsText,jdbcType=LONGVARCHAR}  where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.schedule.entity.ReportMeta">
+    update REPORT_META
+    <set>
+      <if test="createUser != null">
+        CreateUser = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        Status = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="dsType != null">
+        DsType = #{dsType,jdbcType=INTEGER},
+      </if>
+      <if test="dsUrl != null">
+        DsUrl = #{dsUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="dsUser != null">
+        DsUser = #{dsUser,jdbcType=VARCHAR},
+      </if>
+      <if test="dsPwd != null">
+        DsPwd = #{dsPwd,jdbcType=VARCHAR},
+      </if>
+      <if test="bizCode != null">
+        BizCode = #{bizCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bizName != null">
+        BizName = #{bizName,jdbcType=VARCHAR},
+      </if>
+      <if test="bizDsc != null">
+        BizDsc = #{bizDsc,jdbcType=VARCHAR},
+      </if>
+      <if test="dsDriver != null">
+        DsDriver = #{dsDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="scripts != null">
+        Scripts = #{scripts,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="bizType != null">
+        BizType = #{bizType,jdbcType=VARCHAR},
+      </if>
+      <if test="bizTypeName != null">
+        BizTypeName = #{bizTypeName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.chr.schedule.entity.ReportMeta">
+    update REPORT_META
+    set CreateUser = #{createUser,jdbcType=VARCHAR},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      Status = #{status,jdbcType=INTEGER},
+      DsType = #{dsType,jdbcType=INTEGER},
+      DsUrl = #{dsUrl,jdbcType=VARCHAR},
+      DsUser = #{dsUser,jdbcType=VARCHAR},
+      DsPwd = #{dsPwd,jdbcType=VARCHAR},
+      BizCode = #{bizCode,jdbcType=VARCHAR},
+      BizName = #{bizName,jdbcType=VARCHAR},
+      BizDsc = #{bizDsc,jdbcType=VARCHAR},
+      DsDriver = #{dsDriver,jdbcType=VARCHAR},
+        BizType = #{bizTypeName,jdbcType=VARCHAR},
+      BizTypeName = #{bizTypeName,jdbcType=VARCHAR},
+      Scripts = #{scripts,jdbcType=LONGVARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.schedule.entity.ReportMeta">
+    update REPORT_META
+    set CreateUser = #{createUser,jdbcType=VARCHAR},
+      CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      Status = #{status,jdbcType=INTEGER},
+      DsType = #{dsType,jdbcType=INTEGER},
+      DsUrl = #{dsUrl,jdbcType=VARCHAR},
+      DsUser = #{dsUser,jdbcType=VARCHAR},
+      DsPwd = #{dsPwd,jdbcType=VARCHAR},
+      BizCode = #{bizCode,jdbcType=VARCHAR},
+      BizName = #{bizName,jdbcType=VARCHAR},
+      BizDsc = #{bizDsc,jdbcType=VARCHAR},
+        BizType = #{bizTypeName,jdbcType=VARCHAR},
+      BizTypeName = #{bizTypeName,jdbcType=VARCHAR},
+      DsDriver = #{dsDriver,jdbcType=VARCHAR}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

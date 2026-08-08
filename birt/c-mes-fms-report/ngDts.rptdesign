@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.6.0.v201606072122</property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">120</property>
+    <parameters>
+        <scalar-parameter name="startDateTime" id="74">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="processCode" id="75">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="lineNo" id="76">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="endDateTime" id="77">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="Data Source" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">com.mysql.jdbc.Driver</property>
+            <property name="odaURL">jdbc:mysql://192.168.10.11:3306/c-mes-fms?useUnicode=true&amp;characterEncoding=UTF-8&amp;allowMultiQueries=true&amp;rewriteBatchedStatements=true&amp;useSSL=false&amp;serverTimezone=Asia/Shanghai</property>
+            <property name="odaUser">mes</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">RXZlRm1zRGIxMjM=</encrypted-property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="5">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">ProcessName</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ProcessName</text-property>
+                    <text-property name="heading">ProcessName</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CellState</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">CellState</text-property>
+                    <text-property name="heading">CellState</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">NgName</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">NgName</text-property>
+                    <text-property name="heading">NgName</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">LineNo</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">LineNo</text-property>
+                    <text-property name="heading">LineNo</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Total</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">Total</text-property>
+                    <text-property name="heading">Total</text-property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">ProcessName</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">CellState</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">NgName</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">LineNo</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">Total</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <method name="beforeOpen"><![CDATA[var lineNo = reportContext.getParameterValue("lineNo");
+var start = reportContext.getParameterValue("startDateTime");
+var end = reportContext.getParameterValue("endDateTime");
+var processCode = reportContext.getParameterValue("processCode");
+var QUERY = "SELECT NULL AS ProcessName,NULL AS CellState,NULL AS NgName,NULL AS LineNo, NULL AS Total";
+if(processCode=="G7003"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  ChargeResult c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7006"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  TwoLiquidProcess c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7007"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  LaserWeld c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7008"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  HeCheckProcess c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7009"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  PointsForResult c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7011"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  OCV1 c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7013"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  OCV2 c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7014"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  SupEleResult c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(c.Retest,0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="G7015"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  DCIR c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="H9001"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  OCV3 c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+if(processCode=="H9003"){
+ QUERY ="SELECT  c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,l.LineNo,Count(*) as Total"+ 
+" FROM  CoatingProcess c "+
+" left join LineInfo l on l.Id = c.LineId"+
+" where c.OutStation >= '"+start+"' and c.OutStation <'"+end+"'"+
+" and l.LineNo='"+lineNo+"' and IFNULL(IFNULL(IFNULL(c.Retest,0),0),0)!=1 and c.CellState!=100" +
+" GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo"
+}
+
+this.queryText = QUERY;]]></method>
+            <property name="dataSource">Data Source</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">ProcessName</property>
+                    <property name="nativeName">ProcessName</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">CellState</property>
+                    <property name="nativeName">CellState</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">NgName</property>
+                    <property name="nativeName">NgName</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">LineNo</property>
+                    <property name="nativeName">LineNo</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">Total</property>
+                    <property name="nativeName">Total</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[SELECT c.ProcessName,c.CellState,CASE WHEN c.CellState!=100 THEN c.Remark ELSE '' END NgName,c.OutStation,l.LineNo,Count(*) as Total 
+FROM  ChargeResult c
+left join LineInfo l on l.Id = c.LineId
+GROUP BY c.ProcessName,c.CellState,NgName,l.LineNo]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>ProcessName</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>30</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>ProcessName</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ProcessName</design:label>
+            <design:formattingHints>
+              <design:displaySize>30</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CellState</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>11</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>CellState</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CellState</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>NgName</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>NgName</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>NgName</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>LineNo</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>30</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>LineNo</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>LineNo</design:label>
+            <design:formattingHints>
+              <design:displaySize>30</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>Total</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>21</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>Total</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>Total</design:label>
+            <design:formattingHints>
+              <design:displaySize>21</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <label id="80">
+            <text-property name="text">返回</text-property>
+            <list-property name="action">
+                <structure>
+                    <property name="linkType">drill-through</property>
+                    <property name="reportName">DailyEfficiencyStatisticsByDateTime.rptdesign</property>
+                    <property name="targetWindow">_self</property>
+                    <property name="targetFileType">report-design</property>
+                    <list-property name="paramBindings">
+                        <structure>
+                            <property name="paramName">startDateTime</property>
+                            <simple-property-list name="expression">
+                                <value type="javascript">params["startDateTime"].value</value>
+                            </simple-property-list>
+                        </structure>
+                        <structure>
+                            <property name="paramName">endDateTime</property>
+                            <simple-property-list name="expression">
+                                <value type="javascript">params["endDateTime"].value</value>
+                            </simple-property-list>
+                        </structure>
+                        <structure>
+                            <property name="paramName">线体</property>
+                            <simple-property-list name="expression">
+                                <value type="javascript">params["lineNo"].value</value>
+                            </simple-property-list>
+                        </structure>
+                    </list-property>
+                </structure>
+            </list-property>
+        </label>
+        <table id="34">
+            <property name="textAlign">center</property>
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">ProcessName</property>
+                    <text-property name="displayName">ProcessName</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ProcessName"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CellState</property>
+                    <text-property name="displayName">CellState</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CellState"]</expression>
+                    <property name="dataType">integer</property>
+                </structure>
+                <structure>
+                    <property name="name">NgName</property>
+                    <text-property name="displayName">NgName</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NgName"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">LineNo</property>
+                    <text-property name="displayName">LineNo</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LineNo"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Total</property>
+                    <text-property name="displayName">Total</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["Total"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <column id="68"/>
+            <column id="69"/>
+            <column id="70"/>
+            <column id="72"/>
+            <column id="73"/>
+            <header>
+                <row id="35">
+                    <property name="borderBottomStyle">solid</property>
+                    <property name="borderBottomWidth">thin</property>
+                    <property name="borderLeftStyle">solid</property>
+                    <property name="borderLeftWidth">thin</property>
+                    <property name="borderRightStyle">solid</property>
+                    <property name="borderRightWidth">thin</property>
+                    <property name="borderTopStyle">solid</property>
+                    <property name="borderTopWidth">thin</property>
+                    <cell id="36">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <label id="37">
+                            <text-property name="text">工序</text-property>
+                        </label>
+                    </cell>
+                    <cell id="38">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <label id="39">
+                            <text-property name="text">状态</text-property>
+                        </label>
+                    </cell>
+                    <cell id="40">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <label id="41">
+                            <text-property name="text">不良原因</text-property>
+                        </label>
+                    </cell>
+                    <cell id="44">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <label id="45">
+                            <text-property name="text">线体</text-property>
+                        </label>
+                    </cell>
+                    <cell id="46">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <label id="47">
+                            <text-property name="text">合计</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="48">
+                    <property name="borderBottomStyle">solid</property>
+                    <property name="borderBottomWidth">thin</property>
+                    <property name="borderLeftStyle">solid</property>
+                    <property name="borderLeftWidth">thin</property>
+                    <property name="borderRightStyle">solid</property>
+                    <property name="borderRightWidth">thin</property>
+                    <property name="borderTopStyle">solid</property>
+                    <property name="borderTopWidth">thin</property>
+                    <cell id="49">
+                        <property name="borderBottomStyle">none</property>
+                        <property name="borderLeftStyle">none</property>
+                        <property name="borderRightStyle">none</property>
+                        <property name="borderTopStyle">none</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <data id="50">
+                            <property name="resultSetColumn">ProcessName</property>
+                        </data>
+                    </cell>
+                    <cell id="51">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <data id="52">
+                            <property name="resultSetColumn">CellState</property>
+                        </data>
+                    </cell>
+                    <cell id="53">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <data id="54">
+                            <property name="resultSetColumn">NgName</property>
+                        </data>
+                    </cell>
+                    <cell id="57">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <data id="58">
+                            <property name="resultSetColumn">LineNo</property>
+                        </data>
+                    </cell>
+                    <cell id="59">
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <property name="paddingTop">3pt</property>
+                        <property name="paddingLeft">3pt</property>
+                        <property name="paddingBottom">3pt</property>
+                        <property name="paddingRight">3pt</property>
+                        <data id="60">
+                            <property name="resultSetColumn">Total</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="61">
+                    <cell id="62"/>
+                    <cell id="63"/>
+                    <cell id="64"/>
+                    <cell id="66"/>
+                    <cell id="67"/>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

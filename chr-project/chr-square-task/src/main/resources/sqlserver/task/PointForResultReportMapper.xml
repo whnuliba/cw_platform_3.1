@@ -1,0 +1,3819 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.task.mapper.PointForResultReportMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.task.entity.PointForResultReport">
+    <id column="Id" jdbcType="CHAR" property="id" />
+    <result column="CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="Status" jdbcType="INTEGER" property="status" />
+    <result column="LotNo" jdbcType="VARCHAR" property="lotNo" />
+    <result column="CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="WorkNo" jdbcType="VARCHAR" property="workNo" />
+    <result column="WorkShift" jdbcType="VARCHAR" property="workShift" />
+    <result column="DeviceState" jdbcType="INTEGER" property="deviceState" />
+    <result column="InStation" jdbcType="TIMESTAMP" property="inStation" />
+    <result column="OutStation" jdbcType="TIMESTAMP" property="outStation" />
+    <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode" />
+    <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople" />
+    <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo" />
+    <result column="CellState" jdbcType="INTEGER" property="cellState" />
+    <result column="ProcessName" jdbcType="VARCHAR" property="processName" />
+    <result column="ChannelNo" jdbcType="INTEGER" property="channelNo" />
+    <result column="BoxCode" jdbcType="VARCHAR" property="boxCode" />
+    <result column="Unit" jdbcType="VARCHAR" property="unit" />
+    <result column="ActId" jdbcType="CHAR" property="actId" />
+    <result column="LineId" jdbcType="CHAR" property="lineId" />
+    <result column="FlowCode" jdbcType="VARCHAR" property="flowCode" />
+    <result column="PltCode" jdbcType="VARCHAR" property="pltCode" />
+    <result column="BeginTime" jdbcType="TIMESTAMP" property="beginTime" />
+    <result column="EndTime" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="TotalCapacity" jdbcType="DECIMAL" property="totalCapacity" />
+    <result column="BeginVoltage" jdbcType="DECIMAL" property="beginVoltage" />
+    <result column="EndVoltage" jdbcType="DECIMAL" property="endVoltage" />
+    <result column="ProtectCode" jdbcType="VARCHAR" property="protectCode" />
+    <result column="TrayCode" jdbcType="VARCHAR" property="trayCode" />
+    <result column="Temperature" jdbcType="DECIMAL" property="temperature" />
+    <result column="Vacuum" jdbcType="DECIMAL" property="vacuum" />
+    <result column="FlowVersion" jdbcType="VARCHAR" property="flowVersion" />
+    <result column="StepT1" jdbcType="DECIMAL" property="stepT1" />
+    <result column="StepVa1" jdbcType="DECIMAL" property="stepVa1" />
+    <result column="StepVB1" jdbcType="DECIMAL" property="stepVB1" />
+    <result column="StepVE1" jdbcType="DECIMAL" property="stepVE1" />
+    <result column="StepCapB1" jdbcType="DECIMAL" property="stepCapB1" />
+    <result column="StepCapE1" jdbcType="DECIMAL" property="stepCapE1" />
+    <result column="StepCurB1" jdbcType="DECIMAL" property="stepCurB1" />
+    <result column="StepCurE1" jdbcType="DECIMAL" property="stepCurE1" />
+    <result column="StepEneB1" jdbcType="DECIMAL" property="stepEneB1" />
+    <result column="StepEneE1" jdbcType="DECIMAL" property="stepEneE1" />
+    <result column="StepT2" jdbcType="DECIMAL" property="stepT2" />
+    <result column="StepVa2" jdbcType="DECIMAL" property="stepVa2" />
+    <result column="StepVB2" jdbcType="DECIMAL" property="stepVB2" />
+    <result column="StepVE2" jdbcType="DECIMAL" property="stepVE2" />
+    <result column="StepCapB2" jdbcType="DECIMAL" property="stepCapB2" />
+    <result column="StepCapE2" jdbcType="DECIMAL" property="stepCapE2" />
+    <result column="StepCurB2" jdbcType="DECIMAL" property="stepCurB2" />
+    <result column="StepCurE2" jdbcType="DECIMAL" property="stepCurE2" />
+    <result column="StepEneB2" jdbcType="DECIMAL" property="stepEneB2" />
+    <result column="StepEneE2" jdbcType="DECIMAL" property="stepEneE2" />
+    <result column="StepT3" jdbcType="DECIMAL" property="stepT3" />
+    <result column="StepVa3" jdbcType="DECIMAL" property="stepVa3" />
+    <result column="StepVB3" jdbcType="DECIMAL" property="stepVB3" />
+    <result column="StepVE3" jdbcType="DECIMAL" property="stepVE3" />
+    <result column="StepCapB3" jdbcType="DECIMAL" property="stepCapB3" />
+    <result column="StepCapE3" jdbcType="DECIMAL" property="stepCapE3" />
+    <result column="StepCurB3" jdbcType="DECIMAL" property="stepCurB3" />
+    <result column="StepCurE3" jdbcType="DECIMAL" property="stepCurE3" />
+    <result column="StepEneB3" jdbcType="DECIMAL" property="stepEneB3" />
+    <result column="StepEneE3" jdbcType="DECIMAL" property="stepEneE3" />
+    <result column="StepT4" jdbcType="DECIMAL" property="stepT4" />
+    <result column="StepVa4" jdbcType="DECIMAL" property="stepVa4" />
+    <result column="StepVB4" jdbcType="DECIMAL" property="stepVB4" />
+    <result column="StepVE4" jdbcType="DECIMAL" property="stepVE4" />
+    <result column="StepCapB4" jdbcType="DECIMAL" property="stepCapB4" />
+    <result column="StepCapE4" jdbcType="DECIMAL" property="stepCapE4" />
+    <result column="StepCurB4" jdbcType="DECIMAL" property="stepCurB4" />
+    <result column="StepCurE4" jdbcType="DECIMAL" property="stepCurE4" />
+    <result column="StepEneB4" jdbcType="DECIMAL" property="stepEneB4" />
+    <result column="StepEneE4" jdbcType="DECIMAL" property="stepEneE4" />
+    <result column="StepT5" jdbcType="DECIMAL" property="stepT5" />
+    <result column="StepVa5" jdbcType="DECIMAL" property="stepVa5" />
+    <result column="StepVB5" jdbcType="DECIMAL" property="stepVB5" />
+    <result column="StepVE5" jdbcType="DECIMAL" property="stepVE5" />
+    <result column="StepCapB5" jdbcType="DECIMAL" property="stepCapB5" />
+    <result column="StepCapE5" jdbcType="DECIMAL" property="stepCapE5" />
+    <result column="StepCurB5" jdbcType="DECIMAL" property="stepCurB5" />
+    <result column="StepCurE5" jdbcType="DECIMAL" property="stepCurE5" />
+    <result column="StepEneB5" jdbcType="DECIMAL" property="stepEneB5" />
+    <result column="StepEneE5" jdbcType="DECIMAL" property="stepEneE5" />
+    <result column="StepT6" jdbcType="DECIMAL" property="stepT6" />
+    <result column="StepVa6" jdbcType="DECIMAL" property="stepVa6" />
+    <result column="StepVB6" jdbcType="DECIMAL" property="stepVB6" />
+    <result column="StepVE6" jdbcType="DECIMAL" property="stepVE6" />
+    <result column="StepCapB6" jdbcType="DECIMAL" property="stepCapB6" />
+    <result column="StepCapE6" jdbcType="DECIMAL" property="stepCapE6" />
+    <result column="StepCurB6" jdbcType="DECIMAL" property="stepCurB6" />
+    <result column="StepCurE6" jdbcType="DECIMAL" property="stepCurE6" />
+    <result column="StepEneB6" jdbcType="DECIMAL" property="stepEneB6" />
+    <result column="StepEneE6" jdbcType="DECIMAL" property="stepEneE6" />
+    <result column="StepT7" jdbcType="DECIMAL" property="stepT7" />
+    <result column="StepVa7" jdbcType="DECIMAL" property="stepVa7" />
+    <result column="StepVB7" jdbcType="DECIMAL" property="stepVB7" />
+    <result column="StepVE7" jdbcType="DECIMAL" property="stepVE7" />
+    <result column="StepCapB7" jdbcType="DECIMAL" property="stepCapB7" />
+    <result column="StepCapE7" jdbcType="DECIMAL" property="stepCapE7" />
+    <result column="StepCurB7" jdbcType="DECIMAL" property="stepCurB7" />
+    <result column="StepCurE7" jdbcType="DECIMAL" property="stepCurE7" />
+    <result column="StepEneB7" jdbcType="DECIMAL" property="stepEneB7" />
+    <result column="StepEneE7" jdbcType="DECIMAL" property="stepEneE7" />
+    <result column="StepT8" jdbcType="DECIMAL" property="stepT8" />
+    <result column="StepVa8" jdbcType="DECIMAL" property="stepVa8" />
+    <result column="StepVB8" jdbcType="DECIMAL" property="stepVB8" />
+    <result column="StepVE8" jdbcType="DECIMAL" property="stepVE8" />
+    <result column="StepCapB8" jdbcType="DECIMAL" property="stepCapB8" />
+    <result column="StepCapE8" jdbcType="DECIMAL" property="stepCapE8" />
+    <result column="StepCurB8" jdbcType="DECIMAL" property="stepCurB8" />
+    <result column="StepCurE8" jdbcType="DECIMAL" property="stepCurE8" />
+    <result column="StepEneB8" jdbcType="DECIMAL" property="stepEneB8" />
+    <result column="StepEneE8" jdbcType="DECIMAL" property="stepEneE8" />
+    <result column="StepT9" jdbcType="DECIMAL" property="stepT9" />
+    <result column="StepVa9" jdbcType="DECIMAL" property="stepVa9" />
+    <result column="StepVB9" jdbcType="DECIMAL" property="stepVB9" />
+    <result column="StepVE9" jdbcType="DECIMAL" property="stepVE9" />
+    <result column="StepCapB9" jdbcType="DECIMAL" property="stepCapB9" />
+    <result column="StepCapE9" jdbcType="DECIMAL" property="stepCapE9" />
+    <result column="StepCurB9" jdbcType="DECIMAL" property="stepCurB9" />
+    <result column="StepCurE9" jdbcType="DECIMAL" property="stepCurE9" />
+    <result column="StepEneB9" jdbcType="DECIMAL" property="stepEneB9" />
+    <result column="StepEneE9" jdbcType="DECIMAL" property="stepEneE9" />
+    <result column="StepT10" jdbcType="DECIMAL" property="stepT10" />
+    <result column="StepVa10" jdbcType="DECIMAL" property="stepVa10" />
+    <result column="StepVB10" jdbcType="DECIMAL" property="stepVB10" />
+    <result column="StepVE10" jdbcType="DECIMAL" property="stepVE10" />
+    <result column="StepCapB10" jdbcType="DECIMAL" property="stepCapB10" />
+    <result column="StepCapE10" jdbcType="DECIMAL" property="stepCapE10" />
+    <result column="StepCurB10" jdbcType="DECIMAL" property="stepCurB10" />
+    <result column="StepCurE10" jdbcType="DECIMAL" property="stepCurE10" />
+    <result column="StepEneB10" jdbcType="DECIMAL" property="stepEneB10" />
+    <result column="StepEneE10" jdbcType="DECIMAL" property="stepEneE10" />
+    <result column="StepT11" jdbcType="DECIMAL" property="stepT11" />
+    <result column="StepVa11" jdbcType="DECIMAL" property="stepVa11" />
+    <result column="StepVB11" jdbcType="DECIMAL" property="stepVB11" />
+    <result column="StepVE11" jdbcType="DECIMAL" property="stepVE11" />
+    <result column="StepCapB11" jdbcType="DECIMAL" property="stepCapB11" />
+    <result column="StepCapE11" jdbcType="DECIMAL" property="stepCapE11" />
+    <result column="StepCurB11" jdbcType="DECIMAL" property="stepCurB11" />
+    <result column="StepCurE11" jdbcType="DECIMAL" property="stepCurE11" />
+    <result column="StepEneB11" jdbcType="DECIMAL" property="stepEneB11" />
+    <result column="StepEneE11" jdbcType="DECIMAL" property="stepEneE11" />
+    <result column="StepT12" jdbcType="DECIMAL" property="stepT12" />
+    <result column="StepVa12" jdbcType="DECIMAL" property="stepVa12" />
+    <result column="StepVB12" jdbcType="DECIMAL" property="stepVB12" />
+    <result column="StepVE12" jdbcType="DECIMAL" property="stepVE12" />
+    <result column="StepCapB12" jdbcType="DECIMAL" property="stepCapB12" />
+    <result column="StepCapE12" jdbcType="DECIMAL" property="stepCapE12" />
+    <result column="StepCurB12" jdbcType="DECIMAL" property="stepCurB12" />
+    <result column="StepCurE12" jdbcType="DECIMAL" property="stepCurE12" />
+    <result column="StepEneB12" jdbcType="DECIMAL" property="stepEneB12" />
+    <result column="StepEneE12" jdbcType="DECIMAL" property="stepEneE12" />
+    <result column="StepT13" jdbcType="DECIMAL" property="stepT13" />
+    <result column="StepVa13" jdbcType="DECIMAL" property="stepVa13" />
+    <result column="StepVB13" jdbcType="DECIMAL" property="stepVB13" />
+    <result column="StepVE13" jdbcType="DECIMAL" property="stepVE13" />
+    <result column="StepCapB13" jdbcType="DECIMAL" property="stepCapB13" />
+    <result column="StepCapE13" jdbcType="DECIMAL" property="stepCapE13" />
+    <result column="StepCurB13" jdbcType="DECIMAL" property="stepCurB13" />
+    <result column="StepCurE13" jdbcType="DECIMAL" property="stepCurE13" />
+    <result column="StepEneB13" jdbcType="DECIMAL" property="stepEneB13" />
+    <result column="StepEneE13" jdbcType="DECIMAL" property="stepEneE13" />
+    <result column="StepT14" jdbcType="DECIMAL" property="stepT14" />
+    <result column="StepVa14" jdbcType="DECIMAL" property="stepVa14" />
+    <result column="StepVB14" jdbcType="DECIMAL" property="stepVB14" />
+    <result column="StepVE14" jdbcType="DECIMAL" property="stepVE14" />
+    <result column="StepCapB14" jdbcType="DECIMAL" property="stepCapB14" />
+    <result column="StepCapE14" jdbcType="DECIMAL" property="stepCapE14" />
+    <result column="StepCurB14" jdbcType="DECIMAL" property="stepCurB14" />
+    <result column="StepCurE14" jdbcType="DECIMAL" property="stepCurE14" />
+    <result column="StepEneB14" jdbcType="DECIMAL" property="stepEneB14" />
+    <result column="StepEneE14" jdbcType="DECIMAL" property="stepEneE14" />
+    <result column="StepT15" jdbcType="DECIMAL" property="stepT15" />
+    <result column="StepVa15" jdbcType="DECIMAL" property="stepVa15" />
+    <result column="StepVB15" jdbcType="DECIMAL" property="stepVB15" />
+    <result column="StepVE15" jdbcType="DECIMAL" property="stepVE15" />
+    <result column="StepCapB15" jdbcType="DECIMAL" property="stepCapB15" />
+    <result column="StepCapE15" jdbcType="DECIMAL" property="stepCapE15" />
+    <result column="StepCurB15" jdbcType="DECIMAL" property="stepCurB15" />
+    <result column="StepCurE15" jdbcType="DECIMAL" property="stepCurE15" />
+    <result column="StepEneB15" jdbcType="DECIMAL" property="stepEneB15" />
+    <result column="StepEneE15" jdbcType="DECIMAL" property="stepEneE15" />
+    <result column="StepT16" jdbcType="DECIMAL" property="stepT16" />
+    <result column="StepVa16" jdbcType="DECIMAL" property="stepVa16" />
+    <result column="StepVB16" jdbcType="DECIMAL" property="stepVB16" />
+    <result column="StepVE16" jdbcType="DECIMAL" property="stepVE16" />
+    <result column="StepCapB16" jdbcType="DECIMAL" property="stepCapB16" />
+    <result column="StepCapE16" jdbcType="DECIMAL" property="stepCapE16" />
+    <result column="StepCurB16" jdbcType="DECIMAL" property="stepCurB16" />
+    <result column="StepCurE16" jdbcType="DECIMAL" property="stepCurE16" />
+    <result column="StepEneB16" jdbcType="DECIMAL" property="stepEneB16" />
+    <result column="StepEneE16" jdbcType="DECIMAL" property="stepEneE16" />
+    <result column="StepT17" jdbcType="DECIMAL" property="stepT17" />
+    <result column="StepVa17" jdbcType="DECIMAL" property="stepVa17" />
+    <result column="StepVB17" jdbcType="DECIMAL" property="stepVB17" />
+    <result column="StepVE17" jdbcType="DECIMAL" property="stepVE17" />
+    <result column="StepCapB17" jdbcType="DECIMAL" property="stepCapB17" />
+    <result column="StepCapE17" jdbcType="DECIMAL" property="stepCapE17" />
+    <result column="StepCurB17" jdbcType="DECIMAL" property="stepCurB17" />
+    <result column="StepCurE17" jdbcType="DECIMAL" property="stepCurE17" />
+    <result column="StepEneB17" jdbcType="DECIMAL" property="stepEneB17" />
+    <result column="StepEneE17" jdbcType="DECIMAL" property="stepEneE17" />
+    <result column="StepT18" jdbcType="DECIMAL" property="stepT18" />
+    <result column="StepVa18" jdbcType="DECIMAL" property="stepVa18" />
+    <result column="StepVB18" jdbcType="DECIMAL" property="stepVB18" />
+    <result column="StepVE18" jdbcType="DECIMAL" property="stepVE18" />
+    <result column="StepCapB18" jdbcType="DECIMAL" property="stepCapB18" />
+    <result column="StepCapE18" jdbcType="DECIMAL" property="stepCapE18" />
+    <result column="StepCurB18" jdbcType="DECIMAL" property="stepCurB18" />
+    <result column="StepCurE18" jdbcType="DECIMAL" property="stepCurE18" />
+    <result column="StepEneB18" jdbcType="DECIMAL" property="stepEneB18" />
+    <result column="StepEneE18" jdbcType="DECIMAL" property="stepEneE18" />
+    <result column="StepT19" jdbcType="DECIMAL" property="stepT19" />
+    <result column="StepVa19" jdbcType="DECIMAL" property="stepVa19" />
+    <result column="StepVB19" jdbcType="DECIMAL" property="stepVB19" />
+    <result column="StepVE19" jdbcType="DECIMAL" property="stepVE19" />
+    <result column="StepCapB19" jdbcType="DECIMAL" property="stepCapB19" />
+    <result column="StepCapE19" jdbcType="DECIMAL" property="stepCapE19" />
+    <result column="StepCurB19" jdbcType="DECIMAL" property="stepCurB19" />
+    <result column="StepCurE19" jdbcType="DECIMAL" property="stepCurE19" />
+    <result column="StepEneB19" jdbcType="DECIMAL" property="stepEneB19" />
+    <result column="StepEneE19" jdbcType="DECIMAL" property="stepEneE19" />
+    <result column="StepT20" jdbcType="DECIMAL" property="stepT20" />
+    <result column="StepVa20" jdbcType="DECIMAL" property="stepVa20" />
+    <result column="StepVB20" jdbcType="DECIMAL" property="stepVB20" />
+    <result column="StepVE20" jdbcType="DECIMAL" property="stepVE20" />
+    <result column="StepCapB20" jdbcType="DECIMAL" property="stepCapB20" />
+    <result column="StepCapE20" jdbcType="DECIMAL" property="stepCapE20" />
+    <result column="StepCurB20" jdbcType="DECIMAL" property="stepCurB20" />
+    <result column="StepCurE20" jdbcType="DECIMAL" property="stepCurE20" />
+    <result column="StepEneB20" jdbcType="DECIMAL" property="stepEneB20" />
+    <result column="StepEneE20" jdbcType="DECIMAL" property="stepEneE20" />
+    <result column="StepT21" jdbcType="DECIMAL" property="stepT21" />
+    <result column="StepVa21" jdbcType="DECIMAL" property="stepVa21" />
+    <result column="StepVB21" jdbcType="DECIMAL" property="stepVB21" />
+    <result column="StepVE21" jdbcType="DECIMAL" property="stepVE21" />
+    <result column="StepCapB21" jdbcType="DECIMAL" property="stepCapB21" />
+    <result column="StepCapE21" jdbcType="DECIMAL" property="stepCapE21" />
+    <result column="StepCurB21" jdbcType="DECIMAL" property="stepCurB21" />
+    <result column="StepCurE21" jdbcType="DECIMAL" property="stepCurE21" />
+    <result column="StepEneB21" jdbcType="DECIMAL" property="stepEneB21" />
+    <result column="StepEneE21" jdbcType="DECIMAL" property="stepEneE21" />
+    <result column="StepT22" jdbcType="DECIMAL" property="stepT22" />
+    <result column="StepVa22" jdbcType="DECIMAL" property="stepVa22" />
+    <result column="StepVB22" jdbcType="DECIMAL" property="stepVB22" />
+    <result column="StepVE22" jdbcType="DECIMAL" property="stepVE22" />
+    <result column="StepCapB22" jdbcType="DECIMAL" property="stepCapB22" />
+    <result column="StepCapE22" jdbcType="DECIMAL" property="stepCapE22" />
+    <result column="StepCurB22" jdbcType="DECIMAL" property="stepCurB22" />
+    <result column="StepCurE22" jdbcType="DECIMAL" property="stepCurE22" />
+    <result column="StepEneB22" jdbcType="DECIMAL" property="stepEneB22" />
+    <result column="StepEneE22" jdbcType="DECIMAL" property="stepEneE22" />
+    <result column="StepT23" jdbcType="DECIMAL" property="stepT23" />
+    <result column="StepVa23" jdbcType="DECIMAL" property="stepVa23" />
+    <result column="StepVB23" jdbcType="DECIMAL" property="stepVB23" />
+    <result column="StepVE23" jdbcType="DECIMAL" property="stepVE23" />
+    <result column="StepCapB23" jdbcType="DECIMAL" property="stepCapB23" />
+    <result column="StepCapE23" jdbcType="DECIMAL" property="stepCapE23" />
+    <result column="StepCurB23" jdbcType="DECIMAL" property="stepCurB23" />
+    <result column="StepCurE23" jdbcType="DECIMAL" property="stepCurE23" />
+    <result column="StepEneB23" jdbcType="DECIMAL" property="stepEneB23" />
+    <result column="StepEneE23" jdbcType="DECIMAL" property="stepEneE23" />
+    <result column="StepT24" jdbcType="DECIMAL" property="stepT24" />
+    <result column="StepVa24" jdbcType="DECIMAL" property="stepVa24" />
+    <result column="StepVB24" jdbcType="DECIMAL" property="stepVB24" />
+    <result column="StepVE24" jdbcType="DECIMAL" property="stepVE24" />
+    <result column="StepCapB24" jdbcType="DECIMAL" property="stepCapB24" />
+    <result column="StepCapE24" jdbcType="DECIMAL" property="stepCapE24" />
+    <result column="StepCurB24" jdbcType="DECIMAL" property="stepCurB24" />
+    <result column="StepCurE24" jdbcType="DECIMAL" property="stepCurE24" />
+    <result column="StepEneB24" jdbcType="DECIMAL" property="stepEneB24" />
+    <result column="StepEneE24" jdbcType="DECIMAL" property="stepEneE24" />
+    <result column="StepT25" jdbcType="DECIMAL" property="stepT25" />
+    <result column="StepVa25" jdbcType="DECIMAL" property="stepVa25" />
+    <result column="StepVB25" jdbcType="DECIMAL" property="stepVB25" />
+    <result column="StepVE25" jdbcType="DECIMAL" property="stepVE25" />
+    <result column="StepCapB25" jdbcType="DECIMAL" property="stepCapB25" />
+    <result column="StepCapE25" jdbcType="DECIMAL" property="stepCapE25" />
+    <result column="StepCurB25" jdbcType="DECIMAL" property="stepCurB25" />
+    <result column="StepCurE25" jdbcType="DECIMAL" property="stepCurE25" />
+    <result column="StepEneB25" jdbcType="DECIMAL" property="stepEneB25" />
+    <result column="StepEneE25" jdbcType="DECIMAL" property="stepEneE25" />
+    <result column="StepTime1" jdbcType="DECIMAL" property="stepTime1" />
+    <result column="StepTime2" jdbcType="DECIMAL" property="stepTime2" />
+    <result column="StepTime3" jdbcType="DECIMAL" property="stepTime3" />
+    <result column="StepTime4" jdbcType="DECIMAL" property="stepTime4" />
+    <result column="StepTime5" jdbcType="DECIMAL" property="stepTime5" />
+    <result column="StepTime6" jdbcType="DECIMAL" property="stepTime6" />
+    <result column="StepTime7" jdbcType="DECIMAL" property="stepTime7" />
+    <result column="StepTime8" jdbcType="DECIMAL" property="stepTime8" />
+    <result column="StepTime9" jdbcType="DECIMAL" property="stepTime9" />
+    <result column="StepTime10" jdbcType="DECIMAL" property="stepTime10" />
+    <result column="StepTime11" jdbcType="DECIMAL" property="stepTime11" />
+    <result column="StepTime12" jdbcType="DECIMAL" property="stepTime12" />
+    <result column="StepTime13" jdbcType="DECIMAL" property="stepTime13" />
+    <result column="StepTime14" jdbcType="DECIMAL" property="stepTime14" />
+    <result column="StepTime15" jdbcType="DECIMAL" property="stepTime15" />
+    <result column="StepTime16" jdbcType="DECIMAL" property="stepTime16" />
+    <result column="StepTime17" jdbcType="DECIMAL" property="stepTime17" />
+    <result column="StepTime18" jdbcType="DECIMAL" property="stepTime18" />
+    <result column="StepTime19" jdbcType="DECIMAL" property="stepTime19" />
+    <result column="StepTime20" jdbcType="DECIMAL" property="stepTime20" />
+    <result column="StepTime21" jdbcType="DECIMAL" property="stepTime21" />
+    <result column="StepTime22" jdbcType="DECIMAL" property="stepTime22" />
+    <result column="StepTime23" jdbcType="DECIMAL" property="stepTime23" />
+    <result column="StepTime24" jdbcType="DECIMAL" property="stepTime24" />
+    <result column="StepTime25" jdbcType="DECIMAL" property="stepTime25" />
+    <result column="StepT26" jdbcType="DECIMAL" property="stepT26" />
+    <result column="StepVa26" jdbcType="DECIMAL" property="stepVa26" />
+    <result column="StepVB26" jdbcType="DECIMAL" property="stepVB26" />
+    <result column="StepVE26" jdbcType="DECIMAL" property="stepVE26" />
+    <result column="StepCapB26" jdbcType="DECIMAL" property="stepCapB26" />
+    <result column="StepCapE26" jdbcType="DECIMAL" property="stepCapE26" />
+    <result column="StepCurB26" jdbcType="DECIMAL" property="stepCurB26" />
+    <result column="StepCurE26" jdbcType="DECIMAL" property="stepCurE26" />
+    <result column="StepEneB26" jdbcType="DECIMAL" property="stepEneB26" />
+    <result column="StepEneE26" jdbcType="DECIMAL" property="stepEneE26" />
+    <result column="StepTime26" jdbcType="DECIMAL" property="stepTime26" />
+    <result column="StepT27" jdbcType="DECIMAL" property="stepT27" />
+    <result column="StepVa27" jdbcType="DECIMAL" property="stepVa27" />
+    <result column="StepVB27" jdbcType="DECIMAL" property="stepVB27" />
+    <result column="StepVE27" jdbcType="DECIMAL" property="stepVE27" />
+    <result column="StepCapB27" jdbcType="DECIMAL" property="stepCapB27" />
+    <result column="StepCapE27" jdbcType="DECIMAL" property="stepCapE27" />
+    <result column="StepCurB27" jdbcType="DECIMAL" property="stepCurB27" />
+    <result column="StepCurE27" jdbcType="DECIMAL" property="stepCurE27" />
+    <result column="StepEneB27" jdbcType="DECIMAL" property="stepEneB27" />
+    <result column="StepEneE27" jdbcType="DECIMAL" property="stepEneE27" />
+    <result column="StepTime27" jdbcType="DECIMAL" property="stepTime27" />
+    <result column="StepT28" jdbcType="DECIMAL" property="stepT28" />
+    <result column="StepVa28" jdbcType="DECIMAL" property="stepVa28" />
+    <result column="StepVB28" jdbcType="DECIMAL" property="stepVB28" />
+    <result column="StepVE28" jdbcType="DECIMAL" property="stepVE28" />
+    <result column="StepCapB28" jdbcType="DECIMAL" property="stepCapB28" />
+    <result column="StepCapE28" jdbcType="DECIMAL" property="stepCapE28" />
+    <result column="StepCurB28" jdbcType="DECIMAL" property="stepCurB28" />
+    <result column="StepCurE28" jdbcType="DECIMAL" property="stepCurE28" />
+    <result column="StepEneB28" jdbcType="DECIMAL" property="stepEneB28" />
+    <result column="StepEneE28" jdbcType="DECIMAL" property="stepEneE28" />
+    <result column="StepTime28" jdbcType="DECIMAL" property="stepTime28" />
+    <result column="StepT29" jdbcType="DECIMAL" property="stepT29" />
+    <result column="StepVa29" jdbcType="DECIMAL" property="stepVa29" />
+    <result column="StepVB29" jdbcType="DECIMAL" property="stepVB29" />
+    <result column="StepVE29" jdbcType="DECIMAL" property="stepVE29" />
+    <result column="StepCapB29" jdbcType="DECIMAL" property="stepCapB29" />
+    <result column="StepCapE29" jdbcType="DECIMAL" property="stepCapE29" />
+    <result column="StepCurB29" jdbcType="DECIMAL" property="stepCurB29" />
+    <result column="StepCurE29" jdbcType="DECIMAL" property="stepCurE29" />
+    <result column="StepEneB29" jdbcType="DECIMAL" property="stepEneB29" />
+    <result column="StepEneE29" jdbcType="DECIMAL" property="stepEneE29" />
+    <result column="StepTime29" jdbcType="DECIMAL" property="stepTime29" />
+    <result column="StepT30" jdbcType="DECIMAL" property="stepT30" />
+    <result column="StepVa30" jdbcType="DECIMAL" property="stepVa30" />
+    <result column="StepVB30" jdbcType="DECIMAL" property="stepVB30" />
+    <result column="StepVE30" jdbcType="DECIMAL" property="stepVE30" />
+    <result column="StepCapB30" jdbcType="DECIMAL" property="stepCapB30" />
+    <result column="StepCapE30" jdbcType="DECIMAL" property="stepCapE30" />
+    <result column="StepCurB30" jdbcType="DECIMAL" property="stepCurB30" />
+    <result column="StepCurE30" jdbcType="DECIMAL" property="stepCurE30" />
+    <result column="StepEneB30" jdbcType="DECIMAL" property="stepEneB30" />
+    <result column="StepEneE30" jdbcType="DECIMAL" property="stepEneE30" />
+    <result column="StepTime30" jdbcType="DECIMAL" property="stepTime30" />
+    <result column="StepT31" jdbcType="DECIMAL" property="stepT31" />
+    <result column="StepVa31" jdbcType="DECIMAL" property="stepVa31" />
+    <result column="StepVB31" jdbcType="DECIMAL" property="stepVB31" />
+    <result column="StepVE31" jdbcType="DECIMAL" property="stepVE31" />
+    <result column="StepCapB31" jdbcType="DECIMAL" property="stepCapB31" />
+    <result column="StepCapE31" jdbcType="DECIMAL" property="stepCapE31" />
+    <result column="StepCurB31" jdbcType="DECIMAL" property="stepCurB31" />
+    <result column="StepCurE31" jdbcType="DECIMAL" property="stepCurE31" />
+    <result column="StepEneB31" jdbcType="DECIMAL" property="stepEneB31" />
+    <result column="StepEneE31" jdbcType="DECIMAL" property="stepEneE31" />
+    <result column="StepTime31" jdbcType="DECIMAL" property="stepTime31" />
+    <result column="StepT32" jdbcType="DECIMAL" property="stepT32" />
+    <result column="StepVa32" jdbcType="DECIMAL" property="stepVa32" />
+    <result column="StepVB32" jdbcType="DECIMAL" property="stepVB32" />
+    <result column="StepVE32" jdbcType="DECIMAL" property="stepVE32" />
+    <result column="StepCapB32" jdbcType="DECIMAL" property="stepCapB32" />
+    <result column="StepCapE32" jdbcType="DECIMAL" property="stepCapE32" />
+    <result column="StepCurB32" jdbcType="DECIMAL" property="stepCurB32" />
+    <result column="StepCurE32" jdbcType="DECIMAL" property="stepCurE32" />
+    <result column="StepEneB32" jdbcType="DECIMAL" property="stepEneB32" />
+    <result column="StepEneE32" jdbcType="DECIMAL" property="stepEneE32" />
+    <result column="StepTime32" jdbcType="DECIMAL" property="stepTime32" />
+
+  </resultMap>
+  <sql id="Base_Column_List">
+    Id, CreateTime, "CreateUser", LastModifyTime, LastModifyUser, "Status", LotNo, CellType, 
+    WorkNo, WorkShift, DeviceState, InStation, OutStation, CellBarCode, WorkPeople, DeviceNo, 
+    CellState, ProcessName, ChannelNo, BoxCode, Unit, ActId, LineId, FlowCode, PltCode, 
+    BeginTime, EndTime, TotalCapacity, BeginVoltage, EndVoltage, ProtectCode, TrayCode, 
+    Temperature, "Vacuum", FlowVersion, StepT1, StepVa1, StepVB1, StepVE1, StepCapB1, 
+    StepCapE1, StepCurB1, StepCurE1, StepEneB1, StepEneE1, StepT2, StepVa2, StepVB2, 
+    StepVE2, StepCapB2, StepCapE2, StepCurB2, StepCurE2, StepEneB2, StepEneE2, StepT3, 
+    StepVa3, StepVB3, StepVE3, StepCapB3, StepCapE3, StepCurB3, StepCurE3, StepEneB3, 
+    StepEneE3, StepT4, StepVa4, StepVB4, StepVE4, StepCapB4, StepCapE4, StepCurB4, StepCurE4, 
+    StepEneB4, StepEneE4, StepT5, StepVa5, StepVB5, StepVE5, StepCapB5, StepCapE5, StepCurB5, 
+    StepCurE5, StepEneB5, StepEneE5, StepT6, StepVa6, StepVB6, StepVE6, StepCapB6, StepCapE6, 
+    StepCurB6, StepCurE6, StepEneB6, StepEneE6, StepT7, StepVa7, StepVB7, StepVE7, StepCapB7, 
+    StepCapE7, StepCurB7, StepCurE7, StepEneB7, StepEneE7, StepT8, StepVa8, StepVB8, 
+    StepVE8, StepCapB8, StepCapE8, StepCurB8, StepCurE8, StepEneB8, StepEneE8, StepT9, 
+    StepVa9, StepVB9, StepVE9, StepCapB9, StepCapE9, StepCurB9, StepCurE9, StepEneB9, 
+    StepEneE9, StepT10, StepVa10, StepVB10, StepVE10, StepCapB10, StepCapE10, StepCurB10, 
+    StepCurE10, StepEneB10, StepEneE10, StepT11, StepVa11, StepVB11, StepVE11, StepCapB11, 
+    StepCapE11, StepCurB11, StepCurE11, StepEneB11, StepEneE11, StepT12, StepVa12, StepVB12, 
+    StepVE12, StepCapB12, StepCapE12, StepCurB12, StepCurE12, StepEneB12, StepEneE12, 
+    StepT13, StepVa13, StepVB13, StepVE13, StepCapB13, StepCapE13, StepCurB13, StepCurE13, 
+    StepEneB13, StepEneE13, StepT14, StepVa14, StepVB14, StepVE14, StepCapB14, StepCapE14, 
+    StepCurB14, StepCurE14, StepEneB14, StepEneE14, StepT15, StepVa15, StepVB15, StepVE15, 
+    StepCapB15, StepCapE15, StepCurB15, StepCurE15, StepEneB15, StepEneE15, StepT16, 
+    StepVa16, StepVB16, StepVE16, StepCapB16, StepCapE16, StepCurB16, StepCurE16, StepEneB16, 
+    StepEneE16, StepT17, StepVa17, StepVB17, StepVE17, StepCapB17, StepCapE17, StepCurB17, 
+    StepCurE17, StepEneB17, StepEneE17, StepT18, StepVa18, StepVB18, StepVE18, StepCapB18, 
+    StepCapE18, StepCurB18, StepCurE18, StepEneB18, StepEneE18, StepT19, StepVa19, StepVB19, 
+    StepVE19, StepCapB19, StepCapE19, StepCurB19, StepCurE19, StepEneB19, StepEneE19, 
+    StepT20, StepVa20, StepVB20, StepVE20, StepCapB20, StepCapE20, StepCurB20, StepCurE20, 
+    StepEneB20, StepEneE20, StepT21, StepVa21, StepVB21, StepVE21, StepCapB21, StepCapE21, 
+    StepCurB21, StepCurE21, StepEneB21, StepEneE21, StepT22, StepVa22, StepVB22, StepVE22, 
+    StepCapB22, StepCapE22, StepCurB22, StepCurE22, StepEneB22, StepEneE22, StepT23, 
+    StepVa23, StepVB23, StepVE23, StepCapB23, StepCapE23, StepCurB23, StepCurE23, StepEneB23, 
+    StepEneE23, StepT24, StepVa24, StepVB24, StepVE24, StepCapB24, StepCapE24, StepCurB24, 
+    StepCurE24, StepEneB24, StepEneE24, StepT25, StepVa25, StepVB25, StepVE25, StepCapB25, 
+    StepCapE25, StepCurB25, StepCurE25, StepEneB25, StepEneE25,
+    StepTime1, StepTime2, StepTime3, StepTime4, StepTime5, StepTime6, StepTime7, StepTime8,
+    StepTime9, StepTime10, StepTime11, StepTime12, StepTime13, StepTime14, StepTime15, StepTime16,
+    StepTime17, StepTime18, StepTime19, StepTime20, StepTime21, StepTime22, StepTime23, StepTime24,StepTime25,
+    StepT26, StepVa26, StepVB26, StepVE26, StepCapB26,
+    StepCapE26, StepCurB26, StepCurE26, StepEneB26, StepEneE26,StepTime26,
+     StepT27, StepVa27, StepVB27, StepVE27, StepCapB27,
+    StepCapE27, StepCurB27, StepCurE27, StepEneB27, StepEneE27,StepTime27,
+     StepT28, StepVa28, StepVB28, StepVE28, StepCapB28,
+    StepCapE28, StepCurB28, StepCurE28, StepEneB28, StepEneE28,StepTime28,
+     StepT29, StepVa29, StepVB29, StepVE29, StepCapB29,
+    StepCapE29, StepCurB29, StepCurE29, StepEneB29, StepEneE29,StepTime29,
+     StepT30, StepVa30, StepVB30, StepVE30, StepCapB30,
+    StepCapE30, StepCurB30, StepCurE30, StepEneB30, StepEneE30,StepTime30,
+     StepT31, StepVa31, StepVB31, StepVE31, StepCapB31,
+    StepCapE31, StepCurB31, StepCurE31, StepEneB31, StepEneE31,StepTime31,
+     StepT32, StepVa32, StepVB32, StepVE32, StepCapB32,
+    StepCapE32, StepCurB32, StepCurE32, StepEneB32, StepEneE32,StepTime32
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from PointForResultReport
+    where Id = #{id,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from PointForResultReport
+    where Id = #{id,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.chr.project.square.task.entity.PointForResultReport">
+    insert into PointForResultReport (Id, CreateTime, "CreateUser", 
+      LastModifyTime, LastModifyUser, "Status", 
+      LotNo, CellType, WorkNo, 
+      WorkShift, DeviceState, InStation, 
+      OutStation, CellBarCode, WorkPeople, 
+      DeviceNo, CellState, ProcessName, 
+      ChannelNo, BoxCode, Unit, 
+      ActId, LineId, FlowCode, 
+      PltCode, BeginTime, EndTime, 
+      TotalCapacity, BeginVoltage, EndVoltage, 
+      ProtectCode, TrayCode, Temperature, 
+      "Vacuum", FlowVersion, StepT1, 
+      StepVa1, StepVB1, StepVE1, 
+      StepCapB1, StepCapE1, StepCurB1, 
+      StepCurE1, StepEneB1, StepEneE1, 
+      StepT2, StepVa2, StepVB2, 
+      StepVE2, StepCapB2, StepCapE2, 
+      StepCurB2, StepCurE2, StepEneB2, 
+      StepEneE2, StepT3, StepVa3, 
+      StepVB3, StepVE3, StepCapB3, 
+      StepCapE3, StepCurB3, StepCurE3, 
+      StepEneB3, StepEneE3, StepT4, 
+      StepVa4, StepVB4, StepVE4, 
+      StepCapB4, StepCapE4, StepCurB4, 
+      StepCurE4, StepEneB4, StepEneE4, 
+      StepT5, StepVa5, StepVB5, 
+      StepVE5, StepCapB5, StepCapE5, 
+      StepCurB5, StepCurE5, StepEneB5, 
+      StepEneE5, StepT6, StepVa6, 
+      StepVB6, StepVE6, StepCapB6, 
+      StepCapE6, StepCurB6, StepCurE6, 
+      StepEneB6, StepEneE6, StepT7, 
+      StepVa7, StepVB7, StepVE7, 
+      StepCapB7, StepCapE7, StepCurB7, 
+      StepCurE7, StepEneB7, StepEneE7, 
+      StepT8, StepVa8, StepVB8, 
+      StepVE8, StepCapB8, StepCapE8, 
+      StepCurB8, StepCurE8, StepEneB8, 
+      StepEneE8, StepT9, StepVa9, 
+      StepVB9, StepVE9, StepCapB9, 
+      StepCapE9, StepCurB9, StepCurE9, 
+      StepEneB9, StepEneE9, StepT10, 
+      StepVa10, StepVB10, StepVE10, 
+      StepCapB10, StepCapE10, StepCurB10, 
+      StepCurE10, StepEneB10, StepEneE10, 
+      StepT11, StepVa11, StepVB11, 
+      StepVE11, StepCapB11, StepCapE11, 
+      StepCurB11, StepCurE11, StepEneB11, 
+      StepEneE11, StepT12, StepVa12, 
+      StepVB12, StepVE12, StepCapB12, 
+      StepCapE12, StepCurB12, StepCurE12, 
+      StepEneB12, StepEneE12, StepT13, 
+      StepVa13, StepVB13, StepVE13, 
+      StepCapB13, StepCapE13, StepCurB13, 
+      StepCurE13, StepEneB13, StepEneE13, 
+      StepT14, StepVa14, StepVB14, 
+      StepVE14, StepCapB14, StepCapE14, 
+      StepCurB14, StepCurE14, StepEneB14, 
+      StepEneE14, StepT15, StepVa15, 
+      StepVB15, StepVE15, StepCapB15, 
+      StepCapE15, StepCurB15, StepCurE15, 
+      StepEneB15, StepEneE15, StepT16, 
+      StepVa16, StepVB16, StepVE16, 
+      StepCapB16, StepCapE16, StepCurB16, 
+      StepCurE16, StepEneB16, StepEneE16, 
+      StepT17, StepVa17, StepVB17, 
+      StepVE17, StepCapB17, StepCapE17, 
+      StepCurB17, StepCurE17, StepEneB17, 
+      StepEneE17, StepT18, StepVa18, 
+      StepVB18, StepVE18, StepCapB18, 
+      StepCapE18, StepCurB18, StepCurE18, 
+      StepEneB18, StepEneE18, StepT19, 
+      StepVa19, StepVB19, StepVE19, 
+      StepCapB19, StepCapE19, StepCurB19, 
+      StepCurE19, StepEneB19, StepEneE19, 
+      StepT20, StepVa20, StepVB20, 
+      StepVE20, StepCapB20, StepCapE20, 
+      StepCurB20, StepCurE20, StepEneB20, 
+      StepEneE20, StepT21, StepVa21, 
+      StepVB21, StepVE21, StepCapB21, 
+      StepCapE21, StepCurB21, StepCurE21, 
+      StepEneB21, StepEneE21, StepT22, 
+      StepVa22, StepVB22, StepVE22, 
+      StepCapB22, StepCapE22, StepCurB22, 
+      StepCurE22, StepEneB22, StepEneE22, 
+      StepT23, StepVa23, StepVB23, 
+      StepVE23, StepCapB23, StepCapE23, 
+      StepCurB23, StepCurE23, StepEneB23, 
+      StepEneE23, StepT24, StepVa24, 
+      StepVB24, StepVE24, StepCapB24, 
+      StepCapE24, StepCurB24, StepCurE24, 
+      StepEneB24, StepEneE24, StepT25, 
+      StepVa25, StepVB25, StepVE25, 
+      StepCapB25, StepCapE25, StepCurB25, 
+      StepCurE25, StepEneB25, StepEneE25,
+      StepTime1, StepTime2, StepTime3, StepTime4, StepTime5, StepTime6, StepTime7, StepTime8,
+      StepTime9, StepTime10, StepTime11, StepTime12, StepTime13, StepTime14, StepTime15, StepTime16,
+      StepTime17, StepTime18, StepTime19, StepTime20, StepTime21, StepTime22, StepTime23, StepTime24,
+      StepTime25,
+     StepT26, StepVa26, StepVB26, StepVE26, StepCapB26,
+    StepCapE26, StepCurB26, StepCurE26, StepEneB26, StepEneE26,StepTime26,
+     StepT27, StepVa27, StepVB27, StepVE27, StepCapB27,
+    StepCapE27, StepCurB27, StepCurE27, StepEneB27, StepEneE27,StepTime27,
+     StepT28, StepVa28, StepVB28, StepVE28, StepCapB28,
+    StepCapE28, StepCurB28, StepCurE28, StepEneB28, StepEneE28,StepTime28,
+     StepT29, StepVa29, StepVB29, StepVE29, StepCapB29,
+    StepCapE29, StepCurB29, StepCurE29, StepEneB29, StepEneE29,StepTime29,
+     StepT30, StepVa30, StepVB30, StepVE30, StepCapB30,
+    StepCapE30, StepCurB30, StepCurE30, StepEneB30, StepEneE30,StepTime30,
+     StepT31, StepVa31, StepVB31, StepVE31, StepCapB31,
+    StepCapE31, StepCurB31, StepCurE31, StepEneB31, StepEneE31,StepTime31,
+     StepT32, StepVa32, StepVB32, StepVE32, StepCapB32,
+    StepCapE32, StepCurB32, StepCurE32, StepEneB32, StepEneE32,StepTime32
+      )
+    values (#{id,jdbcType=CHAR}, #{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, 
+      #{lastModifyTime,jdbcType=TIMESTAMP}, #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, 
+      #{lotNo,jdbcType=VARCHAR}, #{cellType,jdbcType=VARCHAR}, #{workNo,jdbcType=VARCHAR}, 
+      #{workShift,jdbcType=VARCHAR}, #{deviceState,jdbcType=INTEGER}, #{inStation,jdbcType=TIMESTAMP}, 
+      #{outStation,jdbcType=TIMESTAMP}, #{cellBarCode,jdbcType=VARCHAR}, #{workPeople,jdbcType=VARCHAR}, 
+      #{deviceNo,jdbcType=VARCHAR}, #{cellState,jdbcType=INTEGER}, #{processName,jdbcType=VARCHAR}, 
+      #{channelNo,jdbcType=INTEGER}, #{boxCode,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}, 
+      #{actId,jdbcType=CHAR}, #{lineId,jdbcType=CHAR}, #{flowCode,jdbcType=VARCHAR}, 
+      #{pltCode,jdbcType=VARCHAR}, #{beginTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, 
+      #{totalCapacity,jdbcType=DECIMAL}, #{beginVoltage,jdbcType=DECIMAL}, #{endVoltage,jdbcType=DECIMAL}, 
+      #{protectCode,jdbcType=VARCHAR}, #{trayCode,jdbcType=VARCHAR}, #{temperature,jdbcType=DECIMAL}, 
+      #{vacuum,jdbcType=DECIMAL}, #{flowVersion,jdbcType=VARCHAR}, #{stepT1,jdbcType=DECIMAL}, 
+      #{stepVa1,jdbcType=DECIMAL}, #{stepVB1,jdbcType=DECIMAL}, #{stepVE1,jdbcType=DECIMAL}, 
+      #{stepCapB1,jdbcType=DECIMAL}, #{stepCapE1,jdbcType=DECIMAL}, #{stepCurB1,jdbcType=DECIMAL}, 
+      #{stepCurE1,jdbcType=DECIMAL}, #{stepEneB1,jdbcType=DECIMAL}, #{stepEneE1,jdbcType=DECIMAL}, 
+      #{stepT2,jdbcType=DECIMAL}, #{stepVa2,jdbcType=DECIMAL}, #{stepVB2,jdbcType=DECIMAL}, 
+      #{stepVE2,jdbcType=DECIMAL}, #{stepCapB2,jdbcType=DECIMAL}, #{stepCapE2,jdbcType=DECIMAL}, 
+      #{stepCurB2,jdbcType=DECIMAL}, #{stepCurE2,jdbcType=DECIMAL}, #{stepEneB2,jdbcType=DECIMAL}, 
+      #{stepEneE2,jdbcType=DECIMAL}, #{stepT3,jdbcType=DECIMAL}, #{stepVa3,jdbcType=DECIMAL}, 
+      #{stepVB3,jdbcType=DECIMAL}, #{stepVE3,jdbcType=DECIMAL}, #{stepCapB3,jdbcType=DECIMAL}, 
+      #{stepCapE3,jdbcType=DECIMAL}, #{stepCurB3,jdbcType=DECIMAL}, #{stepCurE3,jdbcType=DECIMAL}, 
+      #{stepEneB3,jdbcType=DECIMAL}, #{stepEneE3,jdbcType=DECIMAL}, #{stepT4,jdbcType=DECIMAL}, 
+      #{stepVa4,jdbcType=DECIMAL}, #{stepVB4,jdbcType=DECIMAL}, #{stepVE4,jdbcType=DECIMAL}, 
+      #{stepCapB4,jdbcType=DECIMAL}, #{stepCapE4,jdbcType=DECIMAL}, #{stepCurB4,jdbcType=DECIMAL}, 
+      #{stepCurE4,jdbcType=DECIMAL}, #{stepEneB4,jdbcType=DECIMAL}, #{stepEneE4,jdbcType=DECIMAL}, 
+      #{stepT5,jdbcType=DECIMAL}, #{stepVa5,jdbcType=DECIMAL}, #{stepVB5,jdbcType=DECIMAL}, 
+      #{stepVE5,jdbcType=DECIMAL}, #{stepCapB5,jdbcType=DECIMAL}, #{stepCapE5,jdbcType=DECIMAL}, 
+      #{stepCurB5,jdbcType=DECIMAL}, #{stepCurE5,jdbcType=DECIMAL}, #{stepEneB5,jdbcType=DECIMAL}, 
+      #{stepEneE5,jdbcType=DECIMAL}, #{stepT6,jdbcType=DECIMAL}, #{stepVa6,jdbcType=DECIMAL}, 
+      #{stepVB6,jdbcType=DECIMAL}, #{stepVE6,jdbcType=DECIMAL}, #{stepCapB6,jdbcType=DECIMAL}, 
+      #{stepCapE6,jdbcType=DECIMAL}, #{stepCurB6,jdbcType=DECIMAL}, #{stepCurE6,jdbcType=DECIMAL}, 
+      #{stepEneB6,jdbcType=DECIMAL}, #{stepEneE6,jdbcType=DECIMAL}, #{stepT7,jdbcType=DECIMAL}, 
+      #{stepVa7,jdbcType=DECIMAL}, #{stepVB7,jdbcType=DECIMAL}, #{stepVE7,jdbcType=DECIMAL}, 
+      #{stepCapB7,jdbcType=DECIMAL}, #{stepCapE7,jdbcType=DECIMAL}, #{stepCurB7,jdbcType=DECIMAL}, 
+      #{stepCurE7,jdbcType=DECIMAL}, #{stepEneB7,jdbcType=DECIMAL}, #{stepEneE7,jdbcType=DECIMAL}, 
+      #{stepT8,jdbcType=DECIMAL}, #{stepVa8,jdbcType=DECIMAL}, #{stepVB8,jdbcType=DECIMAL}, 
+      #{stepVE8,jdbcType=DECIMAL}, #{stepCapB8,jdbcType=DECIMAL}, #{stepCapE8,jdbcType=DECIMAL}, 
+      #{stepCurB8,jdbcType=DECIMAL}, #{stepCurE8,jdbcType=DECIMAL}, #{stepEneB8,jdbcType=DECIMAL}, 
+      #{stepEneE8,jdbcType=DECIMAL}, #{stepT9,jdbcType=DECIMAL}, #{stepVa9,jdbcType=DECIMAL}, 
+      #{stepVB9,jdbcType=DECIMAL}, #{stepVE9,jdbcType=DECIMAL}, #{stepCapB9,jdbcType=DECIMAL}, 
+      #{stepCapE9,jdbcType=DECIMAL}, #{stepCurB9,jdbcType=DECIMAL}, #{stepCurE9,jdbcType=DECIMAL}, 
+      #{stepEneB9,jdbcType=DECIMAL}, #{stepEneE9,jdbcType=DECIMAL}, #{stepT10,jdbcType=DECIMAL}, 
+      #{stepVa10,jdbcType=DECIMAL}, #{stepVB10,jdbcType=DECIMAL}, #{stepVE10,jdbcType=DECIMAL}, 
+      #{stepCapB10,jdbcType=DECIMAL}, #{stepCapE10,jdbcType=DECIMAL}, #{stepCurB10,jdbcType=DECIMAL}, 
+      #{stepCurE10,jdbcType=DECIMAL}, #{stepEneB10,jdbcType=DECIMAL}, #{stepEneE10,jdbcType=DECIMAL}, 
+      #{stepT11,jdbcType=DECIMAL}, #{stepVa11,jdbcType=DECIMAL}, #{stepVB11,jdbcType=DECIMAL}, 
+      #{stepVE11,jdbcType=DECIMAL}, #{stepCapB11,jdbcType=DECIMAL}, #{stepCapE11,jdbcType=DECIMAL}, 
+      #{stepCurB11,jdbcType=DECIMAL}, #{stepCurE11,jdbcType=DECIMAL}, #{stepEneB11,jdbcType=DECIMAL}, 
+      #{stepEneE11,jdbcType=DECIMAL}, #{stepT12,jdbcType=DECIMAL}, #{stepVa12,jdbcType=DECIMAL}, 
+      #{stepVB12,jdbcType=DECIMAL}, #{stepVE12,jdbcType=DECIMAL}, #{stepCapB12,jdbcType=DECIMAL}, 
+      #{stepCapE12,jdbcType=DECIMAL}, #{stepCurB12,jdbcType=DECIMAL}, #{stepCurE12,jdbcType=DECIMAL}, 
+      #{stepEneB12,jdbcType=DECIMAL}, #{stepEneE12,jdbcType=DECIMAL}, #{stepT13,jdbcType=DECIMAL}, 
+      #{stepVa13,jdbcType=DECIMAL}, #{stepVB13,jdbcType=DECIMAL}, #{stepVE13,jdbcType=DECIMAL}, 
+      #{stepCapB13,jdbcType=DECIMAL}, #{stepCapE13,jdbcType=DECIMAL}, #{stepCurB13,jdbcType=DECIMAL}, 
+      #{stepCurE13,jdbcType=DECIMAL}, #{stepEneB13,jdbcType=DECIMAL}, #{stepEneE13,jdbcType=DECIMAL}, 
+      #{stepT14,jdbcType=DECIMAL}, #{stepVa14,jdbcType=DECIMAL}, #{stepVB14,jdbcType=DECIMAL}, 
+      #{stepVE14,jdbcType=DECIMAL}, #{stepCapB14,jdbcType=DECIMAL}, #{stepCapE14,jdbcType=DECIMAL}, 
+      #{stepCurB14,jdbcType=DECIMAL}, #{stepCurE14,jdbcType=DECIMAL}, #{stepEneB14,jdbcType=DECIMAL}, 
+      #{stepEneE14,jdbcType=DECIMAL}, #{stepT15,jdbcType=DECIMAL}, #{stepVa15,jdbcType=DECIMAL}, 
+      #{stepVB15,jdbcType=DECIMAL}, #{stepVE15,jdbcType=DECIMAL}, #{stepCapB15,jdbcType=DECIMAL}, 
+      #{stepCapE15,jdbcType=DECIMAL}, #{stepCurB15,jdbcType=DECIMAL}, #{stepCurE15,jdbcType=DECIMAL}, 
+      #{stepEneB15,jdbcType=DECIMAL}, #{stepEneE15,jdbcType=DECIMAL}, #{stepT16,jdbcType=DECIMAL}, 
+      #{stepVa16,jdbcType=DECIMAL}, #{stepVB16,jdbcType=DECIMAL}, #{stepVE16,jdbcType=DECIMAL}, 
+      #{stepCapB16,jdbcType=DECIMAL}, #{stepCapE16,jdbcType=DECIMAL}, #{stepCurB16,jdbcType=DECIMAL}, 
+      #{stepCurE16,jdbcType=DECIMAL}, #{stepEneB16,jdbcType=DECIMAL}, #{stepEneE16,jdbcType=DECIMAL}, 
+      #{stepT17,jdbcType=DECIMAL}, #{stepVa17,jdbcType=DECIMAL}, #{stepVB17,jdbcType=DECIMAL}, 
+      #{stepVE17,jdbcType=DECIMAL}, #{stepCapB17,jdbcType=DECIMAL}, #{stepCapE17,jdbcType=DECIMAL}, 
+      #{stepCurB17,jdbcType=DECIMAL}, #{stepCurE17,jdbcType=DECIMAL}, #{stepEneB17,jdbcType=DECIMAL}, 
+      #{stepEneE17,jdbcType=DECIMAL}, #{stepT18,jdbcType=DECIMAL}, #{stepVa18,jdbcType=DECIMAL}, 
+      #{stepVB18,jdbcType=DECIMAL}, #{stepVE18,jdbcType=DECIMAL}, #{stepCapB18,jdbcType=DECIMAL}, 
+      #{stepCapE18,jdbcType=DECIMAL}, #{stepCurB18,jdbcType=DECIMAL}, #{stepCurE18,jdbcType=DECIMAL}, 
+      #{stepEneB18,jdbcType=DECIMAL}, #{stepEneE18,jdbcType=DECIMAL}, #{stepT19,jdbcType=DECIMAL}, 
+      #{stepVa19,jdbcType=DECIMAL}, #{stepVB19,jdbcType=DECIMAL}, #{stepVE19,jdbcType=DECIMAL}, 
+      #{stepCapB19,jdbcType=DECIMAL}, #{stepCapE19,jdbcType=DECIMAL}, #{stepCurB19,jdbcType=DECIMAL}, 
+      #{stepCurE19,jdbcType=DECIMAL}, #{stepEneB19,jdbcType=DECIMAL}, #{stepEneE19,jdbcType=DECIMAL}, 
+      #{stepT20,jdbcType=DECIMAL}, #{stepVa20,jdbcType=DECIMAL}, #{stepVB20,jdbcType=DECIMAL}, 
+      #{stepVE20,jdbcType=DECIMAL}, #{stepCapB20,jdbcType=DECIMAL}, #{stepCapE20,jdbcType=DECIMAL}, 
+      #{stepCurB20,jdbcType=DECIMAL}, #{stepCurE20,jdbcType=DECIMAL}, #{stepEneB20,jdbcType=DECIMAL}, 
+      #{stepEneE20,jdbcType=DECIMAL}, #{stepT21,jdbcType=DECIMAL}, #{stepVa21,jdbcType=DECIMAL}, 
+      #{stepVB21,jdbcType=DECIMAL}, #{stepVE21,jdbcType=DECIMAL}, #{stepCapB21,jdbcType=DECIMAL}, 
+      #{stepCapE21,jdbcType=DECIMAL}, #{stepCurB21,jdbcType=DECIMAL}, #{stepCurE21,jdbcType=DECIMAL}, 
+      #{stepEneB21,jdbcType=DECIMAL}, #{stepEneE21,jdbcType=DECIMAL}, #{stepT22,jdbcType=DECIMAL}, 
+      #{stepVa22,jdbcType=DECIMAL}, #{stepVB22,jdbcType=DECIMAL}, #{stepVE22,jdbcType=DECIMAL}, 
+      #{stepCapB22,jdbcType=DECIMAL}, #{stepCapE22,jdbcType=DECIMAL}, #{stepCurB22,jdbcType=DECIMAL}, 
+      #{stepCurE22,jdbcType=DECIMAL}, #{stepEneB22,jdbcType=DECIMAL}, #{stepEneE22,jdbcType=DECIMAL}, 
+      #{stepT23,jdbcType=DECIMAL}, #{stepVa23,jdbcType=DECIMAL}, #{stepVB23,jdbcType=DECIMAL}, 
+      #{stepVE23,jdbcType=DECIMAL}, #{stepCapB23,jdbcType=DECIMAL}, #{stepCapE23,jdbcType=DECIMAL}, 
+      #{stepCurB23,jdbcType=DECIMAL}, #{stepCurE23,jdbcType=DECIMAL}, #{stepEneB23,jdbcType=DECIMAL}, 
+      #{stepEneE23,jdbcType=DECIMAL}, #{stepT24,jdbcType=DECIMAL}, #{stepVa24,jdbcType=DECIMAL}, 
+      #{stepVB24,jdbcType=DECIMAL}, #{stepVE24,jdbcType=DECIMAL}, #{stepCapB24,jdbcType=DECIMAL}, 
+      #{stepCapE24,jdbcType=DECIMAL}, #{stepCurB24,jdbcType=DECIMAL}, #{stepCurE24,jdbcType=DECIMAL}, 
+      #{stepEneB24,jdbcType=DECIMAL}, #{stepEneE24,jdbcType=DECIMAL}, #{stepT25,jdbcType=DECIMAL}, 
+      #{stepVa25,jdbcType=DECIMAL}, #{stepVB25,jdbcType=DECIMAL}, #{stepVE25,jdbcType=DECIMAL}, 
+      #{stepCapB25,jdbcType=DECIMAL}, #{stepCapE25,jdbcType=DECIMAL}, #{stepCurB25,jdbcType=DECIMAL}, 
+      #{stepCurE25,jdbcType=DECIMAL}, #{stepEneB25,jdbcType=DECIMAL}, #{stepEneE25,jdbcType=DECIMAL},
+      #{stepTime1,jdbcType=DECIMAL},#{stepTime2,jdbcType=DECIMAL},#{stepTime3,jdbcType=DECIMAL},#{stepTime4,jdbcType=DECIMAL},
+      #{stepTime5,jdbcType=DECIMAL},#{stepTime6,jdbcType=DECIMAL},#{stepTime7,jdbcType=DECIMAL},#{stepTime8,jdbcType=DECIMAL},
+      #{stepTime9,jdbcType=DECIMAL},#{stepTime10,jdbcType=DECIMAL},#{stepTime11,jdbcType=DECIMAL},#{stepTime12,jdbcType=DECIMAL},
+      #{stepTime13,jdbcType=DECIMAL},#{stepTime14,jdbcType=DECIMAL},#{stepTime15,jdbcType=DECIMAL},#{stepTime16,jdbcType=DECIMAL},
+      #{stepTime17,jdbcType=DECIMAL},#{stepTime18,jdbcType=DECIMAL},#{stepTime19,jdbcType=DECIMAL},#{stepTime20,jdbcType=DECIMAL},
+      #{stepTime21,jdbcType=DECIMAL},#{stepTime22,jdbcType=DECIMAL},#{stepTime23,jdbcType=DECIMAL},#{stepTime24,jdbcType=DECIMAL},
+      #{stepTime25,jdbcType=DECIMAL},
+      #{stepT26,jdbcType=DECIMAL},
+      #{stepVa26,jdbcType=DECIMAL}, #{stepVB26,jdbcType=DECIMAL}, #{stepVE26,jdbcType=DECIMAL},
+      #{stepCapB26,jdbcType=DECIMAL}, #{stepCapE26,jdbcType=DECIMAL}, #{stepCurB26,jdbcType=DECIMAL},
+      #{stepCurE26,jdbcType=DECIMAL}, #{stepEneB26,jdbcType=DECIMAL}, #{stepEneE26,jdbcType=DECIMAL}, #{stepTime26,jdbcType=DECIMAL},
+     #{stepT27,jdbcType=DECIMAL},
+      #{stepVa27,jdbcType=DECIMAL}, #{stepVB27,jdbcType=DECIMAL}, #{stepVE27,jdbcType=DECIMAL},
+      #{stepCapB27,jdbcType=DECIMAL}, #{stepCapE27,jdbcType=DECIMAL}, #{stepCurB27,jdbcType=DECIMAL},
+      #{stepCurE27,jdbcType=DECIMAL}, #{stepEneB27,jdbcType=DECIMAL}, #{stepEneE27,jdbcType=DECIMAL}, #{stepTime27,jdbcType=DECIMAL},
+	  #{stepT28,jdbcType=DECIMAL},
+      #{stepVa28,jdbcType=DECIMAL}, #{stepVB28,jdbcType=DECIMAL}, #{stepVE28,jdbcType=DECIMAL},
+      #{stepCapB28,jdbcType=DECIMAL}, #{stepCapE28,jdbcType=DECIMAL}, #{stepCurB28,jdbcType=DECIMAL},
+      #{stepCurE28,jdbcType=DECIMAL}, #{stepEneB28,jdbcType=DECIMAL}, #{stepEneE28,jdbcType=DECIMAL}, #{stepTime28,jdbcType=DECIMAL},
+	  #{stepT29,jdbcType=DECIMAL},
+      #{stepVa29,jdbcType=DECIMAL}, #{stepVB29,jdbcType=DECIMAL}, #{stepVE29,jdbcType=DECIMAL},
+      #{stepCapB29,jdbcType=DECIMAL}, #{stepCapE29,jdbcType=DECIMAL}, #{stepCurB29,jdbcType=DECIMAL},
+      #{stepCurE29,jdbcType=DECIMAL}, #{stepEneB29,jdbcType=DECIMAL}, #{stepEneE29,jdbcType=DECIMAL}, #{stepTime29,jdbcType=DECIMAL},
+	    #{stepT30,jdbcType=DECIMAL},
+      #{stepVa30,jdbcType=DECIMAL}, #{stepVB30,jdbcType=DECIMAL}, #{stepVE30,jdbcType=DECIMAL},
+      #{stepCapB30,jdbcType=DECIMAL}, #{stepCapE30,jdbcType=DECIMAL}, #{stepCurB30,jdbcType=DECIMAL},
+      #{stepCurE30,jdbcType=DECIMAL}, #{stepEneB30,jdbcType=DECIMAL}, #{stepEneE30,jdbcType=DECIMAL}, #{stepTime30,jdbcType=DECIMAL},
+	  #{stepT31,jdbcType=DECIMAL},
+      #{stepVa31,jdbcType=DECIMAL}, #{stepVB31,jdbcType=DECIMAL}, #{stepVE31,jdbcType=DECIMAL},
+      #{stepCapB31,jdbcType=DECIMAL}, #{stepCapE31,jdbcType=DECIMAL}, #{stepCurB31,jdbcType=DECIMAL},
+      #{stepCurE31,jdbcType=DECIMAL}, #{stepEneB31,jdbcType=DECIMAL}, #{stepEneE31,jdbcType=DECIMAL}, #{stepTime31,jdbcType=DECIMAL},
+	  #{stepT32,jdbcType=DECIMAL},
+      #{stepVa32,jdbcType=DECIMAL}, #{stepVB32,jdbcType=DECIMAL}, #{stepVE32,jdbcType=DECIMAL},
+      #{stepCapB32,jdbcType=DECIMAL}, #{stepCapE32,jdbcType=DECIMAL}, #{stepCurB32,jdbcType=DECIMAL},
+      #{stepCurE32,jdbcType=DECIMAL}, #{stepEneB32,jdbcType=DECIMAL}, #{stepEneE32,jdbcType=DECIMAL}, #{stepTime32,jdbcType=DECIMAL}
+           )
+  </insert>
+  <insert id="insertBatch" parameterType="com.chr.project.square.task.entity.PointForResultReport">
+    insert into PointForResultReport (Id, CreateTime, "CreateUser",
+    LastModifyTime, LastModifyUser, "Status",
+    LotNo, CellType, WorkNo,
+    WorkShift, DeviceState, InStation,
+    OutStation, CellBarCode, WorkPeople,
+    DeviceNo, CellState, ProcessName,
+    ChannelNo, BoxCode, Unit,
+    ActId, LineId, FlowCode,
+    PltCode, BeginTime, EndTime,
+    TotalCapacity, BeginVoltage, EndVoltage,
+    ProtectCode, TrayCode, Temperature,
+    "Vacuum", FlowVersion, StepT1,
+    StepVa1, StepVB1, StepVE1,
+    StepCapB1, StepCapE1, StepCurB1,
+    StepCurE1, StepEneB1, StepEneE1,
+    StepT2, StepVa2, StepVB2,
+    StepVE2, StepCapB2, StepCapE2,
+    StepCurB2, StepCurE2, StepEneB2,
+    StepEneE2, StepT3, StepVa3,
+    StepVB3, StepVE3, StepCapB3,
+    StepCapE3, StepCurB3, StepCurE3,
+    StepEneB3, StepEneE3, StepT4,
+    StepVa4, StepVB4, StepVE4,
+    StepCapB4, StepCapE4, StepCurB4,
+    StepCurE4, StepEneB4, StepEneE4,
+    StepT5, StepVa5, StepVB5,
+    StepVE5, StepCapB5, StepCapE5,
+    StepCurB5, StepCurE5, StepEneB5,
+    StepEneE5, StepT6, StepVa6,
+    StepVB6, StepVE6, StepCapB6,
+    StepCapE6, StepCurB6, StepCurE6,
+    StepEneB6, StepEneE6, StepT7,
+    StepVa7, StepVB7, StepVE7,
+    StepCapB7, StepCapE7, StepCurB7,
+    StepCurE7, StepEneB7, StepEneE7,
+    StepT8, StepVa8, StepVB8,
+    StepVE8, StepCapB8, StepCapE8,
+    StepCurB8, StepCurE8, StepEneB8,
+    StepEneE8, StepT9, StepVa9,
+    StepVB9, StepVE9, StepCapB9,
+    StepCapE9, StepCurB9, StepCurE9,
+    StepEneB9, StepEneE9, StepT10,
+    StepVa10, StepVB10, StepVE10,
+    StepCapB10, StepCapE10, StepCurB10,
+    StepCurE10, StepEneB10, StepEneE10,
+    StepT11, StepVa11, StepVB11,
+    StepVE11, StepCapB11, StepCapE11,
+    StepCurB11, StepCurE11, StepEneB11,
+    StepEneE11, StepT12, StepVa12,
+    StepVB12, StepVE12, StepCapB12,
+    StepCapE12, StepCurB12, StepCurE12,
+    StepEneB12, StepEneE12, StepT13,
+    StepVa13, StepVB13, StepVE13,
+    StepCapB13, StepCapE13, StepCurB13,
+    StepCurE13, StepEneB13, StepEneE13,
+    StepT14, StepVa14, StepVB14,
+    StepVE14, StepCapB14, StepCapE14,
+    StepCurB14, StepCurE14, StepEneB14,
+    StepEneE14, StepT15, StepVa15,
+    StepVB15, StepVE15, StepCapB15,
+    StepCapE15, StepCurB15, StepCurE15,
+    StepEneB15, StepEneE15, StepT16,
+    StepVa16, StepVB16, StepVE16,
+    StepCapB16, StepCapE16, StepCurB16,
+    StepCurE16, StepEneB16, StepEneE16,
+    StepT17, StepVa17, StepVB17,
+    StepVE17, StepCapB17, StepCapE17,
+    StepCurB17, StepCurE17, StepEneB17,
+    StepEneE17, StepT18, StepVa18,
+    StepVB18, StepVE18, StepCapB18,
+    StepCapE18, StepCurB18, StepCurE18,
+    StepEneB18, StepEneE18, StepT19,
+    StepVa19, StepVB19, StepVE19,
+    StepCapB19, StepCapE19, StepCurB19,
+    StepCurE19, StepEneB19, StepEneE19,
+    StepT20, StepVa20, StepVB20,
+    StepVE20, StepCapB20, StepCapE20,
+    StepCurB20, StepCurE20, StepEneB20,
+    StepEneE20, StepT21, StepVa21,
+    StepVB21, StepVE21, StepCapB21,
+    StepCapE21, StepCurB21, StepCurE21,
+    StepEneB21, StepEneE21, StepT22,
+    StepVa22, StepVB22, StepVE22,
+    StepCapB22, StepCapE22, StepCurB22,
+    StepCurE22, StepEneB22, StepEneE22,
+    StepT23, StepVa23, StepVB23,
+    StepVE23, StepCapB23, StepCapE23,
+    StepCurB23, StepCurE23, StepEneB23,
+    StepEneE23, StepT24, StepVa24,
+    StepVB24, StepVE24, StepCapB24,
+    StepCapE24, StepCurB24, StepCurE24,
+    StepEneB24, StepEneE24, StepT25,
+    StepVa25, StepVB25, StepVE25,
+    StepCapB25, StepCapE25, StepCurB25,
+    StepCurE25, StepEneB25, StepEneE25,
+    StepTime1, StepTime2, StepTime3, StepTime4, StepTime5, StepTime6, StepTime7, StepTime8,
+    StepTime9, StepTime10, StepTime11, StepTime12, StepTime13, StepTime14, StepTime15, StepTime16,
+    StepTime17, StepTime18, StepTime19, StepTime20, StepTime21, StepTime22, StepTime23, StepTime24,
+    StepTime25,
+    StepT26, StepVa26, StepVB26, StepVE26, StepCapB26,
+    StepCapE26, StepCurB26, StepCurE26, StepEneB26, StepEneE26,StepTime26,
+    StepT27, StepVa27, StepVB27, StepVE27, StepCapB27,
+    StepCapE27, StepCurB27, StepCurE27, StepEneB27, StepEneE27,StepTime27,
+    StepT28, StepVa28, StepVB28, StepVE28, StepCapB28,
+    StepCapE28, StepCurB28, StepCurE28, StepEneB28, StepEneE28,StepTime28,
+    StepT29, StepVa29, StepVB29, StepVE29, StepCapB29,
+    StepCapE29, StepCurB29, StepCurE29, StepEneB29, StepEneE29,StepTime29,
+    StepT30, StepVa30, StepVB30, StepVE30, StepCapB30,
+    StepCapE30, StepCurB30, StepCurE30, StepEneB30, StepEneE30,StepTime30,
+    StepT31, StepVa31, StepVB31, StepVE31, StepCapB31,
+    StepCapE31, StepCurB31, StepCurE31, StepEneB31, StepEneE31,StepTime31,
+    StepT32, StepVa32, StepVB32, StepVE32, StepCapB32,
+    StepCapE32, StepCurB32, StepCurE32, StepEneB32, StepEneE32,StepTime32
+    )
+    values
+    <foreach collection="list" item="item" index="index" separator=",">
+      (#{item.id,jdbcType=CHAR}, #{item.createTime,jdbcType=TIMESTAMP}, #{item.createUser,jdbcType=VARCHAR},
+      #{item.lastModifyTime,jdbcType=TIMESTAMP}, #{item.lastModifyUser,jdbcType=VARCHAR}, #{item.status,jdbcType=INTEGER},
+      #{item.lotNo,jdbcType=VARCHAR}, #{item.cellType,jdbcType=VARCHAR}, #{item.workNo,jdbcType=VARCHAR},
+      #{item.workShift,jdbcType=VARCHAR}, #{item.deviceState,jdbcType=INTEGER}, #{item.inStation,jdbcType=TIMESTAMP},
+      #{item.outStation,jdbcType=TIMESTAMP}, #{item.cellBarCode,jdbcType=VARCHAR}, #{item.workPeople,jdbcType=VARCHAR},
+      #{item.deviceNo,jdbcType=VARCHAR}, #{item.cellState,jdbcType=INTEGER}, #{item.processName,jdbcType=VARCHAR},
+      #{item.channelNo,jdbcType=INTEGER}, #{item.boxCode,jdbcType=VARCHAR}, #{item.unit,jdbcType=VARCHAR},
+      #{item.actId,jdbcType=CHAR}, #{item.lineId,jdbcType=CHAR}, #{item.flowCode,jdbcType=VARCHAR},
+      #{item.pltCode,jdbcType=VARCHAR}, #{item.beginTime,jdbcType=TIMESTAMP}, #{item.endTime,jdbcType=TIMESTAMP},
+      #{item.totalCapacity,jdbcType=DECIMAL}, #{item.beginVoltage,jdbcType=DECIMAL}, #{item.endVoltage,jdbcType=DECIMAL},
+      #{item.protectCode,jdbcType=VARCHAR}, #{item.trayCode,jdbcType=VARCHAR}, #{item.temperature,jdbcType=DECIMAL},
+      #{item.vacuum,jdbcType=DECIMAL}, #{item.flowVersion,jdbcType=VARCHAR}, #{item.stepT1,jdbcType=DECIMAL},
+      #{item.stepVa1,jdbcType=DECIMAL}, #{item.stepVB1,jdbcType=DECIMAL}, #{item.stepVE1,jdbcType=DECIMAL},
+      #{item.stepCapB1,jdbcType=DECIMAL}, #{item.stepCapE1,jdbcType=DECIMAL}, #{item.stepCurB1,jdbcType=DECIMAL},
+      #{item.stepCurE1,jdbcType=DECIMAL}, #{item.stepEneB1,jdbcType=DECIMAL}, #{item.stepEneE1,jdbcType=DECIMAL},
+      #{item.stepT2,jdbcType=DECIMAL}, #{item.stepVa2,jdbcType=DECIMAL}, #{item.stepVB2,jdbcType=DECIMAL},
+      #{item.stepVE2,jdbcType=DECIMAL}, #{item.stepCapB2,jdbcType=DECIMAL}, #{item.stepCapE2,jdbcType=DECIMAL},
+      #{item.stepCurB2,jdbcType=DECIMAL}, #{item.stepCurE2,jdbcType=DECIMAL}, #{item.stepEneB2,jdbcType=DECIMAL},
+      #{item.stepEneE2,jdbcType=DECIMAL}, #{item.stepT3,jdbcType=DECIMAL}, #{item.stepVa3,jdbcType=DECIMAL},
+      #{item.stepVB3,jdbcType=DECIMAL}, #{item.stepVE3,jdbcType=DECIMAL}, #{item.stepCapB3,jdbcType=DECIMAL},
+      #{item.stepCapE3,jdbcType=DECIMAL}, #{item.stepCurB3,jdbcType=DECIMAL}, #{item.stepCurE3,jdbcType=DECIMAL},
+      #{item.stepEneB3,jdbcType=DECIMAL}, #{item.stepEneE3,jdbcType=DECIMAL}, #{item.stepT4,jdbcType=DECIMAL},
+      #{item.stepVa4,jdbcType=DECIMAL}, #{item.stepVB4,jdbcType=DECIMAL}, #{item.stepVE4,jdbcType=DECIMAL},
+      #{item.stepCapB4,jdbcType=DECIMAL}, #{item.stepCapE4,jdbcType=DECIMAL}, #{item.stepCurB4,jdbcType=DECIMAL},
+      #{item.stepCurE4,jdbcType=DECIMAL}, #{item.stepEneB4,jdbcType=DECIMAL}, #{item.stepEneE4,jdbcType=DECIMAL},
+      #{item.stepT5,jdbcType=DECIMAL}, #{item.stepVa5,jdbcType=DECIMAL}, #{item.stepVB5,jdbcType=DECIMAL},
+      #{item.stepVE5,jdbcType=DECIMAL}, #{item.stepCapB5,jdbcType=DECIMAL}, #{item.stepCapE5,jdbcType=DECIMAL},
+      #{item.stepCurB5,jdbcType=DECIMAL}, #{item.stepCurE5,jdbcType=DECIMAL}, #{item.stepEneB5,jdbcType=DECIMAL},
+      #{item.stepEneE5,jdbcType=DECIMAL}, #{item.stepT6,jdbcType=DECIMAL}, #{item.stepVa6,jdbcType=DECIMAL},
+      #{item.stepVB6,jdbcType=DECIMAL}, #{item.stepVE6,jdbcType=DECIMAL}, #{item.stepCapB6,jdbcType=DECIMAL},
+      #{item.stepCapE6,jdbcType=DECIMAL}, #{item.stepCurB6,jdbcType=DECIMAL}, #{item.stepCurE6,jdbcType=DECIMAL},
+      #{item.stepEneB6,jdbcType=DECIMAL}, #{item.stepEneE6,jdbcType=DECIMAL}, #{item.stepT7,jdbcType=DECIMAL},
+      #{item.stepVa7,jdbcType=DECIMAL}, #{item.stepVB7,jdbcType=DECIMAL}, #{item.stepVE7,jdbcType=DECIMAL},
+      #{item.stepCapB7,jdbcType=DECIMAL}, #{item.stepCapE7,jdbcType=DECIMAL}, #{item.stepCurB7,jdbcType=DECIMAL},
+      #{item.stepCurE7,jdbcType=DECIMAL}, #{item.stepEneB7,jdbcType=DECIMAL}, #{item.stepEneE7,jdbcType=DECIMAL},
+      #{item.stepT8,jdbcType=DECIMAL}, #{item.stepVa8,jdbcType=DECIMAL}, #{item.stepVB8,jdbcType=DECIMAL},
+      #{item.stepVE8,jdbcType=DECIMAL}, #{item.stepCapB8,jdbcType=DECIMAL}, #{item.stepCapE8,jdbcType=DECIMAL},
+      #{item.stepCurB8,jdbcType=DECIMAL}, #{item.stepCurE8,jdbcType=DECIMAL}, #{item.stepEneB8,jdbcType=DECIMAL},
+      #{item.stepEneE8,jdbcType=DECIMAL}, #{item.stepT9,jdbcType=DECIMAL}, #{item.stepVa9,jdbcType=DECIMAL},
+      #{item.stepVB9,jdbcType=DECIMAL}, #{item.stepVE9,jdbcType=DECIMAL}, #{item.stepCapB9,jdbcType=DECIMAL},
+      #{item.stepCapE9,jdbcType=DECIMAL}, #{item.stepCurB9,jdbcType=DECIMAL}, #{item.stepCurE9,jdbcType=DECIMAL},
+      #{item.stepEneB9,jdbcType=DECIMAL}, #{item.stepEneE9,jdbcType=DECIMAL}, #{item.stepT10,jdbcType=DECIMAL},
+      #{item.stepVa10,jdbcType=DECIMAL}, #{item.stepVB10,jdbcType=DECIMAL}, #{item.stepVE10,jdbcType=DECIMAL},
+      #{item.stepCapB10,jdbcType=DECIMAL}, #{item.stepCapE10,jdbcType=DECIMAL}, #{item.stepCurB10,jdbcType=DECIMAL},
+      #{item.stepCurE10,jdbcType=DECIMAL}, #{item.stepEneB10,jdbcType=DECIMAL}, #{item.stepEneE10,jdbcType=DECIMAL},
+      #{item.stepT11,jdbcType=DECIMAL}, #{item.stepVa11,jdbcType=DECIMAL}, #{item.stepVB11,jdbcType=DECIMAL},
+      #{item.stepVE11,jdbcType=DECIMAL}, #{item.stepCapB11,jdbcType=DECIMAL}, #{item.stepCapE11,jdbcType=DECIMAL},
+      #{item.stepCurB11,jdbcType=DECIMAL}, #{item.stepCurE11,jdbcType=DECIMAL}, #{item.stepEneB11,jdbcType=DECIMAL},
+      #{item.stepEneE11,jdbcType=DECIMAL}, #{item.stepT12,jdbcType=DECIMAL}, #{item.stepVa12,jdbcType=DECIMAL},
+      #{item.stepVB12,jdbcType=DECIMAL}, #{item.stepVE12,jdbcType=DECIMAL}, #{item.stepCapB12,jdbcType=DECIMAL},
+      #{item.stepCapE12,jdbcType=DECIMAL}, #{item.stepCurB12,jdbcType=DECIMAL}, #{item.stepCurE12,jdbcType=DECIMAL},
+      #{item.stepEneB12,jdbcType=DECIMAL}, #{item.stepEneE12,jdbcType=DECIMAL}, #{item.stepT13,jdbcType=DECIMAL},
+      #{item.stepVa13,jdbcType=DECIMAL}, #{item.stepVB13,jdbcType=DECIMAL}, #{item.stepVE13,jdbcType=DECIMAL},
+      #{item.stepCapB13,jdbcType=DECIMAL}, #{item.stepCapE13,jdbcType=DECIMAL}, #{item.stepCurB13,jdbcType=DECIMAL},
+      #{item.stepCurE13,jdbcType=DECIMAL}, #{item.stepEneB13,jdbcType=DECIMAL}, #{item.stepEneE13,jdbcType=DECIMAL},
+      #{item.stepT14,jdbcType=DECIMAL}, #{item.stepVa14,jdbcType=DECIMAL}, #{item.stepVB14,jdbcType=DECIMAL},
+      #{item.stepVE14,jdbcType=DECIMAL}, #{item.stepCapB14,jdbcType=DECIMAL}, #{item.stepCapE14,jdbcType=DECIMAL},
+      #{item.stepCurB14,jdbcType=DECIMAL}, #{item.stepCurE14,jdbcType=DECIMAL}, #{item.stepEneB14,jdbcType=DECIMAL},
+      #{item.stepEneE14,jdbcType=DECIMAL}, #{item.stepT15,jdbcType=DECIMAL}, #{item.stepVa15,jdbcType=DECIMAL},
+      #{item.stepVB15,jdbcType=DECIMAL}, #{item.stepVE15,jdbcType=DECIMAL}, #{item.stepCapB15,jdbcType=DECIMAL},
+      #{item.stepCapE15,jdbcType=DECIMAL}, #{item.stepCurB15,jdbcType=DECIMAL}, #{item.stepCurE15,jdbcType=DECIMAL},
+      #{item.stepEneB15,jdbcType=DECIMAL}, #{item.stepEneE15,jdbcType=DECIMAL}, #{item.stepT16,jdbcType=DECIMAL},
+      #{item.stepVa16,jdbcType=DECIMAL}, #{item.stepVB16,jdbcType=DECIMAL}, #{item.stepVE16,jdbcType=DECIMAL},
+      #{item.stepCapB16,jdbcType=DECIMAL}, #{item.stepCapE16,jdbcType=DECIMAL}, #{item.stepCurB16,jdbcType=DECIMAL},
+      #{item.stepCurE16,jdbcType=DECIMAL}, #{item.stepEneB16,jdbcType=DECIMAL}, #{item.stepEneE16,jdbcType=DECIMAL},
+      #{item.stepT17,jdbcType=DECIMAL}, #{item.stepVa17,jdbcType=DECIMAL}, #{item.stepVB17,jdbcType=DECIMAL},
+      #{item.stepVE17,jdbcType=DECIMAL}, #{item.stepCapB17,jdbcType=DECIMAL}, #{item.stepCapE17,jdbcType=DECIMAL},
+      #{item.stepCurB17,jdbcType=DECIMAL}, #{item.stepCurE17,jdbcType=DECIMAL}, #{item.stepEneB17,jdbcType=DECIMAL},
+      #{item.stepEneE17,jdbcType=DECIMAL}, #{item.stepT18,jdbcType=DECIMAL}, #{item.stepVa18,jdbcType=DECIMAL},
+      #{item.stepVB18,jdbcType=DECIMAL}, #{item.stepVE18,jdbcType=DECIMAL}, #{item.stepCapB18,jdbcType=DECIMAL},
+      #{item.stepCapE18,jdbcType=DECIMAL}, #{item.stepCurB18,jdbcType=DECIMAL}, #{item.stepCurE18,jdbcType=DECIMAL},
+      #{item.stepEneB18,jdbcType=DECIMAL}, #{item.stepEneE18,jdbcType=DECIMAL}, #{item.stepT19,jdbcType=DECIMAL},
+      #{item.stepVa19,jdbcType=DECIMAL}, #{item.stepVB19,jdbcType=DECIMAL}, #{item.stepVE19,jdbcType=DECIMAL},
+      #{item.stepCapB19,jdbcType=DECIMAL}, #{item.stepCapE19,jdbcType=DECIMAL}, #{item.stepCurB19,jdbcType=DECIMAL},
+      #{item.stepCurE19,jdbcType=DECIMAL}, #{item.stepEneB19,jdbcType=DECIMAL}, #{item.stepEneE19,jdbcType=DECIMAL},
+      #{item.stepT20,jdbcType=DECIMAL}, #{item.stepVa20,jdbcType=DECIMAL}, #{item.stepVB20,jdbcType=DECIMAL},
+      #{item.stepVE20,jdbcType=DECIMAL}, #{item.stepCapB20,jdbcType=DECIMAL}, #{item.stepCapE20,jdbcType=DECIMAL},
+      #{item.stepCurB20,jdbcType=DECIMAL}, #{item.stepCurE20,jdbcType=DECIMAL}, #{item.stepEneB20,jdbcType=DECIMAL},
+      #{item.stepEneE20,jdbcType=DECIMAL}, #{item.stepT21,jdbcType=DECIMAL}, #{item.stepVa21,jdbcType=DECIMAL},
+      #{item.stepVB21,jdbcType=DECIMAL}, #{item.stepVE21,jdbcType=DECIMAL}, #{item.stepCapB21,jdbcType=DECIMAL},
+      #{item.stepCapE21,jdbcType=DECIMAL}, #{item.stepCurB21,jdbcType=DECIMAL}, #{item.stepCurE21,jdbcType=DECIMAL},
+      #{item.stepEneB21,jdbcType=DECIMAL}, #{item.stepEneE21,jdbcType=DECIMAL}, #{item.stepT22,jdbcType=DECIMAL},
+      #{item.stepVa22,jdbcType=DECIMAL}, #{item.stepVB22,jdbcType=DECIMAL}, #{item.stepVE22,jdbcType=DECIMAL},
+      #{item.stepCapB22,jdbcType=DECIMAL}, #{item.stepCapE22,jdbcType=DECIMAL}, #{item.stepCurB22,jdbcType=DECIMAL},
+      #{item.stepCurE22,jdbcType=DECIMAL}, #{item.stepEneB22,jdbcType=DECIMAL}, #{item.stepEneE22,jdbcType=DECIMAL},
+      #{item.stepT23,jdbcType=DECIMAL}, #{item.stepVa23,jdbcType=DECIMAL}, #{item.stepVB23,jdbcType=DECIMAL},
+      #{item.stepVE23,jdbcType=DECIMAL}, #{item.stepCapB23,jdbcType=DECIMAL}, #{item.stepCapE23,jdbcType=DECIMAL},
+      #{item.stepCurB23,jdbcType=DECIMAL}, #{item.stepCurE23,jdbcType=DECIMAL}, #{item.stepEneB23,jdbcType=DECIMAL},
+      #{item.stepEneE23,jdbcType=DECIMAL}, #{item.stepT24,jdbcType=DECIMAL}, #{item.stepVa24,jdbcType=DECIMAL},
+      #{item.stepVB24,jdbcType=DECIMAL}, #{item.stepVE24,jdbcType=DECIMAL}, #{item.stepCapB24,jdbcType=DECIMAL},
+      #{item.stepCapE24,jdbcType=DECIMAL}, #{item.stepCurB24,jdbcType=DECIMAL}, #{item.stepCurE24,jdbcType=DECIMAL},
+      #{item.stepEneB24,jdbcType=DECIMAL}, #{item.stepEneE24,jdbcType=DECIMAL}, #{item.stepT25,jdbcType=DECIMAL},
+      #{item.stepVa25,jdbcType=DECIMAL}, #{item.stepVB25,jdbcType=DECIMAL}, #{item.stepVE25,jdbcType=DECIMAL},
+      #{item.stepCapB25,jdbcType=DECIMAL}, #{item.stepCapE25,jdbcType=DECIMAL}, #{item.stepCurB25,jdbcType=DECIMAL},
+      #{item.stepCurE25,jdbcType=DECIMAL}, #{item.stepEneB25,jdbcType=DECIMAL}, #{item.stepEneE25,jdbcType=DECIMAL},
+      #{item.stepTime1,jdbcType=DECIMAL},#{item.stepTime2,jdbcType=DECIMAL},#{item.stepTime3,jdbcType=DECIMAL},#{item.stepTime4,jdbcType=DECIMAL},
+      #{item.stepTime5,jdbcType=DECIMAL},#{item.stepTime6,jdbcType=DECIMAL},#{item.stepTime7,jdbcType=DECIMAL},#{item.stepTime8,jdbcType=DECIMAL},
+      #{item.stepTime9,jdbcType=DECIMAL},#{item.stepTime10,jdbcType=DECIMAL},#{item.stepTime11,jdbcType=DECIMAL},#{item.stepTime12,jdbcType=DECIMAL},
+      #{item.stepTime13,jdbcType=DECIMAL},#{item.stepTime14,jdbcType=DECIMAL},#{item.stepTime15,jdbcType=DECIMAL},#{item.stepTime16,jdbcType=DECIMAL},
+      #{item.stepTime17,jdbcType=DECIMAL},#{item.stepTime18,jdbcType=DECIMAL},#{item.stepTime19,jdbcType=DECIMAL},#{item.stepTime20,jdbcType=DECIMAL},
+      #{item.stepTime21,jdbcType=DECIMAL},#{item.stepTime22,jdbcType=DECIMAL},#{item.stepTime23,jdbcType=DECIMAL},#{item.stepTime24,jdbcType=DECIMAL},
+      #{item.stepTime25,jdbcType=DECIMAL},
+      #{item.stepT26,jdbcType=DECIMAL},
+      #{item.stepVa26,jdbcType=DECIMAL}, #{item.stepVB26,jdbcType=DECIMAL}, #{item.stepVE26,jdbcType=DECIMAL},
+      #{item.stepCapB26,jdbcType=DECIMAL}, #{item.stepCapE26,jdbcType=DECIMAL}, #{item.stepCurB26,jdbcType=DECIMAL},
+      #{item.stepCurE26,jdbcType=DECIMAL}, #{item.stepEneB26,jdbcType=DECIMAL}, #{item.stepEneE26,jdbcType=DECIMAL}, #{item.stepTime26,jdbcType=DECIMAL},
+      #{item.stepT27,jdbcType=DECIMAL},
+      #{item.stepVa27,jdbcType=DECIMAL}, #{item.stepVB27,jdbcType=DECIMAL}, #{item.stepVE27,jdbcType=DECIMAL},
+      #{item.stepCapB27,jdbcType=DECIMAL}, #{item.stepCapE27,jdbcType=DECIMAL}, #{item.stepCurB27,jdbcType=DECIMAL},
+      #{item.stepCurE27,jdbcType=DECIMAL}, #{item.stepEneB27,jdbcType=DECIMAL}, #{item.stepEneE27,jdbcType=DECIMAL}, #{item.stepTime27,jdbcType=DECIMAL},
+      #{item.stepT28,jdbcType=DECIMAL},
+      #{item.stepVa28,jdbcType=DECIMAL}, #{item.stepVB28,jdbcType=DECIMAL}, #{item.stepVE28,jdbcType=DECIMAL},
+      #{item.stepCapB28,jdbcType=DECIMAL}, #{item.stepCapE28,jdbcType=DECIMAL}, #{item.stepCurB28,jdbcType=DECIMAL},
+      #{item.stepCurE28,jdbcType=DECIMAL}, #{item.stepEneB28,jdbcType=DECIMAL}, #{item.stepEneE28,jdbcType=DECIMAL}, #{item.stepTime28,jdbcType=DECIMAL},
+      #{item.stepT29,jdbcType=DECIMAL},
+      #{item.stepVa29,jdbcType=DECIMAL}, #{item.stepVB29,jdbcType=DECIMAL}, #{item.stepVE29,jdbcType=DECIMAL},
+      #{item.stepCapB29,jdbcType=DECIMAL}, #{item.stepCapE29,jdbcType=DECIMAL}, #{item.stepCurB29,jdbcType=DECIMAL},
+      #{item.stepCurE29,jdbcType=DECIMAL}, #{item.stepEneB29,jdbcType=DECIMAL}, #{item.stepEneE29,jdbcType=DECIMAL}, #{item.stepTime29,jdbcType=DECIMAL},
+      #{item.stepT30,jdbcType=DECIMAL},
+      #{item.stepVa30,jdbcType=DECIMAL}, #{item.stepVB30,jdbcType=DECIMAL}, #{item.stepVE30,jdbcType=DECIMAL},
+      #{item.stepCapB30,jdbcType=DECIMAL}, #{item.stepCapE30,jdbcType=DECIMAL}, #{item.stepCurB30,jdbcType=DECIMAL},
+      #{item.stepCurE30,jdbcType=DECIMAL}, #{item.stepEneB30,jdbcType=DECIMAL}, #{item.stepEneE30,jdbcType=DECIMAL}, #{item.stepTime30,jdbcType=DECIMAL},
+      #{item.stepT31,jdbcType=DECIMAL},
+      #{item.stepVa31,jdbcType=DECIMAL}, #{item.stepVB31,jdbcType=DECIMAL}, #{item.stepVE31,jdbcType=DECIMAL},
+      #{item.stepCapB31,jdbcType=DECIMAL}, #{item.stepCapE31,jdbcType=DECIMAL}, #{item.stepCurB31,jdbcType=DECIMAL},
+      #{item.stepCurE31,jdbcType=DECIMAL}, #{item.stepEneB31,jdbcType=DECIMAL}, #{item.stepEneE31,jdbcType=DECIMAL}, #{item.stepTime31,jdbcType=DECIMAL},
+      #{item.stepT32,jdbcType=DECIMAL},
+      #{item.stepVa32,jdbcType=DECIMAL}, #{item.stepVB32,jdbcType=DECIMAL}, #{item.stepVE32,jdbcType=DECIMAL},
+      #{item.stepCapB32,jdbcType=DECIMAL}, #{item.stepCapE32,jdbcType=DECIMAL}, #{item.stepCurB32,jdbcType=DECIMAL},
+      #{item.stepCurE32,jdbcType=DECIMAL}, #{item.stepEneB32,jdbcType=DECIMAL}, #{item.stepEneE32,jdbcType=DECIMAL}, #{item.stepTime32,jdbcType=DECIMAL}
+      )
+    </foreach>
+  </insert>
+  <insert id="insertSelective" parameterType="com.chr.project.square.task.entity.PointForResultReport">
+    insert into PointForResultReport
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        Id,
+      </if>
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        "CreateUser",
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        "Status",
+      </if>
+      <if test="lotNo != null">
+        LotNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="workNo != null">
+        WorkNo,
+      </if>
+      <if test="workShift != null">
+        WorkShift,
+      </if>
+      <if test="deviceState != null">
+        DeviceState,
+      </if>
+      <if test="inStation != null">
+        InStation,
+      </if>
+      <if test="outStation != null">
+        OutStation,
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode,
+      </if>
+      <if test="workPeople != null">
+        WorkPeople,
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo,
+      </if>
+      <if test="cellState != null">
+        CellState,
+      </if>
+      <if test="processName != null">
+        ProcessName,
+      </if>
+      <if test="channelNo != null">
+        ChannelNo,
+      </if>
+      <if test="boxCode != null">
+        BoxCode,
+      </if>
+      <if test="unit != null">
+        Unit,
+      </if>
+      <if test="actId != null">
+        ActId,
+      </if>
+      <if test="lineId != null">
+        LineId,
+      </if>
+      <if test="flowCode != null">
+        FlowCode,
+      </if>
+      <if test="pltCode != null">
+        PltCode,
+      </if>
+      <if test="beginTime != null">
+        BeginTime,
+      </if>
+      <if test="endTime != null">
+        EndTime,
+      </if>
+      <if test="totalCapacity != null">
+        TotalCapacity,
+      </if>
+      <if test="beginVoltage != null">
+        BeginVoltage,
+      </if>
+      <if test="endVoltage != null">
+        EndVoltage,
+      </if>
+      <if test="protectCode != null">
+        ProtectCode,
+      </if>
+      <if test="trayCode != null">
+        TrayCode,
+      </if>
+      <if test="temperature != null">
+        Temperature,
+      </if>
+      <if test="vacuum != null">
+        "Vacuum",
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion,
+      </if>
+      <if test="stepT1 != null">
+        StepT1,
+      </if>
+      <if test="stepVa1 != null">
+        StepVa1,
+      </if>
+      <if test="stepVB1 != null">
+        StepVB1,
+      </if>
+      <if test="stepVE1 != null">
+        StepVE1,
+      </if>
+      <if test="stepCapB1 != null">
+        StepCapB1,
+      </if>
+      <if test="stepCapE1 != null">
+        StepCapE1,
+      </if>
+      <if test="stepCurB1 != null">
+        StepCurB1,
+      </if>
+      <if test="stepCurE1 != null">
+        StepCurE1,
+      </if>
+      <if test="stepEneB1 != null">
+        StepEneB1,
+      </if>
+      <if test="stepEneE1 != null">
+        StepEneE1,
+      </if>
+      <if test="stepT2 != null">
+        StepT2,
+      </if>
+      <if test="stepVa2 != null">
+        StepVa2,
+      </if>
+      <if test="stepVB2 != null">
+        StepVB2,
+      </if>
+      <if test="stepVE2 != null">
+        StepVE2,
+      </if>
+      <if test="stepCapB2 != null">
+        StepCapB2,
+      </if>
+      <if test="stepCapE2 != null">
+        StepCapE2,
+      </if>
+      <if test="stepCurB2 != null">
+        StepCurB2,
+      </if>
+      <if test="stepCurE2 != null">
+        StepCurE2,
+      </if>
+      <if test="stepEneB2 != null">
+        StepEneB2,
+      </if>
+      <if test="stepEneE2 != null">
+        StepEneE2,
+      </if>
+      <if test="stepT3 != null">
+        StepT3,
+      </if>
+      <if test="stepVa3 != null">
+        StepVa3,
+      </if>
+      <if test="stepVB3 != null">
+        StepVB3,
+      </if>
+      <if test="stepVE3 != null">
+        StepVE3,
+      </if>
+      <if test="stepCapB3 != null">
+        StepCapB3,
+      </if>
+      <if test="stepCapE3 != null">
+        StepCapE3,
+      </if>
+      <if test="stepCurB3 != null">
+        StepCurB3,
+      </if>
+      <if test="stepCurE3 != null">
+        StepCurE3,
+      </if>
+      <if test="stepEneB3 != null">
+        StepEneB3,
+      </if>
+      <if test="stepEneE3 != null">
+        StepEneE3,
+      </if>
+      <if test="stepT4 != null">
+        StepT4,
+      </if>
+      <if test="stepVa4 != null">
+        StepVa4,
+      </if>
+      <if test="stepVB4 != null">
+        StepVB4,
+      </if>
+      <if test="stepVE4 != null">
+        StepVE4,
+      </if>
+      <if test="stepCapB4 != null">
+        StepCapB4,
+      </if>
+      <if test="stepCapE4 != null">
+        StepCapE4,
+      </if>
+      <if test="stepCurB4 != null">
+        StepCurB4,
+      </if>
+      <if test="stepCurE4 != null">
+        StepCurE4,
+      </if>
+      <if test="stepEneB4 != null">
+        StepEneB4,
+      </if>
+      <if test="stepEneE4 != null">
+        StepEneE4,
+      </if>
+      <if test="stepT5 != null">
+        StepT5,
+      </if>
+      <if test="stepVa5 != null">
+        StepVa5,
+      </if>
+      <if test="stepVB5 != null">
+        StepVB5,
+      </if>
+      <if test="stepVE5 != null">
+        StepVE5,
+      </if>
+      <if test="stepCapB5 != null">
+        StepCapB5,
+      </if>
+      <if test="stepCapE5 != null">
+        StepCapE5,
+      </if>
+      <if test="stepCurB5 != null">
+        StepCurB5,
+      </if>
+      <if test="stepCurE5 != null">
+        StepCurE5,
+      </if>
+      <if test="stepEneB5 != null">
+        StepEneB5,
+      </if>
+      <if test="stepEneE5 != null">
+        StepEneE5,
+      </if>
+      <if test="stepT6 != null">
+        StepT6,
+      </if>
+      <if test="stepVa6 != null">
+        StepVa6,
+      </if>
+      <if test="stepVB6 != null">
+        StepVB6,
+      </if>
+      <if test="stepVE6 != null">
+        StepVE6,
+      </if>
+      <if test="stepCapB6 != null">
+        StepCapB6,
+      </if>
+      <if test="stepCapE6 != null">
+        StepCapE6,
+      </if>
+      <if test="stepCurB6 != null">
+        StepCurB6,
+      </if>
+      <if test="stepCurE6 != null">
+        StepCurE6,
+      </if>
+      <if test="stepEneB6 != null">
+        StepEneB6,
+      </if>
+      <if test="stepEneE6 != null">
+        StepEneE6,
+      </if>
+      <if test="stepT7 != null">
+        StepT7,
+      </if>
+      <if test="stepVa7 != null">
+        StepVa7,
+      </if>
+      <if test="stepVB7 != null">
+        StepVB7,
+      </if>
+      <if test="stepVE7 != null">
+        StepVE7,
+      </if>
+      <if test="stepCapB7 != null">
+        StepCapB7,
+      </if>
+      <if test="stepCapE7 != null">
+        StepCapE7,
+      </if>
+      <if test="stepCurB7 != null">
+        StepCurB7,
+      </if>
+      <if test="stepCurE7 != null">
+        StepCurE7,
+      </if>
+      <if test="stepEneB7 != null">
+        StepEneB7,
+      </if>
+      <if test="stepEneE7 != null">
+        StepEneE7,
+      </if>
+      <if test="stepT8 != null">
+        StepT8,
+      </if>
+      <if test="stepVa8 != null">
+        StepVa8,
+      </if>
+      <if test="stepVB8 != null">
+        StepVB8,
+      </if>
+      <if test="stepVE8 != null">
+        StepVE8,
+      </if>
+      <if test="stepCapB8 != null">
+        StepCapB8,
+      </if>
+      <if test="stepCapE8 != null">
+        StepCapE8,
+      </if>
+      <if test="stepCurB8 != null">
+        StepCurB8,
+      </if>
+      <if test="stepCurE8 != null">
+        StepCurE8,
+      </if>
+      <if test="stepEneB8 != null">
+        StepEneB8,
+      </if>
+      <if test="stepEneE8 != null">
+        StepEneE8,
+      </if>
+      <if test="stepT9 != null">
+        StepT9,
+      </if>
+      <if test="stepVa9 != null">
+        StepVa9,
+      </if>
+      <if test="stepVB9 != null">
+        StepVB9,
+      </if>
+      <if test="stepVE9 != null">
+        StepVE9,
+      </if>
+      <if test="stepCapB9 != null">
+        StepCapB9,
+      </if>
+      <if test="stepCapE9 != null">
+        StepCapE9,
+      </if>
+      <if test="stepCurB9 != null">
+        StepCurB9,
+      </if>
+      <if test="stepCurE9 != null">
+        StepCurE9,
+      </if>
+      <if test="stepEneB9 != null">
+        StepEneB9,
+      </if>
+      <if test="stepEneE9 != null">
+        StepEneE9,
+      </if>
+      <if test="stepT10 != null">
+        StepT10,
+      </if>
+      <if test="stepVa10 != null">
+        StepVa10,
+      </if>
+      <if test="stepVB10 != null">
+        StepVB10,
+      </if>
+      <if test="stepVE10 != null">
+        StepVE10,
+      </if>
+      <if test="stepCapB10 != null">
+        StepCapB10,
+      </if>
+      <if test="stepCapE10 != null">
+        StepCapE10,
+      </if>
+      <if test="stepCurB10 != null">
+        StepCurB10,
+      </if>
+      <if test="stepCurE10 != null">
+        StepCurE10,
+      </if>
+      <if test="stepEneB10 != null">
+        StepEneB10,
+      </if>
+      <if test="stepEneE10 != null">
+        StepEneE10,
+      </if>
+      <if test="stepT11 != null">
+        StepT11,
+      </if>
+      <if test="stepVa11 != null">
+        StepVa11,
+      </if>
+      <if test="stepVB11 != null">
+        StepVB11,
+      </if>
+      <if test="stepVE11 != null">
+        StepVE11,
+      </if>
+      <if test="stepCapB11 != null">
+        StepCapB11,
+      </if>
+      <if test="stepCapE11 != null">
+        StepCapE11,
+      </if>
+      <if test="stepCurB11 != null">
+        StepCurB11,
+      </if>
+      <if test="stepCurE11 != null">
+        StepCurE11,
+      </if>
+      <if test="stepEneB11 != null">
+        StepEneB11,
+      </if>
+      <if test="stepEneE11 != null">
+        StepEneE11,
+      </if>
+      <if test="stepT12 != null">
+        StepT12,
+      </if>
+      <if test="stepVa12 != null">
+        StepVa12,
+      </if>
+      <if test="stepVB12 != null">
+        StepVB12,
+      </if>
+      <if test="stepVE12 != null">
+        StepVE12,
+      </if>
+      <if test="stepCapB12 != null">
+        StepCapB12,
+      </if>
+      <if test="stepCapE12 != null">
+        StepCapE12,
+      </if>
+      <if test="stepCurB12 != null">
+        StepCurB12,
+      </if>
+      <if test="stepCurE12 != null">
+        StepCurE12,
+      </if>
+      <if test="stepEneB12 != null">
+        StepEneB12,
+      </if>
+      <if test="stepEneE12 != null">
+        StepEneE12,
+      </if>
+      <if test="stepT13 != null">
+        StepT13,
+      </if>
+      <if test="stepVa13 != null">
+        StepVa13,
+      </if>
+      <if test="stepVB13 != null">
+        StepVB13,
+      </if>
+      <if test="stepVE13 != null">
+        StepVE13,
+      </if>
+      <if test="stepCapB13 != null">
+        StepCapB13,
+      </if>
+      <if test="stepCapE13 != null">
+        StepCapE13,
+      </if>
+      <if test="stepCurB13 != null">
+        StepCurB13,
+      </if>
+      <if test="stepCurE13 != null">
+        StepCurE13,
+      </if>
+      <if test="stepEneB13 != null">
+        StepEneB13,
+      </if>
+      <if test="stepEneE13 != null">
+        StepEneE13,
+      </if>
+      <if test="stepT14 != null">
+        StepT14,
+      </if>
+      <if test="stepVa14 != null">
+        StepVa14,
+      </if>
+      <if test="stepVB14 != null">
+        StepVB14,
+      </if>
+      <if test="stepVE14 != null">
+        StepVE14,
+      </if>
+      <if test="stepCapB14 != null">
+        StepCapB14,
+      </if>
+      <if test="stepCapE14 != null">
+        StepCapE14,
+      </if>
+      <if test="stepCurB14 != null">
+        StepCurB14,
+      </if>
+      <if test="stepCurE14 != null">
+        StepCurE14,
+      </if>
+      <if test="stepEneB14 != null">
+        StepEneB14,
+      </if>
+      <if test="stepEneE14 != null">
+        StepEneE14,
+      </if>
+      <if test="stepT15 != null">
+        StepT15,
+      </if>
+      <if test="stepVa15 != null">
+        StepVa15,
+      </if>
+      <if test="stepVB15 != null">
+        StepVB15,
+      </if>
+      <if test="stepVE15 != null">
+        StepVE15,
+      </if>
+      <if test="stepCapB15 != null">
+        StepCapB15,
+      </if>
+      <if test="stepCapE15 != null">
+        StepCapE15,
+      </if>
+      <if test="stepCurB15 != null">
+        StepCurB15,
+      </if>
+      <if test="stepCurE15 != null">
+        StepCurE15,
+      </if>
+      <if test="stepEneB15 != null">
+        StepEneB15,
+      </if>
+      <if test="stepEneE15 != null">
+        StepEneE15,
+      </if>
+      <if test="stepT16 != null">
+        StepT16,
+      </if>
+      <if test="stepVa16 != null">
+        StepVa16,
+      </if>
+      <if test="stepVB16 != null">
+        StepVB16,
+      </if>
+      <if test="stepVE16 != null">
+        StepVE16,
+      </if>
+      <if test="stepCapB16 != null">
+        StepCapB16,
+      </if>
+      <if test="stepCapE16 != null">
+        StepCapE16,
+      </if>
+      <if test="stepCurB16 != null">
+        StepCurB16,
+      </if>
+      <if test="stepCurE16 != null">
+        StepCurE16,
+      </if>
+      <if test="stepEneB16 != null">
+        StepEneB16,
+      </if>
+      <if test="stepEneE16 != null">
+        StepEneE16,
+      </if>
+      <if test="stepT17 != null">
+        StepT17,
+      </if>
+      <if test="stepVa17 != null">
+        StepVa17,
+      </if>
+      <if test="stepVB17 != null">
+        StepVB17,
+      </if>
+      <if test="stepVE17 != null">
+        StepVE17,
+      </if>
+      <if test="stepCapB17 != null">
+        StepCapB17,
+      </if>
+      <if test="stepCapE17 != null">
+        StepCapE17,
+      </if>
+      <if test="stepCurB17 != null">
+        StepCurB17,
+      </if>
+      <if test="stepCurE17 != null">
+        StepCurE17,
+      </if>
+      <if test="stepEneB17 != null">
+        StepEneB17,
+      </if>
+      <if test="stepEneE17 != null">
+        StepEneE17,
+      </if>
+      <if test="stepT18 != null">
+        StepT18,
+      </if>
+      <if test="stepVa18 != null">
+        StepVa18,
+      </if>
+      <if test="stepVB18 != null">
+        StepVB18,
+      </if>
+      <if test="stepVE18 != null">
+        StepVE18,
+      </if>
+      <if test="stepCapB18 != null">
+        StepCapB18,
+      </if>
+      <if test="stepCapE18 != null">
+        StepCapE18,
+      </if>
+      <if test="stepCurB18 != null">
+        StepCurB18,
+      </if>
+      <if test="stepCurE18 != null">
+        StepCurE18,
+      </if>
+      <if test="stepEneB18 != null">
+        StepEneB18,
+      </if>
+      <if test="stepEneE18 != null">
+        StepEneE18,
+      </if>
+      <if test="stepT19 != null">
+        StepT19,
+      </if>
+      <if test="stepVa19 != null">
+        StepVa19,
+      </if>
+      <if test="stepVB19 != null">
+        StepVB19,
+      </if>
+      <if test="stepVE19 != null">
+        StepVE19,
+      </if>
+      <if test="stepCapB19 != null">
+        StepCapB19,
+      </if>
+      <if test="stepCapE19 != null">
+        StepCapE19,
+      </if>
+      <if test="stepCurB19 != null">
+        StepCurB19,
+      </if>
+      <if test="stepCurE19 != null">
+        StepCurE19,
+      </if>
+      <if test="stepEneB19 != null">
+        StepEneB19,
+      </if>
+      <if test="stepEneE19 != null">
+        StepEneE19,
+      </if>
+      <if test="stepT20 != null">
+        StepT20,
+      </if>
+      <if test="stepVa20 != null">
+        StepVa20,
+      </if>
+      <if test="stepVB20 != null">
+        StepVB20,
+      </if>
+      <if test="stepVE20 != null">
+        StepVE20,
+      </if>
+      <if test="stepCapB20 != null">
+        StepCapB20,
+      </if>
+      <if test="stepCapE20 != null">
+        StepCapE20,
+      </if>
+      <if test="stepCurB20 != null">
+        StepCurB20,
+      </if>
+      <if test="stepCurE20 != null">
+        StepCurE20,
+      </if>
+      <if test="stepEneB20 != null">
+        StepEneB20,
+      </if>
+      <if test="stepEneE20 != null">
+        StepEneE20,
+      </if>
+      <if test="stepT21 != null">
+        StepT21,
+      </if>
+      <if test="stepVa21 != null">
+        StepVa21,
+      </if>
+      <if test="stepVB21 != null">
+        StepVB21,
+      </if>
+      <if test="stepVE21 != null">
+        StepVE21,
+      </if>
+      <if test="stepCapB21 != null">
+        StepCapB21,
+      </if>
+      <if test="stepCapE21 != null">
+        StepCapE21,
+      </if>
+      <if test="stepCurB21 != null">
+        StepCurB21,
+      </if>
+      <if test="stepCurE21 != null">
+        StepCurE21,
+      </if>
+      <if test="stepEneB21 != null">
+        StepEneB21,
+      </if>
+      <if test="stepEneE21 != null">
+        StepEneE21,
+      </if>
+      <if test="stepT22 != null">
+        StepT22,
+      </if>
+      <if test="stepVa22 != null">
+        StepVa22,
+      </if>
+      <if test="stepVB22 != null">
+        StepVB22,
+      </if>
+      <if test="stepVE22 != null">
+        StepVE22,
+      </if>
+      <if test="stepCapB22 != null">
+        StepCapB22,
+      </if>
+      <if test="stepCapE22 != null">
+        StepCapE22,
+      </if>
+      <if test="stepCurB22 != null">
+        StepCurB22,
+      </if>
+      <if test="stepCurE22 != null">
+        StepCurE22,
+      </if>
+      <if test="stepEneB22 != null">
+        StepEneB22,
+      </if>
+      <if test="stepEneE22 != null">
+        StepEneE22,
+      </if>
+      <if test="stepT23 != null">
+        StepT23,
+      </if>
+      <if test="stepVa23 != null">
+        StepVa23,
+      </if>
+      <if test="stepVB23 != null">
+        StepVB23,
+      </if>
+      <if test="stepVE23 != null">
+        StepVE23,
+      </if>
+      <if test="stepCapB23 != null">
+        StepCapB23,
+      </if>
+      <if test="stepCapE23 != null">
+        StepCapE23,
+      </if>
+      <if test="stepCurB23 != null">
+        StepCurB23,
+      </if>
+      <if test="stepCurE23 != null">
+        StepCurE23,
+      </if>
+      <if test="stepEneB23 != null">
+        StepEneB23,
+      </if>
+      <if test="stepEneE23 != null">
+        StepEneE23,
+      </if>
+      <if test="stepT24 != null">
+        StepT24,
+      </if>
+      <if test="stepVa24 != null">
+        StepVa24,
+      </if>
+      <if test="stepVB24 != null">
+        StepVB24,
+      </if>
+      <if test="stepVE24 != null">
+        StepVE24,
+      </if>
+      <if test="stepCapB24 != null">
+        StepCapB24,
+      </if>
+      <if test="stepCapE24 != null">
+        StepCapE24,
+      </if>
+      <if test="stepCurB24 != null">
+        StepCurB24,
+      </if>
+      <if test="stepCurE24 != null">
+        StepCurE24,
+      </if>
+      <if test="stepEneB24 != null">
+        StepEneB24,
+      </if>
+      <if test="stepEneE24 != null">
+        StepEneE24,
+      </if>
+      <if test="stepT25 != null">
+        StepT25,
+      </if>
+      <if test="stepVa25 != null">
+        StepVa25,
+      </if>
+      <if test="stepVB25 != null">
+        StepVB25,
+      </if>
+      <if test="stepVE25 != null">
+        StepVE25,
+      </if>
+      <if test="stepCapB25 != null">
+        StepCapB25,
+      </if>
+      <if test="stepCapE25 != null">
+        StepCapE25,
+      </if>
+      <if test="stepCurB25 != null">
+        StepCurB25,
+      </if>
+      <if test="stepCurE25 != null">
+        StepCurE25,
+      </if>
+      <if test="stepEneB25 != null">
+        StepEneB25,
+      </if>
+      <if test="stepEneE25 != null">
+        StepEneE25,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="boxCode != null">
+        #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="actId != null">
+        #{actId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="flowCode != null">
+        #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pltCode != null">
+        #{pltCode,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="totalCapacity != null">
+        #{totalCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="beginVoltage != null">
+        #{beginVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="endVoltage != null">
+        #{endVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="protectCode != null">
+        #{protectCode,jdbcType=VARCHAR},
+      </if>
+      <if test="trayCode != null">
+        #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="temperature != null">
+        #{temperature,jdbcType=DECIMAL},
+      </if>
+      <if test="vacuum != null">
+        #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="flowVersion != null">
+        #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="stepT1 != null">
+        #{stepT1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa1 != null">
+        #{stepVa1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB1 != null">
+        #{stepVB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE1 != null">
+        #{stepVE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB1 != null">
+        #{stepCapB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE1 != null">
+        #{stepCapE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB1 != null">
+        #{stepCurB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE1 != null">
+        #{stepCurE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB1 != null">
+        #{stepEneB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE1 != null">
+        #{stepEneE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT2 != null">
+        #{stepT2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa2 != null">
+        #{stepVa2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB2 != null">
+        #{stepVB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE2 != null">
+        #{stepVE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB2 != null">
+        #{stepCapB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE2 != null">
+        #{stepCapE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB2 != null">
+        #{stepCurB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE2 != null">
+        #{stepCurE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB2 != null">
+        #{stepEneB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE2 != null">
+        #{stepEneE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT3 != null">
+        #{stepT3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa3 != null">
+        #{stepVa3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB3 != null">
+        #{stepVB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE3 != null">
+        #{stepVE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB3 != null">
+        #{stepCapB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE3 != null">
+        #{stepCapE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB3 != null">
+        #{stepCurB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE3 != null">
+        #{stepCurE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB3 != null">
+        #{stepEneB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE3 != null">
+        #{stepEneE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT4 != null">
+        #{stepT4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa4 != null">
+        #{stepVa4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB4 != null">
+        #{stepVB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE4 != null">
+        #{stepVE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB4 != null">
+        #{stepCapB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE4 != null">
+        #{stepCapE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB4 != null">
+        #{stepCurB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE4 != null">
+        #{stepCurE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB4 != null">
+        #{stepEneB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE4 != null">
+        #{stepEneE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT5 != null">
+        #{stepT5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa5 != null">
+        #{stepVa5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB5 != null">
+        #{stepVB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE5 != null">
+        #{stepVE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB5 != null">
+        #{stepCapB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE5 != null">
+        #{stepCapE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB5 != null">
+        #{stepCurB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE5 != null">
+        #{stepCurE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB5 != null">
+        #{stepEneB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE5 != null">
+        #{stepEneE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT6 != null">
+        #{stepT6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa6 != null">
+        #{stepVa6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB6 != null">
+        #{stepVB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE6 != null">
+        #{stepVE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB6 != null">
+        #{stepCapB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE6 != null">
+        #{stepCapE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB6 != null">
+        #{stepCurB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE6 != null">
+        #{stepCurE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB6 != null">
+        #{stepEneB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE6 != null">
+        #{stepEneE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT7 != null">
+        #{stepT7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa7 != null">
+        #{stepVa7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB7 != null">
+        #{stepVB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE7 != null">
+        #{stepVE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB7 != null">
+        #{stepCapB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE7 != null">
+        #{stepCapE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB7 != null">
+        #{stepCurB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE7 != null">
+        #{stepCurE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB7 != null">
+        #{stepEneB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE7 != null">
+        #{stepEneE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT8 != null">
+        #{stepT8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa8 != null">
+        #{stepVa8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB8 != null">
+        #{stepVB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE8 != null">
+        #{stepVE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB8 != null">
+        #{stepCapB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE8 != null">
+        #{stepCapE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB8 != null">
+        #{stepCurB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE8 != null">
+        #{stepCurE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB8 != null">
+        #{stepEneB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE8 != null">
+        #{stepEneE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT9 != null">
+        #{stepT9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa9 != null">
+        #{stepVa9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB9 != null">
+        #{stepVB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE9 != null">
+        #{stepVE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB9 != null">
+        #{stepCapB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE9 != null">
+        #{stepCapE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB9 != null">
+        #{stepCurB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE9 != null">
+        #{stepCurE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB9 != null">
+        #{stepEneB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE9 != null">
+        #{stepEneE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT10 != null">
+        #{stepT10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa10 != null">
+        #{stepVa10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB10 != null">
+        #{stepVB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE10 != null">
+        #{stepVE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB10 != null">
+        #{stepCapB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE10 != null">
+        #{stepCapE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB10 != null">
+        #{stepCurB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE10 != null">
+        #{stepCurE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB10 != null">
+        #{stepEneB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE10 != null">
+        #{stepEneE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT11 != null">
+        #{stepT11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa11 != null">
+        #{stepVa11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB11 != null">
+        #{stepVB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE11 != null">
+        #{stepVE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB11 != null">
+        #{stepCapB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE11 != null">
+        #{stepCapE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB11 != null">
+        #{stepCurB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE11 != null">
+        #{stepCurE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB11 != null">
+        #{stepEneB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE11 != null">
+        #{stepEneE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT12 != null">
+        #{stepT12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa12 != null">
+        #{stepVa12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB12 != null">
+        #{stepVB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE12 != null">
+        #{stepVE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB12 != null">
+        #{stepCapB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE12 != null">
+        #{stepCapE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB12 != null">
+        #{stepCurB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE12 != null">
+        #{stepCurE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB12 != null">
+        #{stepEneB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE12 != null">
+        #{stepEneE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT13 != null">
+        #{stepT13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa13 != null">
+        #{stepVa13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB13 != null">
+        #{stepVB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE13 != null">
+        #{stepVE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB13 != null">
+        #{stepCapB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE13 != null">
+        #{stepCapE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB13 != null">
+        #{stepCurB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE13 != null">
+        #{stepCurE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB13 != null">
+        #{stepEneB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE13 != null">
+        #{stepEneE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT14 != null">
+        #{stepT14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa14 != null">
+        #{stepVa14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB14 != null">
+        #{stepVB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE14 != null">
+        #{stepVE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB14 != null">
+        #{stepCapB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE14 != null">
+        #{stepCapE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB14 != null">
+        #{stepCurB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE14 != null">
+        #{stepCurE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB14 != null">
+        #{stepEneB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE14 != null">
+        #{stepEneE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT15 != null">
+        #{stepT15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa15 != null">
+        #{stepVa15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB15 != null">
+        #{stepVB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE15 != null">
+        #{stepVE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB15 != null">
+        #{stepCapB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE15 != null">
+        #{stepCapE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB15 != null">
+        #{stepCurB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE15 != null">
+        #{stepCurE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB15 != null">
+        #{stepEneB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE15 != null">
+        #{stepEneE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT16 != null">
+        #{stepT16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa16 != null">
+        #{stepVa16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB16 != null">
+        #{stepVB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE16 != null">
+        #{stepVE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB16 != null">
+        #{stepCapB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE16 != null">
+        #{stepCapE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB16 != null">
+        #{stepCurB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE16 != null">
+        #{stepCurE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB16 != null">
+        #{stepEneB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE16 != null">
+        #{stepEneE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT17 != null">
+        #{stepT17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa17 != null">
+        #{stepVa17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB17 != null">
+        #{stepVB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE17 != null">
+        #{stepVE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB17 != null">
+        #{stepCapB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE17 != null">
+        #{stepCapE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB17 != null">
+        #{stepCurB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE17 != null">
+        #{stepCurE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB17 != null">
+        #{stepEneB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE17 != null">
+        #{stepEneE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT18 != null">
+        #{stepT18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa18 != null">
+        #{stepVa18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB18 != null">
+        #{stepVB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE18 != null">
+        #{stepVE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB18 != null">
+        #{stepCapB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE18 != null">
+        #{stepCapE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB18 != null">
+        #{stepCurB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE18 != null">
+        #{stepCurE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB18 != null">
+        #{stepEneB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE18 != null">
+        #{stepEneE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT19 != null">
+        #{stepT19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa19 != null">
+        #{stepVa19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB19 != null">
+        #{stepVB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE19 != null">
+        #{stepVE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB19 != null">
+        #{stepCapB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE19 != null">
+        #{stepCapE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB19 != null">
+        #{stepCurB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE19 != null">
+        #{stepCurE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB19 != null">
+        #{stepEneB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE19 != null">
+        #{stepEneE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT20 != null">
+        #{stepT20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa20 != null">
+        #{stepVa20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB20 != null">
+        #{stepVB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE20 != null">
+        #{stepVE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB20 != null">
+        #{stepCapB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE20 != null">
+        #{stepCapE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB20 != null">
+        #{stepCurB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE20 != null">
+        #{stepCurE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB20 != null">
+        #{stepEneB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE20 != null">
+        #{stepEneE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT21 != null">
+        #{stepT21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa21 != null">
+        #{stepVa21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB21 != null">
+        #{stepVB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE21 != null">
+        #{stepVE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB21 != null">
+        #{stepCapB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE21 != null">
+        #{stepCapE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB21 != null">
+        #{stepCurB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE21 != null">
+        #{stepCurE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB21 != null">
+        #{stepEneB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE21 != null">
+        #{stepEneE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT22 != null">
+        #{stepT22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa22 != null">
+        #{stepVa22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB22 != null">
+        #{stepVB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE22 != null">
+        #{stepVE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB22 != null">
+        #{stepCapB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE22 != null">
+        #{stepCapE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB22 != null">
+        #{stepCurB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE22 != null">
+        #{stepCurE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB22 != null">
+        #{stepEneB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE22 != null">
+        #{stepEneE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT23 != null">
+        #{stepT23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa23 != null">
+        #{stepVa23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB23 != null">
+        #{stepVB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE23 != null">
+        #{stepVE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB23 != null">
+        #{stepCapB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE23 != null">
+        #{stepCapE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB23 != null">
+        #{stepCurB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE23 != null">
+        #{stepCurE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB23 != null">
+        #{stepEneB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE23 != null">
+        #{stepEneE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT24 != null">
+        #{stepT24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa24 != null">
+        #{stepVa24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB24 != null">
+        #{stepVB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE24 != null">
+        #{stepVE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB24 != null">
+        #{stepCapB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE24 != null">
+        #{stepCapE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB24 != null">
+        #{stepCurB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE24 != null">
+        #{stepCurE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB24 != null">
+        #{stepEneB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE24 != null">
+        #{stepEneE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT25 != null">
+        #{stepT25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa25 != null">
+        #{stepVa25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB25 != null">
+        #{stepVB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE25 != null">
+        #{stepVE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB25 != null">
+        #{stepCapB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE25 != null">
+        #{stepCapE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB25 != null">
+        #{stepCurB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE25 != null">
+        #{stepCurE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB25 != null">
+        #{stepEneB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE25 != null">
+        #{stepEneE25,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.task.entity.PointForResultReport">
+    update PointForResultReport
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        "CreateUser" = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        "Status" = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="lotNo != null">
+        LotNo = #{lotNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="workNo != null">
+        WorkNo = #{workNo,jdbcType=VARCHAR},
+      </if>
+      <if test="workShift != null">
+        WorkShift = #{workShift,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceState != null">
+        DeviceState = #{deviceState,jdbcType=INTEGER},
+      </if>
+      <if test="inStation != null">
+        InStation = #{inStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outStation != null">
+        OutStation = #{outStation,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cellBarCode != null">
+        CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workPeople != null">
+        WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNo != null">
+        DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellState != null">
+        CellState = #{cellState,jdbcType=INTEGER},
+      </if>
+      <if test="processName != null">
+        ProcessName = #{processName,jdbcType=VARCHAR},
+      </if>
+      <if test="channelNo != null">
+        ChannelNo = #{channelNo,jdbcType=INTEGER},
+      </if>
+      <if test="boxCode != null">
+        BoxCode = #{boxCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        Unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="actId != null">
+        ActId = #{actId,jdbcType=CHAR},
+      </if>
+      <if test="lineId != null">
+        LineId = #{lineId,jdbcType=CHAR},
+      </if>
+      <if test="flowCode != null">
+        FlowCode = #{flowCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pltCode != null">
+        PltCode = #{pltCode,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        BeginTime = #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        EndTime = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="totalCapacity != null">
+        TotalCapacity = #{totalCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="beginVoltage != null">
+        BeginVoltage = #{beginVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="endVoltage != null">
+        EndVoltage = #{endVoltage,jdbcType=DECIMAL},
+      </if>
+      <if test="protectCode != null">
+        ProtectCode = #{protectCode,jdbcType=VARCHAR},
+      </if>
+      <if test="trayCode != null">
+        TrayCode = #{trayCode,jdbcType=VARCHAR},
+      </if>
+      <if test="temperature != null">
+        Temperature = #{temperature,jdbcType=DECIMAL},
+      </if>
+      <if test="vacuum != null">
+        "Vacuum" = #{vacuum,jdbcType=DECIMAL},
+      </if>
+      <if test="flowVersion != null">
+        FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      </if>
+      <if test="stepT1 != null">
+        StepT1 = #{stepT1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa1 != null">
+        StepVa1 = #{stepVa1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB1 != null">
+        StepVB1 = #{stepVB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE1 != null">
+        StepVE1 = #{stepVE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB1 != null">
+        StepCapB1 = #{stepCapB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE1 != null">
+        StepCapE1 = #{stepCapE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB1 != null">
+        StepCurB1 = #{stepCurB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE1 != null">
+        StepCurE1 = #{stepCurE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB1 != null">
+        StepEneB1 = #{stepEneB1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE1 != null">
+        StepEneE1 = #{stepEneE1,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT2 != null">
+        StepT2 = #{stepT2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa2 != null">
+        StepVa2 = #{stepVa2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB2 != null">
+        StepVB2 = #{stepVB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE2 != null">
+        StepVE2 = #{stepVE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB2 != null">
+        StepCapB2 = #{stepCapB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE2 != null">
+        StepCapE2 = #{stepCapE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB2 != null">
+        StepCurB2 = #{stepCurB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE2 != null">
+        StepCurE2 = #{stepCurE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB2 != null">
+        StepEneB2 = #{stepEneB2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE2 != null">
+        StepEneE2 = #{stepEneE2,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT3 != null">
+        StepT3 = #{stepT3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa3 != null">
+        StepVa3 = #{stepVa3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB3 != null">
+        StepVB3 = #{stepVB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE3 != null">
+        StepVE3 = #{stepVE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB3 != null">
+        StepCapB3 = #{stepCapB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE3 != null">
+        StepCapE3 = #{stepCapE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB3 != null">
+        StepCurB3 = #{stepCurB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE3 != null">
+        StepCurE3 = #{stepCurE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB3 != null">
+        StepEneB3 = #{stepEneB3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE3 != null">
+        StepEneE3 = #{stepEneE3,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT4 != null">
+        StepT4 = #{stepT4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa4 != null">
+        StepVa4 = #{stepVa4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB4 != null">
+        StepVB4 = #{stepVB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE4 != null">
+        StepVE4 = #{stepVE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB4 != null">
+        StepCapB4 = #{stepCapB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE4 != null">
+        StepCapE4 = #{stepCapE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB4 != null">
+        StepCurB4 = #{stepCurB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE4 != null">
+        StepCurE4 = #{stepCurE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB4 != null">
+        StepEneB4 = #{stepEneB4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE4 != null">
+        StepEneE4 = #{stepEneE4,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT5 != null">
+        StepT5 = #{stepT5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa5 != null">
+        StepVa5 = #{stepVa5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB5 != null">
+        StepVB5 = #{stepVB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE5 != null">
+        StepVE5 = #{stepVE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB5 != null">
+        StepCapB5 = #{stepCapB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE5 != null">
+        StepCapE5 = #{stepCapE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB5 != null">
+        StepCurB5 = #{stepCurB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE5 != null">
+        StepCurE5 = #{stepCurE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB5 != null">
+        StepEneB5 = #{stepEneB5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE5 != null">
+        StepEneE5 = #{stepEneE5,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT6 != null">
+        StepT6 = #{stepT6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa6 != null">
+        StepVa6 = #{stepVa6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB6 != null">
+        StepVB6 = #{stepVB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE6 != null">
+        StepVE6 = #{stepVE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB6 != null">
+        StepCapB6 = #{stepCapB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE6 != null">
+        StepCapE6 = #{stepCapE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB6 != null">
+        StepCurB6 = #{stepCurB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE6 != null">
+        StepCurE6 = #{stepCurE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB6 != null">
+        StepEneB6 = #{stepEneB6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE6 != null">
+        StepEneE6 = #{stepEneE6,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT7 != null">
+        StepT7 = #{stepT7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa7 != null">
+        StepVa7 = #{stepVa7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB7 != null">
+        StepVB7 = #{stepVB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE7 != null">
+        StepVE7 = #{stepVE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB7 != null">
+        StepCapB7 = #{stepCapB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE7 != null">
+        StepCapE7 = #{stepCapE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB7 != null">
+        StepCurB7 = #{stepCurB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE7 != null">
+        StepCurE7 = #{stepCurE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB7 != null">
+        StepEneB7 = #{stepEneB7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE7 != null">
+        StepEneE7 = #{stepEneE7,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT8 != null">
+        StepT8 = #{stepT8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa8 != null">
+        StepVa8 = #{stepVa8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB8 != null">
+        StepVB8 = #{stepVB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE8 != null">
+        StepVE8 = #{stepVE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB8 != null">
+        StepCapB8 = #{stepCapB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE8 != null">
+        StepCapE8 = #{stepCapE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB8 != null">
+        StepCurB8 = #{stepCurB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE8 != null">
+        StepCurE8 = #{stepCurE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB8 != null">
+        StepEneB8 = #{stepEneB8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE8 != null">
+        StepEneE8 = #{stepEneE8,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT9 != null">
+        StepT9 = #{stepT9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa9 != null">
+        StepVa9 = #{stepVa9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB9 != null">
+        StepVB9 = #{stepVB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE9 != null">
+        StepVE9 = #{stepVE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB9 != null">
+        StepCapB9 = #{stepCapB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE9 != null">
+        StepCapE9 = #{stepCapE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB9 != null">
+        StepCurB9 = #{stepCurB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE9 != null">
+        StepCurE9 = #{stepCurE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB9 != null">
+        StepEneB9 = #{stepEneB9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE9 != null">
+        StepEneE9 = #{stepEneE9,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT10 != null">
+        StepT10 = #{stepT10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa10 != null">
+        StepVa10 = #{stepVa10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB10 != null">
+        StepVB10 = #{stepVB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE10 != null">
+        StepVE10 = #{stepVE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB10 != null">
+        StepCapB10 = #{stepCapB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE10 != null">
+        StepCapE10 = #{stepCapE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB10 != null">
+        StepCurB10 = #{stepCurB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE10 != null">
+        StepCurE10 = #{stepCurE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB10 != null">
+        StepEneB10 = #{stepEneB10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE10 != null">
+        StepEneE10 = #{stepEneE10,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT11 != null">
+        StepT11 = #{stepT11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa11 != null">
+        StepVa11 = #{stepVa11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB11 != null">
+        StepVB11 = #{stepVB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE11 != null">
+        StepVE11 = #{stepVE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB11 != null">
+        StepCapB11 = #{stepCapB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE11 != null">
+        StepCapE11 = #{stepCapE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB11 != null">
+        StepCurB11 = #{stepCurB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE11 != null">
+        StepCurE11 = #{stepCurE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB11 != null">
+        StepEneB11 = #{stepEneB11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE11 != null">
+        StepEneE11 = #{stepEneE11,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT12 != null">
+        StepT12 = #{stepT12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa12 != null">
+        StepVa12 = #{stepVa12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB12 != null">
+        StepVB12 = #{stepVB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE12 != null">
+        StepVE12 = #{stepVE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB12 != null">
+        StepCapB12 = #{stepCapB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE12 != null">
+        StepCapE12 = #{stepCapE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB12 != null">
+        StepCurB12 = #{stepCurB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE12 != null">
+        StepCurE12 = #{stepCurE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB12 != null">
+        StepEneB12 = #{stepEneB12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE12 != null">
+        StepEneE12 = #{stepEneE12,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT13 != null">
+        StepT13 = #{stepT13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa13 != null">
+        StepVa13 = #{stepVa13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB13 != null">
+        StepVB13 = #{stepVB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE13 != null">
+        StepVE13 = #{stepVE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB13 != null">
+        StepCapB13 = #{stepCapB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE13 != null">
+        StepCapE13 = #{stepCapE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB13 != null">
+        StepCurB13 = #{stepCurB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE13 != null">
+        StepCurE13 = #{stepCurE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB13 != null">
+        StepEneB13 = #{stepEneB13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE13 != null">
+        StepEneE13 = #{stepEneE13,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT14 != null">
+        StepT14 = #{stepT14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa14 != null">
+        StepVa14 = #{stepVa14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB14 != null">
+        StepVB14 = #{stepVB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE14 != null">
+        StepVE14 = #{stepVE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB14 != null">
+        StepCapB14 = #{stepCapB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE14 != null">
+        StepCapE14 = #{stepCapE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB14 != null">
+        StepCurB14 = #{stepCurB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE14 != null">
+        StepCurE14 = #{stepCurE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB14 != null">
+        StepEneB14 = #{stepEneB14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE14 != null">
+        StepEneE14 = #{stepEneE14,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT15 != null">
+        StepT15 = #{stepT15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa15 != null">
+        StepVa15 = #{stepVa15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB15 != null">
+        StepVB15 = #{stepVB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE15 != null">
+        StepVE15 = #{stepVE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB15 != null">
+        StepCapB15 = #{stepCapB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE15 != null">
+        StepCapE15 = #{stepCapE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB15 != null">
+        StepCurB15 = #{stepCurB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE15 != null">
+        StepCurE15 = #{stepCurE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB15 != null">
+        StepEneB15 = #{stepEneB15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE15 != null">
+        StepEneE15 = #{stepEneE15,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT16 != null">
+        StepT16 = #{stepT16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa16 != null">
+        StepVa16 = #{stepVa16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB16 != null">
+        StepVB16 = #{stepVB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE16 != null">
+        StepVE16 = #{stepVE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB16 != null">
+        StepCapB16 = #{stepCapB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE16 != null">
+        StepCapE16 = #{stepCapE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB16 != null">
+        StepCurB16 = #{stepCurB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE16 != null">
+        StepCurE16 = #{stepCurE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB16 != null">
+        StepEneB16 = #{stepEneB16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE16 != null">
+        StepEneE16 = #{stepEneE16,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT17 != null">
+        StepT17 = #{stepT17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa17 != null">
+        StepVa17 = #{stepVa17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB17 != null">
+        StepVB17 = #{stepVB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE17 != null">
+        StepVE17 = #{stepVE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB17 != null">
+        StepCapB17 = #{stepCapB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE17 != null">
+        StepCapE17 = #{stepCapE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB17 != null">
+        StepCurB17 = #{stepCurB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE17 != null">
+        StepCurE17 = #{stepCurE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB17 != null">
+        StepEneB17 = #{stepEneB17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE17 != null">
+        StepEneE17 = #{stepEneE17,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT18 != null">
+        StepT18 = #{stepT18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa18 != null">
+        StepVa18 = #{stepVa18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB18 != null">
+        StepVB18 = #{stepVB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE18 != null">
+        StepVE18 = #{stepVE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB18 != null">
+        StepCapB18 = #{stepCapB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE18 != null">
+        StepCapE18 = #{stepCapE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB18 != null">
+        StepCurB18 = #{stepCurB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE18 != null">
+        StepCurE18 = #{stepCurE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB18 != null">
+        StepEneB18 = #{stepEneB18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE18 != null">
+        StepEneE18 = #{stepEneE18,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT19 != null">
+        StepT19 = #{stepT19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa19 != null">
+        StepVa19 = #{stepVa19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB19 != null">
+        StepVB19 = #{stepVB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE19 != null">
+        StepVE19 = #{stepVE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB19 != null">
+        StepCapB19 = #{stepCapB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE19 != null">
+        StepCapE19 = #{stepCapE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB19 != null">
+        StepCurB19 = #{stepCurB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE19 != null">
+        StepCurE19 = #{stepCurE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB19 != null">
+        StepEneB19 = #{stepEneB19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE19 != null">
+        StepEneE19 = #{stepEneE19,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT20 != null">
+        StepT20 = #{stepT20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa20 != null">
+        StepVa20 = #{stepVa20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB20 != null">
+        StepVB20 = #{stepVB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE20 != null">
+        StepVE20 = #{stepVE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB20 != null">
+        StepCapB20 = #{stepCapB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE20 != null">
+        StepCapE20 = #{stepCapE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB20 != null">
+        StepCurB20 = #{stepCurB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE20 != null">
+        StepCurE20 = #{stepCurE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB20 != null">
+        StepEneB20 = #{stepEneB20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE20 != null">
+        StepEneE20 = #{stepEneE20,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT21 != null">
+        StepT21 = #{stepT21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa21 != null">
+        StepVa21 = #{stepVa21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB21 != null">
+        StepVB21 = #{stepVB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE21 != null">
+        StepVE21 = #{stepVE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB21 != null">
+        StepCapB21 = #{stepCapB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE21 != null">
+        StepCapE21 = #{stepCapE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB21 != null">
+        StepCurB21 = #{stepCurB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE21 != null">
+        StepCurE21 = #{stepCurE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB21 != null">
+        StepEneB21 = #{stepEneB21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE21 != null">
+        StepEneE21 = #{stepEneE21,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT22 != null">
+        StepT22 = #{stepT22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa22 != null">
+        StepVa22 = #{stepVa22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB22 != null">
+        StepVB22 = #{stepVB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE22 != null">
+        StepVE22 = #{stepVE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB22 != null">
+        StepCapB22 = #{stepCapB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE22 != null">
+        StepCapE22 = #{stepCapE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB22 != null">
+        StepCurB22 = #{stepCurB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE22 != null">
+        StepCurE22 = #{stepCurE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB22 != null">
+        StepEneB22 = #{stepEneB22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE22 != null">
+        StepEneE22 = #{stepEneE22,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT23 != null">
+        StepT23 = #{stepT23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa23 != null">
+        StepVa23 = #{stepVa23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB23 != null">
+        StepVB23 = #{stepVB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE23 != null">
+        StepVE23 = #{stepVE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB23 != null">
+        StepCapB23 = #{stepCapB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE23 != null">
+        StepCapE23 = #{stepCapE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB23 != null">
+        StepCurB23 = #{stepCurB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE23 != null">
+        StepCurE23 = #{stepCurE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB23 != null">
+        StepEneB23 = #{stepEneB23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE23 != null">
+        StepEneE23 = #{stepEneE23,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT24 != null">
+        StepT24 = #{stepT24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa24 != null">
+        StepVa24 = #{stepVa24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB24 != null">
+        StepVB24 = #{stepVB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE24 != null">
+        StepVE24 = #{stepVE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB24 != null">
+        StepCapB24 = #{stepCapB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE24 != null">
+        StepCapE24 = #{stepCapE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB24 != null">
+        StepCurB24 = #{stepCurB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE24 != null">
+        StepCurE24 = #{stepCurE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB24 != null">
+        StepEneB24 = #{stepEneB24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE24 != null">
+        StepEneE24 = #{stepEneE24,jdbcType=DECIMAL},
+      </if>
+      <if test="stepT25 != null">
+        StepT25 = #{stepT25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVa25 != null">
+        StepVa25 = #{stepVa25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVB25 != null">
+        StepVB25 = #{stepVB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepVE25 != null">
+        StepVE25 = #{stepVE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapB25 != null">
+        StepCapB25 = #{stepCapB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCapE25 != null">
+        StepCapE25 = #{stepCapE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurB25 != null">
+        StepCurB25 = #{stepCurB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepCurE25 != null">
+        StepCurE25 = #{stepCurE25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneB25 != null">
+        StepEneB25 = #{stepEneB25,jdbcType=DECIMAL},
+      </if>
+      <if test="stepEneE25 != null">
+        StepEneE25 = #{stepEneE25,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.task.entity.PointForResultReport">
+    update PointForResultReport
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      "CreateUser" = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      "Status" = #{status,jdbcType=INTEGER},
+      LotNo = #{lotNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      WorkNo = #{workNo,jdbcType=VARCHAR},
+      WorkShift = #{workShift,jdbcType=VARCHAR},
+      DeviceState = #{deviceState,jdbcType=INTEGER},
+      InStation = #{inStation,jdbcType=TIMESTAMP},
+      OutStation = #{outStation,jdbcType=TIMESTAMP},
+      CellBarCode = #{cellBarCode,jdbcType=VARCHAR},
+      WorkPeople = #{workPeople,jdbcType=VARCHAR},
+      DeviceNo = #{deviceNo,jdbcType=VARCHAR},
+      CellState = #{cellState,jdbcType=INTEGER},
+      ProcessName = #{processName,jdbcType=VARCHAR},
+      ChannelNo = #{channelNo,jdbcType=INTEGER},
+      BoxCode = #{boxCode,jdbcType=VARCHAR},
+      Unit = #{unit,jdbcType=VARCHAR},
+      ActId = #{actId,jdbcType=CHAR},
+      LineId = #{lineId,jdbcType=CHAR},
+      FlowCode = #{flowCode,jdbcType=VARCHAR},
+      PltCode = #{pltCode,jdbcType=VARCHAR},
+      BeginTime = #{beginTime,jdbcType=TIMESTAMP},
+      EndTime = #{endTime,jdbcType=TIMESTAMP},
+      TotalCapacity = #{totalCapacity,jdbcType=DECIMAL},
+      BeginVoltage = #{beginVoltage,jdbcType=DECIMAL},
+      EndVoltage = #{endVoltage,jdbcType=DECIMAL},
+      ProtectCode = #{protectCode,jdbcType=VARCHAR},
+      TrayCode = #{trayCode,jdbcType=VARCHAR},
+      Temperature = #{temperature,jdbcType=DECIMAL},
+      "Vacuum" = #{vacuum,jdbcType=DECIMAL},
+      FlowVersion = #{flowVersion,jdbcType=VARCHAR},
+      StepT1 = #{stepT1,jdbcType=DECIMAL},
+      StepVa1 = #{stepVa1,jdbcType=DECIMAL},
+      StepVB1 = #{stepVB1,jdbcType=DECIMAL},
+      StepVE1 = #{stepVE1,jdbcType=DECIMAL},
+      StepCapB1 = #{stepCapB1,jdbcType=DECIMAL},
+      StepCapE1 = #{stepCapE1,jdbcType=DECIMAL},
+      StepCurB1 = #{stepCurB1,jdbcType=DECIMAL},
+      StepCurE1 = #{stepCurE1,jdbcType=DECIMAL},
+      StepEneB1 = #{stepEneB1,jdbcType=DECIMAL},
+      StepEneE1 = #{stepEneE1,jdbcType=DECIMAL},
+      StepT2 = #{stepT2,jdbcType=DECIMAL},
+      StepVa2 = #{stepVa2,jdbcType=DECIMAL},
+      StepVB2 = #{stepVB2,jdbcType=DECIMAL},
+      StepVE2 = #{stepVE2,jdbcType=DECIMAL},
+      StepCapB2 = #{stepCapB2,jdbcType=DECIMAL},
+      StepCapE2 = #{stepCapE2,jdbcType=DECIMAL},
+      StepCurB2 = #{stepCurB2,jdbcType=DECIMAL},
+      StepCurE2 = #{stepCurE2,jdbcType=DECIMAL},
+      StepEneB2 = #{stepEneB2,jdbcType=DECIMAL},
+      StepEneE2 = #{stepEneE2,jdbcType=DECIMAL},
+      StepT3 = #{stepT3,jdbcType=DECIMAL},
+      StepVa3 = #{stepVa3,jdbcType=DECIMAL},
+      StepVB3 = #{stepVB3,jdbcType=DECIMAL},
+      StepVE3 = #{stepVE3,jdbcType=DECIMAL},
+      StepCapB3 = #{stepCapB3,jdbcType=DECIMAL},
+      StepCapE3 = #{stepCapE3,jdbcType=DECIMAL},
+      StepCurB3 = #{stepCurB3,jdbcType=DECIMAL},
+      StepCurE3 = #{stepCurE3,jdbcType=DECIMAL},
+      StepEneB3 = #{stepEneB3,jdbcType=DECIMAL},
+      StepEneE3 = #{stepEneE3,jdbcType=DECIMAL},
+      StepT4 = #{stepT4,jdbcType=DECIMAL},
+      StepVa4 = #{stepVa4,jdbcType=DECIMAL},
+      StepVB4 = #{stepVB4,jdbcType=DECIMAL},
+      StepVE4 = #{stepVE4,jdbcType=DECIMAL},
+      StepCapB4 = #{stepCapB4,jdbcType=DECIMAL},
+      StepCapE4 = #{stepCapE4,jdbcType=DECIMAL},
+      StepCurB4 = #{stepCurB4,jdbcType=DECIMAL},
+      StepCurE4 = #{stepCurE4,jdbcType=DECIMAL},
+      StepEneB4 = #{stepEneB4,jdbcType=DECIMAL},
+      StepEneE4 = #{stepEneE4,jdbcType=DECIMAL},
+      StepT5 = #{stepT5,jdbcType=DECIMAL},
+      StepVa5 = #{stepVa5,jdbcType=DECIMAL},
+      StepVB5 = #{stepVB5,jdbcType=DECIMAL},
+      StepVE5 = #{stepVE5,jdbcType=DECIMAL},
+      StepCapB5 = #{stepCapB5,jdbcType=DECIMAL},
+      StepCapE5 = #{stepCapE5,jdbcType=DECIMAL},
+      StepCurB5 = #{stepCurB5,jdbcType=DECIMAL},
+      StepCurE5 = #{stepCurE5,jdbcType=DECIMAL},
+      StepEneB5 = #{stepEneB5,jdbcType=DECIMAL},
+      StepEneE5 = #{stepEneE5,jdbcType=DECIMAL},
+      StepT6 = #{stepT6,jdbcType=DECIMAL},
+      StepVa6 = #{stepVa6,jdbcType=DECIMAL},
+      StepVB6 = #{stepVB6,jdbcType=DECIMAL},
+      StepVE6 = #{stepVE6,jdbcType=DECIMAL},
+      StepCapB6 = #{stepCapB6,jdbcType=DECIMAL},
+      StepCapE6 = #{stepCapE6,jdbcType=DECIMAL},
+      StepCurB6 = #{stepCurB6,jdbcType=DECIMAL},
+      StepCurE6 = #{stepCurE6,jdbcType=DECIMAL},
+      StepEneB6 = #{stepEneB6,jdbcType=DECIMAL},
+      StepEneE6 = #{stepEneE6,jdbcType=DECIMAL},
+      StepT7 = #{stepT7,jdbcType=DECIMAL},
+      StepVa7 = #{stepVa7,jdbcType=DECIMAL},
+      StepVB7 = #{stepVB7,jdbcType=DECIMAL},
+      StepVE7 = #{stepVE7,jdbcType=DECIMAL},
+      StepCapB7 = #{stepCapB7,jdbcType=DECIMAL},
+      StepCapE7 = #{stepCapE7,jdbcType=DECIMAL},
+      StepCurB7 = #{stepCurB7,jdbcType=DECIMAL},
+      StepCurE7 = #{stepCurE7,jdbcType=DECIMAL},
+      StepEneB7 = #{stepEneB7,jdbcType=DECIMAL},
+      StepEneE7 = #{stepEneE7,jdbcType=DECIMAL},
+      StepT8 = #{stepT8,jdbcType=DECIMAL},
+      StepVa8 = #{stepVa8,jdbcType=DECIMAL},
+      StepVB8 = #{stepVB8,jdbcType=DECIMAL},
+      StepVE8 = #{stepVE8,jdbcType=DECIMAL},
+      StepCapB8 = #{stepCapB8,jdbcType=DECIMAL},
+      StepCapE8 = #{stepCapE8,jdbcType=DECIMAL},
+      StepCurB8 = #{stepCurB8,jdbcType=DECIMAL},
+      StepCurE8 = #{stepCurE8,jdbcType=DECIMAL},
+      StepEneB8 = #{stepEneB8,jdbcType=DECIMAL},
+      StepEneE8 = #{stepEneE8,jdbcType=DECIMAL},
+      StepT9 = #{stepT9,jdbcType=DECIMAL},
+      StepVa9 = #{stepVa9,jdbcType=DECIMAL},
+      StepVB9 = #{stepVB9,jdbcType=DECIMAL},
+      StepVE9 = #{stepVE9,jdbcType=DECIMAL},
+      StepCapB9 = #{stepCapB9,jdbcType=DECIMAL},
+      StepCapE9 = #{stepCapE9,jdbcType=DECIMAL},
+      StepCurB9 = #{stepCurB9,jdbcType=DECIMAL},
+      StepCurE9 = #{stepCurE9,jdbcType=DECIMAL},
+      StepEneB9 = #{stepEneB9,jdbcType=DECIMAL},
+      StepEneE9 = #{stepEneE9,jdbcType=DECIMAL},
+      StepT10 = #{stepT10,jdbcType=DECIMAL},
+      StepVa10 = #{stepVa10,jdbcType=DECIMAL},
+      StepVB10 = #{stepVB10,jdbcType=DECIMAL},
+      StepVE10 = #{stepVE10,jdbcType=DECIMAL},
+      StepCapB10 = #{stepCapB10,jdbcType=DECIMAL},
+      StepCapE10 = #{stepCapE10,jdbcType=DECIMAL},
+      StepCurB10 = #{stepCurB10,jdbcType=DECIMAL},
+      StepCurE10 = #{stepCurE10,jdbcType=DECIMAL},
+      StepEneB10 = #{stepEneB10,jdbcType=DECIMAL},
+      StepEneE10 = #{stepEneE10,jdbcType=DECIMAL},
+      StepT11 = #{stepT11,jdbcType=DECIMAL},
+      StepVa11 = #{stepVa11,jdbcType=DECIMAL},
+      StepVB11 = #{stepVB11,jdbcType=DECIMAL},
+      StepVE11 = #{stepVE11,jdbcType=DECIMAL},
+      StepCapB11 = #{stepCapB11,jdbcType=DECIMAL},
+      StepCapE11 = #{stepCapE11,jdbcType=DECIMAL},
+      StepCurB11 = #{stepCurB11,jdbcType=DECIMAL},
+      StepCurE11 = #{stepCurE11,jdbcType=DECIMAL},
+      StepEneB11 = #{stepEneB11,jdbcType=DECIMAL},
+      StepEneE11 = #{stepEneE11,jdbcType=DECIMAL},
+      StepT12 = #{stepT12,jdbcType=DECIMAL},
+      StepVa12 = #{stepVa12,jdbcType=DECIMAL},
+      StepVB12 = #{stepVB12,jdbcType=DECIMAL},
+      StepVE12 = #{stepVE12,jdbcType=DECIMAL},
+      StepCapB12 = #{stepCapB12,jdbcType=DECIMAL},
+      StepCapE12 = #{stepCapE12,jdbcType=DECIMAL},
+      StepCurB12 = #{stepCurB12,jdbcType=DECIMAL},
+      StepCurE12 = #{stepCurE12,jdbcType=DECIMAL},
+      StepEneB12 = #{stepEneB12,jdbcType=DECIMAL},
+      StepEneE12 = #{stepEneE12,jdbcType=DECIMAL},
+      StepT13 = #{stepT13,jdbcType=DECIMAL},
+      StepVa13 = #{stepVa13,jdbcType=DECIMAL},
+      StepVB13 = #{stepVB13,jdbcType=DECIMAL},
+      StepVE13 = #{stepVE13,jdbcType=DECIMAL},
+      StepCapB13 = #{stepCapB13,jdbcType=DECIMAL},
+      StepCapE13 = #{stepCapE13,jdbcType=DECIMAL},
+      StepCurB13 = #{stepCurB13,jdbcType=DECIMAL},
+      StepCurE13 = #{stepCurE13,jdbcType=DECIMAL},
+      StepEneB13 = #{stepEneB13,jdbcType=DECIMAL},
+      StepEneE13 = #{stepEneE13,jdbcType=DECIMAL},
+      StepT14 = #{stepT14,jdbcType=DECIMAL},
+      StepVa14 = #{stepVa14,jdbcType=DECIMAL},
+      StepVB14 = #{stepVB14,jdbcType=DECIMAL},
+      StepVE14 = #{stepVE14,jdbcType=DECIMAL},
+      StepCapB14 = #{stepCapB14,jdbcType=DECIMAL},
+      StepCapE14 = #{stepCapE14,jdbcType=DECIMAL},
+      StepCurB14 = #{stepCurB14,jdbcType=DECIMAL},
+      StepCurE14 = #{stepCurE14,jdbcType=DECIMAL},
+      StepEneB14 = #{stepEneB14,jdbcType=DECIMAL},
+      StepEneE14 = #{stepEneE14,jdbcType=DECIMAL},
+      StepT15 = #{stepT15,jdbcType=DECIMAL},
+      StepVa15 = #{stepVa15,jdbcType=DECIMAL},
+      StepVB15 = #{stepVB15,jdbcType=DECIMAL},
+      StepVE15 = #{stepVE15,jdbcType=DECIMAL},
+      StepCapB15 = #{stepCapB15,jdbcType=DECIMAL},
+      StepCapE15 = #{stepCapE15,jdbcType=DECIMAL},
+      StepCurB15 = #{stepCurB15,jdbcType=DECIMAL},
+      StepCurE15 = #{stepCurE15,jdbcType=DECIMAL},
+      StepEneB15 = #{stepEneB15,jdbcType=DECIMAL},
+      StepEneE15 = #{stepEneE15,jdbcType=DECIMAL},
+      StepT16 = #{stepT16,jdbcType=DECIMAL},
+      StepVa16 = #{stepVa16,jdbcType=DECIMAL},
+      StepVB16 = #{stepVB16,jdbcType=DECIMAL},
+      StepVE16 = #{stepVE16,jdbcType=DECIMAL},
+      StepCapB16 = #{stepCapB16,jdbcType=DECIMAL},
+      StepCapE16 = #{stepCapE16,jdbcType=DECIMAL},
+      StepCurB16 = #{stepCurB16,jdbcType=DECIMAL},
+      StepCurE16 = #{stepCurE16,jdbcType=DECIMAL},
+      StepEneB16 = #{stepEneB16,jdbcType=DECIMAL},
+      StepEneE16 = #{stepEneE16,jdbcType=DECIMAL},
+      StepT17 = #{stepT17,jdbcType=DECIMAL},
+      StepVa17 = #{stepVa17,jdbcType=DECIMAL},
+      StepVB17 = #{stepVB17,jdbcType=DECIMAL},
+      StepVE17 = #{stepVE17,jdbcType=DECIMAL},
+      StepCapB17 = #{stepCapB17,jdbcType=DECIMAL},
+      StepCapE17 = #{stepCapE17,jdbcType=DECIMAL},
+      StepCurB17 = #{stepCurB17,jdbcType=DECIMAL},
+      StepCurE17 = #{stepCurE17,jdbcType=DECIMAL},
+      StepEneB17 = #{stepEneB17,jdbcType=DECIMAL},
+      StepEneE17 = #{stepEneE17,jdbcType=DECIMAL},
+      StepT18 = #{stepT18,jdbcType=DECIMAL},
+      StepVa18 = #{stepVa18,jdbcType=DECIMAL},
+      StepVB18 = #{stepVB18,jdbcType=DECIMAL},
+      StepVE18 = #{stepVE18,jdbcType=DECIMAL},
+      StepCapB18 = #{stepCapB18,jdbcType=DECIMAL},
+      StepCapE18 = #{stepCapE18,jdbcType=DECIMAL},
+      StepCurB18 = #{stepCurB18,jdbcType=DECIMAL},
+      StepCurE18 = #{stepCurE18,jdbcType=DECIMAL},
+      StepEneB18 = #{stepEneB18,jdbcType=DECIMAL},
+      StepEneE18 = #{stepEneE18,jdbcType=DECIMAL},
+      StepT19 = #{stepT19,jdbcType=DECIMAL},
+      StepVa19 = #{stepVa19,jdbcType=DECIMAL},
+      StepVB19 = #{stepVB19,jdbcType=DECIMAL},
+      StepVE19 = #{stepVE19,jdbcType=DECIMAL},
+      StepCapB19 = #{stepCapB19,jdbcType=DECIMAL},
+      StepCapE19 = #{stepCapE19,jdbcType=DECIMAL},
+      StepCurB19 = #{stepCurB19,jdbcType=DECIMAL},
+      StepCurE19 = #{stepCurE19,jdbcType=DECIMAL},
+      StepEneB19 = #{stepEneB19,jdbcType=DECIMAL},
+      StepEneE19 = #{stepEneE19,jdbcType=DECIMAL},
+      StepT20 = #{stepT20,jdbcType=DECIMAL},
+      StepVa20 = #{stepVa20,jdbcType=DECIMAL},
+      StepVB20 = #{stepVB20,jdbcType=DECIMAL},
+      StepVE20 = #{stepVE20,jdbcType=DECIMAL},
+      StepCapB20 = #{stepCapB20,jdbcType=DECIMAL},
+      StepCapE20 = #{stepCapE20,jdbcType=DECIMAL},
+      StepCurB20 = #{stepCurB20,jdbcType=DECIMAL},
+      StepCurE20 = #{stepCurE20,jdbcType=DECIMAL},
+      StepEneB20 = #{stepEneB20,jdbcType=DECIMAL},
+      StepEneE20 = #{stepEneE20,jdbcType=DECIMAL},
+      StepT21 = #{stepT21,jdbcType=DECIMAL},
+      StepVa21 = #{stepVa21,jdbcType=DECIMAL},
+      StepVB21 = #{stepVB21,jdbcType=DECIMAL},
+      StepVE21 = #{stepVE21,jdbcType=DECIMAL},
+      StepCapB21 = #{stepCapB21,jdbcType=DECIMAL},
+      StepCapE21 = #{stepCapE21,jdbcType=DECIMAL},
+      StepCurB21 = #{stepCurB21,jdbcType=DECIMAL},
+      StepCurE21 = #{stepCurE21,jdbcType=DECIMAL},
+      StepEneB21 = #{stepEneB21,jdbcType=DECIMAL},
+      StepEneE21 = #{stepEneE21,jdbcType=DECIMAL},
+      StepT22 = #{stepT22,jdbcType=DECIMAL},
+      StepVa22 = #{stepVa22,jdbcType=DECIMAL},
+      StepVB22 = #{stepVB22,jdbcType=DECIMAL},
+      StepVE22 = #{stepVE22,jdbcType=DECIMAL},
+      StepCapB22 = #{stepCapB22,jdbcType=DECIMAL},
+      StepCapE22 = #{stepCapE22,jdbcType=DECIMAL},
+      StepCurB22 = #{stepCurB22,jdbcType=DECIMAL},
+      StepCurE22 = #{stepCurE22,jdbcType=DECIMAL},
+      StepEneB22 = #{stepEneB22,jdbcType=DECIMAL},
+      StepEneE22 = #{stepEneE22,jdbcType=DECIMAL},
+      StepT23 = #{stepT23,jdbcType=DECIMAL},
+      StepVa23 = #{stepVa23,jdbcType=DECIMAL},
+      StepVB23 = #{stepVB23,jdbcType=DECIMAL},
+      StepVE23 = #{stepVE23,jdbcType=DECIMAL},
+      StepCapB23 = #{stepCapB23,jdbcType=DECIMAL},
+      StepCapE23 = #{stepCapE23,jdbcType=DECIMAL},
+      StepCurB23 = #{stepCurB23,jdbcType=DECIMAL},
+      StepCurE23 = #{stepCurE23,jdbcType=DECIMAL},
+      StepEneB23 = #{stepEneB23,jdbcType=DECIMAL},
+      StepEneE23 = #{stepEneE23,jdbcType=DECIMAL},
+      StepT24 = #{stepT24,jdbcType=DECIMAL},
+      StepVa24 = #{stepVa24,jdbcType=DECIMAL},
+      StepVB24 = #{stepVB24,jdbcType=DECIMAL},
+      StepVE24 = #{stepVE24,jdbcType=DECIMAL},
+      StepCapB24 = #{stepCapB24,jdbcType=DECIMAL},
+      StepCapE24 = #{stepCapE24,jdbcType=DECIMAL},
+      StepCurB24 = #{stepCurB24,jdbcType=DECIMAL},
+      StepCurE24 = #{stepCurE24,jdbcType=DECIMAL},
+      StepEneB24 = #{stepEneB24,jdbcType=DECIMAL},
+      StepEneE24 = #{stepEneE24,jdbcType=DECIMAL},
+      StepT25 = #{stepT25,jdbcType=DECIMAL},
+      StepVa25 = #{stepVa25,jdbcType=DECIMAL},
+      StepVB25 = #{stepVB25,jdbcType=DECIMAL},
+      StepVE25 = #{stepVE25,jdbcType=DECIMAL},
+      StepCapB25 = #{stepCapB25,jdbcType=DECIMAL},
+      StepCapE25 = #{stepCapE25,jdbcType=DECIMAL},
+      StepCurB25 = #{stepCurB25,jdbcType=DECIMAL},
+      StepCurE25 = #{stepCurE25,jdbcType=DECIMAL},
+      StepEneB25 = #{stepEneB25,jdbcType=DECIMAL},
+      StepEneE25 = #{stepEneE25,jdbcType=DECIMAL}
+    where Id = #{id,jdbcType=CHAR}
+  </update>
+</mapper>

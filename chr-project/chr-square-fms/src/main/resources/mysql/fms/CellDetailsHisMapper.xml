@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellDetailsHisMapper">
+  <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellDetailsHis">
+    <id column="CellDetailsHis_Id" jdbcType="BIGINT" property="id" />
+    <result column="CellDetailsHis_CreateTime" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="CellDetailsHis_CreateUser" jdbcType="VARCHAR" property="createUser" />
+    <result column="CellDetailsHis_LastModifyTime" jdbcType="TIMESTAMP" property="lastModifyTime" />
+    <result column="CellDetailsHis_LastModifyUser" jdbcType="VARCHAR" property="lastModifyUser" />
+    <result column="CellDetailsHis_Status" jdbcType="INTEGER" property="status" />
+    <result column="CellDetailsHis_TrayNo" jdbcType="VARCHAR" property="trayNo" />
+    <result column="CellDetailsHis_CellType" jdbcType="VARCHAR" property="cellType" />
+    <result column="CellDetailsHis_PltId" jdbcType="CHAR" property="pltId" />
+    <result column="CellDetailsHis_ProceeNo" jdbcType="VARCHAR" property="proceeNo" />
+    <result column="CellDetailsHis_LocNo" jdbcType="VARCHAR" property="locNo" />
+    <result column="CellDetailsHis_Sigma" jdbcType="REAL" property="sigma" />
+    <result column="CellDetailsHis_Capacity" jdbcType="REAL" property="capacity" />
+    <result column="CellDetailsHis_Energy" jdbcType="REAL" property="energy" />
+    <result column="CellDetailsHis_OCV1" jdbcType="REAL" property="OCV1" />
+    <result column="CellDetailsHis_IR1" jdbcType="REAL" property="IR1" />
+    <result column="CellDetailsHis_OCV2" jdbcType="REAL" property="OCV2" />
+    <result column="CellDetailsHis_IR2" jdbcType="REAL" property="IR2" />
+    <result column="CellDetailsHis_K1" jdbcType="REAL" property="k1" />
+    <result column="CellDetailsHis_DV" jdbcType="REAL" property="DV" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    CellDetailsHis.Id as CellDetailsHis_Id, CellDetailsHis.CreateTime as CellDetailsHis_CreateTime, 
+    CellDetailsHis.`CreateUser` as `CellDetailsHis_CreateUser`, CellDetailsHis.LastModifyTime as CellDetailsHis_LastModifyTime, 
+    CellDetailsHis.LastModifyUser as CellDetailsHis_LastModifyUser, CellDetailsHis.`Status` as `CellDetailsHis_Status`, 
+    CellDetailsHis.TrayNo as CellDetailsHis_TrayNo, CellDetailsHis.CellType as CellDetailsHis_CellType, 
+    CellDetailsHis.PltId as CellDetailsHis_PltId, CellDetailsHis.ProceeNo as CellDetailsHis_ProceeNo, 
+    CellDetailsHis.LocNo as CellDetailsHis_LocNo, CellDetailsHis.Sigma as CellDetailsHis_Sigma, 
+    CellDetailsHis.Capacity as CellDetailsHis_Capacity, CellDetailsHis.Energy as CellDetailsHis_Energy, 
+    CellDetailsHis.OCV1 as CellDetailsHis_OCV1, CellDetailsHis.IR1 as CellDetailsHis_IR1, 
+    CellDetailsHis.OCV2 as CellDetailsHis_OCV2, CellDetailsHis.IR2 as CellDetailsHis_IR2, 
+    CellDetailsHis.K1 as CellDetailsHis_K1, CellDetailsHis.DV as CellDetailsHis_DV
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from CellDetailsHis CellDetailsHis
+    where CellDetailsHis.Id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    delete from CellDetailsHis
+    where Id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CellDetailsHis" useGeneratedKeys="true">
+    insert into CellDetailsHis (CreateTime, `CreateUser`, LastModifyTime, 
+      LastModifyUser, `Status`, TrayNo, 
+      CellType, PltId, ProceeNo, 
+      LocNo, Sigma, Capacity, Energy, 
+      OCV1, IR1, OCV2, IR2, 
+      K1, DV)
+    values (#{createTime,jdbcType=TIMESTAMP}, #{createUser,jdbcType=VARCHAR}, #{lastModifyTime,jdbcType=TIMESTAMP}, 
+      #{lastModifyUser,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{trayNo,jdbcType=VARCHAR}, 
+      #{cellType,jdbcType=VARCHAR}, #{pltId,jdbcType=CHAR}, #{proceeNo,jdbcType=VARCHAR}, 
+      #{locNo,jdbcType=VARCHAR}, #{sigma,jdbcType=REAL}, #{capacity,jdbcType=REAL}, #{energy,jdbcType=REAL}, 
+      #{OCV1,jdbcType=REAL}, #{IR1,jdbcType=REAL}, #{OCV2,jdbcType=REAL}, #{IR2,jdbcType=REAL}, 
+      #{k1,jdbcType=REAL}, #{DV,jdbcType=REAL})
+  </insert>
+  <insert id="insertSelective" keyColumn="Id" keyProperty="id" parameterType="com.chr.project.square.fms.entity.CellDetailsHis" useGeneratedKeys="true">
+    insert into CellDetailsHis
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        CreateTime,
+      </if>
+      <if test="createUser != null">
+        `CreateUser`,
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime,
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser,
+      </if>
+      <if test="status != null">
+        `Status`,
+      </if>
+      <if test="trayNo != null">
+        TrayNo,
+      </if>
+      <if test="cellType != null">
+        CellType,
+      </if>
+      <if test="pltId != null">
+        PltId,
+      </if>
+      <if test="proceeNo != null">
+        ProceeNo,
+      </if>
+      <if test="locNo != null">
+        LocNo,
+      </if>
+      <if test="sigma != null">
+        Sigma,
+      </if>
+      <if test="capacity != null">
+        Capacity,
+      </if>
+      <if test="energy != null">
+        Energy,
+      </if>
+      <if test="OCV1 != null">
+        OCV1,
+      </if>
+      <if test="IR1 != null">
+        IR1,
+      </if>
+      <if test="OCV2 != null">
+        OCV2,
+      </if>
+      <if test="IR2 != null">
+        IR2,
+      </if>
+      <if test="k1 != null">
+        K1,
+      </if>
+      <if test="DV != null">
+        DV,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="proceeNo != null">
+        #{proceeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="locNo != null">
+        #{locNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sigma != null">
+        #{sigma,jdbcType=REAL},
+      </if>
+      <if test="capacity != null">
+        #{capacity,jdbcType=REAL},
+      </if>
+      <if test="energy != null">
+        #{energy,jdbcType=REAL},
+      </if>
+      <if test="OCV1 != null">
+        #{OCV1,jdbcType=REAL},
+      </if>
+      <if test="IR1 != null">
+        #{IR1,jdbcType=REAL},
+      </if>
+      <if test="OCV2 != null">
+        #{OCV2,jdbcType=REAL},
+      </if>
+      <if test="IR2 != null">
+        #{IR2,jdbcType=REAL},
+      </if>
+      <if test="k1 != null">
+        #{k1,jdbcType=REAL},
+      </if>
+      <if test="DV != null">
+        #{DV,jdbcType=REAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.chr.project.square.fms.entity.CellDetailsHis">
+    update CellDetailsHis
+    <set>
+      <if test="createTime != null">
+        CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createUser != null">
+        `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="lastModifyTime != null">
+        LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lastModifyUser != null">
+        LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `Status` = #{status,jdbcType=INTEGER},
+      </if>
+      <if test="trayNo != null">
+        TrayNo = #{trayNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cellType != null">
+        CellType = #{cellType,jdbcType=VARCHAR},
+      </if>
+      <if test="pltId != null">
+        PltId = #{pltId,jdbcType=CHAR},
+      </if>
+      <if test="proceeNo != null">
+        ProceeNo = #{proceeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="locNo != null">
+        LocNo = #{locNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sigma != null">
+        Sigma = #{sigma,jdbcType=REAL},
+      </if>
+      <if test="capacity != null">
+        Capacity = #{capacity,jdbcType=REAL},
+      </if>
+      <if test="energy != null">
+        Energy = #{energy,jdbcType=REAL},
+      </if>
+      <if test="OCV1 != null">
+        OCV1 = #{OCV1,jdbcType=REAL},
+      </if>
+      <if test="IR1 != null">
+        IR1 = #{IR1,jdbcType=REAL},
+      </if>
+      <if test="OCV2 != null">
+        OCV2 = #{OCV2,jdbcType=REAL},
+      </if>
+      <if test="IR2 != null">
+        IR2 = #{IR2,jdbcType=REAL},
+      </if>
+      <if test="k1 != null">
+        K1 = #{k1,jdbcType=REAL},
+      </if>
+      <if test="DV != null">
+        DV = #{DV,jdbcType=REAL},
+      </if>
+    </set>
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.chr.project.square.fms.entity.CellDetailsHis">
+    update CellDetailsHis
+    set CreateTime = #{createTime,jdbcType=TIMESTAMP},
+      `CreateUser` = #{createUser,jdbcType=VARCHAR},
+      LastModifyTime = #{lastModifyTime,jdbcType=TIMESTAMP},
+      LastModifyUser = #{lastModifyUser,jdbcType=VARCHAR},
+      `Status` = #{status,jdbcType=INTEGER},
+      TrayNo = #{trayNo,jdbcType=VARCHAR},
+      CellType = #{cellType,jdbcType=VARCHAR},
+      PltId = #{pltId,jdbcType=CHAR},
+      ProceeNo = #{proceeNo,jdbcType=VARCHAR},
+      LocNo = #{locNo,jdbcType=VARCHAR},
+      Sigma = #{sigma,jdbcType=REAL},
+      Capacity = #{capacity,jdbcType=REAL},
+      Energy = #{energy,jdbcType=REAL},
+      OCV1 = #{OCV1,jdbcType=REAL},
+      IR1 = #{IR1,jdbcType=REAL},
+      OCV2 = #{OCV2,jdbcType=REAL},
+      IR2 = #{IR2,jdbcType=REAL},
+      K1 = #{k1,jdbcType=REAL},
+      DV = #{DV,jdbcType=REAL}
+    where Id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

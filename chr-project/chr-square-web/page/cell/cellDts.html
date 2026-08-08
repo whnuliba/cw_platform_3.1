@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>电芯明细</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="../../layui/css/layui.css" media="all" />
+    <link rel="stylesheet" href="../../css/public.css" media="all" />
+    <link rel="stylesheet" href="../../layui/css/soulTable.css" media="all" />
+    <link rel="stylesheet" href="../../css/my.css" media="all" />
+
+</head>
+<body class="childrenBody" style="overflow: auto">
+<input type="hidden" id="length">
+<input type="hidden" id="width">
+<div class="cell-top">
+    <form class="layui-form" action="">
+    <blockquote class="layui-elem-quote quoteBox">
+    <div class="cell-nav-query" >
+    </div>
+    <div class="cell-nav-where">
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <div class="layui-input-inline">
+                        <input type="text" class="layui-input trayCode" id="trayCode" maxlength="24" placeholder="托盘条码" />
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <input type="checkbox" name="cellProp" id="K1"  value="1" lay-skin="K1" title="K1值" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="OCV1" value="2" lay-skin="OCV1"  title="OCV1" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="OCV2" value="3" lay-skin="OCV2"  title="OCV2" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="OCV3" value="4" lay-skin="OCV3"  title="OCV3" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="CAP"  value="5" lay-skin="CAP"  title="容量" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="voltage"  value="6" lay-skin="voltage"  title="电压" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="IR1" value="7" lay-skin="IR1"  title="IR1" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="firstLiquid"  value="8" lay-skin="firstLiquid"  title="一次注量" lay-filter="cellProp">
+                    <input type="checkbox" name="cellProp" id="secondLiquid"  value="9" lay-skin="secondLiquid"  title="二次注量" lay-filter="cellProp">
+<!--                    <input type="checkbox" name="cellProp" style="display: none" di id="energy" value="10" lay-skin="energy"  title="能量" lay-filter="cellProp">-->
+                </div>
+
+<!--                <div class="layui-inline">-->
+<!--                    <a class="layui-btn search_btn" data-type="query">查询</a>-->
+<!--                </div>-->
+            </div>
+    </div>
+    </blockquote>
+    </form>
+</div>
+<div class="cell-main">
+
+</div>
+<div class="cell-right">
+    <div class="cell-right-top">
+        <table class="layui-table" lay-skin="line" lay-size="sm">
+            <tr>
+                <td>条码</td>
+                <td id="right-cellBarCode" style="font-weight: bold;color: #A60000;font-family:  'Microsoft YaHei UI'"></td>
+            </tr>
+            <tr>
+                <td>型号</td>
+                <td id="right-cellType"  style="font-weight: bold;font-family:  'Microsoft YaHei UI'"></td>
+            </tr>
+            <tr>
+                <td>工单</td>
+                <td id="right-orderNo"  style="font-weight: bold;font-family:  'Microsoft YaHei UI'"></td>
+            </tr>
+            <tr>
+                <td>线体</td>
+                <td id="right-lineNo"  style="font-weight: bold;font-family:  'Microsoft YaHei UI'"></td>
+            </tr>
+        </table>
+    </div>
+    <div class="cell-right-bottom">
+        <table class="layui-table" lay-filter="cellFlowList"  id="cellFlowList" >
+        </table>
+    </div>
+</div>
+<div></div>
+<script type="text/javascript" src="../../layui/layui.js"></script>
+<script type="text/javascript" src="../../layui/config.js"></script>
+<script type="text/javascript" src="./cellDts.js"></script>
+</body>
+</html>
+

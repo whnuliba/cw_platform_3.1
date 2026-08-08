@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<esb type="111">
+  <ticket>
+     string
+  </ticket>
+  <properties>
+    <property key="key1">value1</property>
+	<property key="key2">value2</property>
+  </properties>
+  <receive protocol="http">
+     <tasks>
+		 <task id="001">
+		  <actuator>		  
+		     <dictionaries>
+			      <dictionary key="rdb">
+                     <dictionaries> 
+                         <dictionary key="id">iot1</dictionary>
+						 <dictionary key="tran" valueType="Boolean">true</dictionary>
+						 <dictionary key="enable" valueType="Boolean">true</dictionary>
+					     <dictionary key="db_info">
+						   <arrays>
+						     <array>  
+							    <dictionaries> 
+								    <dictionary key="batch" valueType="Boolean">true</dictionary>
+									<dictionary key="sql">
+									INSERT INTO TEST_IOT_DATA (ID,CREATE_TIME  ,CREATE_USER,STATUS ,C1,C2 ,C3 ,C4) 
+									VALUES (@{id}  ,@{createTime}  ,'IOT' ,@{status},@{c1}  ,@{c2},@{c3} ,@{c4})
+									</dictionary>
+								    <dictionary key="type">W</dictionary>
+								    <dictionary key="batchArr">@{_esb_request:iot}</dictionary>
+							        <dictionary key="params">
+								     <dictionaries>  
+                                       <dictionary key="c1">@{c1}</dictionary>
+                                       <dictionary key="c2">@{c2}</dictionary>
+                                       <dictionary key="c3">@{c3}</dictionary>
+                                       <dictionary key="c4">@{c4}</dictionary>
+                                       <dictionary key="status">@{status}</dictionary>
+									 </dictionaries> 								 
+								 </dictionary>
+								</dictionaries>
+							 </array>
+						   </arrays>
+						 </dictionary>
+					 </dictionaries>
+				  </dictionary>
+			   </dictionaries>
+		  </actuator>
+		  <datasource pool="true" poolKey="c-mes-prod" tableName="" database="">
+		  </datasource>
+		</task>
+	 </tasks>
+  </receive>
+  <response receiveKey="receiveKey" isExpression="true">
+    <errorResult>
+	     <dictionaries>
+			      <dictionary key="data">@{_esb_error_message}</dictionary>
+				  <dictionary key="status">error</dictionary>
+				  <dictionary key="code">500</dictionary>
+			   </dictionaries>
+	</errorResult>
+	<result>
+	   	     <dictionaries>
+			      <dictionary key="data">OK</dictionary>
+				  <dictionary key="status">SUCCESS</dictionary>
+				  <dictionary key="code">200</dictionary>
+			   </dictionaries>
+	</result>
+  </response>
+</esb>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.chr.project.square.fms.mapper.CellProductProcessViewMapper">
+    <resultMap id="BaseResultMap" type="com.chr.project.square.fms.entity.CellProductProcessView">
+        <result column="Id" jdbcType="CHAR" property="id"/>
+        <result column="CellBarCode" jdbcType="VARCHAR" property="cellBarCode"/>
+        <result column="CellState" jdbcType="INTEGER" property="cellState"/>
+        <result column="InStation" jdbcType="TIMESTAMP" property="inStation"/>
+        <result column="OutStation" jdbcType="TIMESTAMP" property="outStation"/>
+        <result column="WorkShift" jdbcType="VARCHAR" property="workShift"/>
+        <result column="WorkPeople" jdbcType="VARCHAR" property="workPeople"/>
+        <result column="DeviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+        <result column="TotalCapacity" jdbcType="DECIMAL" property="totalCapacity"/>
+        <result column="EndVoltage" jdbcType="DECIMAL" property="endVoltage"/>
+        <result column="OCV" jdbcType="DECIMAL" property="OCV"/>
+        <result column="IMP" jdbcType="DECIMAL" property="IMP"/>
+        <result column="DCIRValue" jdbcType="DECIMAL" property="DCIRValue"/>
+        <result column="RackHeRate" jdbcType="DECIMAL" property="rackHeRate"/>
+        <result column="ProcessNameType" jdbcType="VARCHAR" property="processNameType"/>
+        <result column="ProcessCode" jdbcType="VARCHAR" property="processCode"/>
+        <result column="FirstInjectWeight" jdbcType="DECIMAL" property="firstInjectWeight"/>
+    </resultMap>
+    <select id="selectCellProcessByCode" resultMap="BaseResultMap" parameterType="String">
+    select * from CellProductProcessView where CellBarCode=#{cellBarCode,jdbcType=VARCHAR} order by InStation
+ </select>
+    <select id="selectCellProductProcess" resultMap="BaseResultMap" parameterType="String">
+SELECT Cell.* FROM (
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,TotalCapacity,EndVoltage,0 AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'负压化成' AS ProcessNameType,ProcessName as ProcessCode FROM ChargeResult WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,TotalCapacity,EndVoltage,0 AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'分容' AS ProcessNameType,ProcessName as ProcessCode FROM PointsForResult WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,TotalCapacity,EndVoltage,0 AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'SOC' AS ProcessNameType,ProcessName as ProcessCode FROM SOCResult WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,TotalCapacity,EndVoltage,0 AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'补电' AS ProcessNameType,ProcessName as ProcessCode FROM SupEleResult WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV1' AS ProcessNameType,ProcessName as ProcessCode FROM OCV1 WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV2' AS ProcessNameType,ProcessName as ProcessCode FROM OCV2 WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV3' AS ProcessNameType,ProcessName as ProcessCode FROM OCV3 WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,OCV,IMP,DCIRValue,0 AS RackHeRate ,'DCIR' AS ProcessNameType,ProcessName as ProcessCode FROM DCIR WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,0 AS OCV,0 AS IMP, 0 AS DCIRValue,CellAfterWeight AS RackHeRate,'一次注液' AS ProcessNameType,ProcessName as ProcessCode FROM TwoLiquidProcess WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,0 AS OCV,0 AS IMP, 0 AS DCIRValue,CavityPressure AS RackHeRate,'氦检' AS ProcessNameType,ProcessName as ProcessCode FROM HeCheckProcess WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,0 AS OCV,0 AS IMP, 0 AS DCIRValue,ThickPressure AS RackHeRate,'包膜' AS ProcessNameType,ProcessName as ProcessCode FROM CoatingProcess WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT Id,CellBarCode,CellState,InStation,OutStation,WorkShift,WorkPeople,DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,0 AS OCV,0 AS IMP, 0 AS DCIRValue,EffectivePenetration AS RackHeRate,'焊接' AS ProcessNameType,ProcessName as ProcessCode FROM LaserWeld WHERE CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+UNION ALL
+SELECT i.Id,i.`CellBarCode`,0 AS CellState,
+       i.`InOutTime` AS InStation,o.`InOutTime` AS OutStation,
+       '' AS WorkShift,'' AS WorkPeople,i.DeviceNo,0 AS TotalCapacity,0 AS EndVoltage,
+       0 AS `OCV`,0 AS `IMP`,0 AS `DCIRValue`,0 AS `RackHeRate`,'静置' AS `ProcessNameType`,i.ProcessCode
+FROM InFlowInfo i
+       INNER JOIN OutFlowInfo o ON i.DeviceNo=o.DeviceNo AND  o.ProcessCode=i.ProcessCode AND i.CellBarCode=o.CellBarCode AND i.Id=o.InId
+    WHERE  i.CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+) AS Cell ORDER BY Cell.InStation ASC
+</select>
+    <select id="cellValueByProcess1" resultMap="BaseResultMap" parameterType="Object">
+        <if test="cellProcess == 2">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,0
+            AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV1' AS ProcessName FROM OCV1
+            proc
+        </if>
+        <if test="cellProcess == 3">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,0
+            AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV2' AS ProcessName FROM OCV2
+            proc
+        </if>
+        <if test="cellProcess == 4">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,0
+            AS TotalCapacity,0 AS EndVoltage,OCV,IMP,0 AS DCIRValue,0 AS RackHeRate ,'OCV3' AS ProcessName FROM OCV3
+            proc
+        </if>
+        <if test="cellProcess == 5">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,proc.TotalCapacity,proc.EndVoltage,0
+            AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'PointsFor' AS ProcessName FROM PointsForResult proc
+        </if>
+        <if test="cellProcess == 6">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,proc.TotalCapacity,proc.EndVoltage,0
+            AS OCV,0 AS IMP,0 AS DCIRValue,0 AS RackHeRate ,'Charge' AS ProcessName FROM ChargeResult proc
+        </if>
+        <if test="cellProcess == 7">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,0
+            AS TotalCapacity,0 AS EndVoltage,OCV,IMP,proc.DCIRValue,0 AS RackHeRate ,'DCIR' AS ProcessName FROM DCIR
+            proc
+        </if>
+        <if test="cellProcess == 8">
+            SELECT
+            proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,proc.InStation,proc.OutStation,proc.WorkShift,proc.WorkPeople,proc.DeviceNo,0
+            AS TotalCapacity,0 AS EndVoltage,0 AS OCV,0 AS IMP, 0 AS DCIRValue,proc.CellAfterWeight,'Liquid' AS ProcessName
+            FROM TwoLiquidProcess proc
+        </if>
+        LEFT JOIN CellUploadView cu ON cu.`CellBarCode`=proc.`CellBarCode`
+        where cu.TrayNo = #{trayNo,jdbcType=VARCHAR}
+    </select>
+    <select id="cellValueByProcess" resultType="com.chr.project.square.fms.vo.CellProductProcessViewVo"
+            parameterType="Object">
+        <if test="cellProcess == 1">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,proc.K1 as Val1,IMP as
+            Val2,'OCV2' AS ProcessName FROM OCV2 proc
+        </if>
+        <if test="cellProcess == 2">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,OCV as Val1,IMP as
+            Val2,'OCV1' AS ProcessName FROM OCV1 proc
+        </if>
+        <if test="cellProcess == 3">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,OCV as Val1,IMP as
+            Val2,'OCV2' AS ProcessName FROM OCV2 proc
+        </if>
+        <if test="cellProcess == 4">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,OCV as Val1,IMP as
+            Val2,'OCV3' AS ProcessName FROM OCV3 proc
+        </if>
+        <if test="cellProcess == 5">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,proc.TotalCapacity AS
+            Val1,proc.EndVoltage as Val2,'PointsFor' AS ProcessName FROM PointsForResult proc
+        </if>
+        <if test="cellProcess == 6">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,proc.TotalCapacity as
+            Val1,proc.EndVoltage as Val2,'Charge' AS ProcessName FROM ChargeResult proc
+        </if>
+        <if test="cellProcess == 7">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,proc.DCIRValue as Val1,IMP as
+            Val2 ,'DCIR' AS ProcessName FROM DCIR proc
+        </if>
+        <if test="cellProcess == 9">
+            SELECT proc.Id,cu.Channel,proc.CellBarCode,proc.CellState,cu.FirstInjectWeight,proc.CellAfterWeight as Val1,0 as
+            Val2,'SECOND_LIQUID' AS ProcessName FROM TwoLiquidProcess proc
+        </if>
+        <choose>
+            <when test="cellProcess == 8">
+                SELECT cu.Id,cu.Channel,cu.CellBarCode,cu.CellState,cu.FirstInjectWeight,cu.FirstInjectWeight as Val1,0
+                as Val2,'FIRST_LIQUID' AS ProcessName FROM CellUploadView cu
+            </when>
+            <otherwise>
+                LEFT JOIN CellUploadView cu ON cu.CellBarCode=proc.CellBarCode
+            </otherwise>
+        </choose>
+        where cu.TrayNo = #{trayNo,jdbcType=VARCHAR} order by cu.Channel asc
+    </select>
+    <!--按照工序统计NG和合格-->
+    <select id="queryCellStateCountByProcess" parameterType="com.chr.project.square.fms.dto.CellStateParamsDto" resultType="com.chr.project.square.fms.dto.CellStateResultDto">
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM ChargeResult
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM SOCResult
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM PointsForResult
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM SupEleResult
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM OCV1
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM OCV2
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM OCV3
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+        AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM DCIR
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+          AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM TwoLiquidProcess
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+          AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM CoatingProcess
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+          AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM LaserWeld
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+          AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+        UNION ALL
+        SELECT ProcessName,CellState,COUNT(*) AS Total FROM HeCheckProcess
+        WHERE OutStation BETWEEN #{bTime,jdbcType=TIMESTAMP} AND #{eTime,jdbcType=TIMESTAMP}
+          AND LineId =#{lineId,jdbcType=BIGINT}
+        GROUP BY ProcessName,CellState
+  </select>
+    <select id="selectScanCellBarCode" parameterType="Object" resultType="com.chr.project.square.fms.entity.ScanCellBarCodeInfo">
+        SELECT  CellBarCode,CellState,CellStateName,ErrorCode,Remark,InStation,OutStation,sc.ProcessCode,pr.ProcessName, Name1, Value1,Name2,Value2 FROM SacnCellBarCodeInfoView  sc
+        INNER JOIN ProcessInfo pr ON pr.ProcessCode = sc.ProcessCode
+        WHERE sc.CellBarCode=#{cellBarCode,jdbcType=VARCHAR}
+        order by sc.OutStation asc
+    </select>
+</mapper>
